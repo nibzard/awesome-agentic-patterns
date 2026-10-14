@@ -1,0 +1,1 @@
+Context: final cleanup after merging audit PRs #162-#175. The distinct-from sentence referenced curated-file-context-window, deleted by #163; the audit PRs were branched before #163 landed, so three such dangling links surfaced during sequential rebases (fixed on #172, #166, and here). The loading-strategy detail it mentioned stays in git history for a future port.
