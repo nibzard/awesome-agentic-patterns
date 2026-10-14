@@ -1,0 +1,37 @@
+# Design: Mobile newsletter banner and catalog show-more
+
+## Problem
+After the docs redesign, the only newsletter form on docs pages sat at
+the bottom of the sidebar, which collapses behind a toggle below 960px,
+and DocsLayout disables the footer form. Mobile visitors had no visible
+way to subscribe. Separately, the catalog renders all 203 rows in static
+HTML, making the page extremely long before the footer.
+
+## Approach
+- Mobile-only banner under the catalog intro on / and /patterns via an
+  after-intro slot; layout lives in NewsletterCTA's banner variant.
+- Mobile-only step pagination inside Catalog's existing inline script:
+  PAGE_SIZE 30, matchMedia (max-width: 960px), applyPagination() runs
+  after applyFilters' filter pass and reuses row.hidden for beyond-limit
+  rows. applyFiltersFromStart() resets paging on every filter, search,
+  sort, and viewport change.
+- 16px input text under (pointer: coarse) to stop iOS Safari focus zoom.
+
+## Key Trade-offs
+- All rows stay in the static HTML and pagination hides them client-side.
+  This keeps no-JS visitors and crawlers on the full list, at the cost of
+  a brief content collapse on slow mobile connections (accepted).
+- Reusing row.hidden for both filter and pagination state is safe only
+  because applyFilters re-derives hidden from filter truth on every run;
+  keep that invariant if applyPagination changes.
+- The show-more wrap hides when matchedCount <= shownCount (not
+  PAGE_SIZE) or the button survives as a dead control at full reveal.
+- 16px is a literal value: the root font size is 15px, so 1rem computes
+  to 15px and still triggers iOS zoom.
+- The matchMedia change listener registers after the initial filter pass
+  so a browser lacking MediaQueryList.addEventListener still gets
+  URL state applied on load.
+
+## References
+- Review pass found and fixed the dead-button bug and the iPad-landscape
+  zoom gap; both fixes verified at 390px in a headless browser.
