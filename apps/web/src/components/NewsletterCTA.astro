@@ -367,8 +367,7 @@ const hasContent = Boolean(eyebrow || title || (variant !== 'compact' && descrip
   /* Variant: hero (above-the-fold catalog strip and packs index) */
   .newsletter-cta--hero {
     padding: 0.95rem 1.1rem;
-    border: 1px solid var(--color-border);
-    border-left: 3px solid var(--color-primary);
+    border: 1px solid color-mix(in srgb, var(--color-primary) 30%, var(--color-border));
     border-radius: var(--radius-lg);
     background:
       radial-gradient(28rem 10rem at 100% 0, var(--glow), transparent 70%), var(--surface-card);
@@ -378,8 +377,7 @@ const hasContent = Boolean(eyebrow || title || (variant !== 'compact' && descrip
   /* Variant: inline-feed (mid-catalog capture band) */
   .newsletter-cta--inline-feed {
     padding: 0.95rem 1.1rem;
-    border: 1px solid var(--color-border);
-    border-left: 3px solid var(--color-primary);
+    border: 1px solid color-mix(in srgb, var(--color-primary) 30%, var(--color-border));
     border-radius: var(--radius-md);
     background: var(--surface-card-soft);
   }
@@ -405,8 +403,7 @@ const hasContent = Boolean(eyebrow || title || (variant !== 'compact' && descrip
     align-items: stretch;
     gap: 0.55rem;
     padding: 0.75rem 0.8rem;
-    border: 1px solid var(--color-border);
-    border-top: 2px solid var(--color-primary);
+    border: 1px solid color-mix(in srgb, var(--color-primary) 30%, var(--color-border));
     border-radius: var(--radius-md);
     background: var(--surface-card);
   }

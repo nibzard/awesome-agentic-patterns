@@ -733,7 +733,6 @@ const isActive = (item: (typeof navItems)[number]) =>
   .nav-link.active {
     color: var(--color-text);
     background-color: var(--color-bg-soft);
-    box-shadow: inset 0 -2px 0 var(--color-primary);
   }
 
   .header-actions {
@@ -869,8 +868,7 @@ const isActive = (item: (typeof navItems)[number]) =>
     max-width: 30rem;
     padding: 1.35rem 1.4rem 1.4rem;
     background-color: var(--color-bg-elevated);
-    border: 1px solid var(--color-border);
-    border-top: 3px solid var(--color-primary);
+    border: 1px solid color-mix(in srgb, var(--color-primary) 30%, var(--color-border));
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-lg);
   }
@@ -1044,14 +1042,12 @@ const isActive = (item: (typeof navItems)[number]) =>
     padding: var(--spacing-md) var(--spacing-lg);
     text-decoration: none;
     color: var(--color-text);
-    border-left: 3px solid transparent;
     transition: all 0.2s ease;
   }
 
   :global(.search-result:hover),
   :global(.search-result--selected) {
     background-color: var(--color-bg-soft);
-    border-left-color: var(--color-primary);
   }
 
   :global(.search-result-title) {

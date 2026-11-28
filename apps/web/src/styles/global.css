@@ -533,9 +533,9 @@ select {
 
 .prose blockquote {
   margin: 0 0 1rem;
-  padding: 0.25rem 0 0.25rem 1rem;
-  border-left: 3px solid var(--color-primary);
-  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  padding: 0.6rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--color-primary) 22%, var(--color-border));
+  border-radius: var(--radius-md);
   background: var(--glow-soft);
   color: var(--text-muted-strong);
 }

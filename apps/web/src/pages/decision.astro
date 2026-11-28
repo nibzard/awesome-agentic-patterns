@@ -1087,7 +1087,7 @@ const initialQuestion = questions[0];
     padding: var(--spacing-lg);
     background-color: var(--color-primary-light);
     border-radius: var(--radius-lg);
-    border-left: 3px solid var(--color-warning);
+    border: 1px solid color-mix(in srgb, var(--color-warning) 35%, var(--color-border));
   }
 
   .results-avoid h3 {
@@ -1194,8 +1194,7 @@ const initialQuestion = questions[0];
 
   .decision-export {
     padding: 1.15rem 1.25rem;
-    border: 1px solid var(--color-border);
-    border-left: 3px solid var(--color-primary);
+    border: 1px solid color-mix(in srgb, var(--color-primary) 30%, var(--color-border));
     border-radius: var(--radius-lg);
     background: var(--surface-card);
     box-shadow: var(--shadow-sm);
