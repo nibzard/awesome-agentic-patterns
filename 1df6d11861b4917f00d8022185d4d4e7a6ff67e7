@@ -1,0 +1,13 @@
+# Design: Email Capture & Conversion Overhaul
+
+## Problem
+The catalog is a free developer resource whose primary value capture is email signups, yet signup forms were visually muted, buried below 197 rows / sidebar nav, absent on guides and the Decision Guide results, and offered no immediate artifact or attribution.
+
+## Approach
+- Upgraded NewsletterCTA with terracotta primary CTA styling, variant layouts (hero, rail, inline-feed, banner, default, compact), attribution tracking, and localStorage subscriber sync.
+- Added high-intent capture surfaces: header Subscribe modal, homepage above-the-fold & mid-feed bands, pattern sticky rail & above-related placement, post-copy reciprocity nudge, guide-end CTA, Decision Guide brief export, revived /packs + /starter-pack.md bundles, and a 2nd-page 45%-scroll ReaderSlideIn.
+- Updated /api/subscribe to keep Resend /contacts payload strict and perform best-effort transactional email delivery (Starter Pack, Pattern Packs, Decision Briefs) when RESEND_FROM_EMAIL is configured, falling back gracefully to direct .md links.
+
+## Key Trade-offs
+- Kept all catalog content 100% open (no hard gates/paywalls) and added 30-day dismissal cooldowns on nudges/slide-in to preserve developer trust.
+- Static TS metadata in starter-pack.ts avoids runtime fs reads in Vercel serverless functions.
