@@ -1,0 +1,8 @@
+# Context
+
+## Why This Way
+- Removed NewsletterCTA from DocsSidebar because setting flex-direction: column on a component whose children used flex: 1 1 16rem/18rem turned flex-basis into vertical height, creating a blank gap that covered expanded child links when sticky-pinned.
+- Softened the header Subscribe button to a light terracotta tint so only one solid primary Subscribe button competes for attention per viewport (right rail on pattern pages, hero strip on /).
+
+## Related
+- Follow-up to 1df6d11
