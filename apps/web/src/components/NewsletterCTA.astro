@@ -234,8 +234,8 @@ const hasContent = Boolean(eyebrow || title || (variant !== 'compact' && descrip
   }
 
   .newsletter-cta-content {
-    flex: 1 1 16rem;
-    min-width: 0;
+    flex: 1 1 auto;
+    min-width: min(100%, 15rem);
   }
 
   .newsletter-cta-eyebrow {
@@ -265,7 +265,7 @@ const hasContent = Boolean(eyebrow || title || (variant !== 'compact' && descrip
   }
 
   .newsletter-cta-form {
-    flex: 1 1 18rem;
+    flex: 1 1 auto;
     min-width: min(100%, 17rem);
     max-width: 26rem;
   }
