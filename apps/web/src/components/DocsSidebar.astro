@@ -193,17 +193,24 @@ const projectLinks = [
     justify-content: space-between;
     gap: 0.5rem;
     padding: 0.32rem 0.5rem;
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius-md);
     color: var(--color-text);
+    transition:
+      background-color 0.2s var(--ease-out),
+      color 0.2s var(--ease-out),
+      padding 0.2s var(--ease-out);
   }
 
   .docs-sidebar-link:hover {
     background: var(--color-bg-soft);
+    padding-left: 0.65rem;
   }
 
   .docs-sidebar-link.active {
     background: var(--color-primary-light);
     color: var(--color-primary);
+    font-weight: 550;
+    box-shadow: inset 2px 0 0 var(--color-primary);
   }
 
   .docs-sidebar-count {

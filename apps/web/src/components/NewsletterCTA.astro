@@ -289,6 +289,7 @@ const hasContent = Boolean(eyebrow || title || (variant !== 'compact' && descrip
   .newsletter-cta-input:focus {
     outline: none;
     border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px var(--ring);
   }
 
   .newsletter-cta-button {
@@ -306,14 +307,19 @@ const hasContent = Boolean(eyebrow || title || (variant !== 'compact' && descrip
     font-weight: 600;
     white-space: nowrap;
     cursor: pointer;
+    box-shadow: var(--shadow-sm), var(--shadow-inset);
     transition:
       background-color 0.15s ease,
-      border-color 0.15s ease;
+      border-color 0.15s ease,
+      box-shadow 0.2s var(--ease-out),
+      transform 0.2s var(--ease-out);
   }
 
   .newsletter-cta-button:hover:not(:disabled) {
     background: var(--color-primary-hover);
     border-color: var(--color-primary-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px -6px var(--color-primary);
   }
 
   .newsletter-cta-button:disabled {
@@ -363,9 +369,10 @@ const hasContent = Boolean(eyebrow || title || (variant !== 'compact' && descrip
     padding: 0.95rem 1.1rem;
     border: 1px solid var(--color-border);
     border-left: 3px solid var(--color-primary);
-    border-radius: var(--radius-md);
-    background: var(--surface-card);
-    box-shadow: var(--shadow-sm);
+    border-radius: var(--radius-lg);
+    background:
+      radial-gradient(28rem 10rem at 100% 0, var(--glow), transparent 70%), var(--surface-card);
+    box-shadow: var(--shadow-md);
   }
 
   /* Variant: inline-feed (mid-catalog capture band) */

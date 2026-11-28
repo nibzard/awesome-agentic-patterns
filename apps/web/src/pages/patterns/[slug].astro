@@ -307,7 +307,8 @@ const extraFacts = [
 
   .pattern h1 {
     margin-top: 0.5rem;
-    font-size: clamp(1.6rem, 3vw, 2rem);
+    font-size: clamp(1.8rem, 3.4vw, 2.5rem);
+    letter-spacing: -0.03em;
   }
 
   .pattern-summary {
@@ -335,10 +336,20 @@ const extraFacts = [
   }
 
   .pattern-box {
-    padding: 0.85rem 1rem;
+    padding: 0.95rem 1.1rem;
     border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
+    border-top: 3px solid var(--color-divider);
+    border-radius: var(--radius-lg);
     background: var(--surface-card);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .pattern-box--use {
+    border-top-color: var(--color-success);
+  }
+
+  .pattern-box--avoid {
+    border-top-color: var(--color-primary);
   }
 
   .pattern-box h2 {
@@ -375,8 +386,8 @@ const extraFacts = [
   }
 
   .pattern-section > h2 {
-    font-size: 1.3rem;
-    padding-bottom: 0.4rem;
+    font-size: 1.45rem;
+    padding-bottom: 0.5rem;
     border-bottom: 1px solid var(--color-border);
   }
 
@@ -398,14 +409,21 @@ const extraFacts = [
     flex-direction: column;
     gap: 0.2rem;
     height: 100%;
-    padding: 0.75rem 0.9rem;
+    padding: 0.85rem 1rem;
     border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-lg);
     background: var(--surface-card);
+    box-shadow: var(--shadow-sm);
+    transition:
+      border-color 0.2s var(--ease-out),
+      box-shadow 0.2s var(--ease-out),
+      transform 0.2s var(--ease-out);
   }
 
   .pattern-related a:hover {
-    border-color: var(--color-divider);
+    border-color: color-mix(in srgb, var(--color-primary) 45%, var(--color-border));
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
   }
 
   .pattern-related-reason {
@@ -429,8 +447,10 @@ const extraFacts = [
     padding: 1rem 1.15rem;
     border: 1px solid var(--color-border);
     border-left: 3px solid var(--color-primary);
-    border-radius: var(--radius-md);
-    background: var(--surface-card);
+    border-radius: var(--radius-lg);
+    background:
+      radial-gradient(24rem 8rem at 100% 0, var(--glow-soft), transparent 70%), var(--surface-card);
+    box-shadow: var(--shadow-sm);
   }
 
   .pattern-footer {

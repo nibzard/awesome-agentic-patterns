@@ -367,12 +367,21 @@ const label = (status: string) => status.replace(/-/g, ' ');
 
 <style>
   .catalog-intro h1 {
-    font-size: 1.75rem;
+    font-size: clamp(1.9rem, 3.4vw, 2.5rem);
+    letter-spacing: -0.03em;
+    width: fit-content;
+    max-width: 100%;
+    background: linear-gradient(100deg, var(--color-text) 55%, var(--color-primary));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 
   .catalog-intro p {
     margin: 0.5rem 0 0;
     max-width: 68ch;
+    font-size: 1.0625rem;
+    line-height: 1.6;
     color: var(--color-text-muted);
   }
 
@@ -409,10 +418,15 @@ const label = (status: string) => status.replace(/-/g, ' ');
     border-radius: var(--radius-md);
     background: var(--color-bg-elevated);
     color: var(--color-text-muted);
+    box-shadow: var(--shadow-sm);
+    transition:
+      border-color 0.2s var(--ease-out),
+      box-shadow 0.2s var(--ease-out);
   }
 
   .catalog-filter:focus-within {
-    border-color: var(--color-text-muted);
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 4px var(--ring);
   }
 
   .catalog-filter input {
@@ -451,10 +465,19 @@ const label = (status: string) => status.replace(/-/g, ' ');
     padding: 0.25rem 0.625rem;
     border: 1px solid var(--color-border);
     border-radius: 999px;
-    background: transparent;
+    background: var(--color-bg-elevated);
     color: var(--color-text-muted);
     font-size: 0.8125rem;
     cursor: pointer;
+    transition:
+      border-color 0.2s var(--ease-out),
+      background-color 0.2s var(--ease-out),
+      color 0.2s var(--ease-out),
+      transform 0.2s var(--ease-out);
+  }
+
+  .catalog-chip:active {
+    transform: scale(0.96);
   }
 
   .catalog-chip-divider {
@@ -479,6 +502,7 @@ const label = (status: string) => status.replace(/-/g, ' ');
     border-color: var(--color-text);
     background: var(--color-text);
     color: var(--color-bg);
+    box-shadow: var(--shadow-sm);
   }
 
   .catalog-summary {
@@ -510,12 +534,18 @@ const label = (status: string) => status.replace(/-/g, ' ');
     grid-template-columns: minmax(0, 1fr) 11rem 9.5rem 6rem;
     gap: 1rem;
     align-items: baseline;
-    padding: 0.7rem 0.25rem;
+    padding: 0.85rem 0.75rem;
     border-bottom: 1px solid var(--color-border);
+    transition:
+      background-color 0.2s var(--ease-out),
+      box-shadow 0.2s var(--ease-out);
   }
 
   .catalog-row:hover {
-    background: var(--surface-card-soft);
+    background: var(--surface-card);
+    box-shadow:
+      inset 3px 0 0 var(--color-primary),
+      var(--shadow-sm);
   }
 
   .catalog-row-main {
@@ -526,7 +556,9 @@ const label = (status: string) => status.replace(/-/g, ' ');
   }
 
   .catalog-row-title {
-    font-weight: 550;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    transition: color 0.2s var(--ease-out);
   }
 
   .catalog-row-main:hover .catalog-row-title {
@@ -578,10 +610,17 @@ const label = (status: string) => status.replace(/-/g, ' ');
     font-size: 0.9375rem;
     font-weight: 500;
     cursor: pointer;
+    box-shadow: var(--shadow-sm);
+    transition:
+      border-color 0.2s var(--ease-out),
+      box-shadow 0.2s var(--ease-out),
+      transform 0.2s var(--ease-out);
   }
 
   .catalog-more-button:hover {
     border-color: var(--color-divider);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-1px);
   }
 
   .catalog-more-status {

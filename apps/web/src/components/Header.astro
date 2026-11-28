@@ -659,6 +659,9 @@ const isActive = (item: (typeof navItems)[number]) =>
     /* No backdrop-filter here: it makes the header the containing block for the
        fixed search modal and mobile menu, which then only cover the header strip. */
     background: var(--color-bg);
+    box-shadow:
+      0 1px 0 var(--color-border),
+      0 8px 24px -16px rgba(0, 0, 0, 0.18);
     position: sticky;
     top: 0;
     z-index: 100;
@@ -689,6 +692,11 @@ const isActive = (item: (typeof navItems)[number]) =>
   .logo svg {
     flex-shrink: 0;
     color: var(--color-primary);
+    transition: transform 0.35s var(--ease-out);
+  }
+
+  .logo:hover svg {
+    transform: rotate(-8deg) scale(1.08);
   }
 
   .logo-dot {
@@ -712,6 +720,9 @@ const isActive = (item: (typeof navItems)[number]) =>
     border-radius: var(--radius-sm);
     font-size: 0.875rem;
     font-weight: 500;
+    transition:
+      color 0.2s var(--ease-out),
+      background-color 0.2s var(--ease-out);
   }
 
   .nav-link:hover {
@@ -722,6 +733,7 @@ const isActive = (item: (typeof navItems)[number]) =>
   .nav-link.active {
     color: var(--color-text);
     background-color: var(--color-bg-soft);
+    box-shadow: inset 0 -2px 0 var(--color-primary);
   }
 
   .header-actions {
@@ -753,6 +765,7 @@ const isActive = (item: (typeof navItems)[number]) =>
 
   .repo-link:hover {
     border-color: var(--color-divider);
+    box-shadow: var(--shadow-sm);
   }
 
   .search-toggle {
@@ -772,6 +785,7 @@ const isActive = (item: (typeof navItems)[number]) =>
 
   .search-toggle:hover {
     border-color: var(--color-divider);
+    box-shadow: var(--shadow-sm);
   }
 
   .search-toggle svg {
@@ -814,6 +828,7 @@ const isActive = (item: (typeof navItems)[number]) =>
     background: var(--color-primary);
     border-color: var(--color-primary);
     color: var(--color-on-primary);
+    box-shadow: 0 4px 14px -4px var(--color-primary);
   }
 
   .subscribe-toggle--subscribed {
