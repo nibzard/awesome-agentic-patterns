@@ -147,6 +147,7 @@ The tables below are auto‑generated from the `patterns/` folder.
 - [Feature List as Immutable Contract](patterns/feature-list-as-immutable-contract.md)
 - [Hybrid LLM/Code Workflow Coordinator](patterns/hybrid-llm-code-workflow-coordinator.md)
 - [Inference-Time Scaling](patterns/inference-time-scaling.md)
+- [Information-Asymmetric Scouting with Deterministic Consensus Fast-Path](patterns/information-asymmetric-consensus-fast-path.md)
 - [Initializer-Maintainer Dual Agent Architecture](patterns/initializer-maintainer-dual-agent.md)
 - [Inversion of Control](patterns/inversion-of-control.md)
 - [Iterative Multi-Agent Brainstorming](patterns/iterative-multi-agent-brainstorming.md)
