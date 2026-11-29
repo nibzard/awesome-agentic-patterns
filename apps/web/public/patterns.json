@@ -3706,6 +3706,42 @@
     "excerpt": "\n## Problem\nTraditional language models are limited by their training-time capabilities. Once trained, their performance is essentially fixed, regardless of how much compute is available at inference time. This means that for particularly challenging problems, we cannot simply \"think harder\" by allocating more computational resources to find better solutions. This limitation becomes especially apparent in complex reasoning tasks where more deliberation could lead to better outcomes."
   },
   {
+    "title": "Information-Asymmetric Scouting with Deterministic Consensus Fast-Path",
+    "status": "validated-in-production",
+    "authors": [
+      "Shaofeng Zhao (@Tomsabay)"
+    ],
+    "based_on": [
+      "Multi-agent root-cause localization across polyglot repositories",
+      "Neuro-symbolic verification gates"
+    ],
+    "category": "Orchestration & Control",
+    "source": "https://github.com/Tomsabay/dialectic-agent-kit",
+    "tags": [
+      "multi-agent",
+      "consensus",
+      "debate",
+      "verification",
+      "root-cause-analysis",
+      "anti-hallucination",
+      "orchestration"
+    ],
+    "slug": "information-asymmetric-consensus-fast-path",
+    "id": "information-asymmetric-scouting-with-deterministic-consensus-fast-path",
+    "summary": "Give parallel scout agents deliberately asymmetric prior contexts to prevent shared-anchor collapse, verify every source citation mechanically at 0 tokens, and bypass adversarial debate whenever independent scouts tightly converge.",
+    "signals": [
+      "Multiple identical-backbone agents investigating a large codebase repeatedly fixate on the same superficial error or endpoint",
+      "Adding a critic or debate round frequently overturns correct first-pass answers into plausible-sounding hallucinations",
+      "Agents fabricate or drift line numbers when citing source files in final reports"
+    ],
+    "anti_signals": [
+      "Trivial single-file tasks where one agent already solves the problem deterministically",
+      "Tasks with no verifiable ground-truth artifact (files, schemas, logs) to ground citations against"
+    ],
+    "updated_at": "2026-11-29",
+    "excerpt": "\n## Problem\nNaive multi-agent debugging and code-review systems fail in two opposite ways:\n\n1. **Shared-Anchor Collapse:** Giving every parallel explorer the exact same static call graph or top error trace causes homogeneous LLM backbones to lock onto the same superficial symptom—turning 3 parallel agents into 3 redundant draws of the same wrong guess.\n2. **Adversarial False-Overturn:** Always forcing a prosecutor/critic debate round—even when independent scouts already converged on the exact same root cause—pressures the critic to manufacture counter-arguments that overturn correct diagnoses.\n3. **Citation Drift & Fabrication:** Prompting an LLM *\"never invent line numbers\"* still leaks fabricated file paths and misquoted lines into final reports."
+  },
+  {
     "title": "Initializer-Maintainer Dual Agent Architecture",
     "status": "emerging",
     "authors": [
