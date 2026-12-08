@@ -1454,6 +1454,23 @@
       "summary": "Replays an agent fleet's budget, priority, and failure-recovery policy against deterministic scenarios before committing real spend, so starvation and exhaustion verdicts arrive in CI instead of in production"
     },
     {
+      "id": "frozen-evidence-registry",
+      "title": "Frozen Evidence Registry",
+      "category": "Reliability & Eval",
+      "status": "proposed",
+      "slug": "frozen-evidence-registry",
+      "tags": [
+        "citations",
+        "provenance",
+        "source-registry",
+        "grounding",
+        "guardrails",
+        "research-agents",
+        "multi-agent"
+      ],
+      "summary": "Code retrieves, validates and freezes sources into an ID registry before any agent runs; agents cite only those IDs, and a guardrail attaches the real source records and rejects unknown IDs"
+    },
+    {
       "id": "graph-of-thoughts-got",
       "title": "Graph of Thoughts (GoT)",
       "category": "Feedback Loops",
@@ -4103,6 +4120,31 @@
     {
       "source": "filesystem-based-agent-state",
       "target": "filesystem-mediated-host-delegation",
+      "type": "related"
+    },
+    {
+      "source": "frozen-evidence-registry",
+      "target": "agent-driven-research",
+      "type": "related"
+    },
+    {
+      "source": "frozen-evidence-registry",
+      "target": "output-verification-loop",
+      "type": "related"
+    },
+    {
+      "source": "frozen-evidence-registry",
+      "target": "structured-output-specification",
+      "type": "related"
+    },
+    {
+      "source": "frozen-evidence-registry",
+      "target": "schema-validation-retry-with-cross-step-learning",
+      "type": "related"
+    },
+    {
+      "source": "frozen-evidence-registry",
+      "target": "deterministic-grader-in-the-loop",
       "type": "related"
     },
     {

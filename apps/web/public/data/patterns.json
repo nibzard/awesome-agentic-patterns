@@ -3381,6 +3381,46 @@
     "excerpt": "\n## Problem\nAgent fleets spend three scarce resources — tokens, API calls, and dollars — on work whose cost profile is only known after the work runs. The failure modes are invisible until they are expensive:\n\n1. **Budget exhaustion mid-flight.** The fleet runs out of tokens or dollars partway through a batch, leaving half the work aborted and the rest degraded — after the money is already spent.\n2. **Starvation by priority.** A `strict_priority` policy that reads as obviously correct starves `background` agents indefinitely under load. Nobody notices until a background task that mattered never ran.\n3. **Unvalidated recovery.** Retry / abort / degrade / fallback rules are chosen per call site and are rarely exercised against a realistic resource ceiling, so the first real quota outage is also the first test.\n\nLive canaries partially help, but they find these bugs in production, where each finding costs real spend and real incidents."
   },
   {
+    "title": "Frozen Evidence Registry",
+    "status": "proposed",
+    "authors": [
+      "Jingbo Chai (@shuxiachai)"
+    ],
+    "based_on": [],
+    "category": "Reliability & Eval",
+    "source": "https://github.com/shuxiachai/academic-commercialization-agent/blob/4f687cf0cea1885754405be428e4dc47ae2ee66f/src/academic_agent/evidence.py#L901-L1040",
+    "tags": [
+      "citations",
+      "provenance",
+      "source-registry",
+      "grounding",
+      "guardrails",
+      "research-agents",
+      "multi-agent"
+    ],
+    "slug": "frozen-evidence-registry",
+    "id": "frozen-evidence-registry",
+    "summary": "Code retrieves, validates and freezes sources into an ID registry before any agent runs; agents cite only those IDs, and a guardrail attaches the real source records and rejects unknown IDs",
+    "signals": [
+      "Agents write reports or analyses whose claims must cite sources",
+      "A fabricated title, URL or DOI costs more than a missing one",
+      "Retrieval can run deterministically before the agents start reasoning"
+    ],
+    "anti_signals": [
+      "The agent must discover new sources mid-reasoning, as in open-ended research",
+      "Evidence changes faster than a run lasts, so a frozen snapshot goes stale"
+    ],
+    "related": [
+      "agent-driven-research",
+      "output-verification-loop",
+      "structured-output-specification",
+      "schema-validation-retry-cross-step-learning",
+      "deterministic-grader-in-the-loop"
+    ],
+    "updated_at": "2026-12-08",
+    "excerpt": "\n## Problem\nWhen agents both find and cite their own evidence, citations become one more thing the model can invent. In multi-agent report pipelines three failures tend to appear together:\n\n1. **Fabricated sources.** A finding cites a paper, patent or URL that was never retrieved. The title and DOI look plausible, so neither a reviewer agent nor a reader notices.\n2. **One source under several IDs.** The same paper reached through two search engines gets two IDs, and \"supported by three sources\" really means one.\n3. **Checks that trust the previous stage.** A reviewer or scorer agent checks the draft against the draft's own source list, so a fake that got into the draft passes every later stage.\n\nChecking each citation after the fact needs network access and judgement at the point where the pipeline has neither."
+  },
+  {
     "title": "Graph of Thoughts (GoT)",
     "status": "emerging",
     "authors": [
