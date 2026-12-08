@@ -1,6 +1,6 @@
 ---
 title: "Frozen Evidence Registry"
-status: "emerging"
+status: "proposed"
 authors: ["Jingbo Chai (@shuxiachai)"]
 based_on: []
 category: "Reliability & Eval"
@@ -15,7 +15,7 @@ anti_signals:
   - "The agent must discover new sources mid-reasoning, as in open-ended research"
   - "Evidence changes faster than a run lasts, so a frozen snapshot goes stale"
 related: ["agent-driven-research", "output-verification-loop", "structured-output-specification", "schema-validation-retry-cross-step-learning", "deterministic-grader-in-the-loop"]
-updated_at: "2026-11-08"
+updated_at: "2026-12-08"
 ---
 
 ## Problem
@@ -88,4 +88,4 @@ score  = weighted_total(scorer.subscores)   # code, not the model
 
 - Reference implementation (MIT): the registry checks and the evidence guardrail are in [`evidence.py`](https://github.com/shuxiachai/academic-commercialization-agent/blob/4f687cf0cea1885754405be428e4dc47ae2ee66f/src/academic_agent/evidence.py#L901-L1040), and the scorer's check for cited IDs missing from the registry is in [`scoring_contract.py`](https://github.com/shuxiachai/academic-commercialization-agent/blob/4f687cf0cea1885754405be428e4dc47ae2ee66f/src/academic_agent/scoring_contract.py#L23-L59).
 - Architecture and measured results of that implementation: <https://github.com/shuxiachai/academic-commercialization-agent#architecture>
-- Contrast with `agent-driven-research` and `ai-web-search-agent-loop`, where the agent finds its own sources.
+- Contrast with `agent-driven-research`, where the agent finds its own sources.

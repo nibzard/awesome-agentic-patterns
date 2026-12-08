@@ -193,6 +193,7 @@ The tables below are auto‑generated from the `patterns/` folder.
 - [Extended Coherence Work Sessions](patterns/extended-coherence-work-sessions.md)
 - [Failover-Aware Model Fallback](patterns/failover-aware-model-fallback.md)
 - [Fleet Cost Simulation Before Dispatch](patterns/fleet-cost-simulation-before-dispatch.md)
+- [Frozen Evidence Registry](patterns/frozen-evidence-registry.md)
 - [Intent-Level Cost Attribution](patterns/intent-level-cost-attribution.md)
 - [LLM Observability](patterns/llm-observability.md)
 - [Orchestration Prompt-Writing Benchmark](patterns/orchestration-prompt-writing-benchmark.md)
