@@ -3898,7 +3898,7 @@ flowchart TD
 **Status:** proposed
 **Category:** Security & Safety
 **Authors:** Tulip Labs (@fede-kamel)
-**Source:** https://tulipagents.ai/research/policy-blindness/
+**Source:** https://github.com/tuliplabs-ai/docs/blob/main/docs/research/policy-blindness.md
 
 ## Problem
 
@@ -4067,14 +4067,16 @@ table above — this returns six of the eight families.
 
 ## References
 
-- [The family of harm your agent policy cannot see](https://tulipagents.ai/research/policy-blindness/)
+- [The family of harm your agent policy cannot see](https://github.com/tuliplabs-ai/docs/blob/main/docs/research/policy-blindness.md)
   — the three gates, the measured instance, and the seven-model comparison
-  (published 2026-08-13, revised 2026-09-21)
-- [Writing a policy that holds](https://tulipagents.ai/concepts/policy-authoring/)
-  — the method with a runnable coverage probe
+  (published 2026-08-13, revised 2026-09-21). This is the Markdown source file.
+  The site `tulipagents.ai` is offline
+- [Writing a policy that holds](https://github.com/tuliplabs-ai/docs/blob/main/docs/concepts/policy-authoring.md)
+  — the method with a runnable coverage probe (Markdown source file)
 - [tuliplabs-ai/tulip-agents](https://github.com/tuliplabs-ai/tulip-agents)
-  — the vendor's open-source repository; the datasets and eval scripts behind
-  the figures above were not published there at the time of writing
+  — the vendor's open-source repository, now archived. The
+  [eval scripts](https://github.com/tuliplabs-ai/tulip-agents/tree/main/examples/research)
+  behind the figures above are published there; the datasets are not
 
 ---
 
@@ -21899,7 +21901,7 @@ stateDiagram-v2
 **Status:** proposed
 **Category:** Orchestration & Control
 **Authors:** John Xie (@johnxie)
-**Source:** https://doi.org/10.1609/aimag.v7i2.537
+**Source:** https://ojs.aaai.org/aimagazine/index.php/aimagazine/article/view/537
 
 ## Problem
 
@@ -21963,7 +21965,7 @@ graph TD
 - Example implementation (vendor pages): [Taskade AI Agents](https://taskade.com/agents), [Taskade MCP Server](https://github.com/taskade/mcp)
 - [Model Context Protocol](https://modelcontextprotocol.io) — open standard for the standardized integration surface above
 - [Anthropic: Introducing the Model Context Protocol](https://www.anthropic.com/news/model-context-protocol)
-- Nii, H. P. (1986). [Blackboard Systems: The Blackboard Model of Problem Solving and the Evolution of Blackboard Architectures](https://doi.org/10.1609/aimag.v7i2.537). AI Magazine.
+- Nii, H. P. (1986). [Blackboard Systems: The Blackboard Model of Problem Solving and the Evolution of Blackboard Architectures](https://ojs.aaai.org/aimagazine/index.php/aimagazine/article/view/537). AI Magazine, 7(2) (DOI: 10.1609/aimag.v7i2.537).
 - Gelernter, D. (1985). [Generative Communication in Linda](https://doi.org/10.1145/2363.2433). ACM TOPLAS.
 - Related patterns: [Board-Mediated Async Inter-Agent Coordination](board-mediated-inter-agent-coordination.md) coordinates agents with each other through a shared board, while this pattern embeds agents in the human team workspace so people and agents share the same memory, triggers, and integrations.
 

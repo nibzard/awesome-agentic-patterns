@@ -7,6 +7,19 @@
         <lastBuildDate>Tue, 08 Dec 2026 00:00:00 GMT</lastBuildDate>
         <atom:link href="https://agentic-patterns.com/rss.xml" rel="self" type="application/rss+xml"/>
         <item>
+            <title><![CDATA[Consequence-Family Coverage Audit]]></title>
+            <description><![CDATA[Audit an agent's risk policy by enumerating families of consequence and asking which rule covers each, because a hand-written risk list reliably encodes one family and stays silent on the rest]]></description>
+            <link>https://agentic-patterns.com/patterns/consequence-family-coverage-audit</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/consequence-family-coverage-audit</guid>
+            <category><![CDATA[Security & Safety]]></category>
+            <category><![CDATA[risk-classification]]></category>
+            <category><![CDATA[policy-authoring]]></category>
+            <category><![CDATA[coverage-testing]]></category>
+            <category><![CDATA[admission-control]]></category>
+            <category><![CDATA[blind-spots]]></category>
+            <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
             <title><![CDATA[Frozen Evidence Registry]]></title>
             <description><![CDATA[Code retrieves, validates and freezes sources into an ID registry before any agent runs; agents cite only those IDs, and a guardrail attaches the real source records and rejects unknown IDs]]></description>
             <link>https://agentic-patterns.com/patterns/frozen-evidence-registry</link>
@@ -19,6 +32,23 @@
             <category><![CDATA[guardrails]]></category>
             <category><![CDATA[research-agents]]></category>
             <category><![CDATA[multi-agent]]></category>
+            <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Workspace-Native Multi-Agent Orchestration]]></title>
+            <description><![CDATA[Runs agents inside the team's workspace platform so they share its memory, knowledge sources, event triggers, and integrations with humans]]></description>
+            <link>https://agentic-patterns.com/patterns/workspace-native-multi-agent-orchestration</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/workspace-native-multi-agent-orchestration</guid>
+            <category><![CDATA[Orchestration & Control]]></category>
+            <category><![CDATA[multi-agent]]></category>
+            <category><![CDATA[orchestration]]></category>
+            <category><![CDATA[workflow-automation]]></category>
+            <category><![CDATA[workspace]]></category>
+            <category><![CDATA[mcp]]></category>
+            <category><![CDATA[knowledge-base]]></category>
+            <category><![CDATA[persistent-memory]]></category>
+            <category><![CDATA[integrations]]></category>
+            <category><![CDATA[collaboration]]></category>
             <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
         </item>
         <item>
@@ -263,43 +293,6 @@
             <category><![CDATA[realtime]]></category>
             <category><![CDATA[telephony]]></category>
             <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Agent-Driven Research]]></title>
-            <description><![CDATA[Agent plans its own queries, fans out parallel search workers across sources, reflects on evidence gaps, and iterates until it can write a sourced report]]></description>
-            <link>https://agentic-patterns.com/patterns/agent-driven-research</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/agent-driven-research</guid>
-            <category><![CDATA[Orchestration & Control]]></category>
-            <category><![CDATA[research]]></category>
-            <category><![CDATA[information retrieval]]></category>
-            <category><![CDATA[iterative process]]></category>
-            <category><![CDATA[autonomous search]]></category>
-            <category><![CDATA[web-search]]></category>
-            <category><![CDATA[parallel-agents]]></category>
-            <category><![CDATA[query-translation]]></category>
-            <category><![CDATA[grounding]]></category>
-            <category><![CDATA[citations]]></category>
-            <pubDate>Mon, 23 Nov 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Agent-First Tool Discovery]]></title>
-            <description><![CDATA[Indexes tools and agents across MCP registries, A2A cards, OpenAPI specs, and custom directories into one normalized search surface ranked by agent-relevant signals]]></description>
-            <link>https://agentic-patterns.com/patterns/agent-first-tool-discovery</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/agent-first-tool-discovery</guid>
-            <category><![CDATA[Tool Use & Environment]]></category>
-            <category><![CDATA[tool-discovery]]></category>
-            <category><![CDATA[mcp]]></category>
-            <category><![CDATA[agent-search]]></category>
-            <category><![CDATA[service-registry]]></category>
-            <category><![CDATA[llms-txt]]></category>
-            <category><![CDATA[api-discovery]]></category>
-            <category><![CDATA[agent-infrastructure]]></category>
-            <category><![CDATA[agent-discovery]]></category>
-            <category><![CDATA[interoperability]]></category>
-            <category><![CDATA[protocol-agnostic]]></category>
-            <category><![CDATA[a2a]]></category>
-            <category><![CDATA[agents-txt]]></category>
-            <pubDate>Mon, 23 Nov 2026 00:00:00 GMT</pubDate>
         </item>
     </channel>
 </rss>
