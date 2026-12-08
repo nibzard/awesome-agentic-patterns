@@ -5852,41 +5852,6 @@
     "excerpt": "\n## Problem\nSingle-pass generation frequently misses edge cases, constraints, or quality criteria that become obvious on review. Without a structured revision loop, agents return the first plausible answer even when a better answer is reachable with lightweight critique."
   },
   {
-    "title": "Reliability Problem Map Checklist for RAG and Agents",
-    "status": "proposed",
-    "authors": [
-      "PSBigBig (@onestardao)"
-    ],
-    "based_on": [
-      "WFGY Problem Map (@onestardao)"
-    ],
-    "category": "Reliability & Eval",
-    "source": "https://github.com/onestardao/WFGY/blob/main/ProblemMap/README.md",
-    "tags": [
-      "reliability",
-      "evaluation",
-      "rag",
-      "agents",
-      "debugging",
-      "failure-modes",
-      "checklist"
-    ],
-    "slug": "wfgy-reliability-problem-map",
-    "id": "reliability-problem-map-checklist-for-rag-and-agents",
-    "summary": "Runs a fixed 16-question failure checklist on each RAG or agent incident, maps the result to repair actions, and re-tests the same failing case",
-    "signals": [
-      "RAG or agent failures are hard to diagnose",
-      "Team fixes incidents by changing prompts at random",
-      "Team needs a shared vocabulary for failure modes"
-    ],
-    "anti_signals": [
-      "Automated evals and metrics already find root causes",
-      "Team will not run the full triage sequence first"
-    ],
-    "updated_at": "2026-10-13",
-    "excerpt": "\n## Problem\nRAG pipelines and agent systems often fail in ways that are hard to diagnose: missing context, unstable retrieval, brittle tool contracts, and flaky behavior after data updates.\n\nTeams frequently address these failures by iterating on prompts or tuning model settings first, which makes incidents feel random and expensive to fix.\n\nThis pattern addresses the need for a shared, repeatable triage routine that turns vague failures into actionable repair paths."
-  },
-  {
     "title": "Rendered UI Finish Gate",
     "status": "proposed",
     "authors": [

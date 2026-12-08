@@ -201,7 +201,6 @@ The tables below are auto‑generated from the `patterns/` folder.
 - [Output Verification Loop](patterns/output-verification-loop.md)
 - [Own-Check Fault Injection](patterns/own-check-fault-injection.md)
 - [Reasoning-Token Firewall](patterns/reasoning-token-firewall.md)
-- [Reliability Problem Map Checklist for RAG and Agents](patterns/wfgy-reliability-problem-map.md)
 - [RLAIF (Reinforcement Learning from AI Feedback)](patterns/rlaif-reinforcement-learning-from-ai-feedback.md)
 - [Schema Validation Retry with Cross-Step Learning](patterns/schema-validation-retry-cross-step-learning.md)
 - [Skill Activation as a Precision/Recall Measurement](patterns/skill-activation-as-precision-recall.md)
