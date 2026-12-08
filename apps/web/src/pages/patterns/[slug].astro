@@ -4,6 +4,7 @@
 import DocsLayout from '../../layouts/DocsLayout.astro';
 import PatternSource from '../../components/PatternSource.astro';
 import PatternActions from '../../components/PatternActions.astro';
+import NewsletterCTA from '../../components/NewsletterCTA.astro';
 import type { PatternEntry } from '../../types';
 import { getAllPatterns } from '../../lib/patterns';
 import { renderMarkdown } from '../../lib/markdown';
@@ -61,9 +62,11 @@ const extraFacts = [
   title={`${pattern.title} - Agentic Patterns`}
   description={pattern.summary || `Reference entry for ${pattern.title}.`}
   type="article"
+  image={`/og/${pattern.slug}.png`}
   {markdownPath}
   activeCategory={pattern.category}
   activeSlug={pattern.slug}
+  footerNewsletter={false}
 >
   <article class="pattern" data-pagefind-body>
     <nav class="pattern-crumbs" aria-label="Breadcrumb">
@@ -137,6 +140,20 @@ const extraFacts = [
       ))
     }
 
+    <section class="pattern-subscribe" data-pagefind-ignore>
+      <NewsletterCTA
+        variant="default"
+        source="pattern-inline"
+        category={pattern.category}
+        deliverable="starter-pack"
+        eyebrow={`${pattern.category.toUpperCase()} · FREE DIGEST`}
+        title={`Get new ${pattern.category} patterns by email`}
+        description="A short technical email when new patterns land (1–2×/month), plus our Production Starter Pack for coding agents."
+        buttonText="Subscribe"
+        metaNote="Free · Zero fluff · 1-click unsubscribe"
+      />
+    </section>
+
     {
       related.length > 0 && (
         <section id="related" class="pattern-section" data-pagefind-ignore>
@@ -203,6 +220,18 @@ const extraFacts = [
       )
     }
 
+    <div class="pattern-rail-block pattern-rail-subscribe" data-pagefind-ignore>
+      <NewsletterCTA
+        variant="rail"
+        source="pattern-rail"
+        category={pattern.category}
+        deliverable="starter-pack"
+        title="New patterns by email"
+        description="1–2×/mo digest + Starter Pack"
+        buttonText="Subscribe"
+      />
+    </div>
+
     {
       pattern.tags.length > 0 && (
         <div class="pattern-rail-block">
@@ -219,14 +248,20 @@ const extraFacts = [
 </DocsLayout>
 
 <script>
-  import mermaid from 'mermaid';
+  import { mountAsync } from 'pele/lazy';
 
-  const mermaidNodes = document.querySelectorAll<HTMLElement>('.mermaid');
-  if (mermaidNodes.length > 0) {
-    const dark = document.documentElement.getAttribute('data-theme') === 'dark';
-    mermaid.initialize({ startOnLoad: false, theme: dark ? 'dark' : 'neutral' });
-    mermaid.run({ nodes: mermaidNodes });
-  }
+  // Pele draws each Mermaid source as SVG and fits the layout to the container width.
+  // The lazy entry loads only the diagram types a page uses, which keeps the page script small.
+  // autoDirection turns a wide left-to-right flowchart top-to-bottom when it does not fit,
+  // so labels keep their size instead of shrinking. Colors come from the --pele-* variables
+  // in global.css, so a theme change needs no re-render.
+  document.querySelectorAll<HTMLElement>('.mermaid').forEach((node) => {
+    void mountAsync(node, node.textContent || '', {
+      autoDirection: true,
+      directionBreakpoint: 900,
+      fontSize: 14,
+    });
+  });
 
   // Highlight the section in view in the right rail.
   const railLinks = new Map(
@@ -272,7 +307,8 @@ const extraFacts = [
 
   .pattern h1 {
     margin-top: 0.5rem;
-    font-size: clamp(1.6rem, 3vw, 2rem);
+    font-size: clamp(1.8rem, 3.4vw, 2.5rem);
+    letter-spacing: -0.03em;
   }
 
   .pattern-summary {
@@ -300,10 +336,11 @@ const extraFacts = [
   }
 
   .pattern-box {
-    padding: 0.85rem 1rem;
+    padding: 0.95rem 1.1rem;
     border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-lg);
     background: var(--surface-card);
+    box-shadow: var(--shadow-sm);
   }
 
   .pattern-box h2 {
@@ -340,113 +377,14 @@ const extraFacts = [
   }
 
   .pattern-section > h2 {
-    font-size: 1.3rem;
-    padding-bottom: 0.4rem;
+    font-size: 1.45rem;
+    padding-bottom: 0.5rem;
     border-bottom: 1px solid var(--color-border);
   }
 
   .pattern-anchor:hover::after {
     content: ' #';
     color: var(--color-text-muted);
-  }
-
-  .prose {
-    margin-top: 0.9rem;
-    line-height: 1.7;
-  }
-
-  .prose :global(p) {
-    margin: 0 0 0.9rem;
-  }
-
-  .prose :global(h3) {
-    margin: 1.5rem 0 0.5rem;
-    font-size: 1.05rem;
-  }
-
-  .prose :global(h4) {
-    margin: 1.25rem 0 0.4rem;
-    font-size: 0.95rem;
-  }
-
-  .prose :global(ul),
-  .prose :global(ol) {
-    margin: 0 0 0.9rem;
-    padding-left: 1.3rem;
-  }
-
-  .prose :global(li) {
-    margin: 0.25rem 0;
-  }
-
-  .prose :global(a) {
-    color: var(--color-primary);
-    text-decoration: underline;
-    text-underline-offset: 2px;
-    overflow-wrap: anywhere;
-  }
-
-  .prose :global(strong) {
-    font-weight: 600;
-  }
-
-  .prose :global(code) {
-    padding: 0.1rem 0.3rem;
-    border-radius: var(--radius-sm);
-    background: var(--code-bg);
-    font-size: 0.85em;
-  }
-
-  .prose :global(pre) {
-    margin: 0 0 1rem;
-    padding: 0.9rem 1rem;
-    border-radius: var(--radius-md);
-    background: var(--code-block-bg);
-    color: var(--code-block-fg);
-    overflow-x: auto;
-    font-size: 0.8125rem;
-    line-height: 1.6;
-  }
-
-  .prose :global(pre code) {
-    padding: 0;
-    background: none;
-    color: inherit;
-    font-size: inherit;
-  }
-
-  .prose :global(blockquote) {
-    margin: 0 0 1rem;
-    padding: 0.25rem 0 0.25rem 1rem;
-    border-left: 3px solid var(--color-divider);
-    color: var(--color-text-muted);
-  }
-
-  .prose :global(table) {
-    display: block;
-    width: 100%;
-    margin: 0 0 1rem;
-    overflow-x: auto;
-    border-collapse: collapse;
-    font-size: 0.875rem;
-  }
-
-  .prose :global(th),
-  .prose :global(td) {
-    padding: 0.45rem 0.7rem;
-    border: 1px solid var(--color-border);
-    text-align: left;
-    vertical-align: top;
-  }
-
-  .prose :global(th) {
-    background: var(--color-bg-soft);
-    font-weight: 600;
-  }
-
-  .prose :global(img) {
-    border-radius: var(--radius-md);
-    border: 1px solid var(--color-border);
   }
 
   .pattern-related {
@@ -462,14 +400,21 @@ const extraFacts = [
     flex-direction: column;
     gap: 0.2rem;
     height: 100%;
-    padding: 0.75rem 0.9rem;
+    padding: 0.85rem 1rem;
     border: 1px solid var(--color-border);
-    border-radius: var(--radius-md);
+    border-radius: var(--radius-lg);
     background: var(--surface-card);
+    box-shadow: var(--shadow-sm);
+    transition:
+      border-color 0.2s var(--ease-out),
+      box-shadow 0.2s var(--ease-out),
+      transform 0.2s var(--ease-out);
   }
 
   .pattern-related a:hover {
-    border-color: var(--color-divider);
+    border-color: color-mix(in srgb, var(--color-primary) 45%, var(--color-border));
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
   }
 
   .pattern-related-reason {
@@ -488,11 +433,21 @@ const extraFacts = [
     color: var(--color-text-muted);
   }
 
+  .pattern-subscribe {
+    margin-top: 2.25rem;
+    padding: 1rem 1.15rem;
+    border: 1px solid color-mix(in srgb, var(--color-primary) 30%, var(--color-border));
+    border-radius: var(--radius-lg);
+    background:
+      radial-gradient(24rem 8rem at 100% 0, var(--glow-soft), transparent 70%), var(--surface-card);
+    box-shadow: var(--shadow-sm);
+  }
+
   .pattern-footer {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem 1.25rem;
-    margin-top: 3rem;
+    margin-top: 1.5rem;
     padding-top: 1rem;
     border-top: 1px solid var(--color-border);
     font-size: 0.875rem;
