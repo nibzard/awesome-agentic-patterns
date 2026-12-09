@@ -4,8 +4,21 @@
         <description><![CDATA[New and updated AI agent design patterns.]]></description>
         <link>https://agentic-patterns.com</link>
         <generator>RSS for Node</generator>
-        <lastBuildDate>Tue, 08 Dec 2026 00:00:00 GMT</lastBuildDate>
+        <lastBuildDate>Wed, 09 Dec 2026 00:00:00 GMT</lastBuildDate>
         <atom:link href="https://agentic-patterns.com/rss.xml" rel="self" type="application/rss+xml"/>
+        <item>
+            <title><![CDATA[Progressive Document Navigation and Deterministic Verification]]></title>
+            <description><![CDATA[Read a document in bounded steps, bind each claimed value to its source cell, and use the verification result to accept the claim or request more evidence.]]></description>
+            <link>https://agentic-patterns.com/patterns/progressive-document-navigation-and-verification</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/progressive-document-navigation-and-verification</guid>
+            <category><![CDATA[Context & Memory]]></category>
+            <category><![CDATA[document-navigation]]></category>
+            <category><![CDATA[progressive-disclosure]]></category>
+            <category><![CDATA[verification]]></category>
+            <category><![CDATA[tables]]></category>
+            <category><![CDATA[citations]]></category>
+            <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
         <item>
             <title><![CDATA[Consequence-Family Coverage Audit]]></title>
             <description><![CDATA[Audit an agent's risk policy by enumerating families of consequence and asking which rule covers each, because a hand-written risk list reliably encodes one family and stays silent on the rest]]></description>
@@ -276,22 +289,6 @@
             <category><![CDATA[policy]]></category>
             <category><![CDATA[rlaif]]></category>
             <category><![CDATA[critique-revise]]></category>
-            <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Voice Agent Turn-Taking & Barge-In Handling]]></title>
-            <description><![CDATA[Couples four control loops in a voice agent so that neither side talks over the other: semantic end-of-turn detection, adaptive barge-in that flushes the audio pipeline, truncation of the assistant message to the words the user heard, and a filler while a slow tool runs]]></description>
-            <link>https://agentic-patterns.com/patterns/voice-agent-turn-taking-barge-in</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/voice-agent-turn-taking-barge-in</guid>
-            <category><![CDATA[UX & Collaboration]]></category>
-            <category><![CDATA[voice-agents]]></category>
-            <category><![CDATA[turn-taking]]></category>
-            <category><![CDATA[barge-in]]></category>
-            <category><![CDATA[endpointing]]></category>
-            <category><![CDATA[vad]]></category>
-            <category><![CDATA[interruption-handling]]></category>
-            <category><![CDATA[realtime]]></category>
-            <category><![CDATA[telephony]]></category>
             <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
         </item>
     </channel>
