@@ -213,6 +213,7 @@ The tables below are auto‑generated from the `patterns/` folder.
 
 ### <a name="security-safety"></a>Security & Safety
 
+- [OLEG Verification & Security Audit (x402 MCP)](https://github.com/foredstudio/oleg-x402-tools) - Remote Streamable HTTP MCP server (`https://x402.fored.id/mcp`) offering 173 security, TLS/DNS, smart-contract, and web3 verification tools via HTTP 402 (Base USDC micropayments, `.well-known/x402` & `.well-known/mcp/server-card.json`).
 - [Authenticated Authority Channel](patterns/authenticated-authority-channel.md)
 - [Black-Box Skill Invocation](patterns/black-box-skill-invocation.md)
 - [Code-Then-Execute Pattern](patterns/code-then-execute-pattern.md)
