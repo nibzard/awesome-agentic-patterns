@@ -79,6 +79,7 @@ The tables below are auto‑generated from the `patterns/` folder.
 - [Memory Synthesis from Execution Logs](patterns/memory-synthesis-from-execution-logs.md)
 - [Proactive Agent State Externalization](patterns/proactive-agent-state-externalization.md)
 - [Progressive Disclosure for Large Files](patterns/progressive-disclosure-large-files.md)
+- [Progressive Document Navigation and Deterministic Verification](patterns/progressive-document-navigation-and-verification.md)
 - [Prompt Caching via Exact Prefix Preservation](patterns/prompt-caching-via-exact-prefix-preservation.md)
 - [Schema-Guided Graph Retrieval for Multi-Hop Reasoning](patterns/schema-guided-graph-retrieval.md)
 - [Self-Identity Accumulation](patterns/self-identity-accumulation.md)

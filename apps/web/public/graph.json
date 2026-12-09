@@ -2422,6 +2422,21 @@
       "summary": "Puts only file metadata in the prompt and gives the agent load, peek, and extract tools to pull file content into context on demand"
     },
     {
+      "id": "progressive-document-navigation-and-deterministic-verification",
+      "title": "Progressive Document Navigation and Deterministic Verification",
+      "category": "Context & Memory",
+      "status": "proposed",
+      "slug": "progressive-document-navigation-and-verification",
+      "tags": [
+        "document-navigation",
+        "progressive-disclosure",
+        "verification",
+        "tables",
+        "citations"
+      ],
+      "summary": "Read a document in bounded steps, bind each claimed value to its source cell, and use the verification result to accept the claim or request more evidence."
+    },
+    {
       "id": "progressive-tool-discovery",
       "title": "Progressive Tool Discovery (Lazy Tool Loading)",
       "category": "Tool Use & Environment",

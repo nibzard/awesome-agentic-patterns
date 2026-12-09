@@ -5649,6 +5649,39 @@
     "excerpt": "\n## Problem\nLarge files (PDFs, DOCXs, images) overwhelm the context window when loaded naively. A 5-10MB PDF may contain only 10-20KB of relevant text/tables, but the entire file is often shoved into context, wasting tokens and degrading performance."
   },
   {
+    "title": "Progressive Document Navigation and Deterministic Verification",
+    "status": "proposed",
+    "evidence_grade": "low",
+    "authors": [
+      "HuiYang Wu (@ryanvii)"
+    ],
+    "based_on": [
+      "AnchorDoc (contributor-owned implementation by @ryanvii)"
+    ],
+    "category": "Context & Memory",
+    "source": "https://github.com/ryanvii/AnchorDoc",
+    "tags": [
+      "document-navigation",
+      "progressive-disclosure",
+      "verification",
+      "tables",
+      "citations"
+    ],
+    "slug": "progressive-document-navigation-and-verification",
+    "id": "progressive-document-navigation-and-deterministic-verification",
+    "summary": "Read a document in bounded steps, bind each claimed value to its source cell, and use the verification result to accept the claim or request more evidence.",
+    "signals": [
+      "A claim names a metric, period and unit from a table",
+      "A calculation depends on figures split across a statement and its notes"
+    ],
+    "anti_signals": [
+      "The task only needs a document summary",
+      "The source has lost the headers or layout needed to identify a cell reliably"
+    ],
+    "updated_at": "2026-12-09",
+    "excerpt": "\n## Problem\nAn agent cites the correct page for FY2025 revenue. The cited row reads `Total revenue | 1,420 | 1,421`, with columns headed `FY2025 | FY2024`. The answer gives **1,421**. A page lookup, a row lookup and a search for the number all succeed. Accepting the claim requires checking which column supplied the value."
+  },
+  {
     "title": "Progressive Tool Discovery (Lazy Tool Loading)",
     "status": "foundational",
     "authors": [

@@ -1,81 +1,55 @@
 ---
 title: "Progressive Document Navigation and Deterministic Verification"
-status: "emerging"
+status: proposed
 authors: ["HuiYang Wu (@ryanvii)"]
-based_on: ["AnchorDoc (https://github.com/ryanvii/AnchorDoc)"]
+based_on: ["AnchorDoc (contributor-owned implementation by @ryanvii)"]
 category: "Context & Memory"
 source: "https://github.com/ryanvii/AnchorDoc"
-tags: [context-engineering, long-document, progressive-disclosure, verification, mcp, vectorless-rag]
-summary: "Let agents navigate long documents progressively via zero-LLM structural page anchors and deterministically verify quotes, operands, and formulas before finalizing an answer."
-signals:
-  - "Long structured documents (100-500+ pages) with tables, footnotes, and cross-references"
-  - "High-precision numerical, legal, or compliance tasks where sign flips or wrong-period columns are fatal"
-  - "Frequent document updates or low query-per-document ratios where upfront embedding or LLM tree indexing is wasteful"
-anti_signals:
-  - "Short documents (<10 pages) that fit trivially into a single prompt without attention decay"
-  - "Purely semantic fuzzy search across millions of unstructured short notes"
-maturity: "maturing"
-complexity: "medium"
-effort: "days"
-impact: "high"
-domains: ["finance", "legal", "compliance", "research"]
-updated_at: "2026-11-25"
+tags: [document-navigation, progressive-disclosure, verification, tables, citations]
+summary: "Read a document in bounded steps, bind each claimed value to its source cell, and use the verification result to accept the claim or request more evidence."
+signals: ["A claim names a metric, period and unit from a table", "A calculation depends on figures split across a statement and its notes"]
+anti_signals: ["The task only needs a document summary", "The source has lost the headers or layout needed to identify a cell reliably"]
+evidence_grade: low
+evidence_snapshot: "One contributor-owned implementation has a reproducible wrong-year example on a synthetic filing. Independent replication of the full loop is still needed."
+updated_at: "2026-12-09"
 ---
 
 ## Problem
 
-When AI agents answer high-precision questions over 100–500 page PDFs (such as financial 10-K filings, legal contracts, or technical specifications), standard context strategies break down in predictable ways:
-
-- **Flat chunking + dense embeddings** sever table headers from rows, miss cross-page continuations and footnote references (`"See Note 7"`), and assign near-identical cosine similarity to opposite boundary tokens (`FY2023` vs `FY2024`, accounting parentheses `$(145)` vs `$145`, `pp` vs `%`).
-- **Full-document context stuffing** burns massive uncached prompt tokens and still suffers from middle-context attention decay even when the entire PDF fits within the context window.
-- **LLM self-verification** allows subtle arithmetic, unit-scale, and citation errors to slip through because the same model eyeballs its own extracted numbers and quotes.
+An agent cites the correct page for FY2025 revenue. The cited row reads `Total revenue | 1,420 | 1,421`, with columns headed `FY2025 | FY2024`. The answer gives **1,421**. A page lookup, a row lookup and a search for the number all succeed. Accepting the claim requires checking which column supplied the value.
 
 ## Solution
 
-Decouple **LLM reading and reasoning** from **deterministic structural indexing and verification** by exposing a token-bounded, 4-stage progressive protocol (`L0 → L1 → L2 → Verify`):
-
-1. **L0 — Structural Outline (`doc_outline`, hard token cap)**: Build a zero-LLM structural map containing calibrated printed-vs-physical page numbers, section headings/subheadings, and table/statement headers.
-2. **L1 — Zero-LLM Candidate Locator (`doc_locate`, hard token cap)**: Score lightweight per-page structural cards (`PageCard`: headings, subheadings, table headers, printed page refs, continuation links) using deterministic lexical/BM25-RRF retrieval to propose high-signal pages.
-3. **L2 — Anchored Page Reader (`doc_read`, bounded pages per call)**: Return full selected pages with stable line anchors (`p12:L07`), a duplicate-read ledger, and optional on-demand image/zoom tiles for scanned tables or charts. If the read page contains an unresolved cross-reference (e.g., `"See Note 7"`), a sufficiency check triggers a targeted follow-up read before concluding.
-4. **Verify — Deterministic Claim & Formula Gate (`doc_verify`)**: Independently verify verbatim quotes, cell-bound operands (`row_label`, `period`, `unit`, `page`), sign/parentheses polarity, unit scaling, and symbolic formulas via Python AST execution rather than LLM mental arithmetic.
-
-```mermaid
-graph LR
-    Q[User Query] --> L0["L0: doc_outline<br/>(TOC + Printed Page Map)"]
-    L0 --> L1["L1: doc_locate<br/>(Zero-LLM PageCard Locator)"]
-    L1 --> L2["L2: doc_read<br/>(Bounded Anchored Pages pNN:LMM)"]
-    L2 --> Gate{"Evidence Sufficient?<br/>(Unresolved Note/Table Ref?)"}
-    Gate -- "No: Follow Ref" --> L2
-    Gate -- "Yes" --> V["Verify: doc_verify<br/>(Quote + Operand + Python AST)"]
-    V --> A["Auditable Verdict<br/>(VERIFIED | PARTIAL | FAILED)"]
-```
+1. **Map the document.** Index headings, printed page labels and table titles against physical pages. Keep the index and all later anchors tied to the same document revision.
+2. **Locate candidate evidence.** Use the question's metric and period to shortlist pages. Carry the table header and any continuation or note references forward with each candidate.
+3. **Read and resolve references.** Read the selected rows with their headers, units and line anchors. Follow a referenced note when the claim depends on it. Keep a visited-page set and stop at the read budget.
+4. **Check the claim and act on the result.** Bind each input to a row, period, unit and printed value. Recompute a claimed calculation using those bindings and explicit conversion rules. A mismatch returns the conflicting cell. A missing input sends the agent back for a targeted read if budget remains. On exhaustion, report which part lacks evidence.
 
 ## Evidence
 
-- **Evidence Grade:** `medium`
-- **Most Valuable Findings:**
-  - In reproducible benchmarks from the open-source AnchorDoc reference implementation (`DeepSeek-V4.1-Flash`, `temp=0`, 15 SEC 10-K/10-Q filings averaging 145 pages), the same host agent using the 4-tool zero-LLM MCP loop achieved **86.7% E2E accuracy** vs **60.0%** for native full-PDF stuffing (**87.5% vs 50.0%** even on the 8 completely untruncated filings), while cutting newly billed uncached tokens by **92.5%** (`5,430` vs `72,827`) and raising verbatim quote verification from `53.3%` to `100%`.
-  - Across the full official FinanceBench 150-question suite (84 SEC filings, 12,013 pages), zero-LLM structural indexing ran in `0.33s/PDF` (`0` indexing LLM calls) and achieved **85.3% E2E** (**96.0%** on the 50 hard numerical `metrics-generated` questions) vs `39.3%` single-pass Dense BGE-small RAG on the same base model.
-- **Unverified / Unclear:** Purely scanned or image-only PDFs still require selective OCR or on-demand vision-model page reads (`L2` image tiles), which reintroduce per-page latency on non-digital documents.
+- **Evidence Grade:** `low`
+- I own and maintain AnchorDoc, the only implementation cited for the full loop. Its synthetic filing includes both year columns on page 2. The verifier accepts 1,420 for FY2025 and flags 1,421 as belonging to FY2024. The fixture and recorded results are available together. [Sample and results](https://github.com/ryanvii/AnchorDoc/tree/v0.9.4/benchmarks/numeric-spot-check)
+- FinQA provides annotated reasoning programs, and TAT-QA studies selecting table cells and text spans for arithmetic. Both inform the design of individual checks. Independent replication of the complete navigation and verification loop remains open.
 
 ## How to use it
 
-- Expose the 4 stages as read-only, strictly sandboxed tools (for example, via MCP with a `--root` directory allowlist and hard per-call token budgets).
-- Keep the host agent in charge of reasoning and deciding when to follow cross-references, while keeping page indexing, anchor formatting, quote matching, and arithmetic strictly deterministic.
-- Never allow an unverified numeric literal or unbound variable inside a verification formula; return an explicit `PARTIALLY_VERIFIED` or `INSUFFICIENT_EVIDENCE` state when referenced footnotes or schedules are absent from the source PDF.
+Pass the checker a structured claim and a reference to the source document. For the example above, the input includes `row=Total revenue`, `period=FY2025`, `unit=USD millions` and `value=1421`. Return the claimed value, the observed value and the anchor together so the caller can explain the discrepancy. For a formula, check each data-bearing literal as well as each named operand. Record quote matching, input binding and arithmetic separately so the caller can tell which checks passed.
+
+For an adjusted margin, first bind revenue and cost to the statement. If the adjustment depends on a note, retain those two bindings and request only the note.
+If the note is missing, the caller can still report the stated revenue and cost, with their anchors, while leaving the adjusted margin unresolved.
 
 ## Trade-offs
 
-- **Pros:**
-  - Zero indexing LLM cost and sub-second cold indexing per document (no vector DB to maintain or re-embed on edits).
-  - Dramatically lower uncached token bills and stronger protection against middle-context attention decay.
-  - Falsifiable, page-anchored evidence trails and deterministic detection of sign flips, period swaps, and arithmetic errors.
-- **Cons:**
-  - Adds 2–4 tool-call round trips per query compared to a single-shot prompt.
-  - Depends on extractable document structure/text unless paired with selective vision/OCR fallback for scanned pages.
-  - Less suited to open-ended semantic discovery across massive corpora of unstructured short snippets.
+Reading headers and following notes takes extra calls. It lets the agent explain a discrepancy down to a specific cell. The method depends on recovering enough of the table layout to identify that cell reliably.
+
+### Failure modes
+
+- **Flattened headers.** Text extraction can shift a value into the adjacent year. Preserve column geometry or read the rendered table. If the column remains ambiguous, leave the input unresolved.
+- **Unsupported constants.** A formula can reproduce the proposed result using an invented input. Require evidence for every business figure and allow conventional conversion factors only in their defined operation.
+- **Missing or cyclic notes.** A note may point back to the same page, or be absent from the document. Track visited references and return the outstanding dependency once the read budget is spent.
 
 ## References
 
-- [AnchorDoc: Zero-LLM Structural PDF Indexing & Claim Verification MCP Server](https://github.com/ryanvii/AnchorDoc) (Apache-2.0, PyPI `anchordoc`, Official MCP Registry `io.github.ryanvii/anchordoc`)
-- [AnchorDoc Technical Report (Zenodo DOI)](https://doi.org/10.5281/zenodo.24453581)
+- Chen et al., *FinQA: A Dataset of Numerical Reasoning over Financial Data*, EMNLP 2021. [Paper](https://aclanthology.org/2021.emnlp-main.300/)
+- Zhu et al., *TAT-QA: A Question Answering Benchmark on a Hybrid of Tabular and Textual Content in Finance*, ACL-IJCNLP 2021. [Paper](https://aclanthology.org/2021.acl-long.254/)
+- Related catalog entry on loading file content on demand. [Progressive Disclosure for Large Files](progressive-disclosure-large-files.md)
