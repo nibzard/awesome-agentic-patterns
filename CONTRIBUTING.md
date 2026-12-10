@@ -89,7 +89,6 @@ Two rules follow from the table:
 * Run `bun run validate:patterns:content` and confirm that it passes with 0 errors.
 * Run `bun run build:data` and commit its output together with the pattern change.
 * Do not edit README sections between the AUTO-GENERATED markers.
-* `docs/index.md` is a compatibility symlink to `README.md`; do not maintain separate content there.
 * Check spelling/grammar and remove trailing whitespace.
 * Keep contributions community-first: no promotional, sales, affiliate, or backlink-seeding content.
 * For external contributors, external links should generally be limited to `github.com`, `github.io`, or non-vendor neutral references (papers, standards, neutral technical write-ups).

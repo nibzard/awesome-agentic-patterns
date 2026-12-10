@@ -74,14 +74,14 @@ The project has a unique architecture where pattern documentation drives the ent
   - For external contributors, prefer links to `github.com`, `github.io`, or non-vendor neutral references
   - Allow vendor/product links only when the contribution is truly novel and adds clear value
   - Require submissions to be materially novel and non-repetitive versus existing patterns
-- **CRITICAL**: Always add blank lines after headers before starting bullet point lists
+- Add a blank line after a header and before a bullet list
   - Incorrect: `**Header:**\n- Item 1` (renders inline)
   - Correct: `**Header:**\n\n- Item 1` (renders as proper list)
-  - This is required for Astro to properly convert Markdown lists to HTML `<ul><li>` elements
+  - Astro converts Markdown lists to HTML `<ul><li>` elements only when the list starts after a blank line
 
 ### Asset Path Handling
 
-**CRITICAL**: When adding images or other assets that need to work on both localhost and deployed sites:
+**When you add images or other assets, make them work on both localhost and the deployed site:**
 
 - **Use absolute paths starting with `/`** in all asset references
 - **Image references**: Use `/image.jpeg` instead of `image.jpeg` in markdown files

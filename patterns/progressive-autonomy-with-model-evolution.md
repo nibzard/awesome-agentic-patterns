@@ -25,7 +25,7 @@ summary: "Treats scaffolding around the model as disposable: build the simplest 
 signals: ["A newer, more capable model is in production", "System prompts hold instructions written for older model weaknesses", "You plan tooling that compensates for a current model weakness", "Token cost or latency of scaffolding is noticeable"]
 anti_signals: ["No evals to detect quality loss after removal", "Instructions or code carry domain knowledge or safety constraints", "The work compounds over time and does not depend on model limitations", "The new model is not yet proven stable in production"]
 related: ["workflow-evals-with-mocked-tools", "compounding-engineering-pattern", "agent-assisted-scaffolding", "progressive-complexity-escalation", "canary-rollout-and-automatic-rollback-for-agent-policy-changes"]
-updated_at: "2026-11-23"
+updated_at: "2026-12-10"
 ---
 
 ## Problem
@@ -103,6 +103,17 @@ Write clean, tested code.
 4. **A/B test scaffolding**: Compare outcomes with and without orchestration steps
 5. **Delete what the model handles**: If performance is equal without scaffolding, remove it
 
+**What stale scaffolding costs (Anthropic, 2026):** Anthropic added each anti-pattern to its support-desk benchmark and measured the change against the baseline harness. The article calls the benchmark "toy" and names Claude Opus 5.5 only for the first row, so use the figures as a direction, not as a constant.
+
+| Scaffolding added to the harness | Cost per ticket, without → with | Effect |
+|-----------------------------------|----------------------------------|--------|
+| An instruction to look the order up again after each refund or escalation | 1.59¢ → 1.95¢ (about 23% more) | More lookups, with no gain in performance |
+| A reviewer model on every tool call | 1.81¢ → 3.42¢ (about 89% more) | No gain in accuracy |
+| A required hand-off of fact-finding to a specialist sub-agent | 1.63¢ → 2.52¢ (about 55% more) | The specialist ran its own lookups, and Claude often looked up the same order anyway |
+| A booster in the prompt: "be extra careful on every ticket" | 1.59¢ → 1.77¢ (about 11% more) | The agent added a refund-history check on refund tickets |
+
+Claude Code reports the same result on its own prompt: for Claude Opus 5 and Claude Fable 5, it removed over 80% of its system prompt, including many fixed rules, with no measurable loss on coding evaluations. The `claude-api` skill has two commands that search for these anti-patterns: `/claude-api prompt-audit` checks prompts, tool descriptions, and skills, and `/claude-api harness-audit` checks the harness code. Anthropic says its guidance "may not apply to every harness", so run evals before and after you apply a change.
+
 **What to look for:**
 
 - Instructions that are "obvious" to humans (likely obvious to advanced models)
@@ -171,4 +182,5 @@ Write clean, tested code.
 * [Extreme Harness Engineering for Token Billionaires: Latent Space (April 7, 2026)](https://www.latent.space/harness-eng) — 2026 evidence that the idea is current: reasoning models working without predefined scaffolds, with the harness reduced to a box the model orchestrates itself
 * Rich Sutton, [The Bitter Lesson](http://www.incompleteideas.net/IncIdeas/BitterLesson.html) (2019)
 * Anthropic, [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents): argues that smarter models require less prescriptive engineering, which is the core of this pattern
+* Lance Martin (Anthropic), [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (December 8, 2026) — the cost of four harness anti-patterns on a support-desk benchmark, and the `prompt-audit` and `harness-audit` commands
 * Related principle: [Frontier-Focused Development](../principles/frontier-focused-development.md) targets state-of-the-art models and accepts periodic rework so scaffolding stays minimal, while this pattern trims existing scaffolding incrementally after each verified model upgrade

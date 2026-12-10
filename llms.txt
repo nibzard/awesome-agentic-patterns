@@ -361,6 +361,11 @@ Egress Lockdown (No-Exfiltration Channel): Puts the agent behind a default-deny 
 URL: https://agentic-patterns.com/patterns/egress-lockdown-no-exfiltration-channel
 Markdown: https://agentic-patterns.com/patterns/egress-lockdown-no-exfiltration-channel.md
 
+### elapsed-time-signals
+Elapsed-Time Signals: Shows the agent its elapsed time against a time budget in each message that the harness sends, so that the agent paces its work and keeps more sub-agents working in parallel
+URL: https://agentic-patterns.com/patterns/elapsed-time-signals
+Markdown: https://agentic-patterns.com/patterns/elapsed-time-signals.md
+
 ### episodic-memory-retrieval-injection
 Episodic Memory Retrieval & Injection: Writes a structured memory record after each episode and injects the top-k similar past memories as hints when a new task starts
 URL: https://agentic-patterns.com/patterns/episodic-memory-retrieval-injection
@@ -440,6 +445,11 @@ Markdown: https://agentic-patterns.com/patterns/frozen-evidence-registry.md
 Graph of Thoughts (GoT): Represents reasoning as a directed graph of thoughts so the model can branch, aggregate, refine, and revisit reasoning paths
 URL: https://agentic-patterns.com/patterns/graph-of-thoughts
 Markdown: https://agentic-patterns.com/patterns/graph-of-thoughts.md
+
+### harness-problem-report-tool
+Harness Problem Report Tool: Gives an unattended agent one tool to report a broken task or environment, and returns a fixed acknowledgment that says the report was recorded and that nobody will answer during the run
+URL: https://agentic-patterns.com/patterns/harness-problem-report-tool
+Markdown: https://agentic-patterns.com/patterns/harness-problem-report-tool.md
 
 ### hook-based-safety-guard-rails
 Hook-Based Safety Guard Rails for Autonomous Code Agents: Runs small shell scripts on PreToolUse and PostToolUse hooks to block destructive commands, lint edits, and warn on context use outside the agent's reasoning

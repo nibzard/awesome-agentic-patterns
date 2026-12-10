@@ -19,7 +19,7 @@ id: feature-list-as-immutable-contract
 summary: "Defines every feature up front in a JSON list with acceptance steps; the agent may only flip a feature to passing after it verifies it"
 signals: ["Long-running agents build complete applications with known requirements", "Agents declare done early or delete tests to pass", "Work spans many sessions and progress must stay measurable"]
 anti_signals: ["Exploratory prototyping or research with unclear scope", "Small, single-session tasks", "Requirements change rapidly during implementation"]
-updated_at: '2026-10-13'
+updated_at: '2026-12-10'
 ---
 
 ## Problem
@@ -73,7 +73,7 @@ Create a JSON file with ALL required features before any implementation begins:
 
 **2. Immutability Constraints**
 
-Enforce through prompt instructions:
+State these rules in the prompt, and enforce them in code where the harness allows it (see How to use it):
 
 - Agent MAY set `passes: true` after verification
 - Agent MAY NOT delete features from the list
@@ -116,16 +116,18 @@ graph TD
 - Include edge cases and error handling as separate features
 - Write features as a human tester would verify them
 
-**Prompt enforcement:**
+**Prompt rules:** State the rules plainly and give the reason:
 
 ```
-CRITICAL RULES:
-1. You MUST NOT delete or modify any feature in feature-list.json
-2. You MUST NOT edit the "steps" or "description" fields
-3. You MAY ONLY change "passes" from false to true
-4. You MUST actually test the feature before marking it passing
-5. If a feature seems impossible, ask the user - do NOT skip it
+RULES FOR feature-list.json:
+The list is the acceptance contract for the project, so its content stays as written.
+1. Change only "passes", from false to true
+2. Leave the features, "description", and "steps" as written
+3. Set "passes" to true only after you run the steps and see each one pass
+4. If a feature seems impossible, stop and ask the user
 ```
+
+**A prompt is a request, not a lock.** The source also relies on "strongly-worded instructions", and its own example gives a reason ("this could lead to missing or buggy functionality"). A rule in a prompt does not stop a write. Emphasis words such as MUST and CRITICAL do not change that: on newer models they are a secondary, uncalibrated effort signal. Enforce in code the part that must hold. In Claude Code, a `PreToolUse` hook runs before a file write and can block it with exit code 2, and the message of the hook goes back to the agent. A hook can reject a write to `feature-list.json` that changes anything other than `passes`. [Hook-Based Safety Guard Rails](hook-based-safety-guard-rails.md) describes the mechanism, and [Deterministic Security Scanning Build Loop](deterministic-security-scanning-build-loop.md) uses a Stop hook for the same purpose. The source also reports that the model is less likely to change or overwrite a JSON file than a Markdown file, which is a reason to keep the list in JSON.
 
 **Verification tooling:**
 
@@ -140,7 +142,7 @@ CRITICAL RULES:
 - Prevents premature victory declaration with clear completion criteria
 - Creates immutable record of requirements that survives session boundaries
 - Makes agent progress measurable (X of Y features passing)
-- Eliminates "pass by deletion" attack vector
+- Closes the "pass by deletion" route when a hook enforces the rules
 - Provides natural work queue for incremental sessions
 
 **Cons:**
@@ -150,6 +152,7 @@ CRITICAL RULES:
 - May miss emergent requirements discovered during implementation
 - Rigid format doesn't accommodate changing requirements
 - Large feature lists can overwhelm agent context
+- A prompt alone does not make the file immutable; an enforced check needs a harness that has hooks
 
 **When to use:**
 
@@ -170,6 +173,8 @@ CRITICAL RULES:
 * [Anthropic Engineering: Effective Harnesses for Long-Running Agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)
 * [GitHub Spec Kit](https://github.com/github/spec-kit) - spec-driven development toolkit that mainstreamed spec-as-contract for coding agents (specify, plan, tasks, implement)
 * [Kiro](https://kiro.dev/) - AWS agentic development platform built around specs turned into requirements, designs, and sequenced tasks
+* [Claude Code hooks reference](https://code.claude.com/docs/en/hooks) - a PreToolUse hook runs before the tool call, and exit code 2 blocks the call
+* Lance Martin (Anthropic), [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (December 8, 2026) — on newer models, emphasis words such as IMPORTANT, MUST, and CRITICAL are a secondary, uncalibrated effort signal
 * Related: [Specification-Driven Agent Development](specification-driven-agent-development.md) — the broader spec-first workflow and continuous spec-to-test CI loop this contract feeds. Distinct from that pattern: it fixes acceptance as an immutable, machine-readable checklist rather than a living spec document.
 * Related: [Initializer-Maintainer Dual Agent Architecture](initializer-maintainer-dual-agent.md) — the session lifecycle that creates and then consumes this contract. Distinct from that pattern: this file owns the artifact and its enforcement rules; that one owns who runs when.
 * Related: [Action-Selector Pattern](action-selector-pattern.md) — alternative approach using allowlists
