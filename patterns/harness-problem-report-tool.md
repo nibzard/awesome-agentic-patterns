@@ -10,7 +10,7 @@ summary: "Gives an unattended agent one tool to report a broken task or environm
 signals: ["Agents run unattended, in batch jobs, evaluations, or background runs", "The harness learns about a broken environment only when a run fails", "A tool fails without an error, or a file or a credential is missing"]
 anti_signals: ["A person is present and answers the agent during the run", "Nobody reads the place where the reports go", "The task has one step, and a failure shows in its result"]
 evidence_grade: low
-evidence_snapshot: "One vendor recommends the tool and states its contract; there is no measured result and no independent implementation"
+evidence_snapshot: "One vendor recommends the tool and states its contract; no measured result and no independent implementation are documented"
 related: ["denial-tracking-permission-escalation", "agent-circuit-breaker", "dead-mans-switch-for-scheduled-agent-jobs", "human-in-loop-approval-framework", "llm-observability"]
 updated_at: "2026-12-10"
 ---
@@ -70,7 +70,7 @@ sequenceDiagram
   - Anthropic recommends the tool for unattended runs. The reports "can reveal harness problems you might otherwise miss".
   - The harness audit of the `claude-api` skill suggests the tool for each unattended harness that does not have it, and it states the scope, the route, and the fixed acknowledgment.
   - An audit uses the kept reports. The article says: "If your project keeps the reports, the audit uses them as evidence."
-- **Unverified / Unclear:** No measured result exists for the tool. The rate of false reports and the cost of the calls are not published.
+- **Unverified / Unclear:** No measured result is published for the tool. The rate of false reports and the cost of the calls are not published.
 
 ## How to use it
 

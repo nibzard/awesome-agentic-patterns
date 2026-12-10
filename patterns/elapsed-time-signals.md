@@ -10,7 +10,7 @@ summary: "Shows the agent its elapsed time against a time budget in each message
 signals: ["A run has a timeout, but the agent cannot see how long it has worked", "A lead agent could run more sub-agents in parallel", "The agent starts work that it cannot finish in time, or it stops while it still has time"]
 anti_signals: ["The task takes one short turn", "No time limit exists and latency does not matter", "The harness cannot add a line to the messages that it sends to the model"]
 evidence_grade: low
-evidence_snapshot: "One vendor documents the mechanism and reports that small agent teams finish sooner with comparable answer quality; no figure and no independent replication"
+evidence_snapshot: "One vendor documents the mechanism and reports that small agent teams finish sooner with comparable answer quality; no figure is published and no independent replication is documented"
 related: ["context-window-anxiety-management", "sub-agent-spawning", "progressive-autonomy-with-model-evolution"]
 updated_at: "2026-12-10"
 ---
