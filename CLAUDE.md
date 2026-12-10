@@ -57,6 +57,7 @@ The project has a unique architecture where pattern documentation drives the ent
    signals: ["When to use it"]          # 2-4 items, shown as "Use when"
    anti_signals: ["When not to use it"] # 2-3 items, shown as "Avoid when"
    updated_at: "YYYY-MM-DD"  # Required: last content change date — file mtimes differ per machine, so generated data needs an explicit date
+   last_reviewed: "YYYY-MM-DD"  # The validator warns when it is missing: date of the last check of the claims against a current model; for a new pattern, the date of the pull request
    ---
    ```
 3. **Required sections**: Problem, Solution, How to use it, Trade-offs, References

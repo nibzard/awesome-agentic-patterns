@@ -107,6 +107,8 @@ These fields MAY be included to enhance pattern metadata:
 | `anti_patterns` | array of strings | Opposing patterns | `["one-shot-generation"]` |
 | `tools` | array of strings | Required tool types | `["evaluator", "loop-controller"]` |
 | `domains` | array of strings | Use cases | `["coding", "writing", "research"]` |
+| `last_reviewed` | string (date) | Date of the last review of the claims against a current model (YYYY-MM-DD); see "Review Record" below | `2026-12-10` |
+| `review_verdict` | enum | Result of that review (see "Review Record" below) | `scoped` |
 
 #### Evidence Grade Values
 
@@ -153,6 +155,38 @@ impact: "low"      # Minor benefit
 impact: "medium"   # Moderate benefit
 impact: "high"     # Significant benefit
 ```
+
+#### Review Record
+
+A review record states when a pattern was last checked against a current model, and what the check found. Models change faster than pattern files. In 2026, vendors retired several techniques that older models needed, and `updated_at` cannot show this, because it changes with any content edit.
+
+The question of a review is: "Does this pattern still earn its cost on the current models?" A review opens a dated source for each claim that a test can check.
+
+```yaml
+last_reviewed: "2026-12-10"
+review_verdict: "scoped"      # Valid under a stated condition: open or small models, a well-defined task, a regulated setting
+review_verdict: "confirmed"    # A dated source supports the pattern on a current frontier model
+review_verdict: "changed"      # The mechanism moved into a platform default, or a specification changed
+review_verdict: "contested"    # Sources support two sides
+review_verdict: "superseded"   # A current frontier model does the work without the pattern, or the API rejects the method
+review_verdict: "unverified"   # No result in either direction on a current model
+```
+
+Rules:
+
+1. `review_verdict` needs `last_reviewed`.
+2. `updated_at` changes only when the body changes. A currency block is a change of the body, so it changes `updated_at`. A review that adds only the two fields does not change it: that is the case for the verdict `confirmed`.
+3. For each verdict other than `confirmed`, the first paragraph of `## How to use it` is a dated currency block. The block states the condition, the change, or the counter-evidence, and it names its sources:
+
+   ```markdown
+   **Currency (December 2026):** <what holds on a current frontier model, what does not hold, and the condition under which the pattern still earns its cost.> Sources: [<Title>](<url>) (<publication date>); [<Title>](<url>) (<publication date>).
+   ```
+
+4. For the verdict `scoped`, `signals` and `anti_signals` state the scope.
+5. A new pattern sets `last_reviewed` to the date of its pull request. It leaves `review_verdict` unset until a review covers it.
+6. A review does not change `status`, and it does not merge or remove a pattern. That change is a proposal in the table of results of the pass, and the maintainer approves it.
+
+The method and the verdict of each reviewed pattern are in [`research/pattern-review-pass-2026-12-report.md`](research/pattern-review-pass-2026-12-report.md).
 
 ---
 
@@ -286,13 +320,14 @@ Use when you care about quality or adherence to explicit criteria—writing, rea
 
 Patterns are validated by `scripts/validate-patterns.ts`:
 
-1. **Front-matter validator** - Checks required fields, enum values, the `source` URL, and the `updated_at` date (`bun run validate:patterns`)
+1. **Front-matter validator** - Checks required fields, enum values, the `source` URL, the `updated_at` date, and the review record: `last_reviewed` must be a real date in `YYYY-MM-DD` form, `review_verdict` must be one of its six values, and `review_verdict` needs `last_reviewed` (`bun run validate:patterns`)
 2. **Content checker** - The same run with `--check-content` (`bun run validate:patterns:content`), which adds:
 
    - Required sections: `## Problem`, `## Solution`, `## How to use it`, `## Trade-offs`, and `## References` must be present. A missing section is an error; out-of-order or duplicate headings are warnings.
    - Referential integrity: every slug in `related:` must resolve to an existing pattern file, relative Markdown links must resolve, and `/patterns/<slug>` links in packs and guides must resolve.
    - Status vs. evidence: a pattern that claims `production` or `foundational` is flagged when its `evidence_grade` is `low`, or when its primary source is contributor-owned and it has no independent references.
    - Length guardrails: a warning for a file under 55 lines (stub) or over 220 lines (bloat). The recommended target is 70-180 lines (see "Length Target").
+   - Review record: a warning when `last_reviewed` is missing, when it is older than 6 months (183 days), or when it is in the future. When more than 10 patterns have no review record, the validator prints one summary line with the count.
 
 `scripts/build-data.ts` also fails on any pattern whose `updated_at` is missing or not in `YYYY-MM-DD` form.
 
@@ -398,6 +433,6 @@ Use when you care about quality or adherence to explicit criteria...
 
 ## Schema Version
 
-Current version: `1.0.0`
+Current version: `1.1.0`
 
-Last updated: 2026-11-25
+Last updated: 2026-12-10
