@@ -7,10 +7,12 @@ category: Context & Memory
 source: "https://arxiv.org/abs/2506.08837"
 tags: [context-hygiene, taint-removal, prompt-injection]
 summary: "Removes untrusted user text and tool output from context after it becomes a safe structured artifact, so later steps see only trusted data"
-signals: ["Multi-turn flows where initial text must not steer later steps", "Untrusted input may contain prompt injection", "Data-minimization rules such as HIPAA or GDPR apply"]
-anti_signals: ["Later turns refer back to earlier user wording", "Conversational nuance matters more than injection risk"]
+signals: ["A later step must not depend on untrusted text, as when the agent turns a request into a database query", "Untrusted input may contain prompt injection, and the model does not resist it reliably", "Data-minimization rules such as HIPAA or GDPR apply"]
+anti_signals: ["Later turns refer back to earlier user wording", "Conversational nuance matters more than injection risk", "A current frontier model that resists indirect prompt injection is enough for the risk, and no rule limits the data that you keep"]
 related: ["lethal-trifecta-threat-model", "pii-tokenization", "dual-llm-pattern", "plan-then-execute-pattern", "context-window-auto-compaction"]
-updated_at: "2026-03-11"
+updated_at: "2026-12-10"
+last_reviewed: "2026-12-10"
+review_verdict: "scoped"
 ---
 
 ## Problem
@@ -22,7 +24,7 @@ In long agent sessions, raw user text and tool outputs often remain in-context l
 **Purge or redact** untrusted segments once they've served their purpose:
 
 - After transforming input into a safe intermediate (query, structured object), strip the original prompt from context.
-- Subsequent reasoning sees **only trusted data**, eliminating latent injections.
+- Subsequent reasoning sees **only the structured artifact**. This step stops the injection in the text that you remove. An injection that the model copies into the artifact is still there.
 - A **strong variant** also removes intermediate LLM outputs that may have been tainted.
 
 Treat context as a staged pipeline: ingest untrusted text, transform it, then aggressively discard the original tainted material. Keep only signed-off structured artifacts that downstream steps are allowed to consume.
@@ -46,6 +48,8 @@ flowchart LR
 ```
 
 ## How to use it
+
+**Currency (December 2026):** On a current frontier model, removal for security alone is no longer the first measure: Anthropic writes that Claude Opus 5.5 resists indirect prompt injection better than any earlier Opus model. The same page still calls the marking of pasted text one guardrail next to other prompt-injection defenses, and OpenAI writes that the system must constrain the impact of an attack that succeeds. The pattern still earns its cost when a later step must not depend on untrusted text, when a rule limits the data that you keep, or when the model does not resist injected instructions. Removal stops only the injection in the text that you remove: the model can copy an injection into the structured artifact, so combine the pattern with a sandbox for the actions of the agent and a confirmation by the user. Sources: [Prompting Claude Opus 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5) (date not shown); [Designing AI agents to resist prompt injection](https://openai.com/index/designing-agents-to-resist-prompt-injection) (2026-03-11); [Design Patterns for Securing LLM Agents against Prompt Injections](https://arxiv.org/html/2506.08837v3) (2025-06-27).
 
 Customer-service chat, medical Q&A, database query generation, any multi-turn flow where initial text shouldn't steer later steps.
 

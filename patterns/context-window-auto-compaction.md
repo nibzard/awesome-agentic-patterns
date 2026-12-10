@@ -10,7 +10,9 @@ summary: "Catches context overflow errors, compacts and validates the transcript
 signals: ["Long sessions fail with context_length_exceeded errors", "Operators truncate transcripts by hand", "Agent supports multiple model providers with different transcript rules"]
 anti_signals: ["Short sessions that never approach the context limit", "Summary detail loss is not acceptable and manual curation is required"]
 related: ["prompt-caching-via-exact-prefix-preservation", "context-budget-as-a-governed-resource", "extended-coherence-work-sessions", "filesystem-based-agent-state", "curated-code-context-window"]
-updated_at: "2026-10-13"
+updated_at: "2026-12-10"
+last_reviewed: "2026-12-10"
+review_verdict: "changed"
 ---
 
 ## Problem
@@ -25,7 +27,7 @@ Agents need automatic compaction that preserves essential information while stay
 
 ## Solution
 
-Automatic session compaction triggered by context overflow errors, with smart reserve tokens and lane-aware retry. The system detects overflow, compacts the session transcript, validates the result, and retries the request—all transparently to the user.
+Automatic session compaction at a token trigger, with capped reserve tokens and lane-aware retry. If an overflow error still arrives, the system detects it, compacts the session transcript, validates the result, and retries the request once—all transparently to the user.
 
 **Core concepts:**
 
@@ -116,8 +118,7 @@ function resolveEffectiveCompactionReserveTokens(params: {
   );
 }
 
-// Overflow-triggered compaction retries stop after this many attempts.
-export const MAX_OVERFLOW_COMPACTION_ATTEMPTS = 3;
+// After an overflow, the runner compacts once and retries once.
 ```
 
 **API-based compaction (OpenAI Responses API):**
@@ -140,12 +141,12 @@ currentMessages = compacted.items;
 
 This approach has advantages:
 - **Preserves latent understanding**: The `encrypted_content` maintains the model's compressed representation of the original conversation
-- **More efficient**: Server-side compaction is faster than client-side summarization
+- **More efficient**: Server-side compaction performs the compaction more efficiently than the summarization on the client
 - **Auto-compaction**: Can trigger automatically when `auto_compact_limit` is exceeded
 
 **Two complementary approaches:**
 
-This pattern describes **reactive compaction** (detect overflow, compact, retry). An alternative approach is **preventive filtering** (reduce context at ingestion), used by systems like HyperAgent for browser accessibility tree extraction. Preventive filtering can delay or eliminate the need for reactive compaction by keeping context leaner from the start.
+This pattern describes **reactive compaction** (compact at a token trigger, and recover an overflow with one compaction and one retry). An alternative approach is **preventive filtering** (reduce context at ingestion), used by systems like HyperAgent for browser accessibility tree extraction. Preventive filtering can delay or eliminate the need for reactive compaction by keeping context leaner from the start.
 
 **Lane-aware retry to prevent deadlocks:**
 
@@ -168,25 +169,29 @@ async function compactEmbeddedPiSession(params: CompactParams): Promise<CompactR
 - **Evidence Grade:** `high` (documented production implementations)
 - **Key Findings:**
   - OpenAI documents server-side compaction for Codex through the `/responses/compact` design (September 2026): a `compaction` item with `encrypted_content` preserves the model's compressed representation of the conversation, and `auto_compact_limit` triggers compaction automatically
-  - OpenClaw implements reactive, client-side compaction: overflow detection, a reserve cap of 25% of the context budget, and at most 3 overflow compaction attempts
+  - OpenClaw implements client-side compaction at a token trigger, with a reserve cap of 25% of the context budget; after an overflow, it compacts once and retries once (source of 2026-12-10)
   - The Pi coding agent (earendil-works/pi) supplies the embedded session compaction core that OpenClaw's runner builds on
   - Beurer-Kellner et al. (2025) catalog context minimization as a complementary defense that removes untrusted content from context; they report no quantitative token-reduction figure
 - **Unverified:** Whether other commercial products (Cursor, GitHub Copilot) publish their compaction strategies
 
 ## How to use it
 
-1. **Configure reserve headroom**: Set compaction reserve tokens, and cap them at a fraction of the context budget (OpenClaw uses 25%) so headroom cannot crowd out the prompt.
-2. **Handle overflow errors**: Catch API errors, detect overflow via error message matching, then trigger compaction.
-3. **Validate transcripts**: Apply model-specific validation (Anthropic turns, Gemini ordering) before retry.
-4. **Estimate post-compaction tokens**: Verify that compaction actually reduced token count before retrying.
-5. **Use lane queuing**: Run compaction through hierarchical lanes to avoid deadlocks with concurrent operations.
+**Currency (December 2026):** In Claude Code, in the Anthropic API (in beta), in the OpenAI Responses API, and in Codex, the recovery of an overflow is a fallback, not the trigger: each product compacts when the tokens cross a threshold, before the window fills. With a 1M-token window and auto-compaction, you rarely run out of context. Claude Code and Codex keep compaction on by default; in Claude Code, compaction near 400K tokens on a 1M-token model lowers the cost of long sessions, but each compaction has a price: the summary changes the prefix of the prompt cache. Set the trigger as a token threshold, keep one compaction and one retry for a real overflow, and name in the instructions what must survive. Sources: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-10); [Model configuration](https://code.claude.com/docs/en/model-config) (modified 2026-12-09); [Compaction](https://developers.openai.com/api/docs/guides/compaction) (date not shown); [Unrolling the Codex agent loop](https://openai.com/index/unrolling-the-codex-agent-loop) (2026-01-23); [Context engineering: memory, compaction, and tool clearing](https://platform.claude.com/cookbook/tool-use-context-engineering-context-engineering-tools) (2026-03-20).
+
+1. **Use the trigger of the provider first**: Claude Code, the Anthropic API (in beta), the OpenAI Responses API, and Codex compact when the tokens cross a threshold, before the window fills. Set that threshold. Do not wait for an overflow error.
+2. **Configure reserve headroom**: Set compaction reserve tokens, and cap them at a fraction of the context budget (OpenClaw uses 25%) so headroom cannot crowd out the prompt. In a harness that uses a reserve, the trigger is the window minus the reserve: compaction starts when the tokens pass that point.
+3. **Keep the recovery of an overflow as a fallback**: Catch the API error, detect overflow via error message matching, then compact once and retry once. Cap the attempts: OpenClaw and the Pi coding agent retry once after an overflow. The standalone compaction endpoint of OpenAI needs a window that still fits.
+4. **Validate transcripts**: Apply model-specific validation (Anthropic turns, Gemini ordering) before retry.
+5. **Estimate post-compaction tokens**: Verify that compaction actually reduced token count before retrying.
+6. **Decide what must survive**: Name it in the instructions or the prompt for the summary, where the product accepts them (Claude Code, the Anthropic API, and Codex). The default summary keeps the facts that are central to the task and loses obscure specifics. Keep the goal, the constraints, and the exact identifiers outside the transcript, in a file that the harness loads after the compaction. In Claude Code, that file is `CLAUDE.md`. For a typed block, see [Anchored Structured Context Compaction](anchored-structured-context-compaction.md).
+7. **Use lane queuing**: Run compaction through hierarchical lanes to avoid deadlocks with concurrent operations.
 
 **Pitfalls to avoid:**
 
 - **Aggressive floor setting**: Reserve tokens too high may leave insufficient room for actual conversation content.
 - **Missing model validation**: Skipping model-specific transcript validation can cause API errors on retry.
 - **Token estimation drift**: Estimation heuristics may diverge from actual token counts; treat estimates as sanity checks only.
-- **Infinite compaction loops**: If compaction fails to reduce tokens, avoid infinite retry loops. OpenClaw caps overflow compaction at 3 attempts.
+- **Infinite compaction loops**: If compaction fails to reduce tokens, avoid infinite retry loops. OpenClaw and the Pi coding agent compact once and retry once after an overflow.
 
 ## Trade-offs
 

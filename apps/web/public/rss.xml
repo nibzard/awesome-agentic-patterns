@@ -7,6 +7,21 @@
         <lastBuildDate>Thu, 10 Dec 2026 00:00:00 GMT</lastBuildDate>
         <atom:link href="https://agentic-patterns.com/rss.xml" rel="self" type="application/rss+xml"/>
         <item>
+            <title><![CDATA[Anchored Structured Context Compaction]]></title>
+            <description><![CDATA[Maintains a typed state block (pinned goal and constraints, verified decisions, an artifact registry, open blockers) and merges only the newly evicted span into it at each compaction, so that long sessions keep exact details instead of drifting]]></description>
+            <link>https://agentic-patterns.com/patterns/anchored-structured-context-compaction</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/anchored-structured-context-compaction</guid>
+            <category><![CDATA[Context & Memory]]></category>
+            <category><![CDATA[context-management]]></category>
+            <category><![CDATA[compaction]]></category>
+            <category><![CDATA[structured-summary]]></category>
+            <category><![CDATA[long-horizon-tasks]]></category>
+            <category><![CDATA[state-preservation]]></category>
+            <category><![CDATA[context-drift]]></category>
+            <category><![CDATA[agentic-memory]]></category>
+            <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
             <title><![CDATA[Compounding Engineering Pattern]]></title>
             <description><![CDATA[After each feature, codifies agent mistakes and learnings into CLAUDE.md, slash commands, subagents, and hooks so the next feature is easier to build]]></description>
             <link>https://agentic-patterns.com/patterns/compounding-engineering-pattern</link>
@@ -31,6 +46,31 @@
             <category><![CDATA[token-management]]></category>
             <category><![CDATA[premature-completion]]></category>
             <category><![CDATA[model-behavior]]></category>
+            <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Context Window Auto-Compaction]]></title>
+            <description><![CDATA[Catches context overflow errors, compacts and validates the transcript with capped reserve headroom, and retries the request automatically]]></description>
+            <link>https://agentic-patterns.com/patterns/context-window-auto-compaction</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/context-window-auto-compaction</guid>
+            <category><![CDATA[Context & Memory]]></category>
+            <category><![CDATA[context-management]]></category>
+            <category><![CDATA[compaction]]></category>
+            <category><![CDATA[overflow-recovery]]></category>
+            <category><![CDATA[token-estimation]]></category>
+            <category><![CDATA[transcript-validation]]></category>
+            <category><![CDATA[api-compaction]]></category>
+            <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Context-Minimization Pattern]]></title>
+            <description><![CDATA[Removes untrusted user text and tool output from context after it becomes a safe structured artifact, so later steps see only trusted data]]></description>
+            <link>https://agentic-patterns.com/patterns/context-minimization-pattern</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/context-minimization-pattern</guid>
+            <category><![CDATA[Context & Memory]]></category>
+            <category><![CDATA[context-hygiene]]></category>
+            <category><![CDATA[taint-removal]]></category>
+            <category><![CDATA[prompt-injection]]></category>
             <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
         </item>
         <item>
@@ -238,50 +278,6 @@
             <category><![CDATA[self-feedback]]></category>
             <category><![CDATA[iterative-improvement]]></category>
             <category><![CDATA[evaluation]]></category>
-            <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Sandboxed Tool Authorization]]></title>
-            <description><![CDATA[Filters an agent's tools through deny-first allow and deny patterns, profile presets, and subagent policies that inherit parent restrictions]]></description>
-            <link>https://agentic-patterns.com/patterns/sandboxed-tool-authorization</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/sandboxed-tool-authorization</guid>
-            <category><![CDATA[Security & Safety]]></category>
-            <category><![CDATA[authorization]]></category>
-            <category><![CDATA[policy]]></category>
-            <category><![CDATA[allowlist]]></category>
-            <category><![CDATA[policy-inheritance]]></category>
-            <category><![CDATA[pattern-matching]]></category>
-            <category><![CDATA[subagent-security]]></category>
-            <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Self-Critique Evaluator Loop]]></title>
-            <description><![CDATA[Trains a judge model on its own synthetic comparisons of candidate outputs and uses it as a reward model or quality gate for the main agent]]></description>
-            <link>https://agentic-patterns.com/patterns/self-critique-evaluator-loop</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/self-critique-evaluator-loop</guid>
-            <category><![CDATA[Feedback Loops]]></category>
-            <category><![CDATA[self-critique]]></category>
-            <category><![CDATA[evaluator]]></category>
-            <category><![CDATA[reward-model]]></category>
-            <category><![CDATA[synthetic-data]]></category>
-            <category><![CDATA[reflexion]]></category>
-            <category><![CDATA[rlaif]]></category>
-            <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Sub-Agent Spawning]]></title>
-            <description><![CDATA[Lets the main agent spawn sub-agents with fresh context and scoped tools to work on subtasks in parallel, then merges their results]]></description>
-            <link>https://agentic-patterns.com/patterns/sub-agent-spawning</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/sub-agent-spawning</guid>
-            <category><![CDATA[Orchestration & Control]]></category>
-            <category><![CDATA[orchestration]]></category>
-            <category><![CDATA[context]]></category>
-            <category><![CDATA[scalability]]></category>
-            <category><![CDATA[subagents]]></category>
-            <category><![CDATA[yaml-configuration]]></category>
-            <category><![CDATA[virtual-files]]></category>
-            <category><![CDATA[subject-hygiene]]></category>
-            <category><![CDATA[parallel-delegation]]></category>
             <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
         </item>
     </channel>

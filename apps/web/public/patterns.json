@@ -701,7 +701,7 @@
     "id": "anchored-structured-context-compaction",
     "summary": "Maintains a typed state block (pinned goal and constraints, verified decisions, an artifact registry, open blockers) and merges only the newly evicted span into it at each compaction, so that long sessions keep exact details instead of drifting",
     "signals": [
-      "Sessions run long enough to compact several times",
+      "A harness that writes its own summary compacts the session several times",
       "Work depends on exact identifiers: file paths, record ids, schema versions, URLs",
       "Earlier constraints or failed approaches come back after a compaction",
       "The task has a fixed goal with hard constraints that must not change"
@@ -709,7 +709,7 @@
     "anti_signals": [
       "Sessions fit in the context window without compaction",
       "Conversational sessions where exact identifiers do not matter",
-      "Server-side compaction already returns state that the task can trust"
+      "Server-side compaction already returns state that the task can trust, or its compaction item is opaque: then you cannot write the block, so keep the goal, the constraints, and the exact identifiers outside the transcript"
     ],
     "related": [
       "context-window-auto-compaction",
@@ -722,7 +722,9 @@
       "research",
       "ops"
     ],
-    "updated_at": "2026-11-25",
+    "updated_at": "2026-12-10",
+    "last_reviewed": "2026-12-10",
+    "review_verdict": "scoped",
     "excerpt": "\n## Problem\nLong sessions exceed the context window, so the agent must compact: it summarizes older turns and continues with the summary. [Context Window Auto-Compaction](context-window-auto-compaction.md) covers *when* the runtime compacts and *how* it retries after an overflow. It does not specify *what survives*.\n\nA free-form summary loses a different set of details at each boundary. After several boundaries, the losses compound like a message that passes along a chain of people (a telephone-game effect):\n\n- An exact file path becomes \"the config file\", and the agent edits or invents a path.\n- A rule that the user stated early disappears, and the agent breaks it.\n- A negative result (\"approach X failed because Y\") is not a step forward, so it is dropped, and the agent repeats approach X.\n- A decision that was already settled is argued again.\n\nAnthropic names the risk directly: \"overly aggressive compaction can result in the loss of subtle but critical context whose importance only becomes apparent later\"."
   },
   {
@@ -1657,7 +1659,9 @@
       "filesystem-based-agent-state",
       "curated-code-context-window"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-10",
+    "last_reviewed": "2026-12-10",
+    "review_verdict": "changed",
     "excerpt": "\n## Problem\nContext overflow is a silent killer of agent reliability. When accumulated conversation history exceeds the model's context window:\n\n- **API errors**: Requests fail with `context_length_exceeded` or similar errors\n- **Manual intervention**: Operators must truncate transcripts, losing valuable context\n- **Retry complexity**: Detecting overflow and retrying with compaction is error-prone\n\nAgents need automatic compaction that preserves essential information while staying within token limits, with model-specific validation and capped reserve headroom to prevent immediate re-overflow."
   },
   {
@@ -1680,13 +1684,14 @@
     "id": "context-minimization-pattern",
     "summary": "Removes untrusted user text and tool output from context after it becomes a safe structured artifact, so later steps see only trusted data",
     "signals": [
-      "Multi-turn flows where initial text must not steer later steps",
-      "Untrusted input may contain prompt injection",
+      "A later step must not depend on untrusted text, as when the agent turns a request into a database query",
+      "Untrusted input may contain prompt injection, and the model does not resist it reliably",
       "Data-minimization rules such as HIPAA or GDPR apply"
     ],
     "anti_signals": [
       "Later turns refer back to earlier user wording",
-      "Conversational nuance matters more than injection risk"
+      "Conversational nuance matters more than injection risk",
+      "A current frontier model that resists indirect prompt injection is enough for the risk, and no rule limits the data that you keep"
     ],
     "related": [
       "lethal-trifecta-threat-model",
@@ -1695,7 +1700,9 @@
       "plan-then-execute-pattern",
       "context-window-auto-compaction"
     ],
-    "updated_at": "2026-03-11",
+    "updated_at": "2026-12-10",
+    "last_reviewed": "2026-12-10",
+    "review_verdict": "scoped",
     "excerpt": "\n## Problem\nIn long agent sessions, raw user text and tool outputs often remain in-context long after they are needed. If those tokens include adversarial instructions, they can silently bias later reasoning steps, even when the current step is unrelated. This creates delayed prompt-injection risk and unnecessary context bloat."
   },
   {
