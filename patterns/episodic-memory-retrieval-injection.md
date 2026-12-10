@@ -10,7 +10,9 @@ summary: "Writes a structured memory record after each episode and injects the t
 signals: ["Agent works across multiple sessions on the same repo, user, or project", "Agent repeats past mistakes or rediscovers earlier decisions", "You can store and curate memory records with task and time metadata"]
 anti_signals: ["Single-shot tasks with no continuity between sessions", "You cannot review or prune memories, so noise would build up", "Storage or retrieval cost is not acceptable for the workload"]
 related: ["memory-synthesis-from-execution-logs", "proactive-agent-state-externalization", "filesystem-based-agent-state", "self-identity-accumulation", "memory-reinforcement-learning-memrl"]
-updated_at: "2026-11-25"
+updated_at: "2026-12-10"
+last_reviewed: "2026-12-10"
+review_verdict: "contested"
 ---
 
 ## Problem
@@ -25,7 +27,7 @@ Add a **vector-backed episodic memory store**:
 2. On new tasks, embed the prompt, retrieve top-k similar memories, and inject as *hints* in the context.
 3. Apply TTL or decay scoring to prune stale memories.
 
-Design memory writes as structured records (decision, evidence, outcome, confidence) rather than raw transcripts. Structured memory reduces repetitive outputs and improves reasoning (ParamMem 2026). At retrieval time, filter by task scope and recency so injected memories improve reasoning quality instead of introducing retrieval noise. Episodic memory with self-reflection achieved 91% pass@1 on HumanEval vs 80% baseline (Reflexion, NeurIPS 2023).
+Design memory writes as structured records (decision, evidence, outcome, confidence) rather than raw transcripts. This record format is a design choice of this pattern, not a published result. At retrieval time, filter by task scope and recency so injected memories improve reasoning quality instead of introducing retrieval noise. Episodic memory with self-reflection achieved 91% pass@1 on HumanEval vs 80% baseline (Reflexion, NeurIPS 2023).
 
 **Memory record:** one row per episode, written once the outcome is known.
 
@@ -59,6 +61,8 @@ The product of similarity, recency, and utility is a design choice, not a publis
 
 ## How to use it
 
+**Currency (December 2026):** The sources of 2026 support two sides: Databricks reports 22.3% without memory and 68.4% with its memory system on an internal benchmark, and the abstract of Memora calls the improvement "marginal". Anthropic reports that Claude Opus 5.5 and Claude Sonnet 5.5 "closed the loop" with memory on CL-Bench 1.0. The memory of the platforms has another form: the memory tool of Claude is a directory of files, and auto memory of Claude Code is on by default in local sessions. Auto memory loads the first 200 lines or 25 KB of `MEMORY.md` at the start of each session, and Claude reads the other memory files when it needs them. The pattern earns its cost when you build the memory yourself and you measure its gain on your tasks with a slice that runs without memory. Sources: [MemCurrent: Designing Persistent Memory for Production Agents](https://www.databricks.com/blog/memcurrent-designing-persistent-memory-production-agents) (2026-10-20); [From Recall to Forgetting: Benchmarking Long-Term Memory for Personalized Agents](https://arxiv.org/abs/2604.20006) (2026-04-21); [The components of agent memory](https://www.anthropic.com/research/components-of-agent-memory) (2026-11-06); [How Claude remembers your project](https://code.claude.com/docs/en/memory) (modified 2026-12-08); [Memory tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool) (date not shown).
+
 - Use this in multi-session coding agents, support copilots, and long-running research workflows.
 - Start with a small `top-k` and strict metadata filters (`task`, `repo`, `owner`, `timestamp`).
 - Add memory quality review jobs to remove low-value or contradictory memories.
@@ -89,6 +93,7 @@ Related patterns: [Memory Reinforcement Learning (MemRL)](memory-reinforcement-l
 **Cons:**
 
 - Retrieval noise if memories aren't curated; storage cost.
+- The size of the gain is open. On Memora (2026), six memory agents reach an aggregated score of 119.45 on remembering, against 65.60 to 65.80 for the language models that have no memory agent. On recommending, the language models match or exceed the memory agents. The agents "increasingly rely on information that should have been revised or discarded" as the history grows, and the abstract of the paper calls the improvement "marginal". Anthropic also found that a fixed rule for what to write to memory "could end up weakening performance" on CL-Bench 1.0.
 
 ## References
 

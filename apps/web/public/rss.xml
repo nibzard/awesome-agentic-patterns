@@ -101,6 +101,18 @@
             <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
         </item>
         <item>
+            <title><![CDATA[Episodic Memory Retrieval & Injection]]></title>
+            <description><![CDATA[Writes a structured memory record after each episode and injects the top-k similar past memories as hints when a new task starts]]></description>
+            <link>https://agentic-patterns.com/patterns/episodic-memory-retrieval-injection</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/episodic-memory-retrieval-injection</guid>
+            <category><![CDATA[Context & Memory]]></category>
+            <category><![CDATA[episodic-memory]]></category>
+            <category><![CDATA[vector-db]]></category>
+            <category><![CDATA[retrieval-augmented]]></category>
+            <category><![CDATA[context-hint]]></category>
+            <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
             <title><![CDATA[Feature List as Immutable Contract]]></title>
             <description><![CDATA[Defines every feature up front in a JSON list with acceptance steps; the agent may only flip a feature to passing after it verifies it]]></description>
             <link>https://agentic-patterns.com/patterns/feature-list-as-immutable-contract</link>
@@ -216,6 +228,20 @@
             <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
         </item>
         <item>
+            <title><![CDATA[Self-Critique Evaluator Loop]]></title>
+            <description><![CDATA[Trains a judge model on its own synthetic comparisons of candidate outputs and uses it as a reward model or quality gate for the main agent]]></description>
+            <link>https://agentic-patterns.com/patterns/self-critique-evaluator-loop</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/self-critique-evaluator-loop</guid>
+            <category><![CDATA[Feedback Loops]]></category>
+            <category><![CDATA[self-critique]]></category>
+            <category><![CDATA[evaluator]]></category>
+            <category><![CDATA[reward-model]]></category>
+            <category><![CDATA[synthetic-data]]></category>
+            <category><![CDATA[reflexion]]></category>
+            <category><![CDATA[rlaif]]></category>
+            <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
             <title><![CDATA[Sub-Agent Spawning]]></title>
             <description><![CDATA[Lets the main agent spawn sub-agents with fresh context and scoped tools to work on subtasks in parallel, then merges their results]]></description>
             <link>https://agentic-patterns.com/patterns/sub-agent-spawning</link>
@@ -262,32 +288,6 @@
             <category><![CDATA[verbose mode]]></category>
             <category><![CDATA[introspection]]></category>
             <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Progressive Document Navigation and Deterministic Verification]]></title>
-            <description><![CDATA[Read a document in bounded steps, bind each claimed value to its source cell, and use the verification result to accept the claim or request more evidence.]]></description>
-            <link>https://agentic-patterns.com/patterns/progressive-document-navigation-and-verification</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/progressive-document-navigation-and-verification</guid>
-            <category><![CDATA[Context & Memory]]></category>
-            <category><![CDATA[document-navigation]]></category>
-            <category><![CDATA[progressive-disclosure]]></category>
-            <category><![CDATA[verification]]></category>
-            <category><![CDATA[tables]]></category>
-            <category><![CDATA[citations]]></category>
-            <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Consequence-Family Coverage Audit]]></title>
-            <description><![CDATA[Audit an agent's risk policy by enumerating families of consequence and asking which rule covers each, because a hand-written risk list reliably encodes one family and stays silent on the rest]]></description>
-            <link>https://agentic-patterns.com/patterns/consequence-family-coverage-audit</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/consequence-family-coverage-audit</guid>
-            <category><![CDATA[Security & Safety]]></category>
-            <category><![CDATA[risk-classification]]></category>
-            <category><![CDATA[policy-authoring]]></category>
-            <category><![CDATA[coverage-testing]]></category>
-            <category><![CDATA[admission-control]]></category>
-            <category><![CDATA[blind-spots]]></category>
-            <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
         </item>
     </channel>
 </rss>

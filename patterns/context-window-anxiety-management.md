@@ -10,11 +10,13 @@ summary: "Enables a large context window but caps usage lower, and adds prompts 
 signals: ["Model summarizes or wraps up early despite remaining context", "Long coding, research, or planning sessions where premature completion hurts quality"]
 anti_signals: ["The model does not show context-anxiety behavior", "Extra prompt tokens and model-specific tuning are not acceptable"]
 updated_at: "2026-12-10"
+last_reviewed: "2026-12-10"
+review_verdict: "superseded"
 ---
 
 ## Problem
 
-Models like Claude Sonnet 4.5 exhibit "context anxiety"—they become aware of approaching context window limits and proactively summarize progress or make decisive moves to close tasks, even when sufficient context remains. The behavior is documented in Cognition's September 2025 engineering report on Devin with Sonnet 4.5; it has not been independently replicated, so treat it as a model-specific quirk to test for, not a property of every model. It leads to:
+Models like Claude Sonnet 4.5 exhibit "context anxiety"—they become aware of approaching context window limits and proactively summarize progress or make decisive moves to close tasks, even when sufficient context remains. Cognition documented the behavior in September 2025 on Devin with Sonnet 4.5. Anthropic reported the same behavior for Claude Sonnet 4.5 in March 2026, and reported that Claude Opus 4.5 largely removed it. Treat the context anxiety as a behavior of one model generation, and test your model for an early stop before you use this pattern. The anxiety leads to:
 
 - Premature task completion and shortcuts
 - Incomplete work despite having adequate context
@@ -60,6 +62,8 @@ def setup_context_anxiety_management():
 ```
 
 ## How to use it
+
+**Currency (December 2026):** Current Claude models do not need this pattern: the guide of Claude Code says that current models usually carry on through an agreed task without being told. Anthropic reported in March 2026 that Claude Opus 4.5 largely removed the habit to wrap up early near the context limit. Its harness then dropped the context resets and ran as one continuous session with automatic compaction. A stated token budget is now a risk: when the budget is too small for the task, the agent can stop before the work is done. Use this pattern only with a model that a test shows to wrap up early, and show that model the real limit. Sources: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-10); [Harness design for long-running apps](https://www.anthropic.com/engineering/harness-design-long-running-apps) (2026-03-24); [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (2026-12-08).
 
 Apply when using models that exhibit context awareness and anxiety behaviors:
 
