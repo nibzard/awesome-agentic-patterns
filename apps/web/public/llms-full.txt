@@ -9673,7 +9673,7 @@ CMD="$(echo "$INPUT" | jq -r '.tool_input.command // empty')"
 
 if echo "$CMD" | grep -qE 'rm\s+-rf|git\s+reset\s+--hard|git\s+clean\s+-fd'; then
   echo "BLOCKED: Destructive command detected: $(echo "$CMD" | head -c 100)"
-  exit 2  # non-zero = block the tool call
+  exit 2  # 2 = block the tool call
 fi
 exit 0  # 0 = allow
 ```
@@ -9687,6 +9687,8 @@ exit 0  # 0 = allow
 
 ## How to use it
 
+**Currency (December 2026):** Hooks still earn their cost for a fixed rule, and the documentation of Claude Code recommends a command, HTTP, or Model Context Protocol (MCP) tool hook for real enforcement. The pattern is valid under two conditions. The handler is deterministic, because "A prompt or agent hook asks another model to decide, so it isn't deterministic either". And the hook stands next to the sandbox and the deny rules, because command hooks run outside the sandbox "with your full user permissions". A `PostToolUse` hook still cannot block after the tool ran, and the context monitor has little value, because "Running out of context is rarely the problem anymore." Sources: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-10); [Hooks reference](https://code.claude.com/docs/en/hooks) (modified 2026-12-10); [Configure the sandboxed Bash tool](https://code.claude.com/docs/en/sandboxing) (modified 2026-12-10); [Configure permissions](https://code.claude.com/docs/en/permissions) (modified 2026-12-10).
+
 - Register hooks in the agent's settings file (e.g., `settings.json` for Claude Code).
 - Each hook is a standalone shell script — no dependencies on the agent's internal state.
 - PreToolUse hooks receive the tool name and input as JSON on stdin. Return exit code 2 to block.
@@ -9697,7 +9699,7 @@ exit 0  # 0 = allow
 ## Trade-offs
 
 - **Pros:**
-  - Runs outside the agent's context — immune to prompt injection or reasoning failures
+  - Runs outside the agent's reasoning — a command hook does not depend on what the model remembers or decides
   - Language-agnostic (shell scripts work with any agent framework that supports hooks)
   - Each hook is independently deployable — add one at a time
   - Zero performance overhead for the agent (hooks run in milliseconds)
@@ -15590,7 +15592,7 @@ Start with low-complexity, high-reliability tasks and unlock more complex capabi
 |------|-------|----------------|
 | 1 (deploy immediately) | Data entry and research, content categorization, information extraction, template-based generation | 2-3 items |
 | 2 (unlock with validation) | Multi-step workflows with human gates, conditional logic with structured outputs, integration with multiple tools, personalization and adaptation | 4-5 items |
-| 3 (future unlock) | Autonomous decision-making, complex reasoning chains, creative problem-solving, novel task generalization | 7+ items |
+| 3 (unlock last, on measured reliability) | Autonomous decision-making, complex reasoning chains, creative problem-solving, novel task generalization | 7+ items |
 
 **Unlock progressively:** performance metrics trigger capability expansion, human review gates come before promotion to a higher tier, A/B testing compares new capabilities against baselines, and rollout is gradual, with monitoring.
 
@@ -15626,6 +15628,8 @@ graph TD
 ```
 
 ## How to use it
+
+**Currency (December 2026):** The staged start still earns its cost when the reliability of the model on the task in your domain is not measured. The tier order is not a property of the model: a study of 2026 by Anthropic found that the autonomy that Claude could handle was higher than the autonomy that users granted. Anthropic also reports that Claude Opus 5.5 runs multihour coding tasks with little oversight. Measurements on the target model, not the tier table, decide the first tier and each promotion. Start each new gate in observe mode. Sources: [Measuring AI agent autonomy in practice](https://www.anthropic.com/research/measuring-agent-autonomy) (2026-02-18); [Prompting Claude Opus 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5) (date not shown); [Our PRs doubled every 45 days. Here's how code review kept up](https://claude.dev/blog/our-prs-doubled-every-45-days/) (2026-12-08); [How the Claude Code team thinks about verification](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification) (2026-11-16); [What we learned building agents at Vercel](https://vercel.com/blog/what-we-learned-building-agents-at-vercel) (2025-11-06).
 
 **When to apply:** deploying agents into production environments, building internal automation tools, customer-facing agent applications, high-stakes or regulated domains, and new agent capabilities with unproven reliability.
 
@@ -15718,15 +15722,15 @@ class AgentCapabilities {
 **Failure modes / gotchas:**
 
 - **Gates copied as defaults:** the thresholds above are illustrative. A gate that is not tuned to the domain promotes a tier too early or holds it back too long.
-- **Building ahead of the evidence:** infrastructure for Tier 3 built before Tier 1 is proven is engineering spent on capabilities the model cannot yet deliver.
+- **Building ahead of the evidence:** infrastructure for Tier 3 built before Tier 1 is proven is engineering spent on capabilities the model cannot yet deliver reliably in your domain.
 - **Promotion without rollback:** a promoted tier that misbehaves needs a way back to the human-gated path. Keep that path live after each promotion.
 
 ## References
 
-- [Vercel: What We Learned Building Agents](https://vercel.com/blog/what-we-learned-building-agents-at-vercel) - "Start with low-cognitive-load automation, then evolve as capabilities mature"
+- [Vercel: What We Learned Building Agents](https://vercel.com/blog/what-we-learned-building-agents-at-vercel) - "the highest likelihood of success for current-generation agentic AI comes from work that requires low cognitive load and high repetition from humans"
 - [Anthropic: Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) - Task complexity and model capability matching
 - [OpenAI: GPT Best Practices](https://platform.openai.com/docs/guides/prompt-engineering) - Matching task complexity to model strengths
-- Bengio et al. ["Curriculum Learning"](https://www.icml.cc/2009/papers/54.pdf) (ICML 2009) - Easy-to-hard training improves generalization
+- Bengio et al. ["Curriculum Learning"](https://doi.org/10.1145/1553374.1553380) (ICML 2009) - Easy-to-hard training improves generalization
 - Vygotsky, L. S. ["Mind in Society"](https://books.google.com/books?id=c3lAAAAAIAAJ) (1978) - Zone of Proximal Development: learning works best just beyond current independent ability
 - Wilson et al. ["The Eighty Five Percent Rule for optimal learning"](https://www.nature.com/articles/s41467-019-12552-4) (Nature Communications, 2019) - quantifies the optimal training error rate at about 15%
 - Dataiku, [Human-in-the-loop AI agents: governance design patterns](https://www.dataiku.com/blog/human-in-the-loop-ai-agents) (2026) - enterprise agent deployments as contained pilots with human review gates
@@ -16441,7 +16445,9 @@ return best.draft
 
 ## How to use it
 
-Use this when quality must meet explicit criteria in writing, reasoning, or code generation. Keep loop budgets small; there is no universally established optimum, so log score deltas per iteration and stop when the deltas flatten rather than assuming a fixed iteration count. Note that 2025-2026 reasoning models already internalize a form of self-checking in their thinking, so hand-rolled reflection scaffolds pay off mostly with non-reasoning models or when the rubric is domain-specific.
+**Currency (December 2026):** On Claude Opus 5 and later, the model checks its own work, and a prompt that asks for a re-check adds cost and does not improve the result. The loop still earns its cost when a signal from outside the model drives the revision: a test or a validator. A separate grader in its own context window that scores the draft against a rubric improved task success by up to 10 points in internal testing of Anthropic (November 2026). A study of 2026 reports gains on math benchmarks from a method with iterative self-critique and self-correction, across multiple open-weight models (result from the abstract). Stop after three rounds with the same failure. Sources: [Prompting Claude Opus 5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5) (date not shown); [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (2026-12-08); [How the Claude Code team thinks about verification](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification) (2026-11-16); [Outcomes: agents that verify their own work](https://platform.claude.com/cookbook/managed-agents-cma-verify-with-outcome-grader) (2026-05-03); [Refining Over Resampling: Test-Time Self-Correction for LLM Reasoning](https://arxiv.org/abs/2608.05643) (2026-08-06).
+
+Use this when quality must meet explicit criteria in writing, reasoning, or code generation. Keep loop budgets small; there is no universally established optimum, so log score deltas per iteration and stop when the deltas flatten rather than assuming a fixed iteration count.
 
 - Anchor at least one rubric criterion in something outside the model: a test, a validator, a retrieved source.
 - Score criterion by criterion, and require the critic to point at the part of the draft that fails.
@@ -16459,7 +16465,7 @@ Related patterns: [CriticGPT-Style Code Review](criticgpt-style-evaluation.md) a
 
 ## Trade-offs
 
-* **Pros:** Improves outputs with little supervision.
+* **Pros:** Improves outputs with little supervision when a signal from outside the model scores each draft.
 * **Cons:** Extra compute; may stall if the metric is poorly defined.
 
 ## References
@@ -19207,7 +19213,7 @@ else:
 
 ## Problem
 
-Large multi-file tasks blow out the main agent's context window and reasoning budget. You need a way to delegate work to specialized agents with isolated contexts and tools.
+Large multi-file tasks fill the context window of the main agent, and a full context degrades its work. You need a way to give independent work to agents with fresh contexts and fewer tools.
 
 ## Solution
 
@@ -19309,12 +19315,14 @@ The main agent synthesized the findings and implemented a unified approach.
 
 ## How to use it
 
+**Currency (December 2026):** Start with one agent loop. A sub-agent earns its cost in three cases: a measured loss of quality from a full context, fresh contexts for independent tasks in parallel, and a struggle to select tools. On current Claude models, do not spawn a sub-agent only to protect the context window or to get a better answer. Do not require delegation, and do not give fixed roles. Anthropic measured required delegation on a toy support-desk benchmark (an illustrative result): the cost per ticket rose by about 55%. Sources: [Building agents: When to fold subagents into your main agent loop](https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop) (2026-10-22); [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-10); [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (2026-12-08).
+
 **Use cases for subagents:**
 
-1. **Context window management**: upload large files to a subagent, extract the specific data, and return a summary to the main agent
+1. **Noise control**: send noisy work to a subagent, such as a wide search or a full test run, and get back a summary
 2. **Concurrent work**: run several subagents in parallel and join on completion, which reduces clock-time for I/O-bound workflows because network API calls can happen simultaneously
 3. **Code-driven LLM invocation**: a code workflow calls the subagent, the subagent makes an LLM-powered decision, and control returns to the code with the result
-4. **Security isolation**: separate tools and contexts in mutually isolated subagents, so external resource retrieval stays apart from internal access and the blast radius of sensitive operations shrinks
+4. **Tool restriction**: give a subagent fewer tools than the main agent has, such as a reviewer that can read but not edit. The primary source says that isolation in a subagent adds friction at most. Do not rely on it as a security boundary.
 
 **Virtual file passing:**
 
@@ -19338,7 +19346,7 @@ result = subagent(
 - **Sequential launches:** exploring A, then B, then C removes the latency benefit. Launch independent tasks simultaneously.
 - **Unplanned synthesis:** without a defined way to combine findings, the main agent must merge conflicting results ad hoc. Plan the synthesis before you spawn.
 - **Too many subagents:** more than 2-4 subagents adds coordination overhead.
-- **Subagents by default:** the source author reports, "frequently thought we needed subagents, then found more natural alternative". Look for the simpler design first.
+- **Subagents by default:** the source author reports, "I've frequently thought that we needed subagents, and then always found an alternative that felt more natural". Look for the simpler design first.
 - **Mandatory delegation:** a rule that sends each fact-finding task to a specialist raised cost per ticket about 55% (1.63¢ → 2.52¢) against the same harness that offered the specialist and did not require it. "The specialist ran its own lookups, and Claude often looked up the same order anyway." Tell the agent when delegation is worthwhile, and avoid fixed roles. Anthropic also found that "a single agent using skills to manage its context often outperformed a pre-defined team of specialist sub-agents". The figures come from a support-desk benchmark that the article calls "toy".
 - **Fixed roles for work that the model does itself:** a `think` sub-agent such as the one in the YAML example is a dedicated think tool. From Claude 4 models on, interleaved thinking lets the model reason between tool calls, and Anthropic reports that dedicated think tools became unnecessary in most cases. Test each fixed role on your current model before you keep it.
 
@@ -19347,10 +19355,10 @@ result = subagent(
 **Pros:**
 
 - **Context isolation**: each subagent has a clean context window
-- **Parallelization**: concurrent execution reduces workflow latency
-- **Specialization**: different subagent types for different tasks (planning, thinking, analysis)
+- **Parallelization**: concurrent execution reduces workflow latency for independent work. A fresh subagent must first gather the context that the main conversation already has, so it can be slower
+- **Specialization**: different subagent types for different tasks (planning, thinking, analysis). Test each fixed role on your current model (see "Failure modes / gotchas")
 - **Virtual files**: precise control over what each subagent can see
-- **Tool scoping**: limit subagent capabilities for security and simplicity
+- **Tool scoping**: give a subagent fewer tools, such as a reviewer that can read but not edit
 - **Declarative config**: reusable subagent definitions through YAML
 
 **Cons:**
@@ -19358,10 +19366,10 @@ result = subagent(
 - **Overhead**: spawning and coordinating subagents adds complexity
 - **Cost**: running multiple agents simultaneously increases token usage
 - **Coordination**: the main agent must track and aggregate subagent results
-- **Not always necessary**: see the "found more natural alternative" note above
+- **Not always necessary**: see the note "Subagents by default" above
 - **Latency visibility**: user-facing latency is an "invisible feature" until it becomes problematic
 
-**When subagents matter most:** context window management (large file processing), I/O-bound workflows (network API calls), code-driven workflows that need LLM delegation, and massive parallelization (10+ concurrent agents).
+**When subagents matter most:** independent work in parallel, such as I/O-bound workflows and large file processing. Other cases are code-driven workflows that need LLM delegation, a measured loss of quality when the context of the main agent fills, and massive parallelization (10+ concurrent agents).
 
 ## References
 
@@ -20459,17 +20467,17 @@ Map each task type to a preferred tool so the agent follows a proven workflow in
 | Codebase exploration | `Glob` → `Grep` → `Read` | Not `Bash`; discover files, search content, then read targets |
 | Code modification | `Edit` | Not `Write`, and not shell `sed`/heredocs; preserves context and comments, and a partial diff costs far fewer tokens than a full rewrite |
 | New file or complete rewrite | `Write` | Only for brand new files, or when changing more than half the file |
-| Build and test verification | `Bash` | Run after every edit; check for errors before proceeding |
-| Broad multi-step work | Subagent with a clear subject | Parallel over sequential for independent exploration; never an empty subject |
+| Build and test verification | `Bash` | Run on finished work. On Claude Opus 5.5, a check after each step cost more and gained nothing |
+| Broad multi-step work | Subagent with a clear subject | Only for large independent work or a fresh context; never an empty subject |
 
 **Key selection criteria:**
 
 1. **Exploration** (discovering structure, finding patterns): start with `Glob` for file discovery, use `Grep` for content search (syntax-aware when available), use `Read` for targeted inspection.
 2. **Modification** (changing existing code): always `Read` the file before editing, then `Edit`.
-3. **Verification** (testing, building, checking): use `Bash` for build commands, test runners, and linting; run it after every `Edit`/`Write` operation.
-4. **Delegation** (parallel exploration): use the subagent tool with a clear, non-empty subject; prefer parallel for independent tasks.
+3. **Verification** (testing, building, checking): use `Bash` for build commands, test runners, and linting on finished work, not as a ritual after each `Edit`/`Write` operation.
+4. **Delegation** (parallel exploration): use the subagent tool only for large independent work or a fresh context, with a clear, non-empty subject.
 
-**Anti-pattern prevention:** don't use `Write` for modifications; don't skip `Read` before `Edit`; don't claim work complete without `Bash` verification; don't use empty subagent subjects; don't explore sequentially when parallel is possible.
+**Anti-pattern prevention:** don't use `Write` for modifications; don't skip `Read` before `Edit`; don't claim work complete without `Bash` verification; don't use empty subagent subjects; don't delegate work that a handful of tool calls finishes.
 
 ### Lever 2: Edit and patch tool steering
 
@@ -20520,6 +20528,8 @@ flowchart TD
 
 ## How to use it
 
+**Currency (December 2026):** Forced tool use is not available on Claude Opus 5.5: `tool_choice` `any` and `tool` return a 400 error. Anthropic says to "Use auto with strict tool use or structured outputs, and say in the prompt when the tool applies", so prompt steering of tool choice stays valid. Keep the guidance that gives the model knowledge that it does not have: a custom tool, a patch format, and a fallback order. Remove the rules that repeat what a current model does alone; the list "What changes on newer models" below gives the cases. The ReAct results are from 2022, and the aider results are from GPT-4 Turbo (2023). Sources: [Claude Opus 5.5 migration guide](https://platform.claude.com/docs/en/models/opus-5-5/migration-guide) (date not shown); [Define tools](https://platform.claude.com/docs/en/agents-and-tools/tool-use/define-tools) (date not shown); [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (2026-12-08); [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-10); [Release v0.19.0 · Aider-AI/aider](https://github.com/aider-AI/aider/releases/tag/v0.19.0) (2023-12-20).
+
 - Use when agent success depends on reliable tool invocation, especially with custom or team-specific tools the base model does not know.
 - Structure guidance hierarchically: task categorization first, then tool selection rules.
 - Include decision frameworks (for example, "if modifying existing code, use `Edit`; if creating a new file, use `Write`").
@@ -20529,7 +20539,6 @@ flowchart TD
 
 **What changes on newer models.** Anthropic reports that more advanced models, starting with Claude Opus 5, check their own work without being asked, and that its guidance "may not apply to every harness". Re-test each rule after a model release, and keep only what the model cannot supply itself:
 
-- Keep the parts that carry knowledge the model does not have: the routing table for custom tools, the patch format, and the fallback order.
 - Verification: check finished work. A reviewer on every tool call raised cost about 89% (1.81¢ → 3.42¢) with no gain in accuracy.
 - Reasoning: phrases like "think hard" are a weaker signal than the `effort` parameter on models that have it.
 - Prescribed steps: give the goal, the reasons behind it, and the completion criteria. Prescribe steps only when their order or completeness matters. Claude Code replaced its rule to avoid comments by default with an instruction to match the surrounding code's "comment density, naming, and idiom".

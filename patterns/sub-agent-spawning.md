@@ -7,15 +7,17 @@ category: Orchestration & Control
 source: "https://lethain.com/agents-subagents/"
 tags: [orchestration, context, scalability, subagents, yaml-configuration, virtual-files, subject-hygiene, parallel-delegation]
 summary: "Lets the main agent spawn sub-agents with fresh context and scoped tools to work on subtasks in parallel, then merges their results"
-signals: ["Large multi-file task overflows the main agent's context", "Subtasks are independent and can run in parallel", "Some work needs isolated tools or files for safety"]
-anti_signals: ["Small task that fits in one context window", "Subtasks depend on each other and need tight coordination", "Token budget cannot cover several agents at once"]
+signals: ["Subtasks are independent and can run in parallel", "A single agent loop shows a measured loss of quality when its context fills", "The agent struggles to select its tools, or a task needs fewer tools than the main agent has"]
+anti_signals: ["The main agent can finish the task in a handful of tool calls", "Subtasks depend on each other and need tight coordination", "The sub-agent would only protect the context window, or the plan requires delegation or fixed roles"]
 related: ["curated-code-context-window", "agent-driven-research", "swarm-migration-pattern", "discrete-phase-separation", "sandboxed-tool-authorization"]
 updated_at: "2026-12-10"
+last_reviewed: "2026-12-10"
+review_verdict: "scoped"
 ---
 
 ## Problem
 
-Large multi-file tasks blow out the main agent's context window and reasoning budget. You need a way to delegate work to specialized agents with isolated contexts and tools.
+Large multi-file tasks fill the context window of the main agent, and a full context degrades its work. You need a way to give independent work to agents with fresh contexts and fewer tools.
 
 ## Solution
 
@@ -117,12 +119,14 @@ The main agent synthesized the findings and implemented a unified approach.
 
 ## How to use it
 
+**Currency (December 2026):** Start with one agent loop. A sub-agent earns its cost in three cases: a measured loss of quality from a full context, fresh contexts for independent tasks in parallel, and a struggle to select tools. On current Claude models, do not spawn a sub-agent only to protect the context window or to get a better answer. Do not require delegation, and do not give fixed roles. Anthropic measured required delegation on a toy support-desk benchmark (an illustrative result): the cost per ticket rose by about 55%. Sources: [Building agents: When to fold subagents into your main agent loop](https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop) (2026-10-22); [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-10); [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (2026-12-08).
+
 **Use cases for subagents:**
 
-1. **Context window management**: upload large files to a subagent, extract the specific data, and return a summary to the main agent
+1. **Noise control**: send noisy work to a subagent, such as a wide search or a full test run, and get back a summary
 2. **Concurrent work**: run several subagents in parallel and join on completion, which reduces clock-time for I/O-bound workflows because network API calls can happen simultaneously
 3. **Code-driven LLM invocation**: a code workflow calls the subagent, the subagent makes an LLM-powered decision, and control returns to the code with the result
-4. **Security isolation**: separate tools and contexts in mutually isolated subagents, so external resource retrieval stays apart from internal access and the blast radius of sensitive operations shrinks
+4. **Tool restriction**: give a subagent fewer tools than the main agent has, such as a reviewer that can read but not edit. The primary source says that isolation in a subagent adds friction at most. Do not rely on it as a security boundary.
 
 **Virtual file passing:**
 
@@ -146,7 +150,7 @@ result = subagent(
 - **Sequential launches:** exploring A, then B, then C removes the latency benefit. Launch independent tasks simultaneously.
 - **Unplanned synthesis:** without a defined way to combine findings, the main agent must merge conflicting results ad hoc. Plan the synthesis before you spawn.
 - **Too many subagents:** more than 2-4 subagents adds coordination overhead.
-- **Subagents by default:** the source author reports, "frequently thought we needed subagents, then found more natural alternative". Look for the simpler design first.
+- **Subagents by default:** the source author reports, "I've frequently thought that we needed subagents, and then always found an alternative that felt more natural". Look for the simpler design first.
 - **Mandatory delegation:** a rule that sends each fact-finding task to a specialist raised cost per ticket about 55% (1.63¢ → 2.52¢) against the same harness that offered the specialist and did not require it. "The specialist ran its own lookups, and Claude often looked up the same order anyway." Tell the agent when delegation is worthwhile, and avoid fixed roles. Anthropic also found that "a single agent using skills to manage its context often outperformed a pre-defined team of specialist sub-agents". The figures come from a support-desk benchmark that the article calls "toy".
 - **Fixed roles for work that the model does itself:** a `think` sub-agent such as the one in the YAML example is a dedicated think tool. From Claude 4 models on, interleaved thinking lets the model reason between tool calls, and Anthropic reports that dedicated think tools became unnecessary in most cases. Test each fixed role on your current model before you keep it.
 
@@ -155,10 +159,10 @@ result = subagent(
 **Pros:**
 
 - **Context isolation**: each subagent has a clean context window
-- **Parallelization**: concurrent execution reduces workflow latency
-- **Specialization**: different subagent types for different tasks (planning, thinking, analysis)
+- **Parallelization**: concurrent execution reduces workflow latency for independent work. A fresh subagent must first gather the context that the main conversation already has, so it can be slower
+- **Specialization**: different subagent types for different tasks (planning, thinking, analysis). Test each fixed role on your current model (see "Failure modes / gotchas")
 - **Virtual files**: precise control over what each subagent can see
-- **Tool scoping**: limit subagent capabilities for security and simplicity
+- **Tool scoping**: give a subagent fewer tools, such as a reviewer that can read but not edit
 - **Declarative config**: reusable subagent definitions through YAML
 
 **Cons:**
@@ -166,10 +170,10 @@ result = subagent(
 - **Overhead**: spawning and coordinating subagents adds complexity
 - **Cost**: running multiple agents simultaneously increases token usage
 - **Coordination**: the main agent must track and aggregate subagent results
-- **Not always necessary**: see the "found more natural alternative" note above
+- **Not always necessary**: see the note "Subagents by default" above
 - **Latency visibility**: user-facing latency is an "invisible feature" until it becomes problematic
 
-**When subagents matter most:** context window management (large file processing), I/O-bound workflows (network API calls), code-driven workflows that need LLM delegation, and massive parallelization (10+ concurrent agents).
+**When subagents matter most:** independent work in parallel, such as I/O-bound workflows and large file processing. Other cases are code-driven workflows that need LLM delegation, a measured loss of quality when the context of the main agent fills, and massive parallelization (10+ concurrent agents).
 
 ## References
 

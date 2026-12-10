@@ -3571,13 +3571,14 @@
     "summary": "Runs small shell scripts on PreToolUse and PostToolUse hooks to block destructive commands, lint edits, and warn on context use outside the agent's reasoning",
     "signals": [
       "Code agents run unattended with shell and file write access",
-      "Destructive commands or silent syntax errors are a risk",
-      "The agent framework supports pre- and post-tool-use hooks"
+      "A destructive command or a syntax error must stop the agent before the next step",
+      "The agent framework supports pre- and post-tool-use hooks",
+      "The rule is fixed, so a script can check it without a judgment of a model"
     ],
     "anti_signals": [
       "The framework has no hook events",
-      "You need complete protection, since pattern matching misses creative commands",
-      "Every action already goes through human review"
+      "You need complete protection, because pattern matching misses creative commands: add the sandbox and deny rules",
+      "You want only a context monitor: on current Claude models, running out of context is rare"
     ],
     "related": [
       "policy-gated-tool-proxy",
@@ -3586,7 +3587,9 @@
       "sandboxed-tool-authorization",
       "egress-lockdown-no-exfiltration-channel"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-10",
+    "last_reviewed": "2026-12-10",
+    "review_verdict": "scoped",
     "excerpt": "\n## Problem\nAutonomous code agents running unattended can execute destructive commands (`rm -rf`, `git reset --hard`), exhaust their context window without saving state, leak secrets via `git push`, or silently produce syntax errors that cascade into later failures.\n\nThese failures share a pattern: the agent took an action that a simple automated check would have caught. The agent itself can't reliably self-police because it operates within the same context that produces the mistakes."
   },
   {
@@ -5691,14 +5694,17 @@
     "summary": "Deploys agents on low-complexity, high-reliability tasks first and unlocks higher capability tiers when metrics and human review gates show proven reliability",
     "signals": [
       "Deploying agents into production or regulated domains",
-      "New agent capabilities have unproven reliability",
+      "The reliability of the target model on the task is not measured",
       "Errors in high-stakes operations are costly"
     ],
     "anti_signals": [
       "Full automation value is needed immediately",
-      "No metrics or monitoring to decide tier promotion"
+      "No metrics or monitoring to decide tier promotion",
+      "Measurements already show that the model does the higher-tier task reliably"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-10",
+    "last_reviewed": "2026-12-10",
+    "review_verdict": "scoped",
     "excerpt": "\n## Problem\nOrganizations deploy AI agents with overly ambitious capabilities from day one. The result is:\n\n- Unreliable output on tasks beyond current model capability\n- Failed implementations that damage stakeholder confidence\n- Inconsistent results on complex reasoning tasks\n- Engineering effort spent on infrastructure for capabilities that models cannot yet deliver\n- Safety risk from autonomous execution of high-stakes operations\n\nThe gap between theoretical agent capability and practical reliability creates deployment failures."
   },
   {
@@ -5954,11 +5960,12 @@
     "id": "reflection-loop",
     "summary": "Scores each draft against a fixed rubric, feeds the critique into a revision, and repeats until the draft passes a threshold or the retry budget ends",
     "signals": [
-      "Output must meet explicit quality criteria",
-      "Single-pass answers miss edge cases or constraints",
-      "Writing, reasoning, or code tasks with a clear scoring metric"
+      "A signal from outside the model can score the draft: a test, a validator, or a separate grader with a rubric",
+      "The model is small or open-weight, and it does not check its own work",
+      "Output must meet explicit quality criteria"
     ],
     "anti_signals": [
+      "A current frontier reasoning model writes the draft, and the critique comes only from its own prompt",
       "No well-defined metric to score drafts",
       "Extra compute per answer is not acceptable"
     ],
@@ -5969,7 +5976,9 @@
       "rlaif-reinforcement-learning-from-ai-feedback",
       "output-verification-loop"
     ],
-    "updated_at": "2026-11-25",
+    "updated_at": "2026-12-10",
+    "last_reviewed": "2026-12-10",
+    "review_verdict": "scoped",
     "excerpt": "\n## Problem\nSingle-pass generation frequently misses edge cases, constraints, or quality criteria that become obvious on review. Without a structured revision loop, agents return the first plausible answer even when a better answer is reachable with lightweight critique."
   },
   {
@@ -6871,14 +6880,14 @@
     "id": "sub-agent-spawning",
     "summary": "Lets the main agent spawn sub-agents with fresh context and scoped tools to work on subtasks in parallel, then merges their results",
     "signals": [
-      "Large multi-file task overflows the main agent's context",
       "Subtasks are independent and can run in parallel",
-      "Some work needs isolated tools or files for safety"
+      "A single agent loop shows a measured loss of quality when its context fills",
+      "The agent struggles to select its tools, or a task needs fewer tools than the main agent has"
     ],
     "anti_signals": [
-      "Small task that fits in one context window",
+      "The main agent can finish the task in a handful of tool calls",
       "Subtasks depend on each other and need tight coordination",
-      "Token budget cannot cover several agents at once"
+      "The sub-agent would only protect the context window, or the plan requires delegation or fixed roles"
     ],
     "related": [
       "curated-code-context-window",
@@ -6888,7 +6897,9 @@
       "sandboxed-tool-authorization"
     ],
     "updated_at": "2026-12-10",
-    "excerpt": "\n## Problem\nLarge multi-file tasks blow out the main agent's context window and reasoning budget. You need a way to delegate work to specialized agents with isolated contexts and tools."
+    "last_reviewed": "2026-12-10",
+    "review_verdict": "scoped",
+    "excerpt": "\n## Problem\nLarge multi-file tasks fill the context window of the main agent, and a full context degrades its work. You need a way to give independent work to agents with fresh contexts and fewer tools."
   },
   {
     "title": "Subagent Compilation Checker",
@@ -7250,14 +7261,14 @@
     "id": "tool-use-steering-via-prompting",
     "summary": "Tells the agent in the prompt which tool to use for each task type, which patch format to emit, how to learn a custom tool, and which shorthands map to tool sequences",
     "signals": [
-      "Agent has custom or team-specific tools the base model does not know",
-      "Agent has several tools for the same job, such as file, shell, patch, and delegation tools",
-      "Smaller models pick the wrong tools, or tool choice varies between runs for the same task"
+      "Agent has custom or team-specific tools, patch formats, or a fallback order that the model does not know",
+      "Smaller or older models pick the wrong tools, or tool choice varies between runs for the same task",
+      "Forced tool choice is not available, and the prompt must name the tool"
     ],
     "anti_signals": [
-      "Agent has few tools and picks them correctly on its own",
+      "The rule repeats what a current frontier model does alone, such as a check after each step",
       "Tool interfaces change too often to keep prompts current",
-      "Token budget cannot hold tool guidance in the prompt"
+      "A step must happen without fail: use a hook or a deny rule, because a prompt instruction can be ignored"
     ],
     "related": [
       "sub-agent-spawning",
@@ -7265,6 +7276,8 @@
       "subject-hygiene"
     ],
     "updated_at": "2026-12-10",
+    "last_reviewed": "2026-12-10",
+    "review_verdict": "scoped",
     "excerpt": "\n## Problem\nAI agents equipped with multiple tools (shell access, file system operations, web search, custom CLIs, several patching tools) need clear guidance on when, why, and how to use them. Simply having tools available does not guarantee they will be used appropriately, especially for tools unfamiliar to the base model or specific to a team's workflow. Common anti-patterns:\n\n- Using `Write` for a small change when `Edit` would preserve context and comments\n- Running `sed` or heredocs through `Bash` for file modification instead of a structured edit tool\n- Launching subagents for simple exploration, or exploring sequentially when parallel would be faster\n- Picking a generic text-replace tool for a refactor that needs an AST-aware one, breaking imports or references\n- Skipping build verification after code changes, so errors cascade\n- Tool selection varies between runs for the same task\n\nThese inefficiencies compound across long sessions, resulting in wasted tokens, slower completion, and more user corrections."
   },
   {

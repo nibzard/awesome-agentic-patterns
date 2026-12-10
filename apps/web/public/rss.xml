@@ -103,6 +103,22 @@
             <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
         </item>
         <item>
+            <title><![CDATA[Hook-Based Safety Guard Rails for Autonomous Code Agents]]></title>
+            <description><![CDATA[Runs small shell scripts on PreToolUse and PostToolUse hooks to block destructive commands, lint edits, and warn on context use outside the agent's reasoning]]></description>
+            <link>https://agentic-patterns.com/patterns/hook-based-safety-guard-rails</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/hook-based-safety-guard-rails</guid>
+            <category><![CDATA[Security & Safety]]></category>
+            <category><![CDATA[hooks]]></category>
+            <category><![CDATA[guard-rails]]></category>
+            <category><![CDATA[safety]]></category>
+            <category><![CDATA[autonomous-operation]]></category>
+            <category><![CDATA[destructive-command-blocking]]></category>
+            <category><![CDATA[context-monitoring]]></category>
+            <category><![CDATA[pre-tool-use]]></category>
+            <category><![CDATA[post-tool-use]]></category>
+            <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
             <title><![CDATA[Progressive Autonomy with Model Evolution]]></title>
             <description><![CDATA[Treats scaffolding around the model as disposable: build the simplest thing that works, mark it temporary, and remove it when evals show a new model handles the task natively]]></description>
             <link>https://agentic-patterns.com/patterns/progressive-autonomy-with-model-evolution</link>
@@ -116,6 +132,31 @@
             <category><![CDATA[model-intelligence]]></category>
             <category><![CDATA[bitter-lesson]]></category>
             <category><![CDATA[temporary-tooling]]></category>
+            <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Progressive Complexity Escalation]]></title>
+            <description><![CDATA[Deploys agents on low-complexity, high-reliability tasks first and unlocks higher capability tiers when metrics and human review gates show proven reliability]]></description>
+            <link>https://agentic-patterns.com/patterns/progressive-complexity-escalation</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/progressive-complexity-escalation</guid>
+            <category><![CDATA[Orchestration & Control]]></category>
+            <category><![CDATA[capabilities]]></category>
+            <category><![CDATA[gradual-rollout]]></category>
+            <category><![CDATA[risk-management]]></category>
+            <category><![CDATA[evolution]]></category>
+            <category><![CDATA[adaptive-systems]]></category>
+            <category><![CDATA[complexity-management]]></category>
+            <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Reflection Loop]]></title>
+            <description><![CDATA[Scores each draft against a fixed rubric, feeds the critique into a revision, and repeats until the draft passes a threshold or the retry budget ends]]></description>
+            <link>https://agentic-patterns.com/patterns/reflection</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/reflection</guid>
+            <category><![CDATA[Feedback Loops]]></category>
+            <category><![CDATA[self-feedback]]></category>
+            <category><![CDATA[iterative-improvement]]></category>
+            <category><![CDATA[evaluation]]></category>
             <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
         </item>
         <item>
@@ -255,48 +296,6 @@
             <category><![CDATA[audit-attribution]]></category>
             <category><![CDATA[multi-tenant]]></category>
             <category><![CDATA[identity]]></category>
-            <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Dual LLM Pattern]]></title>
-            <description><![CDATA[Splits work between a privileged LLM that calls tools but never sees untrusted data and a quarantined LLM that reads untrusted data but has no tools]]></description>
-            <link>https://agentic-patterns.com/patterns/dual-llm-pattern</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/dual-llm-pattern</guid>
-            <category><![CDATA[Orchestration & Control]]></category>
-            <category><![CDATA[privilege-separation]]></category>
-            <category><![CDATA[quarantined-llm]]></category>
-            <category><![CDATA[symbolic-variables]]></category>
-            <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Dual-Speed Realtime Architecture (Talker-Reasoner)]]></title>
-            <description><![CDATA[Splits an agent into a fast Talker that owns the live conversation and a slow Reasoner that plans and calls tools in the background, with a shared belief state as their only coupling, so that the user gets a reply at once while the deep work runs]]></description>
-            <link>https://agentic-patterns.com/patterns/dual-speed-talker-reasoner-architecture</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/dual-speed-talker-reasoner-architecture</guid>
-            <category><![CDATA[Orchestration & Control]]></category>
-            <category><![CDATA[talker-reasoner]]></category>
-            <category><![CDATA[dual-process]]></category>
-            <category><![CDATA[realtime]]></category>
-            <category><![CDATA[background-reasoning]]></category>
-            <category><![CDATA[shared-belief-state]]></category>
-            <category><![CDATA[latency]]></category>
-            <category><![CDATA[asynchronous-agents]]></category>
-            <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Durable Execution & Step Checkpointing]]></title>
-            <description><![CDATA[Replays a durable step history to resume crashed, rate-limited, or approval-paused agent runs from the last completed step, without repeating finished LLM calls or committed side effects]]></description>
-            <link>https://agentic-patterns.com/patterns/durable-execution-step-checkpointing</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/durable-execution-step-checkpointing</guid>
-            <category><![CDATA[Orchestration & Control]]></category>
-            <category><![CDATA[durable-execution]]></category>
-            <category><![CDATA[checkpointing]]></category>
-            <category><![CDATA[replay]]></category>
-            <category><![CDATA[idempotency]]></category>
-            <category><![CDATA[saga-compensation]]></category>
-            <category><![CDATA[long-running-agents]]></category>
-            <category><![CDATA[workflow-orchestration]]></category>
-            <category><![CDATA[retries]]></category>
             <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
         </item>
     </channel>
