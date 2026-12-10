@@ -20,13 +20,13 @@ Search for recent papers with agentic patterns:
 
 ```bash
 # Recent papers (last 30 days)
-python scripts/arxiv_scanner.py --days=30 --max-results=50 --export-md arxiv_results.md
+python3 scripts/arxiv_scanner.py --days=30 --max-results=50 --export-md arxiv_results.md
 
 # All-time papers with higher quality threshold
-python scripts/arxiv_scanner.py --max-results=100 --min-score=7.0 --export-md high_quality.md
+python3 scripts/arxiv_scanner.py --max-results=100 --min-score=7.0 --export-md high_quality.md
 
 # Specific topic search
-python scripts/arxiv_scanner.py --query="multi-agent memory systems" --max-results=50 --export-md memory_patterns.md
+python3 scripts/arxiv_scanner.py --query="multi-agent memory systems" --max-results=50 --export-md memory_patterns.md
 ```
 
 ### Step 1.2: Review the Output
@@ -104,23 +104,19 @@ The `create-pattern` skill can extract patterns from:
 
 1. Copy the template:
    ```bash
-   cp patterns/TEMPLATE.md patterns/my-new-pattern.md
+   cp TEMPLATE.md patterns/my-new-pattern.md
    ```
 
-2. Fill in the required fields:
+2. Fill in each field of the template:
    - `title`: Descriptive pattern name
-   - `status`: Based on quality score and evidence
+   - `status`: `proposed` for a pattern from one paper. The tier table is in `CONTRIBUTING.md`.
    - `authors`: Paper authors (@arxiv)
    - `based_on`: Paper title (arXiv link)
    - `category`: From the scanner's suggestion
    - `source`: arXiv URL
    - `tags`: From the scanner's extraction
 
-3. Write the pattern sections:
-   - **Problem**: What problem does this pattern solve?
-   - **Solution**: How does the architecture work?
-   - **Example**: Include a Mermaid diagram
-   - **References**: Link to the paper
+3. Write the sections in the order of the template: Problem, Solution, How to use it, Trade-offs, References. Add a Mermaid diagram when the architecture needs one.
 
 ---
 
@@ -129,7 +125,7 @@ The `create-pattern` skill can extract patterns from:
 ### Step 4.1: Check for Duplicates
 
 ```bash
-python scripts/pattern_similarity_checker.py patterns/my-new-pattern.md
+python3 scripts/pattern_similarity_checker.py patterns/my-new-pattern.md
 ```
 
 If similarity > 0.7, consider:
@@ -140,10 +136,14 @@ If similarity > 0.7, consider:
 ### Step 4.2: Validate Quality
 
 ```bash
-python scripts/pattern_validator.py patterns/my-new-pattern.md
+# The check that CI runs
+bun run validate:patterns:content
+
+# A lighter check for completeness and quality
+python3 scripts/pattern_validator.py patterns/my-new-pattern.md
 ```
 
-Fix any errors before committing.
+Fix any errors before committing. Then run `bun run build:data` and commit its output together with the pattern file.
 
 ---
 
@@ -151,7 +151,7 @@ Fix any errors before committing.
 
 ```bash
 # Step 1: Search arXiv
-python scripts/arxiv_scanner.py --days=30 --min-score=7.0 --export-md candidates.md
+python3 scripts/arxiv_scanner.py --days=30 --min-score=7.0 --export-md candidates.md
 
 # Output:
 # Scanning arXiv...
@@ -166,8 +166,8 @@ cat candidates.md
 # "Extract a pattern from https://arxiv.org/abs/2401.12345"
 
 # Step 4: Validate
-python scripts/pattern_similarity_checker.py patterns/hierarchical-memory.md
-python scripts/pattern_validator.py patterns/hierarchical-memory.md
+python3 scripts/pattern_similarity_checker.py patterns/hierarchical-memory.md
+python3 scripts/pattern_validator.py patterns/hierarchical-memory.md
 ```
 
 ---

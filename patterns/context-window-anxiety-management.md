@@ -9,7 +9,7 @@ tags: [context-anxiety, token-management, premature-completion, model-behavior]
 summary: "Enables a large context window but caps usage lower, and adds prompts that state the token budget so the model does not rush to finish"
 signals: ["Model summarizes or wraps up early despite remaining context", "Long coding, research, or planning sessions where premature completion hurts quality"]
 anti_signals: ["The model does not show context-anxiety behavior", "Extra prompt tokens and model-specific tuning are not acceptable"]
-updated_at: "2026-10-13"
+updated_at: "2026-12-10"
 ---
 
 ## Problem
@@ -69,13 +69,19 @@ Apply when using models that exhibit context awareness and anxiety behaviors:
 
 Monitor for signs of context anxiety: sudden summarization, rushed decisions, or explicit mentions of "running out of space."
 
+**Show the real budget.** Step 3 has a second side. Anthropic gave an agent a 6,000-token budget for a shift of 12 tickets and showed it a countdown. Nothing enforced the limit, but as the countdown ran low, the agent stopped and wrote hand-off notes that nothing picked up. It resolved 37 of 90 late-shift tickets (41%). With a 40,000-token budget and the same countdown, it resolved 90 of 90. The article calls this benchmark "toy". The cause differs from the Sonnet 4.5 report: the limit was real, and the harness showed it. Two rules follow:
+
+- Show the real limit, and make it large enough for the task. Keep a hard limit as a backstop, not as the number that the model plans around.
+- Show the real time limit as well. Opus 5.5 is "highly responsive to elapsed time" when a harness shows it.
+
 Distinct from the [No-Token-Limit Magic](../principles/no-token-limit-magic.md) principle, which removes token limits during prototyping to learn what good behavior needs; this pattern keeps the cap in place and only changes how the model perceives the remaining budget. Compare also [Context Window Auto-Compaction](context-window-auto-compaction.md), which manages the same pressure by compacting context instead of reassuring the model.
 
 ## Trade-offs
 
 * **Pros:** Prevents premature task abandonment; enables more thorough work; overcomes model-specific behavioral quirks
-* **Cons:** Requires model-specific tuning; may increase actual token usage; aggressive prompting adds overhead
+* **Cons:** Requires model-specific tuning; may increase actual token usage; aggressive prompting adds overhead; a shown budget that is too small makes the model stop early, so the limit must fit the task
 
 ## References
 
 * [Cognition AI: Devin & Claude Sonnet 4.5 - Lessons and Challenges](https://cognition.com/blog/devin-sonnet-4-5-lessons-and-challenges) (September 2025) — the sole first-hand report of this behavior; single-vendor evidence with no independent replication
+* Lance Martin (Anthropic), [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (December 8, 2026) — a 6,000-token budget shown as a countdown left 37 of 90 late-shift tickets resolved (41%), against 90 of 90 with 40,000 tokens

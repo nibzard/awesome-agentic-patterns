@@ -12,7 +12,7 @@ anti_signals: ["Agent has few tools and picks them correctly on its own", "Tool 
 evidence_grade: medium
 evidence_snapshot: "ReAct reports absolute success-rate gains of 34% (ALFWorld) and 10% (WebShop); aider reports 20% to 61% on its refactoring benchmark from an edit-format change; practitioner-reported technique, debated in community discussion"
 related: ["sub-agent-spawning", "discrete-phase-separation", "subject-hygiene"]
-updated_at: "2026-11-23"
+updated_at: "2026-12-10"
 ---
 
 ## Problem
@@ -92,7 +92,7 @@ flowchart TD
 
 - **Teaching tool usage:** instruct the agent on how to learn a new or custom tool, including how to discover its options (for example, "Use our `barley` CLI to check logs. You can use `-h` to see how to use it.").
 - **Implicit tool suggestion:** use shorthands the agent learns to associate with tool sequences, such as "commit, push, pr" for a Git workflow.
-- **Encouraging deeper reasoning:** phrases like "*think hard*" prompt more careful consideration before acting, which can lead to better tool choices.
+- **Encouraging deeper reasoning:** phrases like "*think hard*" prompt more careful consideration before acting, which can lead to better tool choices. On a model that has an `effort` parameter, set `effort` instead. With Claude Opus 5.5, an instruction to write out its reasoning may even cause the model to decline the request.
 
 ## Evidence
 
@@ -107,9 +107,16 @@ flowchart TD
 - Use when agent success depends on reliable tool invocation, especially with custom or team-specific tools the base model does not know.
 - Structure guidance hierarchically: task categorization first, then tool selection rules.
 - Include decision frameworks (for example, "if modifying existing code, use `Edit`; if creating a new file, use `Write`").
-- Add verification gates: always run build/test after code changes to prevent error cascades.
+- Add verification gates: run checks on finished work against clear completion criteria, and send specific failures back to the agent with a limited number of retries. A ritual check after each step costs more. Anthropic measured about 23% more per ticket (1.59¢ → 1.95¢) for an extra lookup after each refund, with no gain in performance. The figures come from Anthropic's support-desk benchmark, which the article describes as "toy".
 - Expose tool metadata (name, usage example, input schema, capabilities and limits) in the agent's initialization context, with `use_when` and `avoid_when` criteria per tool.
 - Reuse prompt templates with placeholders, for example `"Task: {task_description}. Preferred tool: {tool_name}. Usage example: {tool_usage_snippet}."`
+
+**What changes on newer models.** Anthropic reports that more advanced models, starting with Claude Opus 5, check their own work without being asked, and that its guidance "may not apply to every harness". Re-test each rule after a model release, and keep only what the model cannot supply itself:
+
+- Keep the parts that carry knowledge the model does not have: the routing table for custom tools, the patch format, and the fallback order.
+- Verification: check finished work. A reviewer on every tool call raised cost about 89% (1.81¢ → 3.42¢) with no gain in accuracy.
+- Reasoning: phrases like "think hard" are a weaker signal than the `effort` parameter on models that have it.
+- Prescribed steps: give the goal, the reasons behind it, and the completion criteria. Prescribe steps only when their order or completeness matters. Claude Code replaced its rule to avoid comments by default with an instruction to match the surrounding code's "comment density, naming, and idiom".
 
 ## Trade-offs
 
@@ -137,5 +144,6 @@ flowchart TD
 - Aider: [Unified diffs make GPT-4 Turbo 3X less lazy](https://aider.chat/docs/unified-diffs.html) - prompting GPT to produce unified diffs, with refactoring benchmark results (20% to 61%) and experiments over alternative edit formats
 - Yao, S., et al. (2022). [ReAct: Synergizing Reasoning and Acting in Language Models](https://arxiv.org/abs/2210.03629) (ICLR 2023) - reports absolute success-rate gains of 34% (ALFWorld) and 10% (WebShop) over imitation and reinforcement learning baselines
 - Schick et al. (2023). [ToolFormer: Language Models Can Teach Themselves to Use Tools](https://arxiv.org/abs/2302.04761)
+- Lance Martin (Anthropic), [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (December 8, 2026) - which steering rules newer models no longer need, with cost figures from a support-desk benchmark
 - Community discussion of the technique: [Hacker News](https://news.ycombinator.com/item?id=46491244)
 - Related patterns: [Sub-Agent Spawning](sub-agent-spawning.md), [Discrete Phase Separation](discrete-phase-separation.md), [Subject Hygiene](subject-hygiene.md)

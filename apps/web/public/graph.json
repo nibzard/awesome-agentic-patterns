@@ -1217,6 +1217,23 @@
       "summary": "Puts the agent behind a default-deny egress firewall with allowlisted destinations so stolen data has no outbound channel"
     },
     {
+      "id": "elapsed-time-signals",
+      "title": "Elapsed-Time Signals",
+      "category": "Orchestration & Control",
+      "status": "proposed",
+      "slug": "elapsed-time-signals",
+      "tags": [
+        "time-awareness",
+        "time-budget",
+        "pacing",
+        "sub-agents",
+        "parallelism",
+        "unattended-agents",
+        "harness"
+      ],
+      "summary": "Shows the agent its elapsed time against a time budget in each message that the harness sends, so that the agent paces its work and keeps more sub-agents working in parallel"
+    },
+    {
       "id": "episodic-memory-retrieval-injection",
       "title": "Episodic Memory Retrieval & Injection",
       "category": "Context & Memory",
@@ -1485,6 +1502,23 @@
         "aggregation"
       ],
       "summary": "Represents reasoning as a directed graph of thoughts so the model can branch, aggregate, refine, and revisit reasoning paths"
+    },
+    {
+      "id": "harness-problem-report-tool",
+      "title": "Harness Problem Report Tool",
+      "category": "Reliability & Eval",
+      "status": "proposed",
+      "slug": "harness-problem-report-tool",
+      "tags": [
+        "unattended-agents",
+        "harness",
+        "environment-problems",
+        "reporting",
+        "observability",
+        "batch-jobs",
+        "tool-design"
+      ],
+      "summary": "Gives an unattended agent one tool to report a broken task or environment, and returns a fixed acknowledgment that says the report was recorded and that nobody will answer during the run"
     },
     {
       "id": "hook-based-safety-guard-rails-for-autonomous-code-agents",
@@ -3976,6 +4010,21 @@
       "type": "related"
     },
     {
+      "source": "elapsed-time-signals",
+      "target": "context-window-anxiety-management",
+      "type": "related"
+    },
+    {
+      "source": "elapsed-time-signals",
+      "target": "sub-agent-spawning",
+      "type": "related"
+    },
+    {
+      "source": "elapsed-time-signals",
+      "target": "progressive-autonomy-with-model-evolution",
+      "type": "related"
+    },
+    {
       "source": "episodic-memory-retrieval-injection",
       "target": "memory-synthesis-from-execution-logs",
       "type": "related"
@@ -4143,6 +4192,31 @@
     {
       "source": "frozen-evidence-registry",
       "target": "deterministic-grader-in-the-loop",
+      "type": "related"
+    },
+    {
+      "source": "harness-problem-report-tool",
+      "target": "denial-tracking-permission-escalation",
+      "type": "related"
+    },
+    {
+      "source": "harness-problem-report-tool",
+      "target": "agent-circuit-breaker",
+      "type": "related"
+    },
+    {
+      "source": "harness-problem-report-tool",
+      "target": "dead-mans-switch-for-scheduled-agent-jobs",
+      "type": "related"
+    },
+    {
+      "source": "harness-problem-report-tool",
+      "target": "human-in-the-loop-approval-framework",
+      "type": "related"
+    },
+    {
+      "source": "harness-problem-report-tool",
+      "target": "llm-observability",
       "type": "related"
     },
     {

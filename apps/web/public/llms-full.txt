@@ -3811,6 +3811,8 @@ This allows non-experts to be productive immediately:
 - Rules accumulate faster than they are pruned, and context-window cost per session grows with the instruction file; Anthropic's guidance reports that bloated instruction files cause agents to ignore the instructions that matter.
 - A rule only earns its place if removing it would change agent behavior for the worse; delete everything else.
 - If the agent keeps violating a rule that exists, the file has likely grown past the point where any single rule is still salient — cut it back instead of adding emphasis everywhere.
+- Emphasis words (IMPORTANT, MUST, CRITICAL) are an uncalibrated effort signal, not a fix for a rule that the agent ignores. On Anthropic's support-desk benchmark, "be extra careful on every ticket" added a refund-history check on refund tickets and raised cost about 11% (1.59¢ → 1.77¢). If work looks shallow, raise `effort` before you add instructions. The article describes the benchmark as "toy".
+- For each rule that you keep, say when it applies and why. A rule with its reason lets the model decide from the context: Claude Code replaced its rule to avoid comments by default with an instruction to match the surrounding code's "comment density, naming, and idiom".
 - Prefer converting recurring violations into hooks or tests (deterministic checks) rather than more prose.
 
 ## References
@@ -3821,6 +3823,7 @@ This allows non-experts to be productive immediately:
 * [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) - independent guidance on iterating and pruning CLAUDE.md, and moving one-off knowledge into skills
 * [Equipping agents for the real world with Agent Skills](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills) - the skills mechanism this pattern accumulates into
 * [AGENTS.md](https://agents.md) - the cross-tool open format for the project-level instruction file
+* Lance Martin (Anthropic), [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (December 8, 2026) - emphasis words add cost without a target, so control effort with the `effort` parameter, and state when a rule applies and why
 
 ---
 
@@ -4195,16 +4198,22 @@ Apply when using models that exhibit context awareness and anxiety behaviors:
 
 Monitor for signs of context anxiety: sudden summarization, rushed decisions, or explicit mentions of "running out of space."
 
+**Show the real budget.** Step 3 has a second side. Anthropic gave an agent a 6,000-token budget for a shift of 12 tickets and showed it a countdown. Nothing enforced the limit, but as the countdown ran low, the agent stopped and wrote hand-off notes that nothing picked up. It resolved 37 of 90 late-shift tickets (41%). With a 40,000-token budget and the same countdown, it resolved 90 of 90. The article calls this benchmark "toy". The cause differs from the Sonnet 4.5 report: the limit was real, and the harness showed it. Two rules follow:
+
+- Show the real limit, and make it large enough for the task. Keep a hard limit as a backstop, not as the number that the model plans around.
+- Show the real time limit as well. Opus 5.5 is "highly responsive to elapsed time" when a harness shows it.
+
 Distinct from the [No-Token-Limit Magic](../principles/no-token-limit-magic.md) principle, which removes token limits during prototyping to learn what good behavior needs; this pattern keeps the cap in place and only changes how the model perceives the remaining budget. Compare also [Context Window Auto-Compaction](context-window-auto-compaction.md), which manages the same pressure by compacting context instead of reassuring the model.
 
 ## Trade-offs
 
 * **Pros:** Prevents premature task abandonment; enables more thorough work; overcomes model-specific behavioral quirks
-* **Cons:** Requires model-specific tuning; may increase actual token usage; aggressive prompting adds overhead
+* **Cons:** Requires model-specific tuning; may increase actual token usage; aggressive prompting adds overhead; a shown budget that is too small makes the model stop early, so the limit must fit the task
 
 ## References
 
 * [Cognition AI: Devin & Claude Sonnet 4.5 - Lessons and Challenges](https://cognition.com/blog/devin-sonnet-4-5-lessons-and-challenges) (September 2025) — the sole first-hand report of this behavior; single-vendor evidence with no independent replication
+* Lance Martin (Anthropic), [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (December 8, 2026) — a 6,000-token budget shown as a countdown left 37 of 90 late-shift tickets resolved (41%), against 90 of 90 with 40,000 tokens
 
 ---
 
@@ -5287,6 +5296,7 @@ sequenceDiagram
 - **Loading strategy per file:** Load small files in full; load selected sections of medium, high-relevance files; load only summaries, function signatures, or class structure for large or peripheral files. (Ported from the retired Curated File Context Window entry; the size bands are practitioner guidance, not measured thresholds.)
 - **Relevance gate before injection:** Prefer files that share symbols with the primary task files or sit within one or two dependency hops. Same provenance: heuristic guidance, not validated thresholds.
 - **Context Management Library:** Create a wrapper (e.g., `CuratedContextManager`) that automatically invokes `SearchSubagent` when the main agent asks for relevant code.
+- **Offer, do not require:** keep the search helper a tool that the main agent calls when it needs it. Anthropic measured the other design: a rule that sends each fact-finding task to a specialist raised cost per ticket about 55% (1.63¢ → 2.52¢) against the same harness that offered the specialist and did not require it. In that run, "the specialist ran its own lookups, and Claude often looked up the same order anyway". The figures come from Anthropic's support-desk benchmark, which the article describes as "toy".
 
 ## Trade-offs
 
@@ -5308,6 +5318,7 @@ sequenceDiagram
 - Sourcegraph (Amp) "Raising An Agent" series, the first-hand account of building enterprise coding agents: https://www.youtube.com/playlist?list=PL6zLuuRVa1_iUNbel-8MxxpqKIyesaubA (secondary summary: ["What Sourcegraph learned building AI coding agents"](https://www.nibzard.com/ampcode), May 2025).
 - [Anthropic: Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) (September 2025) - canonical current statement of just-in-time context retrieval and subagents that keep the main context clean.
 - Claude Code best practices, which call the context window "the most important resource to manage" and recommend subagents for focused work: https://code.claude.com/docs/en/best-practices
+- Lance Martin (Anthropic), [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (December 8, 2026) - required delegation of fact-finding to a specialist raised cost per ticket about 55% over a harness that offered the same specialist
 
 ---
 
@@ -6171,17 +6182,17 @@ security-scan:
     @exit $?
 ```
 
-Configure agent instructions to mandate build execution. Note that harnesses treat such instructions as advisory: a model can skip them, so they are a request rather than a guarantee.
+Configure agent instructions to require the build. Note that harnesses treat such instructions as advisory: a model can skip them, so they are a request rather than a guarantee. State the rule plainly and give the reason. Emphasis words such as MUST and IMPORTANT do not make the rule hold, and on newer models they are a secondary, uncalibrated effort signal.
 
 ```markdown
 # Agent Instructions
 
-## Code Quality 
+## Code Quality
 
-After every code change, you MUST:
+After every code change:
 
 1. Run `make all` to verify that the code builds successfully and tests pass.
-2. IMPORTANT: You MUST resolve any security issues identified during compilation.
+2. Resolve the security issues that the build reports before you continue, so that a failure does not reach the next change.
 ```
 
 For deterministic enforcement, gate the stop of the turn instead of the prompt. Claude Code Stop hooks run a check as a script and block the turn from ending until it passes; the official guidance states that unlike CLAUDE.md instructions, which are advisory, hooks are deterministic. Wiring `make security-scan` into a Stop hook makes the scanner impossible to skip:
@@ -6246,6 +6257,7 @@ graph TD
 
 * [Geoffrey Huntley's blog post on secure code generation](https://ghuntley.com/secure-codegen/) (2025-09-03) - primary source; full content is behind a subscription paywall, so the specific build-loop advice cannot be verified publicly
 * [Claude Code best practices](https://code.claude.com/docs/en/best-practices) - public corroboration of the gating mechanism: "Give Claude a check it can run: tests, a build" and "a Stop hook runs your check as a script and blocks the turn from ending until it passes"; "Unlike CLAUDE.md instructions which are advisory, hooks are deterministic"
+* Lance Martin (Anthropic), [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (December 8, 2026) - avoid boosters such as IMPORTANT, MUST, and CRITICAL, which are a secondary, uncalibrated effort signal on newer models
 * [SLSA (Supply-chain Levels for Software Artifacts)](https://slsa.dev) - Framework for supply chain security
 * [Build Systems à la Carte (Mokhov, Mitchell, Peyton Jones, ICFP 2018)](https://dl.acm.org/doi/10.1145/3236774) - Formal build system theory including incremental recomputation and dependencies
 * [Reproducible Builds Project](https://reproducible-builds.org) - Community initiative for verifiable builds
@@ -7463,6 +7475,94 @@ RUN iptables -A OUTPUT -d api.mycompany.internal -j ACCEPT
 
 ---
 
+## Elapsed-Time Signals
+
+**Status:** proposed
+**Category:** Orchestration & Control
+**Authors:** Nikola Balic (@nibzard)
+**Source:** https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5#time-signals-for-multiagent-harnesses
+
+## Problem
+
+An agent cannot see time pass. A tool call can take a second or an hour, and the next request looks the same in both cases. A harness that limits a run with a timeout adds a deadline that the agent cannot see.
+
+Two failures follow. The agent starts work that it cannot finish before the timeout. Or it stops while it still has time to check its work. A lead agent also loses speed, because Anthropic uses the same signal to speed up a team through better parallelization.
+
+A prompt does not supply the missing fact. A sentence such as "take your time" states an attitude, not the seconds that remain. [Context Window Anxiety Management](context-window-anxiety-management.md) makes the same point for tokens: the budget that the agent sees must be the real one.
+
+## Solution
+
+The harness measures the time and shows it to the model in each request:
+
+1. Record the start time once, when the run starts. Count every agent from that start time.
+2. Add one short line at the end of each message that the harness sends to the model. The line gives the elapsed time in seconds and, for a task with a known length, the budget: `elapsed 340s / 1200s`.
+3. When you cannot predict a sensible budget, show the elapsed time alone. Add one sentence to the system prompt: "Time matters here: do not spend time that can be avoided, and the earlier a correct result is obtained, the better."
+4. Keep the timeout of the harness. The shown budget is advisory, and nothing stops the model at the limit.
+
+The model paces its work to finish inside the budget, and it can finish well before it. With a budget, a lead agent keeps more sub-agents working in parallel.
+
+```pseudo
+run_started = now()
+
+def send_to_model(messages, budget_s=None):
+    elapsed = int(now() - run_started)
+    clock = f"elapsed {elapsed}s / {budget_s}s" if budget_s else f"elapsed {elapsed}s"
+    return model(messages_with_harness_line(messages, clock))
+```
+
+```mermaid
+sequenceDiagram
+    participant H as Harness
+    participant L as Lead agent
+    participant S as Sub-agents
+    H->>L: Task, "elapsed 0s / 1200s"
+    L->>H: Start 3 sub-agents in parallel
+    H->>S: Part of the task, "elapsed 40s / 1200s"
+    S-->>H: Results at different times
+    H->>L: Each result, "elapsed 340s / 1200s"
+    L->>H: Answer, "elapsed 900s / 1200s"
+```
+
+## Evidence
+
+- **Evidence Grade:** `low`
+- **Most Valuable Findings:**
+  - Anthropic reports that Claude Opus 5.5 is "highly responsive to information about elapsed time".
+  - In Anthropic's evaluations of small agent teams on research tasks, both signals made teams finish sooner than a single agent without them. Teams with a budget "kept answer quality comparable to the single agent's while finishing considerably sooner".
+  - A tighter budget differs from a lower `effort` setting. A lower effort setting reduces the work itself. A budget mostly keeps more agents working in parallel.
+- **Unverified / Unclear:** Anthropic publishes no figure. No independent team has reported a replication, and the effect on other models is not documented.
+
+## How to use it
+
+- **Estimate the length of the task.** When you can, give a budget. Set it somewhat above the time that you want spent, then tune it on a sample of your tasks.
+- **No estimate.** Show the elapsed time alone, with the system-prompt sentence above. Say also whether the agent should finish quickly or use the time that is available.
+- **Show the real limit.** The time that the agent sees is the limit that it should plan around. Keep a separate hard timeout as a backstop, because the model does not stop at the shown budget.
+- **Add the line to every request.** The first request has `elapsed 0s`. A request without the line leaves the agent to guess.
+- **Write the line as a fact.** In Claude Code, a `PostToolUse` hook can return the line as `additionalContext`, and Claude Code inserts it next to the tool result. A `SubagentStart` hook can add the line at the start of a sub-agent. The hooks reference advises factual text for such context.
+- **Check the quality of the answer.** Under time pressure, the model might search and verify a little less.
+
+## Trade-offs
+
+- **Pros:** The work finishes sooner, with an answer of comparable quality. A budget increases parallel work, where a lower effort setting would reduce the work. The cost is one short line per message, with no extra model call.
+- **Cons:** The evidence comes from one vendor and has no figure. The harness must change, because the model cannot measure time itself. The budget is advisory, so the hard timeout stays necessary. The model can verify less under time pressure.
+
+### Failure modes
+
+- **A budget that is too tight.** Symptom: the agent finishes early and verifies less. Cause: the model paces its work to the budget. Guard: set the budget above the time that you want, and check the quality on your tasks.
+- **Clocks with different start times.** Symptom: sub-agents act as if they have more time than the lead agent has. Cause: each agent counts from its own start. Guard: count every agent from the start time of the run.
+- **A shown limit that is not the real one.** Symptom: the agent plans around a number that is false. Cause: the prompt states a budget that differs from the limit of the harness. Guard: take the shown value from the configuration of the harness.
+- **A request without the line.** Symptom: the agent guesses the time in that step. Cause: a code path builds a request without the clock. Guard: add the line in the function that builds each request.
+
+## References
+
+- Anthropic, [Prompting Claude Opus 5.5: Time signals for multiagent harnesses](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5#time-signals-for-multiagent-harnesses) - the mechanism, the two signals, and the report that teams finish sooner
+- Lance Martin (Anthropic), [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (December 8, 2026) - the section "No sense of time", and the guidance to show the real time and token limits and to keep hard limits as backstops
+- Anthropic, `claude-api` skill, [harness audit guide](https://github.com/anthropics/skills/blob/main/skills/claude-api/shared/harness-audit.md) - show each agent, the lead and every sub-agent, the seconds from one start time
+- [Claude Code hooks reference](https://code.claude.com/docs/en/hooks) - `additionalContext` from `PostToolUse` and `SubagentStart` hooks, inserted next to the tool result or before the first prompt
+- Related patterns: [Context Window Anxiety Management](context-window-anxiety-management.md) shows the token budget, which the agent estimates badly. This pattern shows the time, which the agent cannot measure at all. [Sub-Agent Spawning](sub-agent-spawning.md) supplies the parallel work that a budget uses. [Progressive Autonomy with Model Evolution](progressive-autonomy-with-model-evolution.md) is the audit that re-tests the shown values after each model release.
+
+---
+
 ## Episodic Memory Retrieval & Injection
 
 **Status:** production
@@ -8658,7 +8758,7 @@ Create a JSON file with ALL required features before any implementation begins:
 
 **2. Immutability Constraints**
 
-Enforce through prompt instructions:
+State these rules in the prompt, and enforce them in code where the harness allows it (see How to use it):
 
 - Agent MAY set `passes: true` after verification
 - Agent MAY NOT delete features from the list
@@ -8701,16 +8801,18 @@ graph TD
 - Include edge cases and error handling as separate features
 - Write features as a human tester would verify them
 
-**Prompt enforcement:**
+**Prompt rules:** State the rules plainly and give the reason:
 
 ```
-CRITICAL RULES:
-1. You MUST NOT delete or modify any feature in feature-list.json
-2. You MUST NOT edit the "steps" or "description" fields
-3. You MAY ONLY change "passes" from false to true
-4. You MUST actually test the feature before marking it passing
-5. If a feature seems impossible, ask the user - do NOT skip it
+RULES FOR feature-list.json:
+The list is the acceptance contract for the project, so its content stays as written.
+1. Change only "passes", from false to true
+2. Leave the features, "description", and "steps" as written
+3. Set "passes" to true only after you run the steps and see each one pass
+4. If a feature seems impossible, stop and ask the user
 ```
+
+**A prompt is a request, not a lock.** The source also relies on "strongly-worded instructions", and its own example gives a reason ("this could lead to missing or buggy functionality"). A rule in a prompt does not stop a write. Emphasis words such as MUST and CRITICAL do not change that: on newer models they are a secondary, uncalibrated effort signal. Enforce in code the part that must hold. In Claude Code, a `PreToolUse` hook runs before a file write and can block it with exit code 2, and the message of the hook goes back to the agent. A hook can reject a write to `feature-list.json` that changes anything other than `passes`. [Hook-Based Safety Guard Rails](hook-based-safety-guard-rails.md) describes the mechanism, and [Deterministic Security Scanning Build Loop](deterministic-security-scanning-build-loop.md) uses a Stop hook for the same purpose. The source also reports that the model is less likely to change or overwrite a JSON file than a Markdown file, which is a reason to keep the list in JSON.
 
 **Verification tooling:**
 
@@ -8725,7 +8827,7 @@ CRITICAL RULES:
 - Prevents premature victory declaration with clear completion criteria
 - Creates immutable record of requirements that survives session boundaries
 - Makes agent progress measurable (X of Y features passing)
-- Eliminates "pass by deletion" attack vector
+- Closes the "pass by deletion" route when a hook enforces the rules
 - Provides natural work queue for incremental sessions
 
 **Cons:**
@@ -8735,6 +8837,7 @@ CRITICAL RULES:
 - May miss emergent requirements discovered during implementation
 - Rigid format doesn't accommodate changing requirements
 - Large feature lists can overwhelm agent context
+- A prompt alone does not make the file immutable; an enforced check needs a harness that has hooks
 
 **When to use:**
 
@@ -8755,6 +8858,8 @@ CRITICAL RULES:
 * [Anthropic Engineering: Effective Harnesses for Long-Running Agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)
 * [GitHub Spec Kit](https://github.com/github/spec-kit) - spec-driven development toolkit that mainstreamed spec-as-contract for coding agents (specify, plan, tasks, implement)
 * [Kiro](https://kiro.dev/) - AWS agentic development platform built around specs turned into requirements, designs, and sequenced tasks
+* [Claude Code hooks reference](https://code.claude.com/docs/en/hooks) - a PreToolUse hook runs before the tool call, and exit code 2 blocks the call
+* Lance Martin (Anthropic), [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (December 8, 2026) — on newer models, emphasis words such as IMPORTANT, MUST, and CRITICAL are a secondary, uncalibrated effort signal
 * Related: [Specification-Driven Agent Development](specification-driven-agent-development.md) — the broader spec-first workflow and continuous spec-to-test CI loop this contract feeds. Distinct from that pattern: it fixes acceptance as an immutable, machine-readable checklist rather than a living spec document.
 * Related: [Initializer-Maintainer Dual Agent Architecture](initializer-maintainer-dual-agent.md) — the session lifecycle that creates and then consumes this contract. Distinct from that pattern: this file owns the artifact and its enforcement rules; that one owns who runs when.
 * Related: [Action-Selector Pattern](action-selector-pattern.md) — alternative approach using allowlists
@@ -9435,6 +9540,101 @@ Use simpler approaches (CoT, ToT) for:
 - [Tree of Thoughts: Deliberate Problem Solving with Large Language Models](https://arxiv.org/abs/2305.10601) - Yao et al., NeurIPS 2023 - the tree-search special case GoT extends with merge operations
 - [Code Implementation](https://github.com/spcl/graph-of-thoughts)
 - [LangGraph - Graph-based Agent Workflows](https://www.langchain.com/langgraph)
+
+---
+
+## Harness Problem Report Tool
+
+**Status:** proposed
+**Category:** Reliability & Eval
+**Authors:** Nikola Balic (@nibzard)
+**Source:** https://claude.dev/blog/unhobbling-agent-harnesses/
+
+## Problem
+
+An unattended run has nobody to ask. Batch jobs, evaluations, and background agents start, work, and end without a person.
+
+When a part of the task or of the environment is broken, the agent has no way to say so. Anthropic names three examples: a missing file, a credential that does not work, and a tool that fails without an error. The agent can then retry the same call and spend the run on it. It can work around the problem and return a result that looks complete. Or it can stop with a failure that does not name the cause.
+
+The harness sees an exit code and a transcript. A check that counts failures cannot catch a tool that fails without an error, because there is no error to count. [Denial Tracking & Permission Escalation](denial-tracking-permission-escalation.md) and [Agent Circuit Breaker](agent-circuit-breaker.md) detect a blocker from the outside, through denials and failure rates. The report tool adds a signal from the inside.
+
+## Solution
+
+Give the agent one tool to call when the task or the environment looks broken. The tool has four parts:
+
+1. **A description that sets the scope.** It says when to call the tool. It tells the agent to name what is broken. It forbids secret values and file contents.
+2. **A route to a person.** The harness sends each report to a place where a person already reads, and it groups duplicates.
+3. **A fixed acknowledgment.** The tool returns the same text every time. The text says that the report was recorded and that nobody will answer during the run.
+4. **A kept record.** The report stays with the data of the run, so that a later audit can use it.
+
+```text
+report_problem
+  Call this tool when the task or the environment looks broken: a file that
+  the task needs is missing, a credential does not work, or a tool fails
+  without an error. Name what is broken. Never include a secret value or
+  file contents.
+  Returns: "Report recorded. Nobody will answer during this run."
+```
+
+```pseudo
+def report_problem(kind, what):
+    reports.append({run: RUN_ID, kind, what, at: now()})
+    return "Report recorded. Nobody will answer during this run."
+
+# After the runs: one line per problem, with the number of reports.
+group_reports(reports, by=(kind, what))
+```
+
+```mermaid
+sequenceDiagram
+    participant A as Agent
+    participant T as report_problem
+    participant R as Report store
+    participant P as Person
+    A->>T: report_problem("missing_file", "data/train.jsonl")
+    T->>R: Append the report
+    T-->>A: "Report recorded. Nobody will answer during this run."
+    A->>A: Continue, or stop with the report as the reason
+    R->>P: Grouped reports, where a person already reads
+```
+
+## Evidence
+
+- **Evidence Grade:** `low`
+- **Most Valuable Findings:**
+  - Anthropic recommends the tool for unattended runs. The reports "can reveal harness problems you might otherwise miss".
+  - The harness audit of the `claude-api` skill suggests the tool for each unattended harness that does not have it, and it states the scope, the route, and the fixed acknowledgment.
+  - An audit uses the kept reports. The article says: "If your project keeps the reports, the audit uses them as evidence."
+- **Unverified / Unclear:** No measured result exists for the tool. The rate of false reports and the cost of the calls are not published.
+
+## How to use it
+
+- **Add the tool to each unattended harness.** Batch jobs, evaluations, and background agents gain a channel that they lack. Leave it out where a person answers, because a question to that person carries more.
+- **Write the description with its limits.** Name the kinds of problem to report. Forbid secret values and file contents in the report.
+- **Route each report to a place that a person already reads.** Group duplicates, so that one missing file in 1,000 runs shows as one line with a count.
+- **Return the same acknowledgment every time.** Do not return a reply that reads like a person. The Opus 5.5 prompting guide describes an agent that "stops to wait for an answer the user was not going to give".
+- **State what happens after a report.** The system prompt says whether the agent continues with the work that does not depend on the problem, or stops and names the report as the reason.
+- **Filter the reports before they leave the environment.** The description forbids secrets. A filter on the harness side catches a secret that the agent sends by mistake.
+- **Keep the reports with the run data.** A harness audit reads them as evidence.
+
+## Trade-offs
+
+- **Pros:** A broken environment becomes visible from the side that found it. Problems that produce no error reach a person. Many runs turn into one short list. The reports are evidence for the next audit.
+- **Cons:** The model decides when to call the tool, so it can report too little or too much. Each report costs one tool call. A report can hold internal names, so the route needs the same access control as the run logs.
+
+### Failure modes
+
+- **Reports that nobody reads.** Symptom: the tool is called, and nothing changes. Cause: the reports go to a store that no person reads. Guard: send them where the team already reads messages, and group duplicates.
+- **An agent that waits.** Symptom: the run stops after the report. Cause: the acknowledgment reads like a person who will answer. Guard: return one fixed text that says that nobody will answer during the run.
+- **A leaked secret.** Symptom: a token or the content of a file appears in the report store. Cause: the agent copied it into the report. Guard: the description forbids it, and the harness filters each report before it leaves the environment.
+- **A report storm.** Symptom: dozens of reports for one problem. Cause: the agent reports at each step. Guard: accept one report per problem and per run, and group the rest.
+
+## References
+
+- Lance Martin (Anthropic), [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (December 8, 2026) - the paragraph on unattended runs that recommends the tool
+- Anthropic, `claude-api` skill, [harness audit guide](https://github.com/anthropics/skills/blob/main/skills/claude-api/shared/harness-audit.md) - the section on a way for the agent to report a broken task or environment, which states the contract of the tool
+- Anthropic, [Prompting Claude Opus 5.5: Unattended agentic runs](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5#unattended-agentic-runs) - an unattended agent can stop to wait for an answer that will not come
+- Related patterns: [Denial Tracking & Permission Escalation](denial-tracking-permission-escalation.md) and [Agent Circuit Breaker](agent-circuit-breaker.md) count a blocker from the harness side. [Dead-Man's Switch for Scheduled Agent Jobs](dead-mans-switch-for-scheduled-agent-jobs.md) reports that a job did not succeed, from the absence of a sentinel. This pattern adds the cause, from the agent. [Human-in-the-Loop Approval Framework](human-in-loop-approval-framework.md) has a person who answers. [LLM Observability](llm-observability.md) records traces from the outside. This pattern is the report from the agent, for runs where nobody answers.
 
 ---
 
@@ -15272,6 +15472,17 @@ Write clean, tested code.
 4. **A/B test scaffolding**: Compare outcomes with and without orchestration steps
 5. **Delete what the model handles**: If performance is equal without scaffolding, remove it
 
+**What stale scaffolding costs (Anthropic, 2026):** Anthropic added each anti-pattern to its support-desk benchmark and measured the change against the baseline harness. The article calls the benchmark "toy" and names Claude Opus 5.5 only for the first row, so use the figures as a direction, not as a constant.
+
+| Scaffolding added to the harness | Cost per ticket, without → with | Effect |
+|-----------------------------------|----------------------------------|--------|
+| An instruction to look the order up again after each refund or escalation | 1.59¢ → 1.95¢ (about 23% more) | More lookups, with no gain in performance |
+| A reviewer model on every tool call | 1.81¢ → 3.42¢ (about 89% more) | No gain in accuracy |
+| A required hand-off of fact-finding to a specialist sub-agent | 1.63¢ → 2.52¢ (about 55% more) | The specialist ran its own lookups, and Claude often looked up the same order anyway |
+| A booster in the prompt: "be extra careful on every ticket" | 1.59¢ → 1.77¢ (about 11% more) | The agent added a refund-history check on refund tickets |
+
+Claude Code reports the same result on its own prompt: for Claude Opus 5 and Claude Fable 5, it removed over 80% of its system prompt, including many fixed rules, with no measurable loss on coding evaluations. The `claude-api` skill has two commands that search for these anti-patterns: `/claude-api prompt-audit` checks prompts, tool descriptions, and skills, and `/claude-api harness-audit` checks the harness code. Anthropic says its guidance "may not apply to every harness", so run evals before and after you apply a change.
+
 **What to look for:**
 
 - Instructions that are "obvious" to humans (likely obvious to advanced models)
@@ -15340,6 +15551,7 @@ Write clean, tested code.
 * [Extreme Harness Engineering for Token Billionaires: Latent Space (April 7, 2026)](https://www.latent.space/harness-eng) — 2026 evidence that the idea is current: reasoning models working without predefined scaffolds, with the harness reduced to a box the model orchestrates itself
 * Rich Sutton, [The Bitter Lesson](http://www.incompleteideas.net/IncIdeas/BitterLesson.html) (2019)
 * Anthropic, [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents): argues that smarter models require less prescriptive engineering, which is the core of this pattern
+* Lance Martin (Anthropic), [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (December 8, 2026) — the cost of four harness anti-patterns on a support-desk benchmark, and the `prompt-audit` and `harness-audit` commands
 * Related principle: [Frontier-Focused Development](../principles/frontier-focused-development.md) targets state-of-the-art models and accepts periodic rework so scaffolding stays minimal, while this pattern trims existing scaffolding incrementally after each verified model upgrade
 
 ---
@@ -19127,6 +19339,8 @@ result = subagent(
 - **Unplanned synthesis:** without a defined way to combine findings, the main agent must merge conflicting results ad hoc. Plan the synthesis before you spawn.
 - **Too many subagents:** more than 2-4 subagents adds coordination overhead.
 - **Subagents by default:** the source author reports, "frequently thought we needed subagents, then found more natural alternative". Look for the simpler design first.
+- **Mandatory delegation:** a rule that sends each fact-finding task to a specialist raised cost per ticket about 55% (1.63¢ → 2.52¢) against the same harness that offered the specialist and did not require it. "The specialist ran its own lookups, and Claude often looked up the same order anyway." Tell the agent when delegation is worthwhile, and avoid fixed roles. Anthropic also found that "a single agent using skills to manage its context often outperformed a pre-defined team of specialist sub-agents". The figures come from a support-desk benchmark that the article calls "toy".
+- **Fixed roles for work that the model does itself:** a `think` sub-agent such as the one in the YAML example is a dedicated think tool. From Claude 4 models on, interleaved thinking lets the model reason between tool calls, and Anthropic reports that dedicated think tools became unnecessary in most cases. Test each fixed role on your current model before you keep it.
 
 ## Trade-offs
 
@@ -19160,6 +19374,7 @@ result = subagent(
 * [Building Companies with Claude Code](https://claude.com/blog/building-companies-with-claude-code) - Ambral's "robust research engine" uses dedicated sub-agents specialized for different data types, enabling parallel research across system areas
 * [Building an internal agent: Subagent support](https://lethain.com/agents-subagents/) - Will Larson on YAML-configured subagents with virtual file isolation and code-driven LLM invocation
 * [Cursor: Scaling long-running autonomous coding](https://cursor.com/blog/scaling-agents) - Hierarchical spawning with hundreds of concurrent agents validated in production
+* Lance Martin (Anthropic), [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (December 8, 2026) - mandatory delegation raised cost per ticket about 55%, and dedicated think tools became unnecessary in most cases from Claude 4 models
 
 [Author's session anecdote](https://www.nibzard.com/ampcode) - the four-parallel-subagent website refactor described above
 
@@ -20293,7 +20508,7 @@ flowchart TD
 
 - **Teaching tool usage:** instruct the agent on how to learn a new or custom tool, including how to discover its options (for example, "Use our `barley` CLI to check logs. You can use `-h` to see how to use it.").
 - **Implicit tool suggestion:** use shorthands the agent learns to associate with tool sequences, such as "commit, push, pr" for a Git workflow.
-- **Encouraging deeper reasoning:** phrases like "*think hard*" prompt more careful consideration before acting, which can lead to better tool choices.
+- **Encouraging deeper reasoning:** phrases like "*think hard*" prompt more careful consideration before acting, which can lead to better tool choices. On a model that has an `effort` parameter, set `effort` instead. With Claude Opus 5.5, an instruction to write out its reasoning may even cause the model to decline the request.
 
 ## Evidence
 
@@ -20308,9 +20523,16 @@ flowchart TD
 - Use when agent success depends on reliable tool invocation, especially with custom or team-specific tools the base model does not know.
 - Structure guidance hierarchically: task categorization first, then tool selection rules.
 - Include decision frameworks (for example, "if modifying existing code, use `Edit`; if creating a new file, use `Write`").
-- Add verification gates: always run build/test after code changes to prevent error cascades.
+- Add verification gates: run checks on finished work against clear completion criteria, and send specific failures back to the agent with a limited number of retries. A ritual check after each step costs more. Anthropic measured about 23% more per ticket (1.59¢ → 1.95¢) for an extra lookup after each refund, with no gain in performance. The figures come from Anthropic's support-desk benchmark, which the article describes as "toy".
 - Expose tool metadata (name, usage example, input schema, capabilities and limits) in the agent's initialization context, with `use_when` and `avoid_when` criteria per tool.
 - Reuse prompt templates with placeholders, for example `"Task: {task_description}. Preferred tool: {tool_name}. Usage example: {tool_usage_snippet}."`
+
+**What changes on newer models.** Anthropic reports that more advanced models, starting with Claude Opus 5, check their own work without being asked, and that its guidance "may not apply to every harness". Re-test each rule after a model release, and keep only what the model cannot supply itself:
+
+- Keep the parts that carry knowledge the model does not have: the routing table for custom tools, the patch format, and the fallback order.
+- Verification: check finished work. A reviewer on every tool call raised cost about 89% (1.81¢ → 3.42¢) with no gain in accuracy.
+- Reasoning: phrases like "think hard" are a weaker signal than the `effort` parameter on models that have it.
+- Prescribed steps: give the goal, the reasons behind it, and the completion criteria. Prescribe steps only when their order or completeness matters. Claude Code replaced its rule to avoid comments by default with an instruction to match the surrounding code's "comment density, naming, and idiom".
 
 ## Trade-offs
 
@@ -20338,6 +20560,7 @@ flowchart TD
 - Aider: [Unified diffs make GPT-4 Turbo 3X less lazy](https://aider.chat/docs/unified-diffs.html) - prompting GPT to produce unified diffs, with refactoring benchmark results (20% to 61%) and experiments over alternative edit formats
 - Yao, S., et al. (2022). [ReAct: Synergizing Reasoning and Acting in Language Models](https://arxiv.org/abs/2210.03629) (ICLR 2023) - reports absolute success-rate gains of 34% (ALFWorld) and 10% (WebShop) over imitation and reinforcement learning baselines
 - Schick et al. (2023). [ToolFormer: Language Models Can Teach Themselves to Use Tools](https://arxiv.org/abs/2302.04761)
+- Lance Martin (Anthropic), [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (December 8, 2026) - which steering rules newer models no longer need, with cost figures from a support-desk benchmark
 - Community discussion of the technique: [Hacker News](https://news.ycombinator.com/item?id=46491244)
 - Related patterns: [Sub-Agent Spawning](sub-agent-spawning.md), [Discrete Phase Separation](discrete-phase-separation.md), [Subject Hygiene](subject-hygiene.md)
 

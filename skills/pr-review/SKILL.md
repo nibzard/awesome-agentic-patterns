@@ -51,7 +51,6 @@ For pattern submissions, check the repository's exact contract before debating f
 - PR title should use `Add: pattern-name`
 - The pattern should be concise, roughly capped at about 200 lines
 - Do not edit README auto-generated sections manually
-- `docs/index.md` is only a compatibility symlink to `README.md`
 - Required front-matter fields (enforced by `scripts/validate-patterns.ts`):
   `title`
   `status`

@@ -22,7 +22,7 @@ id: compounding-engineering-pattern
 summary: "After each feature, codifies agent mistakes and learnings into CLAUDE.md, slash commands, subagents, and hooks so the next feature is easier to build"
 signals: ["The agent repeats the same mistakes across features", "Onboarding people or agents to the codebase is slow", "Your agent system supports slash commands, subagents, or hooks"]
 anti_signals: ["The team cannot spend time documenting after each feature", "System prompts are already bloated with too many rules"]
-updated_at: '2026-10-13'
+updated_at: '2026-12-10'
 ---
 
 ## Problem
@@ -108,6 +108,8 @@ This allows non-experts to be productive immediately:
 - Rules accumulate faster than they are pruned, and context-window cost per session grows with the instruction file; Anthropic's guidance reports that bloated instruction files cause agents to ignore the instructions that matter.
 - A rule only earns its place if removing it would change agent behavior for the worse; delete everything else.
 - If the agent keeps violating a rule that exists, the file has likely grown past the point where any single rule is still salient — cut it back instead of adding emphasis everywhere.
+- Emphasis words (IMPORTANT, MUST, CRITICAL) are an uncalibrated effort signal, not a fix for a rule that the agent ignores. On Anthropic's support-desk benchmark, "be extra careful on every ticket" added a refund-history check on refund tickets and raised cost about 11% (1.59¢ → 1.77¢). If work looks shallow, raise `effort` before you add instructions. The article describes the benchmark as "toy".
+- For each rule that you keep, say when it applies and why. A rule with its reason lets the model decide from the context: Claude Code replaced its rule to avoid comments by default with an instruction to match the surrounding code's "comment density, naming, and idiom".
 - Prefer converting recurring violations into hooks or tests (deterministic checks) rather than more prose.
 
 ## References
@@ -118,3 +120,4 @@ This allows non-experts to be productive immediately:
 * [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) - independent guidance on iterating and pruning CLAUDE.md, and moving one-off knowledge into skills
 * [Equipping agents for the real world with Agent Skills](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills) - the skills mechanism this pattern accumulates into
 * [AGENTS.md](https://agents.md) - the cross-tool open format for the project-level instruction file
+* Lance Martin (Anthropic), [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (December 8, 2026) - emphasis words add cost without a target, so control effort with the `effort` parameter, and state when a rule applies and why

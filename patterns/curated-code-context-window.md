@@ -10,7 +10,7 @@ summary: "A search subagent finds the few relevant files for a task and injects 
 signals: ["Coding agent works in a large repository", "Loading all files adds noise and inflates token usage", "Long-horizon tasks risk blowing up context length"]
 anti_signals: ["Small codebase that fits in context", "A frequently changing code index cannot be kept fresh"]
 related: ["sub-agent-spawning", "agentic-search-over-vector-embeddings", "precomputed-code-graph-lookup", "context-window-auto-compaction", "agent-powered-codebase-qa-onboarding"]
-updated_at: "2026-10-14"
+updated_at: "2026-12-10"
 ---
 
 ## Problem
@@ -55,6 +55,7 @@ sequenceDiagram
 - **Loading strategy per file:** Load small files in full; load selected sections of medium, high-relevance files; load only summaries, function signatures, or class structure for large or peripheral files. (Ported from the retired Curated File Context Window entry; the size bands are practitioner guidance, not measured thresholds.)
 - **Relevance gate before injection:** Prefer files that share symbols with the primary task files or sit within one or two dependency hops. Same provenance: heuristic guidance, not validated thresholds.
 - **Context Management Library:** Create a wrapper (e.g., `CuratedContextManager`) that automatically invokes `SearchSubagent` when the main agent asks for relevant code.
+- **Offer, do not require:** keep the search helper a tool that the main agent calls when it needs it. Anthropic measured the other design: a rule that sends each fact-finding task to a specialist raised cost per ticket about 55% (1.63¢ → 2.52¢) against the same harness that offered the specialist and did not require it. In that run, "the specialist ran its own lookups, and Claude often looked up the same order anyway". The figures come from Anthropic's support-desk benchmark, which the article describes as "toy".
 
 ## Trade-offs
 
@@ -76,4 +77,5 @@ sequenceDiagram
 - Sourcegraph (Amp) "Raising An Agent" series, the first-hand account of building enterprise coding agents: https://www.youtube.com/playlist?list=PL6zLuuRVa1_iUNbel-8MxxpqKIyesaubA (secondary summary: ["What Sourcegraph learned building AI coding agents"](https://www.nibzard.com/ampcode), May 2025).
 - [Anthropic: Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) (September 2025) - canonical current statement of just-in-time context retrieval and subagents that keep the main context clean.
 - Claude Code best practices, which call the context window "the most important resource to manage" and recommend subagents for focused work: https://code.claude.com/docs/en/best-practices
+- Lance Martin (Anthropic), [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (December 8, 2026) - required delegation of fact-finding to a specialist raised cost per ticket about 55% over a harness that offered the same specialist
 

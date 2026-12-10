@@ -1447,7 +1447,7 @@
       "The team cannot spend time documenting after each feature",
       "System prompts are already bloated with too many rules"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-10",
     "excerpt": "\n## Problem\nTraditional software engineering has **diminishing returns**: each feature added increases complexity, making subsequent features harder to build. Technical debt accumulates, onboarding takes longer, and new team members struggle to be productive.\n\nWith AI coding agents, this problem is amplified—agents make the same mistakes repeatedly because learnings aren't systematically captured and codified."
   },
   {
@@ -1610,7 +1610,7 @@
       "The model does not show context-anxiety behavior",
       "Extra prompt tokens and model-specific tuning are not acceptable"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-10",
     "excerpt": "\n## Problem\nModels like Claude Sonnet 4.5 exhibit \"context anxiety\"—they become aware of approaching context window limits and proactively summarize progress or make decisive moves to close tasks, even when sufficient context remains. The behavior is documented in Cognition's September 2025 engineering report on Devin with Sonnet 4.5; it has not been independently replicated, so treat it as a model-specific quirk to test for, not a property of every model. It leads to:\n\n- Premature task completion and shortcuts\n- Incomplete work despite having adequate context\n- Underestimation of remaining token capacity (consistently incorrect estimates)\n- Self-imposed pressure to \"wrap up\" rather than continue working"
   },
   {
@@ -1987,7 +1987,7 @@
       "context-window-auto-compaction",
       "agent-powered-codebase-qa-onboarding"
     ],
-    "updated_at": "2026-10-14",
+    "updated_at": "2026-12-10",
     "excerpt": "\n## Problem\nLoading **all source files** or dumping entire repositories into the agent's context overwhelms the model, introduces noise, and slows inference. Coding agents need to focus on **only the most relevant modules** to efficiently reason about changes or generate new functionality.\n\n- Including every file biases the agent with irrelevant code; it \"loses coherence\" over large contexts.\n- Large contexts inflate token usage, slowing down multi-turn RL training."
   },
   {
@@ -2368,7 +2368,7 @@
       "Security scanners are too slow for a per-change inner loop",
       "No capacity to review false positives from scanners"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-10",
     "excerpt": "\n## Problem\nNon-deterministic approaches to security in AI code generation (Cursor rules, MCP security tools) are fundamentally flawed because security requires absolute determinism - code is either secure or not secure, with no grey area. These approaches are merely suggestions to the LLM that may or may not be followed consistently."
   },
   {
@@ -2817,6 +2817,49 @@
     ],
     "updated_at": "2026-11-23",
     "excerpt": "\n## Problem\nEven with private-data access and untrusted inputs, attacks fail if the agent has **no way to transmit stolen data**. As an analogy of this pattern's author (not a framing from the source article), the design echoes the Bell-LaPadula \"no write down\" property: high-privilege subjects cannot write to low-trust destinations. Many real-world fixes simply removed or filtered outbound channels."
+  },
+  {
+    "title": "Elapsed-Time Signals",
+    "status": "proposed",
+    "evidence_grade": "low",
+    "authors": [
+      "Nikola Balic (@nibzard)"
+    ],
+    "based_on": [
+      "Lance Martin (Anthropic)",
+      "Anthropic Claude Opus 5.5 prompting guide"
+    ],
+    "category": "Orchestration & Control",
+    "source": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5#time-signals-for-multiagent-harnesses",
+    "tags": [
+      "time-awareness",
+      "time-budget",
+      "pacing",
+      "sub-agents",
+      "parallelism",
+      "unattended-agents",
+      "harness"
+    ],
+    "slug": "elapsed-time-signals",
+    "id": "elapsed-time-signals",
+    "summary": "Shows the agent its elapsed time against a time budget in each message that the harness sends, so that the agent paces its work and keeps more sub-agents working in parallel",
+    "signals": [
+      "A run has a timeout, but the agent cannot see how long it has worked",
+      "A lead agent could run more sub-agents in parallel",
+      "The agent starts work that it cannot finish in time, or it stops while it still has time"
+    ],
+    "anti_signals": [
+      "The task takes one short turn",
+      "No time limit exists and latency does not matter",
+      "The harness cannot add a line to the messages that it sends to the model"
+    ],
+    "related": [
+      "context-window-anxiety-management",
+      "sub-agent-spawning",
+      "progressive-autonomy-with-model-evolution"
+    ],
+    "updated_at": "2026-12-10",
+    "excerpt": "\n## Problem\nAn agent cannot see time pass. A tool call can take a second or an hour, and the next request looks the same in both cases. A harness that limits a run with a timeout adds a deadline that the agent cannot see.\n\nTwo failures follow. The agent starts work that it cannot finish before the timeout. Or it stops while it still has time to check its work. A lead agent also loses speed, because Anthropic uses the same signal to speed up a team through better parallelization.\n\nA prompt does not supply the missing fact. A sentence such as \"take your time\" states an attitude, not the seconds that remain. [Context Window Anxiety Management](context-window-anxiety-management.md) makes the same point for tokens: the budget that the agent sees must be the real one."
   },
   {
     "title": "Episodic Memory Retrieval & Injection",
@@ -3270,7 +3313,7 @@
       "Small, single-session tasks",
       "Requirements change rapidly during implementation"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-10",
     "excerpt": "\n## Problem\nLong-running agents exhibit several failure modes when tasked with building complete applications:\n\n- **Premature victory declaration**: Agent declares \"done\" after implementing a fraction of requirements\n- **Scope creep via test deletion**: Agent \"passes\" tests by deleting or weakening them rather than fixing code\n- **Hallucinated completeness**: Agent loses track of what was actually implemented versus planned\n- **Feature drift**: Without a fixed specification, agents may substitute easier features for harder ones\n- **Progress amnesia**: Across sessions, agents forget what's done vs. pending"
   },
   {
@@ -3455,6 +3498,51 @@
     ],
     "updated_at": "2026-10-13",
     "excerpt": "\n## Problem\nLinear reasoning approaches like Chain-of-Thought (CoT) and even tree-based methods like Tree-of-Thoughts (ToT) have limitations when dealing with problems that require complex interdependencies between reasoning steps. Many real-world problems involve reasoning paths that merge, split, and recombine in ways that don't fit neatly into linear or tree structures. These problems need a more flexible approach that can represent arbitrary relationships between thoughts."
+  },
+  {
+    "title": "Harness Problem Report Tool",
+    "status": "proposed",
+    "evidence_grade": "low",
+    "authors": [
+      "Nikola Balic (@nibzard)"
+    ],
+    "based_on": [
+      "Lance Martin (Anthropic)",
+      "Anthropic claude-api skill"
+    ],
+    "category": "Reliability & Eval",
+    "source": "https://claude.dev/blog/unhobbling-agent-harnesses/",
+    "tags": [
+      "unattended-agents",
+      "harness",
+      "environment-problems",
+      "reporting",
+      "observability",
+      "batch-jobs",
+      "tool-design"
+    ],
+    "slug": "harness-problem-report-tool",
+    "id": "harness-problem-report-tool",
+    "summary": "Gives an unattended agent one tool to report a broken task or environment, and returns a fixed acknowledgment that says the report was recorded and that nobody will answer during the run",
+    "signals": [
+      "Agents run unattended, in batch jobs, evaluations, or background runs",
+      "The harness learns about a broken environment only when a run fails",
+      "A tool fails without an error, or a file or a credential is missing"
+    ],
+    "anti_signals": [
+      "A person is present and answers the agent during the run",
+      "Nobody reads the place where the reports go",
+      "The task has one step, and a failure shows in its result"
+    ],
+    "related": [
+      "denial-tracking-permission-escalation",
+      "agent-circuit-breaker",
+      "dead-mans-switch-for-scheduled-agent-jobs",
+      "human-in-loop-approval-framework",
+      "llm-observability"
+    ],
+    "updated_at": "2026-12-10",
+    "excerpt": "\n## Problem\nAn unattended run has nobody to ask. Batch jobs, evaluations, and background agents start, work, and end without a person.\n\nWhen a part of the task or of the environment is broken, the agent has no way to say so. Anthropic names three examples: a missing file, a credential that does not work, and a tool that fails without an error. The agent can then retry the same call and spend the run on it. It can work around the problem and return a result that looks complete. Or it can stop with a failure that does not name the cause.\n\nThe harness sees an exit code and a transcript. A check that counts failures cannot catch a tool that fails without an error, because there is no error to count. [Denial Tracking & Permission Escalation](denial-tracking-permission-escalation.md) and [Agent Circuit Breaker](agent-circuit-breaker.md) detect a blocker from the outside, through denials and failure rates. The report tool adds a signal from the inside."
   },
   {
     "title": "Hook-Based Safety Guard Rails for Autonomous Code Agents",
@@ -5576,7 +5664,7 @@
       "progressive-complexity-escalation",
       "canary-rollout-and-automatic-rollback-for-agent-policy-changes"
     ],
-    "updated_at": "2026-11-23",
+    "updated_at": "2026-12-10",
     "excerpt": "\n## Problem\nAgent scaffolding built for older models becomes unnecessary overhead as models improve:\n\n- **Prompt bloat**: System prompts accumulate instructions that newer models don't need\n- **Over-engineered flows**: Complex orchestration for tasks models can now handle directly\n- **Wasted tokens**: Paying for instructions the model already knows\n- **Slower execution**: Unnecessary steps add latency\n- **Maintenance burden**: More code to maintain for diminishing benefit\n\nThe risk runs in both directions. Models improve faster than scaffolding is removed, so existing systems accumulate debt. And new scaffolding is often built to last: a feature that takes three months to build, such as a sophisticated context compression scheme or a custom tool-chain for code editing, can be rendered obsolete overnight by the next model generation that performs the task natively."
   },
   {
@@ -6799,7 +6887,7 @@
       "discrete-phase-separation",
       "sandboxed-tool-authorization"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-10",
     "excerpt": "\n## Problem\nLarge multi-file tasks blow out the main agent's context window and reasoning budget. You need a way to delegate work to specialized agents with isolated contexts and tools."
   },
   {
@@ -7176,7 +7264,7 @@
       "discrete-phase-separation",
       "subject-hygiene"
     ],
-    "updated_at": "2026-11-23",
+    "updated_at": "2026-12-10",
     "excerpt": "\n## Problem\nAI agents equipped with multiple tools (shell access, file system operations, web search, custom CLIs, several patching tools) need clear guidance on when, why, and how to use them. Simply having tools available does not guarantee they will be used appropriately, especially for tools unfamiliar to the base model or specific to a team's workflow. Common anti-patterns:\n\n- Using `Write` for a small change when `Edit` would preserve context and comments\n- Running `sed` or heredocs through `Bash` for file modification instead of a structured edit tool\n- Launching subagents for simple exploration, or exploring sequentially when parallel would be faster\n- Picking a generic text-replace tool for a refactor that needs an AST-aware one, breaking imports or references\n- Skipping build verification after code changes, so errors cascade\n- Tool selection varies between runs for the same task\n\nThese inefficiencies compound across long sessions, resulting in wasted tokens, slower completion, and more user corrections."
   },
   {

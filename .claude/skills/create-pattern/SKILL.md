@@ -1,6 +1,6 @@
 ---
 name: create-pattern
-description: Analyze sources (blog posts, PDFs, YouTube videos, codebases, pasted text) for agentic patterns, match against 105+ existing patterns, create new patterns or update existing with new sources and insights.
+description: Analyze sources (blog posts, PDFs, YouTube videos, codebases, pasted text) for agentic patterns, match against the existing patterns, create new patterns or update existing with new sources and insights.
 allowed-tools:
   - Read
   - Write
@@ -11,366 +11,78 @@ allowed-tools:
   - mcp__4_5v_mcp__analyze_image
 ---
 
-# Pattern Ingestion Skill
+# Pattern ingestion
 
-This skill intelligently analyzes sources for agentic AI patterns, matches them against existing patterns in the repository, and either creates new patterns or updates existing ones with additional sources and insights.
+Turn one source into a catalogue change that passes the repository checks: a new file in `patterns/`, or new content in an existing pattern.
 
-## Overview
+A source can be a URL, a PDF, a video, a repository path, or pasted text. `mcp__web_reader__webReader` returns a web page as Markdown and a YouTube link as its transcript.
 
-**Input:** A source (URL, PDF file, YouTube link, codebase path, or pasted text)
+## What the repository accepts
 
-**Process:**
-1. Ingest and analyze the source
-2. Extract pattern concepts
-3. Match against existing 105+ patterns
-4. Decide: create new OR update existing
-5. Execute and build
+Read these files for the rules. They change over time, so do not work from memory:
 
-**Output:** New pattern file OR updated existing pattern + build confirmation
+- `CONTRIBUTING.md`: the contribution rules, the status tiers, and the local checks.
+- `SCHEMA.md`: each front-matter field with its allowed values.
+- `TEMPLATE.md`: the structure of a pattern file.
+- `CLAUDE.md`: the commands and the content rules of this repository.
+- `AI_POLICY.md`: how an AI-assisted contribution is verified and disclosed.
 
----
+Five rules decide most results:
 
-## Phase 1: Ingest Source
+1. One pattern per pull request.
+2. A pattern is an agent-specific control loop: how an agent senses, reasons, remembers, uses tools, or stays safe. Product strategy and team culture are not patterns.
+3. `status` follows the tier table in `CONTRIBUTING.md`. One paper, one contributor-owned repository, or one launch-stage product gives `proposed`.
+4. A new pattern must be materially novel. Its pull request names the 1-3 closest patterns and explains why the idea cannot be a section in one of them.
+5. An update adds content from the new source, such as a mechanism, a measurement, or a trade-off. A pull request that only appends a vendor or tool link to `## References` is closed.
 
-Detect the input type and process accordingly:
+## Read the source
 
-### URL (blog post, documentation, article)
-Use `mcp__web_reader__webReader` with the URL:
-```json
-{"url": "USER_PROVIDED_URL", "return_format": "markdown"}
-```
+Find what the source gives:
 
-### PDF File
-Use `Read` tool with the PDF path.
+- The problem that it solves and the mechanism that it uses.
+- The evidence behind it: measurements, examples, and the conditions where it failed.
+- Who originated the pattern and where it was published.
 
-### YouTube Video
-Use `mcp__web_reader__webReader` with the YouTube URL (transcript extraction).
+Quote only what the source says. Open each link before you cite it, and leave out each claim that you cannot verify in public. Review removes a citation that cannot be verified.
 
-### Codebase/Repository
-Use `Glob` to find key files, then `Read` to analyze:
-- `**/*.md` - Documentation
-- `**/*.py` - Python implementation
-- `**/*.ts` - TypeScript implementation
-- README files
+## Compare with the catalogue
 
-### Pasted Text
-Analyze directly (no tool needed).
+`PATTERN_INDEX.md` names the files that hold the current catalogue. Read the summaries, then read the patterns that come close.
 
----
+`python3 scripts/pattern_similarity_checker.py <pattern-file>` lists the patterns with the highest text similarity to a draft. Use its output to find candidates, then judge the overlap by problem and by mechanism:
 
-## Phase 2: Analyze & Extract
+- The source describes the same problem and the same mechanism as an existing pattern. Update that pattern.
+- The source describes a mechanism that no pattern covers, or a different mechanism for a known problem. Create a new pattern.
+- The source is one more example of an existing pattern and adds no mechanism or evidence. Tell the user and change nothing.
 
-From the source content, extract:
+When two patterns are equally close, or when the source overlaps only in part, show the user the closest matches with the overlap. The maintainer decides how the catalogue is divided.
 
-1. **Pattern Title** - What is this pattern called?
-2. **Problem Statement** - What challenge does it solve?
-3. **Solution** - What's the core approach/mechanism?
-4. **Category** - Which of 8 categories fits best?
-5. **Source URL** - The original source
-6. **Author/Originator** - Who created/originated this?
-7. **Tags** - 3+ relevant keywords
-8. **Key Insights** - Any novel techniques, constraints, trade-offs
+## Write the change
 
-**Generate candidate metadata:**
-- Title: descriptive, concise
-- Category: select from allowed categories (see reference below)
-- Tags: generate 5-10 relevant tags
-- Status: default to "emerging" unless evidence suggests otherwise
+For a new pattern, copy `TEMPLATE.md` to `patterns/<slug>.md` with a kebab-case slug. Fill in each field and keep the sections in the order of the template.
 
----
+For an update, add what the new source gives to the section where it fits: `Solution`, `How to use it`, or `Trade-offs`. Name the source beside the added text. Do not rewrite text that the source does not change.
 
-## Phase 3: Match Against Existing Patterns
+In both cases, set `updated_at` to the date of the change, and:
 
-Search for similar patterns in `patterns/` directory:
+- Write for a reader who will build the pattern. Name the mechanism, the inputs, the control points, and the ways that it fails. Leave out promotional text.
+- Add a blank line between a header and a list, because Astro renders the list inline without it.
+- Use absolute paths for images, for example `/image.jpeg`, because relative paths fail on Vercel.
+- Keep vendor and product links as examples. For an external contributor, links are usually `github.com`, `github.io`, or neutral references.
 
-### Step 3a: Read All Pattern Frontmatter
-Use `Glob` to find all `.md` files in `patterns/`, then `Grep` with output_mode `content` to extract frontmatter from each:
+## Check the result
+
+Run these commands from the repository root, in this order:
+
 ```bash
-grep -A 10 "^title:" patterns/*.md
+bun run validate:patterns:content
+bun run build:data
 ```
 
-Or read multiple pattern files in parallel to compare:
-- Problem statements
-- Solution approaches
-- Categories
-- Tags
-- Sources
+The validator must exit with 0 errors. It also warns about section order, duplicate headings, broken references, and length. `bun run build:data` regenerates `README.md`, `llms.txt`, and `apps/web/public/` from `patterns/*.md`. CI fails when these files differ from the output of the pipeline, so a pattern change and the regenerated files go in one commit.
 
-### Step 3b: Semantic Comparison
+To validate one file, run `bun scripts/validate-patterns.ts --check-content patterns/<slug>.md`.
 
-For each existing pattern, assess similarity using these signals:
+## Report
 
-**Primary Signals (weight: 30% each)**
-1. **Problem Statement** - Same fundamental challenge?
-2. **Solution Mechanism** - Same core approach/technique?
-3. **Category** - Same category?
-
-**Secondary Signals (weight: 10% each)**
-4. **Tag Overlap** - Shared keywords?
-5. **Source/Author** - Same contributor's follow-up work?
-6. **Title** - Similar naming/description?
-
-### Step 3c: Calculate Confidence Score
-
-```
-Score = Σ(matching_signals × weights)
-```
-
-- All 3 primary match → 90%+ confidence
-- 2 primary + 1+ secondary → 70-90% confidence
-- 1 primary + 2+ secondary → 50-70% confidence
-- 0-1 primary only → <50% confidence
-
-### Step 3d: Identify Top Matches
-
-List top 3 matching patterns with:
-- Pattern title and file path
-- Confidence score
-- Matching rationale (which signals matched)
-
----
-
-## Phase 4: Decision
-
-Based on confidence score:
-
-### High Confidence (>80%) → Update Existing
-Update the top-matching existing pattern with new source.
-
-### Low Confidence (<50%) → Create New
-Create a brand new pattern file.
-
-### Medium Confidence (50-80%) → Ask User
-Present the top match and ask:
-
-```
-This source seems related to:
-- [Match Pattern] (X% confidence)
-  - Similar problem: [problem summary]
-  - Similar solution: [solution summary]
-
-Should I:
-1. Create a new pattern
-2. Update the existing pattern with this new source
-```
-
----
-
-## Phase 5a: Create New Pattern
-
-### Step 5a-1: Generate Metadata
-```yaml
----
-title: "Extracted Title"
-status: emerging
-authors: ["Your Name (@yourusername)"]
-based_on: ["Originator Name (Source/Context)"]
-category: "Selected Category"
-source: "SOURCE_URL"
-tags: [tag1, tag2, tag3, ...]
----
-```
-
-### Step 5a-2: Generate Slug
-Convert title to kebab-case:
-- Lowercase
-- Spaces → hyphens
-- Remove special characters
-- Example: "Tree of Thought Reasoning" → `tree-of-thought-reasoning`
-
-### Step 5a-3: Write Pattern File
-Create `patterns/{slug}.md` with structure:
-
-```markdown
----
-title: "Title"
-status: emerging
-authors: ["Your Name (@yourusername)"]
-based_on: ["Originator (Source)"]
-category: "Category"
-source: "URL"
-tags: [tag1, tag2, tag3]
----
-
-## Problem
-[Extracted problem statement]
-
-## Solution
-[Extracted solution description]
-
-- Key components: [list]
-- Mechanism: [describe]
-
-```pseudo
-[Optional: pseudocode if helpful]
-```
-
-## How to use it
-[Extracted usage guidance]
-
-## Trade-offs
-[Extracted pros and cons]
-
-* **Pros:** [benefits]
-* **Cons:** [drawbacks]
-
-## References
-* [Original Source Title](URL)
-```
-
----
-
-## Phase 5b: Update Existing Pattern
-
-### Step 5b-1: Read Existing Pattern
-Read the matched pattern file at `patterns/{existing-slug}.md`
-
-### Step 5b-2: Update Frontmatter
-
-**Add to `based_on` array:**
-```yaml
-based_on:
-  - "Existing Source (Existing Context)"
-  - "New Originator (New Source/Context)"  # Add this
-```
-
-**Add new tags** (if not duplicates):
-```yaml
-tags:
-  - existing-tag
-  - new-tag-from-source  # Add unique new tags
-```
-
-### Step 5b-3: Add to References Section
-
-Append to the `## References` section:
-```markdown
-## References
-* [Existing Source](existing-url)
-* [New Source Title](new-url)  # Add this
-```
-
-### Step 5b-4: Auto-Expand Content (If Applicable)
-
-**IF** the new source adds substantial new insights (not just a citation):
-
-**To Solution section:**
-```markdown
-## Solution
-[existing content...]
-
-**Additional insights from [New Source]:**
-[Extracted new insights with attribution]
-```
-
-**To How to use it section:**
-```markdown
-## How to use it
-[existing content...]
-
-**According to [New Source]:**
-[New usage guidance or implementation details]
-```
-
-**To Trade-offs section:**
-```markdown
-## Trade-offs
-* **Pros:** [existing..., new pros from source]
-* **Cons:** [existing..., new cons from source]
-```
-
-### Step 5b-5: Write Updated File
-Write the updated content back to `patterns/{existing-slug}.md`
-
----
-
-## Phase 6: Build
-
-### Step 6-1: Run Build Script
-```bash
-cd apps/web && bun run build-data
-```
-
-### Step 6-2: Verify Success
-Check for:
-- Pattern JSON files updated in `apps/web/public/patterns/`
-- No error messages
-
----
-
-## Reference: Allowed Values
-
-### Categories (8 options)
-- Orchestration & Control
-- Context & Memory
-- Feedback Loops
-- Learning & Adaptation
-- Reliability & Eval
-- Security & Safety
-- Tool Use & Environment
-- UX & Collaboration
-- Uncategorized
-
-### Status Values (7 options)
-- proposed - Initial concept
-- emerging - Early adoption
-- established - Proven approach
-- validated-in-production - Production-tested
-- best-practice - Industry standard
-- experimental-but-awesome - Novel but effective
-- rapidly-improving - Fast-evolving
-
-### Front-matter Template
-```yaml
----
-title: "Pattern Title"
-status: emerging
-authors: ["Contributor Name (@username)"]
-based_on: ["Originator Name (Source Context)"]
-category: "Category Name"
-source: "https://example.com/source"
-tags: [tag1, tag2, tag3]
----
-```
-
----
-
-## Output Summary
-
-After completion, provide:
-
-**For New Pattern:**
-```
-✅ Created new pattern: patterns/{slug}.md
-- Title: [title]
-- Category: [category]
-- Tags: [tags]
-
-Next steps:
-1. Review and edit the pattern file for completeness
-2. Run: cd apps/web && bun run dev
-3. Commit: git add patterns/{slug}.md
-```
-
-**For Updated Pattern:**
-```
-✅ Updated existing pattern: patterns/{slug}.md
-- Added source to based_on: [source]
-- Added [N] new tags
-- [Expanded Solution/How-to sections]
-
-Next steps:
-1. Review the updated pattern file
-2. Run: cd apps/web && bun run dev
-3. Commit: git add patterns/{slug}.md
-```
-
----
-
-## Tips
-
-- **When in doubt, ask the user** - Pattern matching can be nuanced
-- **Preserve existing content** - When updating, don't remove or overwrite existing insights
-- **Clear attribution** - Always cite sources when adding new content
-- **Tag thoughtfully** - Tags help with future matching
-- **Check for duplicates** - If `based_on` already includes the source, just inform the user
+Tell the user what you created or changed, which patterns are closest, the result of the validator, and what you did not verify. Leave the commit and the pull request to the user, unless the user asks for them. `AI_POLICY.md` does not permit an agent to open a pull request without human review.

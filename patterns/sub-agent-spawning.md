@@ -10,7 +10,7 @@ summary: "Lets the main agent spawn sub-agents with fresh context and scoped too
 signals: ["Large multi-file task overflows the main agent's context", "Subtasks are independent and can run in parallel", "Some work needs isolated tools or files for safety"]
 anti_signals: ["Small task that fits in one context window", "Subtasks depend on each other and need tight coordination", "Token budget cannot cover several agents at once"]
 related: ["curated-code-context-window", "agent-driven-research", "swarm-migration-pattern", "discrete-phase-separation", "sandboxed-tool-authorization"]
-updated_at: "2026-10-13"
+updated_at: "2026-12-10"
 ---
 
 ## Problem
@@ -147,6 +147,8 @@ result = subagent(
 - **Unplanned synthesis:** without a defined way to combine findings, the main agent must merge conflicting results ad hoc. Plan the synthesis before you spawn.
 - **Too many subagents:** more than 2-4 subagents adds coordination overhead.
 - **Subagents by default:** the source author reports, "frequently thought we needed subagents, then found more natural alternative". Look for the simpler design first.
+- **Mandatory delegation:** a rule that sends each fact-finding task to a specialist raised cost per ticket about 55% (1.63¢ → 2.52¢) against the same harness that offered the specialist and did not require it. "The specialist ran its own lookups, and Claude often looked up the same order anyway." Tell the agent when delegation is worthwhile, and avoid fixed roles. Anthropic also found that "a single agent using skills to manage its context often outperformed a pre-defined team of specialist sub-agents". The figures come from a support-desk benchmark that the article calls "toy".
+- **Fixed roles for work that the model does itself:** a `think` sub-agent such as the one in the YAML example is a dedicated think tool. From Claude 4 models on, interleaved thinking lets the model reason between tool calls, and Anthropic reports that dedicated think tools became unnecessary in most cases. Test each fixed role on your current model before you keep it.
 
 ## Trade-offs
 
@@ -180,5 +182,6 @@ result = subagent(
 * [Building Companies with Claude Code](https://claude.com/blog/building-companies-with-claude-code) - Ambral's "robust research engine" uses dedicated sub-agents specialized for different data types, enabling parallel research across system areas
 * [Building an internal agent: Subagent support](https://lethain.com/agents-subagents/) - Will Larson on YAML-configured subagents with virtual file isolation and code-driven LLM invocation
 * [Cursor: Scaling long-running autonomous coding](https://cursor.com/blog/scaling-agents) - Hierarchical spawning with hundreds of concurrent agents validated in production
+* Lance Martin (Anthropic), [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (December 8, 2026) - mandatory delegation raised cost per ticket about 55%, and dedicated think tools became unnecessary in most cases from Claude 4 models
 
 [Author's session anecdote](https://www.nibzard.com/ampcode) - the four-parallel-subagent website refactor described above
