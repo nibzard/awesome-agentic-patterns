@@ -80,6 +80,8 @@ interface ParsedPattern {
   tools?: string[];
   domains?: string[];
   updated_at: string;
+  last_reviewed?: string;
+  review_verdict?: string;
   excerpt?: string;
   body: string;
 }
@@ -191,6 +193,8 @@ function parsePatternFile(filePath: string): ParsedPattern {
     tools: toStringArray(data.tools),
     domains: toStringArray(data.domains),
     updated_at: updatedAt,
+    last_reviewed: data.last_reviewed as string | undefined,
+    review_verdict: data.review_verdict as string | undefined,
     excerpt,
     body: content,
   };
@@ -449,6 +453,8 @@ function writeOutputs(patterns: ParsedPattern[]): void {
     tools: pattern.tools,
     domains: pattern.domains,
     updated_at: pattern.updated_at,
+    last_reviewed: pattern.last_reviewed,
+    review_verdict: pattern.review_verdict,
     excerpt: pattern.excerpt,
   }));
 
@@ -509,6 +515,8 @@ function writeOutputs(patterns: ParsedPattern[]): void {
       tools: pattern.tools,
       domains: pattern.domains,
       updated_at: pattern.updated_at,
+      last_reviewed: pattern.last_reviewed,
+      review_verdict: pattern.review_verdict,
       body: pattern.body,
     };
 

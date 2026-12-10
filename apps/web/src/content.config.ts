@@ -5,6 +5,15 @@ const patternStatus = z.enum(['proposed', 'emerging', 'production', 'foundationa
 
 const evidenceGrade = z.enum(['high', 'medium', 'low', 'mixed', 'unknown']);
 
+const reviewVerdict = z.enum([
+  'confirmed',
+  'scoped',
+  'changed',
+  'contested',
+  'superseded',
+  'unverified',
+]);
+
 const patternCategory = z.enum([
   'Orchestration & Control',
   'Context & Memory',
@@ -56,6 +65,11 @@ const patterns = defineCollection({
       .string()
       .regex(/^\d{4}-\d{2}-\d{2}$/)
       .optional(),
+    last_reviewed: z
+      .string()
+      .regex(/^\d{4}-\d{2}-\d{2}$/)
+      .optional(),
+    review_verdict: reviewVerdict.optional(),
   }),
 });
 
