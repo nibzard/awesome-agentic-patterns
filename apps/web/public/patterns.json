@@ -1441,13 +1441,15 @@
     "signals": [
       "The agent repeats the same mistakes across features",
       "Onboarding people or agents to the codebase is slow",
-      "Your agent system supports slash commands, subagents, or hooks"
+      "Your agent system supports skills, hooks, memory, or subagents"
     ],
     "anti_signals": [
       "The team cannot spend time documenting after each feature",
       "System prompts are already bloated with too many rules"
     ],
     "updated_at": "2026-12-10",
+    "last_reviewed": "2026-12-10",
+    "review_verdict": "changed",
     "excerpt": "\n## Problem\nTraditional software engineering has **diminishing returns**: each feature added increases complexity, making subsequent features harder to build. Technical debt accumulates, onboarding takes longer, and new team members struggle to be productive.\n\nWith AI coding agents, this problem is amplified—agents make the same mistakes repeatedly because learnings aren't systematically captured and codified."
   },
   {
@@ -1805,7 +1807,9 @@
       "You cannot afford human verification of false positives",
       "Low commit volume where human review is sufficient"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-10",
+    "last_reviewed": "2026-12-10",
+    "review_verdict": "changed",
     "excerpt": "\n## Problem\nAs AI-generated code becomes more sophisticated, it becomes increasingly difficult for human reviewers to catch subtle bugs, security issues, or quality problems. Traditional code review processes may miss issues in AI-generated code because:\n\n- The volume of generated code can overwhelm human reviewers\n- Subtle bugs may appear correct at first glance\n- Security vulnerabilities may be non-obvious\n- Style and best practice violations may be inconsistent"
   },
   {
@@ -1973,8 +1977,7 @@
     "summary": "A search subagent finds the few relevant files for a task and injects only top snippets or summaries into the main coding agent's context",
     "signals": [
       "Coding agent works in a large repository",
-      "Loading all files adds noise and inflates token usage",
-      "Long-horizon tasks risk blowing up context length"
+      "Search output and large files add noise to the main context"
     ],
     "anti_signals": [
       "Small codebase that fits in context",
@@ -1988,6 +1991,8 @@
       "agent-powered-codebase-qa-onboarding"
     ],
     "updated_at": "2026-12-10",
+    "last_reviewed": "2026-12-10",
+    "review_verdict": "changed",
     "excerpt": "\n## Problem\nLoading **all source files** or dumping entire repositories into the agent's context overwhelms the model, introduces noise, and slows inference. Coding agents need to focus on **only the most relevant modules** to efficiently reason about changes or generate new functionality.\n\n- Including every file biases the agent with irrelevant code; it \"loses coherence\" over large contexts.\n- Large contexts inflate token usage, slowing down multi-turn RL training."
   },
   {
@@ -2815,7 +2820,9 @@
       "credential-free-outbox",
       "zero-knowledge-verified-agent-egress"
     ],
-    "updated_at": "2026-11-23",
+    "updated_at": "2026-12-10",
+    "last_reviewed": "2026-12-10",
+    "review_verdict": "changed",
     "excerpt": "\n## Problem\nEven with private-data access and untrusted inputs, attacks fail if the agent has **no way to transmit stolen data**. As an analogy of this pattern's author (not a framing from the source article), the design echoes the Bell-LaPadula \"no write down\" property: high-privilege subjects cannot write to low-trust destinations. Many real-world fixes simply removed or filtered outbound channels."
   },
   {
@@ -3833,7 +3840,9 @@
       "budget-aware-model-routing-with-hard-cost-caps",
       "agent-driven-research"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-10",
+    "last_reviewed": "2026-12-10",
+    "review_verdict": "changed",
     "excerpt": "\n## Problem\nTraditional language models are limited by their training-time capabilities. Once trained, their performance is essentially fixed, regardless of how much compute is available at inference time. This means that for particularly challenging problems, we cannot simply \"think harder\" by allocating more computational resources to find better solutions. This limitation becomes especially apparent in complex reasoning tasks where more deliberation could lead to better outcomes."
   },
   {
@@ -3867,7 +3876,9 @@
       "Small, single-session tasks",
       "Exploratory or research projects with no clear feature list up front"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-10",
+    "last_reviewed": "2026-12-10",
+    "review_verdict": "changed",
     "excerpt": "\n## Problem\nLong-running agent projects face distinct failure modes at different lifecycle stages:\n\n- **Project initialization** requires comprehensive setup: environment configuration, feature specification, test infrastructure, and progress tracking systems\n- **Incremental development** requires reading prior context, selecting the next task, implementing, and verifying—repeatedly across many sessions\n- Single-agent approaches either over-engineer each session (wasting setup time) or under-invest in foundations (leading to drift and confusion)\n- Session boundaries create context loss, causing agents to restart from scratch or lose track of project state"
   },
   {
@@ -7590,7 +7601,9 @@
       "llm-observability",
       "abstracted-code-representation-for-review"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-10",
+    "last_reviewed": "2026-12-10",
+    "review_verdict": "changed",
     "excerpt": "\n## Problem\nAI agents, especially those using complex models or multiple tools, can sometimes behave like \"black boxes.\" Users may not understand why an agent made a particular decision, chose a specific tool, or generated a certain output. This lack of transparency can hinder debugging, trust, and the ability to effectively guide the agent."
   },
   {

@@ -3763,6 +3763,8 @@ graph LR
 
 ## How to use it
 
+**Currency (December 2026):** The habit holds, and the targets moved. In Claude Code, auto memory holds the learnings from your corrections by default in local sessions, and `CLAUDE.md` holds the instructions and rules. Put a procedure into a skill, and a rule that cannot bend into a hook, a deny rule, or a test. Keep the instruction file short: Anthropic removed over 80% of the system prompt of Claude Code for Claude Opus 5 and Claude Fable 5, with no measurable loss on its coding evaluations. OpenAI gives the same advice for Codex: give the agent a map, not a 1,000-page instruction manual. Sources: [How Claude remembers your project](https://code.claude.com/docs/en/memory) (modified 2026-12-08); [The new rules of context engineering for Claude 5 generation models](https://claude.dev/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models) (2026-07-24); [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-10); [Harness engineering: leveraging Codex in an agent-first world](https://openai.com/index/harness-engineering) (2026-02-11).
+
 **During feature development:**
 
 1. Track what the agent got wrong initially
@@ -3772,17 +3774,17 @@ graph LR
 
 **After completion:**
 
-1. Update `CLAUDE.md` with new coding standards or patterns
-2. Create slash commands for workflows you'll repeat
-3. Build subagents for specialized validation tasks
-4. Add hooks to prevent common mistakes automatically
-5. Write tests that encode requirements
+1. Add a rule to `CLAUDE.md` only when the model cannot derive the rule from the code. Say when the rule applies and why.
+2. Put a procedure that you repeat into a skill, and refer to the skill from `CLAUDE.md`. The skill loads only when the task needs it.
+3. Let auto memory hold your corrections and preferences, when the harness has auto memory. In Claude Code, auto memory is on by default in local sessions, and its directory is outside the repository. Put a correction that you had to make twice already into `CLAUDE.md`.
+4. Turn a rule that cannot bend into a hook, a deny rule, a test, or a lint rule. Prose is the last choice.
+5. Ask for a fresh reviewer when the work needs an independent view. Do not spawn a sub-agent only to verify work that the agent already verified.
 
 **Related patterns**: This approach works synergistically with Memory Synthesis from Execution Logs (identifies patterns across features), Coding Agent CI Feedback Loop (provides structured testing feedback), and Skill Library Evolution (codifies working solutions).
 
 **Example from Every:**
 
-> "We have this engineering paradigm called compounding engineering where your goal is to make the next feature easier to build... We codify all the learnings from everything we've done. When we started testing, what issues did we find? What things did we miss? And we codify them back into all the prompts and subagents and slash commands."
+> "And we have this engineering paradigm that we call compounding engineering where in normal engineering, every feature you add, it makes it harder to add the next feature. And in compounding engineering, your goal is to make the next feature easier to build from the feature that you just added. ... we try to codify all the learnings from everything that we've done to build the feature. ... And then we codify them back into all the prompts and all the subagents and all the slash commands so that the next time when someone does something like this, it catches it."
 
 This allows non-experts to be productive immediately:
 
@@ -3817,8 +3819,8 @@ This allows non-experts to be productive immediately:
 
 ## References
 
-* Dan Shipper: "In normal engineering, every feature you add, it makes it harder to add the next feature. In compounding engineering, your goal is to make the next feature easier to build from the feature that you just added."
-* Dan Shipper: "We codify all the learnings... how did we make the plan, what parts needed to be changed, when we started testing it what issues did we find, what are the things that we missed, and then we codify them back into all the prompts and all the subagents and all the slash commands."
+* Dan Shipper: "in normal engineering, every feature you add, it makes it harder to add the next feature. And in compounding engineering, your goal is to make the next feature easier to build from the feature that you just added."
+* Dan Shipper: "we try to codify all the learnings from everything that we've done to build the feature ... And then we codify them back into all the prompts and all the subagents and all the slash commands so that the next time when someone does something like this, it catches it."
 * [AI & I Podcast: How to Use Claude Code Like the People Who Built It](https://every.to/podcast/transcript-how-to-use-claude-code-like-the-people-who-built-it) (October 2025)
 * [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) - independent guidance on iterating and pruning CLAUDE.md, and moving one-off knowledge into skills
 * [Equipping agents for the real world with Agent Skills](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills) - the skills mechanism this pattern accumulates into
@@ -4695,7 +4697,7 @@ As AI-generated code becomes more sophisticated, it becomes increasingly difficu
 
 ## Solution
 
-Train or deploy a specialized critic model whose only job is finding problems in code output. CriticGPT, the reference instance, is a GPT-4-based critic trained with reinforcement learning from human feedback to write natural-language critiques of ChatGPT code answers. In the paper it supports human RLHF evaluators, who preferred its critiques over purely human-written critiques 63% of the time and found more real bugs with it. Two caveats travel with the result: the critic sometimes writes convincing critiques of bugs that do not exist, and human-plus-critic teams hallucinate fewer such bugs than the critic alone — so the human stays in the loop by design.
+Train or deploy a specialized critic model whose only job is finding problems in code output. CriticGPT, the reference instance, is a GPT-4-based critic trained with reinforcement learning from human feedback to write natural-language critiques of ChatGPT code answers. In the paper it supports human RLHF evaluators, who preferred its critiques over purely human-written critiques 63% of the time and found more real bugs with it. Two caveats travel with the result: the critic sometimes writes convincing critiques of bugs that do not exist, and human-plus-critic teams hallucinate fewer such bugs than the critic alone — so the paper keeps the human in the loop by design. A team of Anthropic reported in December 2026 that about a third of its changes went in with no human review at all, where policy allows.
 
 A critic used this way can:
 
@@ -4729,7 +4731,7 @@ def generate_and_review(generator, critic, task):
         review = review_code(critic, code, task)
         critical = [issue for issue in review["issues"] if issue["severity"] > CRITICAL_SEVERITY]
         if not critical:
-            break                                    # hand code and review to a human reviewer
+            break                                    # hand code and review to a human reviewer for a change of high risk
         # Refinement prompt = original task + the code + the formatted critical issues
         code = generator.generate_code(refine(task, code, format_feedback(critical)))
     return {"code": code, "final_review": review, "iterations": iteration + 1}
@@ -4765,17 +4767,19 @@ sequenceDiagram
             Generator->>Human: Present code with review
         end
     end
-    Human->>User: Approve/modify final code
+    Human->>User: Approve/modify final code (high-risk changes)
 ```
 
 ## How to use it
 
-- Use for automated code review workflows with high commit volumes
-- Deploy in CI/CD pipelines for pre-commit quality checks, with critic findings routed to a human as review input
-- Apply to security-sensitive code requiring vulnerability detection
-- Integrate via git webhooks (GitHub, GitLab) for event-driven review
-- Use 3-4 iterations of critique-refinement loops for complex changes
-- Mitigate collapse risks: decouple evaluation/generation prompts, benchmark against human-labeled anchor sets
+**Currency (December 2026):** Code review by a model is now a feature of the agent platform, and Anthropic tunes it on outcomes such as incidents and reverts. Review the finished work, not each tool call or each intermediate step. On its support-desk benchmark, Anthropic found that a reviewer on each tool call raised the cost per ticket by about 89% and did not improve the accuracy (an illustrative result). Start each new gate in observe mode. The write-up names no model for its code review, so it does not show whether you still need a critic that you train yourself. Sources: [Our PRs doubled every 45 days. Here's how code review kept up](https://claude.dev/blog/our-prs-doubled-every-45-days/) (2026-12-08); [How the Claude Code team thinks about verification](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification) (2026-11-16); [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (2026-12-08).
+
+- Review finished work, such as a complete change before its merge. Do not add a reviewer on each tool call or each intermediate step. An illustrative result from Anthropic shows that it raises the cost per ticket and does not improve the accuracy.
+- Start each new gate in observe mode. Move it to enforce mode after you review the false positives.
+- Give the reviewer a context that is separate from the writer, or a model that is different from the generator. The change that the reviewer judges must not be able to modify the reviewer.
+- Tune the reviewer on outcomes, not on the count of comments. Grade only a finding that correctly describes the bug, with the incidents and the reverts as the reference.
+- Send a failing check back to the writer for a fix, and tell the reviewer why the check pulled it in. Stop after three rounds with the same failure, and bring in a human.
+- Classify the risk of each change. Let a change with low risk go through with a monitor on the target metrics. Route a change with high risk, such as a change to security-sensitive code, to a human.
 
 ## Trade-offs
 
@@ -5291,8 +5295,11 @@ sequenceDiagram
 
 ## How to use it
 
-- **Indexing Stage (Offline):** Build a simple **code index** (e.g., with `ripgrep`, `tree-sitter` AST parsing, or a vector store) to map function/class names to file paths.
-- **Subagent Definition:** Define `SearchSubagent` as a function that queries the code index and uses a small LLM to filter and rank matches. Modern implementations often skip vector embeddings entirely, using standard tools (`grep`, `find`, file traversal) for cleaner deployment and always-current results.
+**Currency (December 2026):** A current coding harness supplies this mechanism: Claude Code delegates a broad code search to its built-in Explore agent, and the results stay out of the main conversation. Codex recommends parallel agents for exploration, because noisy output in the main thread makes the session less reliable. Let the model pull the context that it needs. A search helper with an index is for a custom harness, or for a model that cannot search on its own. Do not require the call: on a toy support-desk benchmark by Anthropic (an illustrative result), required delegation raised the cost per ticket by about 55%. Sources: [Create custom subagents](https://code.claude.com/docs/en/subagents) (modified 2026-12-10); [Subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents) (date not shown); [Dynamic context discovery](https://cursor.com/blog/dynamic-context-discovery) (2026-01-06); [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (2026-12-08).
+
+- **Use the explore agent of the harness first:** Claude Code delegates a broad code search to its built-in Explore agent. Build a search helper only for a custom harness, or for a model that cannot search on its own.
+- **No offline index:** let the search helper scan the live tree with `ripgrep`, `find`, or the search tools of the harness. An index goes stale when the code changes.
+- **Subagent Definition:** Define `SearchSubagent` as a function that searches the live tree with standard tools (`grep`, `find`, file traversal) and uses a small LLM to filter and rank matches. A search of the live tree always returns the current code, and it needs no index.
 - **Loading strategy per file:** Load small files in full; load selected sections of medium, high-relevance files; load only summaries, function signatures, or class structure for large or peripheral files. (Ported from the retired Curated File Context Window entry; the size bands are practitioner guidance, not measured thresholds.)
 - **Relevance gate before injection:** Prefer files that share symbols with the primary task files or sit within one or two dependency hops. Same provenance: heuristic guidance, not validated thresholds.
 - **Context Management Library:** Create a wrapper (e.g., `CuratedContextManager`) that automatically invokes `SearchSubagent` when the main agent asks for relevant code.
@@ -5303,7 +5310,7 @@ sequenceDiagram
 - **Pros:**
   - **Noise Reduction:** Keeps the context focused on pertinent code, improving reasoning clarity.
   - **Token Efficiency:** Dramatically reduces tokens consumed per step, boosting RL throughput.
-  - **Context Anxiety Mitigation:** Helps prevent [context window anxiety](context-window-anxiety-management.md) by keeping usage well below limits.
+  - **Less noise:** keeps large search output out of the main conversation.
   - **Cleaner Deployment:** Agentic search using standard tools avoids vector embedding infrastructure and always reflects current code state.
 - **Cons/Considerations:**
   - **Index Freshness:** If code changes frequently, the index must be updated to avoid stale results.
@@ -5317,7 +5324,7 @@ sequenceDiagram
 - [Thorsten Ball's "Raising An Agent - Episode 3"](https://www.youtube.com/watch?v=5A7MkiWeOjk) - Amp's video series documenting a production coding agent built around a dedicated search agent.
 - Sourcegraph (Amp) "Raising An Agent" series, the first-hand account of building enterprise coding agents: https://www.youtube.com/playlist?list=PL6zLuuRVa1_iUNbel-8MxxpqKIyesaubA (secondary summary: ["What Sourcegraph learned building AI coding agents"](https://www.nibzard.com/ampcode), May 2025).
 - [Anthropic: Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) (September 2025) - canonical current statement of just-in-time context retrieval and subagents that keep the main context clean.
-- Claude Code best practices, which call the context window "the most important resource to manage" and recommend subagents for focused work: https://code.claude.com/docs/en/best-practices
+- [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) - the page now lists "Use subagents to protect your context window" under "What you can stop doing". Current models rarely run out of context.
 - Lance Martin (Anthropic), [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (December 8, 2026) - required delegation of fact-finding to a specialist raised cost per ticket about 55% over a harness that offered the same specialist
 
 ---
@@ -7455,10 +7462,15 @@ RUN iptables -A OUTPUT -d api.mycompany.internal -j ACCEPT
 
 ## How to use it
 
-* Place the agent inside a sandboxed VM or container with outbound rules.
-* Provide needed APIs via an internal proxy; audit that proxy's request schema.
-* Apply seccomp profiles or AppArmor policies to block network syscalls directly.
-* Log any DROP events for forensic follow-up.
+**Currency (December 2026):** The control holds: a source of 2026 says "Restrict network egress.", and Codex, Claude Code, and ChatGPT Lockdown Mode now ship a form of it. The sandbox of a harness covers shell commands only, and each product documents paths that it does not govern. Start with the setting of the harness, then list what runs outside it. Put the agent process in a container or a virtual machine (VM) when the boundary must cover all tools. Sources: [Breaking Claude Code Opus 5 Auto Mode](https://simonwillison.net/2026/Aug/27/breaking-claude-code-opus-5-auto-mode/) (2026-08-27); [Inside the Codex sandbox](https://openai.com/index/inside-the-codex-sandbox) (2026-11-18); [What your agent sandbox can reach by default](https://workos.com/blog/agent-sandbox-egress-defaults) (2026-09-15); [When the Sandbox Leaks: ChatGPT Lockdown Mode Bypass](https://labs.cloudsecurityalliance.org/research/csa-research-note-chatgpt-lockdown-mode-bypass-20261106-csa) (2026-11-06); [Configure the sandboxed Bash tool](https://code.claude.com/docs/en/sandboxing) (modified 2026-12-10); [Agent approvals & security](https://learn.chatgpt.com/docs/agent-approvals-security) (date not shown); [Lockdown Mode](https://help.openai.com/en/articles/20001061-lockdown-mode) (date not shown).
+
+* Start with the sandbox of the harness. Codex disables network access by default (`:workspace` profile). Claude Code has the sandbox off by default: turn it on, then add the hosts that the task needs to `allowedDomains`.
+* List what runs outside that sandbox. In Claude Code, `WebFetch` does not use `allowedDomains`, and command hooks and local Model Context Protocol (MCP) servers run with your full access. In Codex, the proxy does not filter web search, app or connector tool calls, or MCP server connections. Lockdown Mode does not affect network access in Codex.
+* Stop the retry outside the sandbox when no person watches the session. In Claude Code, strict sandbox mode turns off this retry: set `"allowUnsandboxedCommands": false` in the sandbox settings.
+* Read the bypass paths of a hosted product before you trust it. Setup scripts in Codex cloud run with internet access. Claude Code on the web has four paths that bypass the allowlist.
+* Put the agent process itself in a container or a VM when the boundary must cover all tools. Then keep the outbound rules, the internal proxy for the needed APIs, and the seccomp or AppArmor profiles.
+* Treat HTML previews, artifacts, and embedded browsers as egress channels. A bypass of Lockdown Mode, disclosed on 2026-11-05, went through the HTML preview sandbox. It did not defeat the policy logic of Lockdown Mode.
+* Log each blocked connection for review. Codex cloud and ChatGPT Work document no visibility of blocked egress.
 
 ## Trade-offs
 
@@ -10445,14 +10457,17 @@ flowchart TD
 - **Compute-Optimal Scaling**: Snell et al. (2024) show that adapting test-time compute per prompt makes scaling markedly more efficient than uniform best-of-N, and can let a smaller model outperform a much larger one in FLOPs-matched settings
 - **Search-Based Methods**: Yao et al. (2023) showed Tree-of-Thought improves complex problem-solving through search over reasoning paths
 - **Production Models**: OpenAI o1 (September 2024) and Anthropic Claude Extended Thinking implement inference-time scaling natively, with improved reasoning on math and coding tasks
-- **Self-Refinement**: Shinn et al. (2023) Reflexion shows models can improve outputs through iterative self-critique
+- **Self-Refinement**: Madaan et al. (2023) Self-Refine shows models can improve outputs through iterative self-critique (GPT-3.5, ChatGPT, and GPT-4)
 
 ## How to use it
 
+**Currency (December 2026):** A current reasoning model does the extended reasoning on its own: adaptive thinking is always on in Claude Opus 5.5, and the effort parameter controls how long it thinks. Use effort as the first control, sweep its levels on your own evaluations, and reserve the highest levels for a measured gain. Prompt text such as "think step by step" is not the control for thinking, and explicit verification instructions can cause over-verification on Claude Opus 5. Sampling and search still earn their cost when a verifier can score each attempt (result from an abstract, with a 27B model). Sources: [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview) (date not shown); [Prompting Claude Opus 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5) (date not shown); [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (2026-12-08); [Prompting Claude Opus 5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5) (date not shown); [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-10); [Test-Time Compute Scales Better with Parallel Agent Teams](https://arxiv.org/abs/2611.09798) (2026-11-06).
+
 - Set a compute or latency ceiling per request before you scale, then measure quality per dollar at each budget step. Stop where returns flatten.
-- Match the strategy to verifiability. Best-of-N and self-consistency need a scorer or verifier to select among candidates. Sequential refinement needs the model to critique its own output credibly.
-- Adapt compute to difficulty instead of spending a fixed N on every prompt. Snell et al. (2024) show compute-optimal allocation beats uniform best-of-N at the same budget.
-- Check native reasoning models first. Frontier models now spend test-time compute internally (o1, Claude Extended Thinking). Hand-rolled best-of-N or search scaffolding may duplicate what the base model already provides. See [recursive-best-of-n-delegation.md](recursive-best-of-n-delegation.md) and [tree-of-thought-reasoning.md](tree-of-thought-reasoning.md) for when building it yourself still pays off.
+- Use the effort parameter as the control for the budget. Thinking is always on in Claude Opus 5.5, and effort sets how long the model thinks. Sweep the effort levels on your own evaluations, and do not carry a setting over from an older model.
+- Reserve the highest effort levels for work where you measured a quality gain. To lower cost and latency, lower the effort before you add instructions.
+- Do not use prompt text as the control for thinking. A phrase such as "think step by step" is ordinary prompt text that nudges the model within its effort setting. Claude Opus 5 verifies its own work without being told to, and explicit verification instructions in the prompt can cause over-verification on that model.
+- Add sampling or search only when a verifier can score each attempt. The review of December 2026 adds this advice: add them only when a higher effort does not reach the quality target. Adapt the budget to the difficulty of the prompt. Best-of-N saturates quickly. With a 27B model and a budget of 100 agents, parallel teams of ten beat parallel agents on 10 of 12 tasks (result from the abstract). See [recursive-best-of-n-delegation.md](recursive-best-of-n-delegation.md) and [tree-of-thought-reasoning.md](tree-of-thought-reasoning.md) for when building it yourself still pays off.
 
 ## Trade-offs
 
@@ -10478,6 +10493,7 @@ flowchart TD
 - [Self-Consistency Improves CoT Reasoning (Wang et al., 2022)](https://arxiv.org/abs/2203.11171)
 - [Tree of Thoughts (Yao et al., 2023)](https://arxiv.org/abs/2305.10601)
 - [Reflexion: Language Agents with Verbal Reinforcement Learning (Shinn et al., 2023)](https://arxiv.org/abs/2303.11366)
+- [Self-Refine: Iterative Refinement with Self-Feedback (Madaan et al., 2023)](https://arxiv.org/abs/2303.17651)
 - [OpenAI Learning to Reason with LLMs](https://openai.com/index/learning-to-reason-with-llms/)
 
 ---
@@ -10552,9 +10568,11 @@ sequenceDiagram
 
 ## How to use it
 
+**Currency (December 2026):** The harness report of March 2026 drops the session split. Anthropic ran the build as one continuous session and dropped the context resets, because Claude Opus 4.5 largely removed the habit to wrap up early near the context limit. The build ran as one continuous session with automatic compaction. The build of the updated harness ran for more than two hours without the one-feature-at-a-time decomposition that Opus 4.5 needed. In that report, the one-time plan stays: without the planner, the generator under-scoped the work. Sources: [Harness design for long-running apps](https://www.anthropic.com/engineering/harness-design-long-running-apps) (2026-03-24); [Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) (2025-11-26).
+
 **Best for:**
 
-- Projects requiring many sessions to complete (days/weeks of agent work)
+- Projects that take days or weeks of agent work, in one session or in several
 - Complex applications with 50+ discrete features
 - Scenarios where context loss between sessions is costly
 - Teams using agents for sustained development, not one-shot tasks
@@ -10567,12 +10585,14 @@ sequenceDiagram
    - Progress tracking file structure
 
 2. **Design the Coding Agent prompt**: Focus on incremental progress
-   - Session bootstrapping ritual (read context first)
+   - Session bootstrapping ritual (read context first), only when the work runs in more than one session
    - Single-feature focus
    - Mandatory testing before marking complete
    - Commit discipline
 
-3. **Define the handoff artifacts**: the feature list is specified in [Feature List as Immutable Contract](feature-list-as-immutable-contract.md); this pattern adds the progress log and the one-command bootstrap script on top of it.
+3. **Define the handoff artifacts**: the feature list is specified in [Feature List as Immutable Contract](feature-list-as-immutable-contract.md). The progress log and the one-command bootstrap script are for the form with more than one session. A continuous session compacts the context instead.
+
+4. **Select the form of the run**: use one continuous session when the harness compacts the context automatically and the model stays coherent. Use one session per feature only when a limit or an approval step stops the run. Use it also when the model needs the smaller scope to stay coherent.
 
 ## Trade-offs
 
@@ -21330,7 +21350,7 @@ When activated, the verbose output might reveal:
 
 This transparency helps users understand the agent's decision-making process, identify issues if the agent is stuck or producing incorrect results, and learn how to prompt more effectively.
 
-**Faithfulness caveat:** displayed reasoning is not guaranteed to be what actually drove the answer. Anthropic finds that reasoning models often do not verbalize their real reasoning ([Reasoning models don't say they think](https://www.anthropic.com/research/reasoning-models-dont-say-they-think)), and OpenAI reports that models under monitoring can learn to obfuscate ([arXiv:2503.11926](https://arxiv.org/abs/2503.11926)). Use verbose views to debug behavior; do not treat them as proof of the model's intent.
+**Faithfulness caveat:** displayed reasoning is not guaranteed to be what actually drove the answer. Anthropic finds that reasoning models often do not verbalize their real reasoning ([Reasoning Models Don't Always Say What They Think](https://arxiv.org/abs/2505.05410)), and OpenAI reports that models under monitoring can learn to obfuscate ([arXiv:2503.11926](https://arxiv.org/abs/2503.11926)). Use verbose views to debug behavior; do not treat them as proof of the model's intent.
 
 **Distinct from** [Chain-of-Thought Monitoring & Interruption](chain-of-thought-monitoring-interruption.md), which watches the reasoning stream continuously for safety: this pattern is a human opening the view on demand to debug or learn.
 
@@ -21356,10 +21376,13 @@ sequenceDiagram
 
 ## How to use it
 
-- Debugging agents that produce incorrect or unexpected outputs
-- Learning how to prompt more effectively by studying agent reasoning patterns
-- Building trust in high-stakes scenarios where understanding "why" matters
-- Complementing human-in-the-loop approval workflows with transparency
+**Currency (December 2026):** The view on demand still holds: `Ctrl+O` in Claude Code shows detailed tool usage and execution, but what it can show of the reasoning changed. On Claude Opus 5.5, the thinking field is empty at the default and holds a summary when you set `thinking.display` to `"summarized"`; the vendor says to treat it "as display text only". A third-party report of June 2026 says that the thinking output of Claude Code "isn't the raw chain-of-thought reasoning". A prompt that pushes the model to reproduce its reasoning in the response text can be declined. Anthropic says: "You can still ask for a short explanation of the answer or a summary of the actions". Sources: [Interactive mode](https://code.claude.com/docs/en/interactive-mode) (date not shown); [All settings](https://code.claude.com/docs/en/settings-reference) (date not shown); [Prompting Claude Opus 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5) (date not shown); [Claude Opus 5.5 migration guide](https://platform.claude.com/docs/en/models/opus-5-5/migration-guide) (date not shown); [Claude Code's Extended Thinking Is a Summary - What That Means for You](https://www.developersdigest.tech/blog/claude-code-extended-thinking-summary) (2026-06-22, updated 2026-10-18).
+
+- Debugging agents that produce incorrect or unexpected outputs: read the tool calls and their full input and output in the transcript view.
+- Learning how to prompt more effectively: read the steps that the agent took and its answer. Do not build a lesson on the reasoning text: on Claude Opus 5.5, it is a summary or is empty.
+- Building trust in high-stakes scenarios: ask the agent for a short explanation of the answer or a summary of its actions. Do not ask it to write its reasoning in the response, because Claude Opus 5.5 can decline that request.
+- Building your own view with the Claude API (application programming interface): set `thinking.display` to `"summarized"` to get readable summaries. The default, `"omitted"`, returns an empty thinking field.
+- Complementing human-in-the-loop approval workflows with transparency.
 
 ## Trade-offs
 
@@ -21369,7 +21392,7 @@ sequenceDiagram
 ## References
 
 -   [Claude Code interactive mode](https://code.claude.com/docs/en/interactive-mode) — `Ctrl+O` toggles the transcript viewer (detailed tool usage and execution); `Ctrl+R` is reverse command history search.
--   [Reasoning models don't say they think](https://www.anthropic.com/research/reasoning-models-dont-say-they-think) — Anthropic (2025): displayed chain of thought often omits the real reasoning.
+-   [Reasoning Models Don't Always Say What They Think](https://arxiv.org/abs/2505.05410) — Anthropic (2025): displayed chain of thought often omits the real reasoning.
 -   [Monitoring Reasoning Models for Misbehavior and the Risks of Promoting Obfuscation](https://arxiv.org/abs/2503.11926) — OpenAI (2025): monitoring reasoning can reward obfuscation.
 -   Wei et al. (2022). "Chain-of-Thought Prompting Elicits Reasoning in Large Language Models." *NeurIPS*. https://arxiv.org/abs/2201.11903
 -   Mohseni, S., Zarei, N., & Ragan, E. D. (2021). "A Multidisciplinary Survey and Framework for Design and Evaluation of Explainable AI Systems." *ACM TiiS*, [arXiv:1811.11839](https://arxiv.org/abs/1811.11839)
