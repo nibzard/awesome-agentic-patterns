@@ -187,6 +187,19 @@
             <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
         </item>
         <item>
+            <title><![CDATA[PII Tokenization]]></title>
+            <description><![CDATA[Replaces PII in tool results with placeholder tokens before the model sees them and restores the real values in outgoing tool calls]]></description>
+            <link>https://agentic-patterns.com/patterns/pii-tokenization</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/pii-tokenization</guid>
+            <category><![CDATA[Security & Safety]]></category>
+            <category><![CDATA[privacy]]></category>
+            <category><![CDATA[pii]]></category>
+            <category><![CDATA[security]]></category>
+            <category><![CDATA[mcp]]></category>
+            <category><![CDATA[data-protection]]></category>
+            <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
             <title><![CDATA[Progressive Autonomy with Model Evolution]]></title>
             <description><![CDATA[Treats scaffolding around the model as disposable: build the simplest thing that works, mark it temporary, and remove it when evals show a new model handles the task natively]]></description>
             <link>https://agentic-patterns.com/patterns/progressive-autonomy-with-model-evolution</link>
@@ -228,6 +241,20 @@
             <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
         </item>
         <item>
+            <title><![CDATA[Sandboxed Tool Authorization]]></title>
+            <description><![CDATA[Filters an agent's tools through deny-first allow and deny patterns, profile presets, and subagent policies that inherit parent restrictions]]></description>
+            <link>https://agentic-patterns.com/patterns/sandboxed-tool-authorization</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/sandboxed-tool-authorization</guid>
+            <category><![CDATA[Security & Safety]]></category>
+            <category><![CDATA[authorization]]></category>
+            <category><![CDATA[policy]]></category>
+            <category><![CDATA[allowlist]]></category>
+            <category><![CDATA[policy-inheritance]]></category>
+            <category><![CDATA[pattern-matching]]></category>
+            <category><![CDATA[subagent-security]]></category>
+            <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
             <title><![CDATA[Self-Critique Evaluator Loop]]></title>
             <description><![CDATA[Trains a judge model on its own synthetic comparisons of candidate outputs and uses it as a reward model or quality gate for the main agent]]></description>
             <link>https://agentic-patterns.com/patterns/self-critique-evaluator-loop</link>
@@ -255,38 +282,6 @@
             <category><![CDATA[virtual-files]]></category>
             <category><![CDATA[subject-hygiene]]></category>
             <category><![CDATA[parallel-delegation]]></category>
-            <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Tool Use Steering via Prompting]]></title>
-            <description><![CDATA[Tells the agent in the prompt which tool to use for each task type, which patch format to emit, how to learn a custom tool, and which shorthands map to tool sequences]]></description>
-            <link>https://agentic-patterns.com/patterns/tool-use-steering-via-prompting</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/tool-use-steering-via-prompting</guid>
-            <category><![CDATA[Tool Use & Environment]]></category>
-            <category><![CDATA[tool use]]></category>
-            <category><![CDATA[prompting]]></category>
-            <category><![CDATA[agent guidance]]></category>
-            <category><![CDATA[custom tools]]></category>
-            <category><![CDATA[cli]]></category>
-            <category><![CDATA[natural language control]]></category>
-            <category><![CDATA[tool-selection]]></category>
-            <category><![CDATA[patching]]></category>
-            <category><![CDATA[coding-agent]]></category>
-            <category><![CDATA[workflow]]></category>
-            <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Verbose Reasoning Transparency]]></title>
-            <description><![CDATA[Lets users open a verbose view on demand that shows the agent's interpretation, tool choices, intermediate steps, and raw tool outputs]]></description>
-            <link>https://agentic-patterns.com/patterns/verbose-reasoning-transparency</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/verbose-reasoning-transparency</guid>
-            <category><![CDATA[UX & Collaboration]]></category>
-            <category><![CDATA[explainability]]></category>
-            <category><![CDATA[debugging]]></category>
-            <category><![CDATA[transparency]]></category>
-            <category><![CDATA[agent reasoning]]></category>
-            <category><![CDATA[verbose mode]]></category>
-            <category><![CDATA[introspection]]></category>
             <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
         </item>
     </channel>

@@ -4303,6 +4303,8 @@
       "sandboxed-tool-authorization"
     ],
     "updated_at": "2026-10-13",
+    "last_reviewed": "2026-12-10",
+    "review_verdict": "confirmed",
     "excerpt": "\n## Problem\nCombining three agent capabilities—\n1. **Access to private data**\n2. **Exposure to untrusted content**\n3. **Ability to externally communicate**\n\n—creates a straightforward path for prompt-injection attackers to steal sensitive information.  \nLLMs cannot reliably distinguish \"good\" instructions from malicious ones once they appear in the same context window."
   },
   {
@@ -5394,13 +5396,12 @@
     "id": "pii-tokenization",
     "summary": "Replaces PII in tool results with placeholder tokens before the model sees them and restores the real values in outgoing tool calls",
     "signals": [
-      "Agent workflows handle customer, HR, or medical records",
-      "Compliance rules such as GDPR, HIPAA, or CCPA apply",
-      "Agent routes data between tools without needing to read raw values"
+      "Compliance rules such as GDPR, HIPAA, or CCPA apply to customer, HR, or medical records that reach the model context",
+      "A later tool call needs the real value, and the agent routes the data without reading it"
     ],
     "anti_signals": [
       "Agent must reason over the actual content of the sensitive values",
-      "Data contains no PII",
+      "Data contains no PII, or the model does not need the value and no tool call writes it back, so hard redaction is enough",
       "Tokenization would replace access controls and encryption instead of adding to them"
     ],
     "related": [
@@ -5410,7 +5411,9 @@
       "policy-gated-tool-proxy",
       "sandboxed-tool-authorization"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-10",
+    "last_reviewed": "2026-12-10",
+    "review_verdict": "scoped",
     "excerpt": "\n## Problem\nAI agents often need to process workflows involving personally identifiable information (PII) such as emails, phone numbers, addresses, or financial data. However, sending raw PII through the model's context creates privacy risks and compliance concerns. Organizations need agents to orchestrate data workflows without exposing sensitive information to the LLM."
   },
   {
@@ -6161,7 +6164,9 @@
       "sub-agent-spawning",
       "policy-gated-tool-proxy"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-10",
+    "last_reviewed": "2026-12-10",
+    "review_verdict": "changed",
     "excerpt": "\n## Problem\nTool authorization needs flexibility and security. Static allowlists do not scale across:\n\n- **Multiple environments**: development (permissive) versus production (restrictive)\n- **Different agent roles**: coding agents need filesystem access; messaging agents should not have it\n- **Hierarchical delegation**: subagents inherit restrictions from their parent, with additional constraints\n- **Plugin ecosystems**: external tools need dynamic inclusion without manual allowlist updates\n\nAgents need a policy system that supports pattern matching, deny precedence, opt-in restriction, and hierarchical inheritance."
   },
   {
