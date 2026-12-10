@@ -13,6 +13,7 @@ An AI agent did the research and wrote this report (Claude Code, model `glm-5.4`
 5. The pass gives each pattern one of six verdicts and a review record in the front matter. The body changes only when the verdict needs it.
 6. The pass runs in waves: a pilot of 15 patterns, then 48, 70, and 67. One pull request comes every 2 weeks.
 7. A second agent opens each cited page again before each pull request. In the research for this report, a second check of the list of corrections changed 7 of its 28 entries. Six entries of the first list were false or too strong.
+8. The pilot (wave 1) reviewed 15 patterns on 2026-12-10. The verdicts are `scoped` 5, `changed` 7, `contested` 1, `superseded` 1, `unverified` 1, and `confirmed` 0. Table 3 holds the results. The section after it holds the proposals for the maintainer. The first proposal is the fate of the superseded pattern.
 
 ## Method
 
@@ -21,7 +22,7 @@ An AI agent did the research and wrote this report (Claude Code, model `glm-5.4`
 3. Links. The seven tasks cited 169 links. 142 are distinct. On 2026-12-10, 141 of the 142 return status 200 to a script. The other page returns 403 to a script.
 4. Exact text. A script ran 168 checks of exact text on 117 pages for the claims of the seven tasks. More checks followed for the candidate gaps and for the limits of this report.
 5. Corrections. The list of corrections to the claims of the seven tasks has 28 entries. 12 entries confirm a claim with more detail. 14 entries give a correction or a narrower statement. In 3 of the 14, the page does not hold a number that a task reports. In 2 entries, a script cannot read the page, so the claim is not checked. The appendix "Corrections to the claims of the seven tasks" lists the 28 entries.
-6. This report. A second script compared each quote of this report with its page on 2026-12-10. 185 quotes on 91 pages match. A third script counts each term of a negative statement of that appendix over the full page. The scripts treat curly and straight quotation marks as equal and remove backticks. Each number that stands outside a quote was read on its page.
+6. This report. A second script compared each quote of this report with its page on 2026-12-10. 222 quotes on 107 pages match. A third script counts each term of a negative statement of that appendix over the full page. The scripts treat curly and straight quotation marks as equal and remove backticks. Each number that stands outside a quote was read on its page.
 
 A source number (S1, S2, ...) refers to the section "Sources". "Abstract only" means that the research read the abstract of the paper and not the full text.
 
@@ -371,6 +372,151 @@ Each wave adds its table here. A line of the table has the pattern, the verdict,
 
 Wave 0 (the review record) is complete on 2026-12-10. It changed no pattern file.
 
+### Wave 1, the pilot (15 patterns)
+
+The pilot ran on 2026-12-10. It covered the 11 patterns of the triage group *superseded in part*. It also covered the 4 patterns of the triage group *contested* that have status `foundational` or `production`. Each pattern got the two fields of the review record and a currency block. The pass changed no `status`, `summary`, `title`, or `source`. It deleted no pattern. It added 154 lines and removed 85 lines in the 15 files.
+
+Table 3. Results of the pilot.
+
+| Pattern | Verdict | Source | Quote that supports the verdict | Change in the file | Status proposal |
+|---|---|---|---|---|---|
+| `sub-agent-spawning` | `scoped` | S1, S2, S4, S7, S119, S120 | "To be clear, subagents still have their place, including at the research frontier" (S2) | `signals` and `anti_signals` name the three cases in which a sub-agent pays off. The body replaces two Pros: the protection of the context window and the security claim of isolation. It corrects one quotation and qualifies two other Pros. Currency block. | none |
+| `curated-code-context-window` | `changed` | S1, S7, S51, S119, S120 | "This keeps exploration results out of your main conversation context" (S120) | `How to use it` starts with the explore agent of the harness. The search helper scans the live tree, and the offline index goes. One line of References no longer attributes two phrases to a page that does not hold them. `signals` loses one retired item and two items that contradict the first bullet. Currency block. | none |
+| `context-window-anxiety-management` | `superseded` | S1, S7, S13 | "Opus 4.5 largely removed that behavior on its own, so I was able to drop context resets from this harness entirely" (S13) | The Problem statement gets the dates of the two reports. The currency block states that current Claude models do not need the pattern. `signals`, `anti_signals`, the Solution, and References are unchanged, because the fate of the pattern is open. | none; the fate of the pattern is proposal 1 |
+| `initializer-maintainer-dual-agent` | `changed` | S7, S13, S121 | "The agents were run as one continuous session across the whole build" (S13) | `How to use it` gets a step that selects the form of the run: one continuous session with automatic compaction by default, and one session per feature only when a limit, an approval step, or the model needs it. Two lines on the progress log and the bootstrap script now apply to the form with more than one session. Currency block. | none |
+| `compounding-engineering-pattern` | `changed` | S3, S7, S29, S44, S122 | "Instead, Claude now automatically saves memories that are relevant to the work and to you" (S3) | The steps after a feature send corrections to auto memory, procedures to skills, and a rule that cannot bend to a hook, a deny rule, a test, or a lint rule. The block quote and two lines of References hold the exact words of the transcript. The third signal names skills, hooks, memory, or subagents. Currency block. | none |
+| `criticgpt-style-evaluation` | `changed` | S1, S67, S123, S124 | "So we built Code Review and optimized it on that data set." (S123) | The six bullets of `How to use it` get new text: review the finished work, start a gate in observe mode, a separate reviewer, tuning on outcomes, three rounds at most, and a classification of risk. The Solution, a comment in the code, and one node of the diagram limit the human review to changes of high risk. Currency block. | none |
+| `inference-time-scaling` | `changed` | S4, S5, S7, S12, S125, S126, S127 | "Effort is the main control for how much Claude Opus 5.5 thinks, and because thinking is always on, it's the first setting to adjust when trading off intelligence, latency, and cost." (S5) | Bullets 2 to 4 of `How to use it` get new text: the effort parameter is the control, prompt text is not the control for thinking, and sampling needs a verifier. The Evidence section and References name Self-Refine for self-refinement. Currency block. | none |
+| `progressive-complexity-escalation` | `scoped` | S19, S67, S123, S128 | "Having humans look at every change was not sustainable. But we also did not feel that we were ready to have no humans look at the code at all." (S123) | New `signals` and `anti_signals`: the scope is a reliability on the target model that is not measured. Tier 3 gets the label `on measured reliability`. One failure mode gets the words `reliably in your domain`. One line of References holds a sentence of the page, and a dead link is replaced. Currency block. | none |
+| `reflection` | `scoped` | S1, S4, S67, S76, S129 | "We now recommend in our documentation to remove these types of verification ritual instructions" (S1) | New `signals` and `anti_signals`: the scope is a signal from outside the model, or a small or open-weight model. One sentence that repeats the block is removed. The Pros line gets the condition of the scope. Currency block. | none |
+| `self-critique-evaluator-loop` | `unverified` | S67, S68, S130, S131 | "Without any labeled preference data, our Self-Taught Evaluator can improve a strong LLM (Llama3-70B-Instruct) from 75.4 to 88.3 (88.7 with majority vote) on RewardBench." (S130) | The currency block states that no result of 2026 tests the method. It gives the search on arXiv that supports the statement and the date of the search. It states that the primary source reports one measurement, from 2024. | none |
+| `tool-use-steering-via-prompting` | `scoped` | S1, S4, S7, S14, S132, S133 | "Only write down what Claude can’t find by reading the repo" (S7) | `signals` and `anti_signals` state the scope. Two rule lines lose the prescription of a check after each edit. Two rule lines and one line against anti-patterns lose the preference for parallel delegation. The block names the year 2023 of the aider result. | none |
+| `hook-based-safety-guard-rails` | `scoped` | S7, S18, S80, S134 | "A prompt or agent hook asks another model to decide, so it isn’t deterministic either." (S7) | `signals` and `anti_signals` state the scope. One Pros line loses the claim that a command hook is immune to prompt injection. One comment in the code example is corrected: only exit code 2 blocks the call. Currency block. | none |
+| `egress-lockdown-no-exfiltration-channel` | `changed` | S32, S80, S82, S135, S136 | "However, a deterministic control is only as strong as the weakest egress path that it fails to govern." (S136) | `How to use it` starts from the sandbox of the harness. It lists what runs outside it: the retry outside the sandbox, the bypass paths of hosted products, and HTML previews. Currency block. | none |
+| `episodic-memory-retrieval-injection` | `contested` | S24, S29, S49, S137, S138 | "Memory agents offer marginal improvements, exposing shortcomings in long-term memory for personalized agents." (S24) | Trade-offs gets one bullet of counter-evidence. One sentence of the Solution no longer cites a paper that does not state its claim. Currency block. | none; proposal 6 questions the status |
+| `verbose-reasoning-transparency` | `changed` | S5, S139, S140, S141, S142 | "You can still ask for a short explanation of the answer or a summary of the actions" (S5) | The five use cases say what the view shows on Claude Opus 5.5. They tell the user to ask for an explanation and not for the reasoning text. A dead link is replaced by the paper on arXiv, in the body and in References. Currency block. | none |
+
+The triage was a starting point. No pattern got `confirmed`.
+
+- Of the 11 patterns in the group *superseded in part*, 5 got `changed`, 4 got `scoped`, 1 got `superseded`, and 1 got `unverified`.
+- Of the 4 patterns in the group *contested*, 2 got `changed`, 1 got `contested`, and 1 got `scoped`.
+
+The front matter changed in three ways. `updated_at` changed for 10 patterns: 7 had 2026-10-13, 1 had 2026-11-23, and 2 had 2026-11-25. The other 5 patterns had 2026-12-10 already. `signals` changed in 7 files and `anti_signals` in 5 files. `## References` changed in 5 files, each for a permitted case:
+
+- `curated-code-context-window`: a quotation that the page does not contain. The line on the best practices of Claude Code attributed two phrases to the page. The line now describes what the page says (S7).
+- `compounding-engineering-pattern`: a quotation that the page does not contain. The two lines that quote the transcript now hold the exact words (S122).
+- `inference-time-scaling`: a wrong attribution. The Evidence section named Reflexion for self-refinement. The line now names Self-Refine (S125), and References gets the entry of that paper. The entry of Reflexion (S126) stays.
+- `progressive-complexity-escalation`: a quotation that the page does not contain, and a dead link with a live copy. The entry of Vercel now holds a sentence of the page (S128). A dead link to the paper on curriculum learning is replaced by its DOI. The title was checked against the record of the registry (S143).
+- `verbose-reasoning-transparency`: a dead link with a live copy. The address on the site of Anthropic returns HTTP 404. The address of the paper on arXiv (S140) replaces it, in the body and in References.
+
+### What the pilot checked
+
+The pilot followed the steps of the sections on the work for one pattern and on verification, with three agents for each pattern. A review agent read the pattern and the pages and wrote a proposal. A verifier opened each cited page again and checked the proposal. An apply agent wrote the edits and applied them on a copy of the checkout. The coordinator applied the same edit blocks on the branch and audited each final file. The counts come from the logs of the agents.
+
+1. Review. Three review agents wrote 15 proposals. Each proposal held the verdict, the edits, and the quotes with their source.
+2. Verification. Fifteen verifiers opened the pages again. Their reports checked 531 quotes, and none was missing from its page. Each report agrees with the verdict of its proposal.
+3. Items of the verifiers. The 15 reports list 112 items. 57 items changed the proposal or the new text. Each of the 15 proposals changed after its verification.
+4. Limits of the forks. Two of the three apply agents stopped on a usage limit of the model API. One stopped after 4 of 5 patterns, and one after 3 of 5. The coordinator did the remaining 3 patterns with the same steps.
+5. Corrections after the forks. The coordinator added 12 edit blocks in 10 files: 7 corrections of the wording of new text, 2 link titles, 1 dead link, and 2 alignments of the quote style.
+6. Exact text. The agents checked 455 quotes of the new text against saved pages: 378 in the forks and 77 by the coordinator. All 455 match.
+7. Audit of the final files. A script checks the form of each final file: the position of the two fields, the position of the block, one line, 2 to 5 sentences before `Sources:`, and each source with its title on a saved page. The result is 15 files and 0 problems.
+
+Three more checks cover the text that the pilot added:
+
+- Quotations. The added lines hold 26 texts in double quotes. 19 are on a saved page as written. 1 is on the page with a space before a comma. 2 hold an omission, and each part is on the page. 3 name a heading or a label of the same file. 1 is the title of a paper in the capitalization of the pattern, `Curriculum Learning`. The record of the registry has `Curriculum learning` (S143). The 36 strings in double quotes in `signals` and `anti_signals` are scope statements and not quotations.
+- Numbers. Each number in the added lines is on a saved page, except four tokens that are parts of addresses or a year with a comma.
+- Currency blocks. The 15 blocks hold 65 source references to 43 distinct addresses: 29 addresses of the research of this report and 14 new addresses. The date labels are 35 dates of publication, 13 dates of modification, 16 pages without a date, and 1 date with an update. Each block has 4 or 5 sentences before `Sources:`.
+
+The checks on the branch pass on the final text:
+
+1. `bun run build:data` ends with exit 0.
+2. `bun run validate:patterns` ends with exit 0.
+3. `bun run validate:patterns:content` ends with exit 0 and one warning: 185 of 200 patterns have no review record.
+4. `bun run test` passes 170 tests and fails none.
+5. `bun run audit:citations` reports 0 errors, 0 warnings, and 3 info notes. It resolved 125 arXiv identifiers and checked the 147 addresses of the field `source:`.
+6. The full build on a copy of the checkout ends with exit 0 and indexes 214 pages. It prints one warning of CSS that was there before the pilot.
+7. Each of the 15 built pages holds the currency block as one paragraph. The generated JSON of each of the 15 patterns holds `last_reviewed` and `review_verdict`.
+
+The audit has a limit that the pilot found. The workflow `citation-audit.yml` runs `bun run audit:citations` without `--all-links` on the schedule. So the monthly run checks the liveness of the 147 addresses of `source:` only. With `--all-links`, the audit checked 636 distinct addresses on 2026-12-10. 17 addresses were unreachable or returned HTTP 400 or more. The audit reported 18 warnings in 16 files: 6 dead links with HTTP 404, 10 links to GitHub repositories that moved, and 2 addresses that the script could not reach. It reported 12 info notes: 9 addresses of publishers that block automated checks with HTTP 403, and 3 DOIs that another agency registers. No file of the pilot has a warning. Two info notes are in `progressive-complexity-escalation.md`, both for a DOI of a publisher that blocks scripts. The 16 files with a warning are in waves 2 to 4.
+
+### Proposals for the maintainer
+
+A proposal is not a change. The maintainer approves each one before a change.
+
+1. The fate of `context-window-anxiety-management`. Decision 2 waits for this proposal. The verdict is `superseded`: "Opus 4.5 largely removed that behavior on its own, so I was able to drop context resets from this harness entirely" (S13). The report of March 2026 names Claude Opus 4.5. The pilot found no later source that tests the wrap-up on a current model. Three options are open.
+
+   - Scope. Keep the pattern for a model that a test shows to wrap up early when its context fills. The pilot found no report of this behavior on a current frontier model and no source on small or open models. The scope has no evidence today.
+   - Merge. Move the paragraph `Show the real budget` to `context-window-auto-compaction`. That pattern covers the reserve of context, which is the form that the platform gives to the cap of this pattern. The budget test of Anthropic supports the paragraph: "When a budget is too small for the task, Claude may stop before the work is done" (S1). `elapsed-time-signals` is a second candidate: it shows a budget of time to the agent, and the paragraph shows a budget of tokens.
+   - Redirect. Retire the pattern and redirect its address to `context-window-auto-compaction`. Five pattern files and one guide link to it now: `context-window-auto-compaction`, `elapsed-time-signals` with three links, `context-minimization-pattern`, `parallel-tool-execution`, `semantic-context-filtering`, and `apps/web/src/content/guides/context-engineering-playbook.mdx`. The catalogue has two precedents. Pull request #163 removed three duplicate patterns (commit `369557c`). Pull request #171 replaced dead primary sources (commit `49b54b6`). `REDIRECTS.md` records the permanent redirects in `vercel.json`.
+
+   The review recommends the merge, and then the retirement with the redirect. When the pattern stays, two changes need an approval. The `summary` still presents the old remedy. Proposed text: `Caps usage below the real context limit and shows the model the real budget, so that a model which wraps up early keeps working`. The scope goes into the front matter:
+
+```yaml
+signals: ["A test shows that the model wraps up early while context remains", "Long coding, research, or planning sessions where premature completion hurts quality"]
+anti_signals: ["The model does not wrap up early when its context fills", "Extra prompt tokens and model-specific tuning are not acceptable"]
+```
+
+   The last line of References calls the first report the sole first-hand report of the behavior. The report of March 2026 describes the same behavior, so the line is no longer true (S13). `status` stays `emerging`.
+
+2. The field `source` of two patterns. The pass does not change a `source`.
+
+   - `reflection`. The pattern names Reflexion as its source. Reflexion reflects on the feedback of a task across trials: "Reflexion agents verbally reflect on task feedback signals, then maintain their own reflective text in an episodic memory buffer to induce better decision-making in subsequent trials." (S126). The loop of the pattern is a critique of one draft and a revision. That loop is Self-Refine (S125), and References already holds that paper. Proposed change: set `source` to the paper of Self-Refine.
+   - `tool-use-steering-via-prompting`. The page of `source` shows "Updated Nov 22, 2026" (S122). Its text no longer holds the passages that the pattern cites: the count is 0 for `steer`, `barley`, `commit, push, pr`, and `think hard`. The passages are in the second entry of References, a summary of the same interview by another author. Proposed change: move `source` to that summary, and correct the first line of References and the bullet `Practitioner report` in Evidence.
+
+3. The field `summary` of four patterns. The pass does not change a `summary`. Four summaries no longer match the text of their pattern.
+
+   - `egress-lockdown-no-exfiltration-channel`. The summary says that stolen data has no outbound channel. OpenAI writes: "but it does not guarantee data exfiltration cannot happen." (S135). The first step is now the sandbox of the harness. Proposed text: `Starts from the sandbox of the harness and allowlists each outbound destination, so stolen data has no outbound channel on the paths that the control governs`.
+   - `initializer-maintainer-dual-agent`. The summary ends with one feature per session. The primary source says: "The agents were run as one continuous session across the whole build" (S13). Proposed text: `Uses a one-time initializer agent to create the feature list, progress files, and bootstrap script, then a coding agent that builds the features from that plan, in one continuous session or in several sessions`.
+   - `compounding-engineering-pattern`. The summary names the old destinations. Anthropic moved the notes to auto memory: "Then: Memory in CLAUDE.md files Now: Auto-memory" (S3). Proposed text: `After each feature, codifies agent mistakes and learnings into rules with their reasons, skills, hooks, tests, and auto memory, so the next feature is easier to build`.
+   - `tool-use-steering-via-prompting`. The summary does not state the scope. Proposed addition: `Keep the rules that give the model knowledge that it does not have`.
+
+4. Other changes of the text. Each needs a rule of the pass or a decision of the maintainer.
+
+   - `initializer-maintainer-dual-agent`. A merge with `feature-list-as-immutable-contract` is an option, because the one-time setup is the only part that is unique to the pattern. The title says Initializer-Maintainer. The primary source says "initializer agent" and "coding agent" (S121).
+   - `compounding-engineering-pattern`. The Solution and the diagram list the old destinations. The originator and the vendors disagree on the destination of a lesson. The guide of Every still says: "Add new patterns into CLAUDE.md, the file the agent reads at the start of every session" (S144). Will Larson writes that "many of the practices in compound engineering will get absorbed into the Claude Code and Cursor harnesses" (S145). Proposed change: one bullet in Trade-offs with the title `Where each lesson goes (December 2026)`.
+   - `inference-time-scaling`. The entry of Reflexion stays in References, and no line of the body cites it now.
+   - `curated-code-context-window`. Two Cons still speak of an index, and one Pro repeats another. One Reference calls an article of 2025-09-29 the `canonical current statement`.
+   - `criticgpt-style-evaluation`. The tag `gpt-4` and the title name the reference instance of 2024. One line of References gives a shortened title. The page shows "Evaluating Large Language Models for Code Review" (S124).
+
+5. A reference with promotional content. `hook-based-safety-guard-rails` cites the repository `claude-code-ops-starter`. The page now sells a kit: "Ops Kit ($19)" and "pay what you want ($0+)" (S146). The readme says "16 hooks + 3 tools + 5 templates" (S146), and the reference says `these 4 hooks`. The free hooks stay under an "MIT license" (S146). The policy of the catalogue on promotional content can apply.
+
+6. The status of `episodic-memory-retrieval-injection`. `status` is `production`, and the verdict is `contested`. The two sides have a dated source of 2026. Databricks reports a gain from memory: "Episodic memory alone helps moderately: 35.8%, up from 22.3% with no memory" (S137). The abstract of Memora calls the improvement "marginal" (S24). The memory in production at Anthropic has another form: the memory tool is "a directory of memory files" (S138), and auto memory "loads only the first 200 lines or 25 KB of MEMORY.md" (S49). The pattern earns its cost when you build the memory yourself. Proposed decision: keep `production` or set `emerging`. The other reading of the verdict is `scoped`.
+
+7. The monthly citation audit. The audit on the schedule does not use `--all-links`, so it does not see a dead link in the body of a pattern. The title check of the script reports a mismatch only when no word of the cited title is in the real title. Proposed changes: each wave runs the audit with `--all-links` on its files before the pull request, and the workflow gets `--all-links` on the schedule.
+
+Table 4. Points that stay open in the 15 patterns.
+
+| Pattern | What stays open |
+|---|---|
+| `sub-agent-spawning` | The limit of 2 to 4 sub-agents has no dated source. The example and the diagram use parallel writes. The delegation test of Anthropic names no model. The values in cents of the gotcha on mandatory delegation are not in the text of the saved page. Three sources show no publication date. |
+| `curated-code-context-window` | The primary source is a video that the pilot did not open, and its numbers are on no page. Two sentences of the new text give a scope without a source. Two Cons still speak of an index. One Pro repeats another. |
+| `context-window-anxiety-management` | No source after March 2026 tests the wrap-up on a current model. Two reports of Cursor describe an early stop on frontier models and do not name the context as the cause. The Solution shows the old remedies without a date. |
+| `initializer-maintainer-dual-agent` | The verdict rests on one harness by one author. No result after March 2026 says whether a current model needs a planner. The model of the build of two hours is an inference. The Solution and the diagram show the form with one session per feature. |
+| `compounding-engineering-pattern` | The guide of Every still says to add patterns to `CLAUDE.md`. The Solution and the diagram list the old destinations. The content of the update of 2026-11-22 is not known. The values in cents are not in the text of the saved page. |
+| `criticgpt-style-evaluation` | The page does not say which model Code Review uses. The measurement of 63% is from 2024. The figure of about 89% comes from a support-desk benchmark and not from code review. The Scope note and the new bullet on risk agree only in part. |
+| `inference-time-scaling` | Two results come from abstracts, on models other than Claude Opus 5.5. The Solution still shows the reasoning as a step of the harness. The entry of Reflexion has no citation in the body. |
+| `progressive-complexity-escalation` | No source compares a staged start with a direct start. The tier table, the gates, and the sentence on A/B testing are the extrapolation of the catalogue. Four sources come from one vendor. |
+| `reflection` | The pages of the pilot do not cover a retrieved source as the anchor. One study tests models of 2025 and early 2026, and the pilot read its abstract only. The rule to stop when the deltas flatten has no source of 2026. |
+| `self-critique-evaluator-loop` | The statement of absence rests on two phrases on arXiv and on four pages of 2026. A paper of 2025 tests a self-taught evaluator for faithfulness in many languages, and the pilot read its abstract only. The full text of the primary source was not read. |
+| `tool-use-steering-via-prompting` | The signal on smaller models has no source of 2026. The aider result is from 2023 and the ReAct result from 2022. The statements of the vendors are for Claude models. The pilot did not open the summary page again, because its host is the site of the maintainer. |
+| `hook-based-safety-guard-rails` | No benchmark of 2026 measures these hooks on a current model. The three papers of the Evidence section test no hook, and the pilot read their abstracts only. No source gives the time of a hook. The line `Evidence Grade` says `high` and rests on those sources. |
+| `egress-lockdown-no-exfiltration-channel` | The pages of the vendors describe Claude Code, Codex, and ChatGPT only. The fix of the two sandbox bugs was not read. Two pages give two versions for the fix of the second bug. The example of the Docker file may keep no rule: that is a reading without a source. |
+| `episodic-memory-retrieval-injection` | No benchmark of 2026 tests the exact mechanism with an independent team. The entry of ParamMem stays in References without a citation in the body. One study stores raw traces, and the pattern says to write from a structured summary. The other reading of the verdict is `scoped`. |
+| `verbose-reasoning-transparency` | No page of the vendor says what the viewer shows on Claude Opus 5.5. The statement rests on an article of a third party. The list of the Solution and the diagram describe what the view might reveal. The caveat rests on abstracts of 2025. The setting `viewMode` takes precedence over `verbose`. |
+
+### Lessons for waves 2 to 4
+
+1. Smaller sets for the forks. Two of the three apply agents stopped on a usage limit of the model API before the end of a set of 5 patterns. Use a set of at most 3 patterns for one fork. The coordinator reads the directory of a fork that stops and finishes its patterns.
+2. Two agents for each pattern. The verifiers found items to apply in each of the 15 proposals: 57 of 112 items. Waves 2 to 4 keep a review agent and a verifier, with two copies of each page.
+3. The audit of all links. The default audit did not see a dead link in the body of a pattern of the pilot. Each wave runs `bun run audit:citations --all-links` on its files before the pull request.
+4. One audit of the final text. The forks wrote edits that passed their checks, and 12 blocks in 10 files needed a correction after the forks. The cause was a word stronger than the page, a link title that differs from the title of the page, or a dead link. The coordinator keeps the audit of the final text of each fork.
+5. The form of a saved page. A date can be in an attribute of the HTML and not in the text. A link inside a sentence leaves a space before a punctuation mark. The title of a page can differ from the last part of its address. The next wave saves the raw HTML next to the text of each page.
+6. The cost of a pattern. The pilot gives no measure of the cost of a pattern. Wave 2 counts the tool calls of each agent, as the audit of October did.
+
+### A finding outside the pilot
+
+`patterns/self-rewriting-meta-prompt-loop.md` is in wave 3. Line 62 cites the paper of Self-Refine with the identifier arXiv 2303.05125. That identifier belongs to another paper: "Cones: Concept Neurons in Diffusion Models for Customized Generation" (S147). The paper of Self-Refine has the identifier arXiv 2303.17651 and the title "Self-Refine: Iterative Refinement with Self-Feedback" (S125). The audit of citations did not report the line, because the word `models` is in both titles. The pilot found the same confusion between the two papers in `inference-time-scaling`, and corrected it. The audit of October found the same confusion in a deleted report (see `research/README.md`). Wave 3 corrects the line. The maintainer can also approve a change of the one line before wave 3.
+
 ## Trade-offs and limits
 
 - Speed against signal. A fast pass changes `updated_at` on many patterns in a short time. The waves and the rule for `confirmed` limit this. With one pull request every 2 weeks, the pass takes about 3 months.
@@ -441,7 +587,7 @@ The seven research tasks wrote briefs with claims and sources. A script checked 
 
 ## Sources
 
-All links were opened on 2026-12-10. The list holds the 118 sources that this report cites.
+All links were opened on 2026-12-10. The list holds the 147 sources that this report cites.
 
 - S1: Unhobbling agent harnesses. https://claude.dev/blog/unhobbling-agent-harnesses/
 - S2: Building agents: When to fold subagents into your main agent loop. https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop
@@ -561,6 +707,35 @@ All links were opened on 2026-12-10. The list holds the 118 sources that this re
 - S116: Manage costs effectively. https://code.claude.com/docs/en/costs
 - S117: Compaction. https://developers.openai.com/api/docs/guides/compaction
 - S118: OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments. https://os-world.github.io/
+- S119: Subagents. https://learn.chatgpt.com/docs/agent-configuration/subagents
+- S120: Create custom subagents. https://code.claude.com/docs/en/subagents
+- S121: Effective harnesses for long-running agents. https://www.anthropic.com/research/effective-harnesses-for-long-running-agents
+- S122: Transcript: 'How to Use Claude Code Like the People Who Built It'. https://every.to/podcast/transcript-how-to-use-claude-code-like-the-people-who-built-it
+- S123: Our PRs doubled every 45 days. Here's how code review kept up. https://claude.dev/blog/our-prs-doubled-every-45-days/
+- S124: Evaluating Large Language Models for Code Review. https://arxiv.org/abs/2505.20206
+- S125: Self-Refine: Iterative Refinement with Self-Feedback. https://arxiv.org/abs/2303.17651
+- S126: Reflexion: Language Agents with Verbal Reinforcement Learning. https://arxiv.org/abs/2303.11366
+- S127: Test-Time Compute Scales Better with Parallel Agent Teams. https://arxiv.org/abs/2611.09798
+- S128: What we learned building agents at Vercel. https://vercel.com/blog/what-we-learned-building-agents-at-vercel
+- S129: Self-Correction as Feedback Control: Error Dynamics, Stability Thresholds, and Prompt Interventions in LLMs. https://arxiv.org/abs/2604.22273
+- S130: Self-Taught Evaluators. https://arxiv.org/abs/2408.02666
+- S131: Multilingual Self-Taught Faithfulness Evaluators. https://arxiv.org/abs/2507.20752
+- S132: Claude Opus 5.5 migration guide. https://platform.claude.com/docs/en/models/opus-5-5/migration-guide
+- S133: Release v0.19.0 · Aider-AI/aider. https://github.com/aider-AI/aider/releases/tag/v0.19.0
+- S134: Hooks reference. https://code.claude.com/docs/en/hooks
+- S135: Lockdown Mode. https://help.openai.com/en/articles/20001061-lockdown-mode
+- S136: When the Sandbox Leaks: ChatGPT Lockdown Mode Bypass – Lab Space. https://labs.cloudsecurityalliance.org/research/csa-research-note-chatgpt-lockdown-mode-bypass-20261106-csa
+- S137: MemCurrent: Designing Persistent Memory for Production Agents. https://www.databricks.com/blog/memcurrent-designing-persistent-memory-production-agents
+- S138: Memory tool. https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool
+- S139: Interactive mode. https://code.claude.com/docs/en/interactive-mode
+- S140: Reasoning Models Don't Always Say What They Think. https://arxiv.org/abs/2505.05410
+- S141: Claude Code's Extended Thinking Is a Summary - What That Means for You. https://www.developersdigest.tech/blog/claude-code-extended-thinking-summary
+- S142: All settings. https://code.claude.com/docs/en/settings-reference
+- S143: Curriculum learning (registry record). https://api.crossref.org/works/10.1145/1553374.1553380
+- S144: Compound Engineering. https://every.to/guides/compound-engineering
+- S145: Learning from Every's Compound Engineering. https://lethain.com/everyinc-compound-engineering/
+- S146: claude-code-ops-starter. https://github.com/yurukusa/claude-code-ops-starter
+- S147: Cones: Concept Neurons in Diffusion Models for Customized Generation. https://arxiv.org/abs/2303.05125
 
 ## Appendix: order of the pass
 
