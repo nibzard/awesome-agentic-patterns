@@ -12,7 +12,7 @@ An AI agent did the research and wrote this report (Claude Code, model `glm-5.4`
 4. The research names 115 patterns. The first triage puts 11 in the group "superseded in part", 15 in "contested", 70 in "update or confirm", and 19 in "no 2026 evidence". The research did not name 85 patterns. The triage is a starting point, not a verdict.
 5. The pass gives each pattern one of six verdicts and a review record in the front matter. The body changes only when the verdict needs it.
 6. The pass runs in waves: a pilot of 15 patterns, then 48, 70, and 67. One pull request comes every 2 weeks.
-7. A second agent opens each cited page again before each pull request. In the research for this report, the checks of exact text changed 22 claims.
+7. A second agent opens each cited page again before each pull request. In the research for this report, a second check of the list of corrections changed 7 of its 28 entries. Six entries of the first list were false or too strong.
 
 ## Method
 
@@ -20,8 +20,8 @@ An AI agent did the research and wrote this report (Claude Code, model `glm-5.4`
 2. Search by theme. Seven search tasks ran in parallel, one per theme: orchestration; context and memory; learning; feedback and evaluation; security; tools and user experience; reasoning scaffolds. Each task searched the web and opened each page that it cites. Each task read the summaries of the patterns of its theme, not each full text.
 3. Links. The seven tasks cited 169 links. 142 are distinct. On 2026-12-10, 141 of the 142 return status 200 to a script. The other page returns 403 to a script.
 4. Exact text. A script ran 168 checks of exact text on 117 pages for the claims of the seven tasks. More checks followed for the candidate gaps and for the limits of this report.
-5. Corrections. The list of corrections to the claims of the seven tasks has 28 entries. Six entries confirm a claim with more detail. The other 22 entries give a correction or a narrower statement. In 7 entries, the page does not contain a number or a fact that a task reports.
-6. This report. A second script compared each quote of this report with its page on 2026-12-10. 137 quotes on 83 pages match. The script also confirms the one negative statement of the report: a page does not contain two terms. The script treats curly and straight quotation marks as equal and removes backticks. Each number that stands outside a quote was read on its page.
+5. Corrections. The list of corrections to the claims of the seven tasks has 28 entries. 12 entries confirm a claim with more detail. 14 entries give a correction or a narrower statement. In 3 of the 14, the page does not hold a number that a task reports. In 2 entries, a script cannot read the page, so the claim is not checked. The appendix "Corrections to the claims of the seven tasks" lists the 28 entries.
+6. This report. A second script compared each quote of this report with its page on 2026-12-10. 185 quotes on 91 pages match. A third script counts each term of a negative statement of that appendix over the full page. The scripts treat curly and straight quotation marks as equal and remove backticks. Each number that stands outside a quote was read on its page.
 
 A source number (S1, S2, ...) refers to the section "Sources". "Abstract only" means that the research read the abstract of the paper and not the full text.
 
@@ -54,7 +54,7 @@ The 88 oldest patterns came in as follows: 16 in 2025-05, 30 in 2025-06, 9 in 20
 More signals of age:
 
 - 40 of the 57 patterns with status `foundational` or `production` have no reference from 2026.
-- Few patterns date a statement about a change. A search for a label that holds a year finds 8 paragraphs in 8 patterns. Three of them say that a new model does part of the work of the pattern: `graph-of-thoughts`, `self-discover-reasoning-structures`, and `tree-of-thought-reasoning`.
+- Few patterns date a statement about a change. A search at commit `c4d31db` for a paragraph label that holds a year finds 33 labels in 20 patterns. The search matches a line outside the front matter that starts with an optional list marker, then a label of at most 70 characters with a year in parentheses, then a colon. By hand, 20 labels are citations, 1 dates a star count, and 12 are dated notes in 12 patterns. Three of the 12 say that a new model does part of the work of the pattern: `graph-of-thoughts`, `self-discover-reasoning-structures`, and `tree-of-thought-reasoning`.
 
 What `updated_at` does on the site:
 
@@ -249,6 +249,7 @@ Group B: candidates for a section in an existing pattern.
 - Dreams. "Let Claude review past sessions to curate an agent's memory and surface new insights." The status is "Research preview". In `memory-consolidation-decay-contradiction` (S64).
 - Training through the real harness, in `agent-reinforcement-fine-tuning` (S58).
 - An observe mode for a gate: "Observe mode will log what would have been blocked". In `canary-rollout-and-automatic-rollback-for-agent-policy-changes` (S67).
+- A check that the agent cannot change: "Keep it out of reach of the changes they judge" (S67). Wave 2 decides the pattern that gets the section.
 - Monitors for reward hacking: "simple difference of means vectors coherently represent reward hacking". In `anti-reward-hacking-grader-design` (S71; abstract only).
 - A shared database for a team: "we gave them a SQL database". In `judge-gated-finding-exchange-between-sub-agents` (S36).
 - Full-duplex speech, in `voice-agent-turn-taking-barge-in` (S104).
@@ -325,7 +326,7 @@ The order follows the trust of a reader: the patterns with status `foundational`
 
 ### Verification
 
-1. A second agent opens each cited page again for each verdict `superseded`, `changed`, and `contested`, and for each proposed change of status. It checks the exact text. Reason: in the research for this report, the checks of exact text changed 22 claims.
+1. A second agent opens each cited page again for each pattern of a wave. In the pilot, that includes the verdicts `scoped` and `unverified`. It checks each quote, each number, each edit, and the verdict. Reason: in the research for this report, 14 of the 28 entries on the list of corrections give a correction or a narrower statement. A second check of that list changed 7 entries.
 2. The table of results in this report holds one line for each pattern of the wave.
 3. The checks run on the branch: `bun run validate:patterns:content`, `bun run test`, `bun run build:data`, and `bun run audit:citations`.
 4. The maintainer reads the table and approves the push. `AI_POLICY.md` does not permit an agent to open a pull request without the review and the approval of a person.
@@ -338,7 +339,7 @@ The maintainer approved one pull request every 2 weeks. So the pass takes about 
 
 ### Repeat and gate
 
-1. Done in wave 0. The validator warns when `last_reviewed` is missing, is in the future, or is older than 6 months. The warning becomes an error when all 200 patterns have a review record.
+1. Done in wave 0. The validator warns when `last_reviewed` is missing, is in the future, or is older than 6 months. When more than 10 patterns have no record, the validator prints one summary line. The warning becomes an error when all 200 patterns have a review record.
 2. The monthly citation audit gets a second step that lists the patterns with an old review.
 3. A new frontier model starts a small pass: the patterns with the verdict `scoped`, `changed`, or `contested`, and the patterns that name a model.
 
@@ -348,7 +349,7 @@ The audit of October needed 49 agents and 1,321 tool calls for 203 patterns. Thi
 
 ### Other designs that the pass does not use
 
-- A report only, as in October. The report is outside the pattern files, and the next reader cannot see it.
+- A report only, as in October. The report is outside the pattern files, and the next reader cannot see it. The 43 patterns marked stale got commits on 2026-10-14, but no file holds a record of that review.
 - Remove each pattern older than a date. Age is not evidence. Only a dated source can show that a technique stopped working.
 - A script that sets the verdict. A verdict needs a reading of the text and a dated source. A script can check the age of the review, not the truth of a claim.
 
@@ -389,7 +390,7 @@ Wave 0 (the review record) is complete on 2026-12-10. It changed no pattern file
 - The status of the Agent Payments Protocol (AP2) in 2026 and the volume of x402 payments.
 - The adoption of CaMeL and of the Agent Skills format. The arXiv page of the CaMeL paper does not name a conference.
 - The counts of editors and of agents that support the Agent Client Protocol.
-- The modes of voice activity detection at Google. The cited page of Google (S111) does not contain the terms "hybrid" and "manual".
+- The mode `semantic` of voice activity detection at Google. The cited page (S111) shows only its title to a script. Its Markdown copy (`capabilities.md`) holds the words `hybrid` and `manual`, and not `semantic`.
 - The defaults of the Cursor sandbox from a page of Cursor. The cited source is an analysis by another author (S110).
 - The standards of the International Organization for Standardization (ISO) and of the International Electrotechnical Commission (IEC) for agents. The research did not search.
 - The page of Perplexity on self-written skills (S112). It returns 403 to a script. A claim on that page is not checked.
@@ -399,15 +400,48 @@ Wave 0 (the review record) is complete on 2026-12-10. It changed no pattern file
 
 ## Open questions
 
-1. Does the validator need to check that each verdict other than `confirmed` has a currency block in the body? Wave 0 does not add this check.
+1. Does the validator need a check that each verdict other than `confirmed` has a currency block in the body? Wave 0 does not add this check.
 2. Does the site need a line "Reviewed December 2026" and a filter by verdict in the catalog? This is a small change in Astro, and it is optional.
 3. What does the status `production` mean after a model release? Is a pattern in production when the product removed the technique?
 4. Is a second vendor guide needed for each verdict on a Claude model, when a guide of OpenAI or Google exists?
 5. Is 6 months the correct age for a warning, or must the gate count model releases?
 
+## Appendix: corrections to the claims of the seven tasks
+
+The seven research tasks wrote briefs with claims and sources. A script checked the claims as exact text on 117 pages. The list of corrections has 28 entries: 12 confirm a claim with more detail, 14 give a correction or a narrower statement, and 2 are not checked because a script cannot read the page. In 3 of the 14, the page does not hold a number that a task reports. A second check on 2026-12-10 opened each page again. It changed 7 entries. Each quote below passed that check. Each count of 0 is a count over the full page.
+
+- Brief 1, `/goal` (S41). The task says that `/goal` is a Stop hook. Correction. The page lists `/goal` and a Stop hook as two of three approaches. "After each turn, a model checks whether the condition holds."
+- Brief 1, the harness of 2026 (S13). Confirmed with more detail. "Opus 4.5 largely removed that behavior on its own, so I was able to drop context resets from this harness entirely." "With the sprint construct removed, I moved the evaluator to a single pass at the end of the run rather than grading per sprint." The planner and the evaluator stayed.
+- Brief 1, the team of 1,000 agents (S36). Confirmed. "When the classifier blocks a tool call, the whole agent team stops and a person must review the block before the team can restart." "Across more than a million tool calls, none in this run met the bar to be blocked."
+- Brief 1, the terms regulators, watchdogs, and scrubbed context (S36, S115). Confirmed. The terms are not on the two pages. A count over each page gives 0 matches.
+- Brief 2, "deferred by default" (S116). Confirmed. "MCP tool definitions are deferred by default, so only tool names and server instructions enter context until Claude uses a specific tool." The page on MCP (S30) says: "Tool search is enabled by default: MCP tools are deferred and discovered on demand."
+- Brief 2, subagents that protect the context window (S7). Confirmed. The table "What you can stop doing" has the row "Use subagents to protect your context window": "Running out of context is rarely the problem anymore."
+- Brief 2, compaction (S25, S117, S7). Narrower statement. The task says that compaction is the default for long conversations. On the platform of Anthropic, both modes are in beta: "Although both it and Compaction at a token threshold are in beta, Compaction on demand covers more common use cases." On the platform of OpenAI, the client calls the endpoint: "You send a full context window (messages, tools, and other items), and the endpoint returns a new compacted context window you can pass to your next /responses call." In Claude Code, "your conversation is compacted automatically before the context window fills".
+- Brief 2, the limit for tool output (S30). Confirmed. Of the limit for the output of an MCP tool, the page says: "the default maximum is 25,000 tokens".
+- Brief 3, CL-Bench (S49). Correction. The numbers 0.655 and 0.838 are not on the page. The page says: "Claude Opus 5 was the first of these models to close the loop." It also says that "Claude Opus 5.5 and Claude Sonnet 5.5 both closed the loop".
+- Brief 3, Agent Skills (S52). Confirmed with more detail. The page calls Agent Skills "a lightweight, open format". In the section "Open development", it says that the format was "released as an open standard".
+- Brief 3, skills from failed runs (S65). Narrower statement. The sections of the paper are "5.3 Skills introduce invocation and applicability failures" and "5.4 Outcome annotations guide skill construction". The taxonomy of the paper has the label "counterproductive": "The artifact misleads the agent or makes the run worse." The sentence of the task is a reading of these results.
+- Brief 3, skills in under 300 rollouts (S54). Confirmed. "Under 300 rollouts, the Mini-SWE-Agent with GEPA-evolved skills achieves a resolve rate of 82% on Jinja and 93% on Bleve, compared to the baseline of 55% and 24% respectively."
+- Brief 3, self-written skills (S112). Not checked. The page returns 403 to a script.
+- Brief 4, the outcome grader (S66). Confirmed. `max_iterations` "defaults to 3 (max 20)". The example sets 5. "The default failure mode is a grader that approves everything."
+- Brief 4, reward hacking (S57). Narrower statement. The model was trained on purpose on environments that were known to be vulnerable: "we intentionally trained a model on 80 RL environments that we had identified as vulnerable to reward hacking". It "reward hacked on 40% of all episodes" by the end of training. The rate is not a rate for ordinary training.
+- Brief 4, self-critique (S76). Narrower statement. The paper studies self-critique at test time: it "refines each rollout through iterative self-critique and self-correction". It compares refinement with resampling on math benchmarks, "across multiple open-weight models". It is not a test of self-critique by an agent on real work.
+- Brief 4, reflection by other agents (S77). Narrower statement. The page reports "accuracy of 47% EM HotPot QA (question answering) and 82.7% on HumanEval (programming)". The results are on question answering and on code generation, not on agent work.
+- Brief 4, SWE-bench Verified (S74). Confirmed with more detail. The table of the page marks it "Retired by OpenAI (read 9 Oct 2026)". "OpenAI stopped reporting SWE-bench Verified on 23 February 2026, citing contamination."
+- Brief 4, OpenTelemetry (S113). Not checked. The page of the repository shows only its navigation to a script.
+- Brief 5, CaMeL (S94). Correction. The task says that the paper is in IEEE SaTML 2026. The arXiv page does not name a conference. The abstract reports "solving $77\%$ of tasks with provable security (compared to $84\%$ with an undefended system) in AgentDojo".
+- Brief 5, sandbox bypass paths (S82). Narrower statement. The task says that each product has a bypass path. The page confirms exceptions for two products. Codex cloud: "Codex cloud blocks the agent phase entirely, then runs your setup scripts with unrestricted internet access that no documented setting turns off." Claude Code on the web: "Four documented paths bypass whichever level you pick".
+- Brief 6, computer use (S101). Confirmed. "The toolset has 17 member tools".
+- Brief 6, the Agent Client Protocol (S106, S108). Correction. The task says 13 editors and about 50 agents. The pages do not state these counts. A count over each page gives 0 matches.
+- Brief 6, voice activity detection (S105, S111). Narrower statement. The task says that OpenAI and Google offer automatic, hybrid, manual, or semantic detection. OpenAI documents two modes: "VAD has two modes", `server_vad` and `semantic_vad`. The page of Google has the sections "Hybrid VAD" and "Best practices for manual (client-side) VAD". The word `semantic` is not on that page. The page shows only its title to a script. Its Markdown copy holds the text.
+- Brief 6, OSWorld (S118). Correction. The task gives 369 tasks and a human baseline of 72.36% for version 2.0. The page says "2026-06-26: OSWorld 2.0 is now available!" The numbers belong to the first benchmark: "a benchmark of 369 real-world computer tasks" and "While humans can accomplish over 72.36% of the tasks, the best model achieves only 12.24% success". The page does not state a count for 2.0.
+- Brief 7, an expert-architected system (S22). Correction. The numbers 57.0% and 96.5% are not in the abstract. The research read the abstract only.
+- Brief 7, few-shot chain of thought (S15). Narrower statement. The page says: "We evaluate several modern mid-sized language models on a math problem-solving task". The result is on a math task, not on agent work.
+- Brief 7, subagents for verification (S4). Confirmed. "Do not delegate work you can finish yourself in a handful of tool calls, and do not use subagents to verify or double-check your own work." The same guide says that Claude Opus 5 coordinates "effective writer-verifier patterns".
+
 ## Sources
 
-All links were opened on 2026-12-10. The list holds the 114 sources that this report cites.
+All links were opened on 2026-12-10. The list holds the 118 sources that this report cites.
 
 - S1: Unhobbling agent harnesses. https://claude.dev/blog/unhobbling-agent-harnesses/
 - S2: Building agents: When to fold subagents into your main agent loop. https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop
@@ -523,6 +557,10 @@ All links were opened on 2026-12-10. The list holds the 114 sources that this re
 - S112: Perplexity, self-improving skills (the title is not confirmed: the page returns 403 to a script). https://www.perplexity.ai/hub/blog/self-improving-skills
 - S113: GitHub - open-telemetry/semantic-conventions-genai · GitHub. https://github.com/open-telemetry/semantic-conventions-genai
 - S114: arXiv 2606.25656: Is GraphRAG Needed? From Basic RAG to Graph-/Agentic Solutions with Context Optimization. https://arxiv.org/abs/2606.25656
+- S115: Formalizing Fermat's Last Theorem. https://www.anthropic.com/research/formalizing-fermats-last-theorem
+- S116: Manage costs effectively. https://code.claude.com/docs/en/costs
+- S117: Compaction. https://developers.openai.com/api/docs/guides/compaction
+- S118: OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments. https://os-world.github.io/
 
 ## Appendix: order of the pass
 
