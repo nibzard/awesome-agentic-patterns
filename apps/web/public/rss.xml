@@ -7,6 +7,20 @@
         <lastBuildDate>Fri, 11 Dec 2026 00:00:00 GMT</lastBuildDate>
         <atom:link href="https://agentic-patterns.com/rss.xml" rel="self" type="application/rss+xml"/>
         <item>
+            <title><![CDATA[Agent-Assisted Scaffolding]]></title>
+            <description><![CDATA[Agent generates initial files, boilerplate, and directory structure from a high-level description so developers start on core logic]]></description>
+            <link>https://agentic-patterns.com/patterns/agent-assisted-scaffolding</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/agent-assisted-scaffolding</guid>
+            <category><![CDATA[UX & Collaboration]]></category>
+            <category><![CDATA[code-generation]]></category>
+            <category><![CDATA[bootstrapping]]></category>
+            <category><![CDATA[scaffolding]]></category>
+            <category><![CDATA[feature-development]]></category>
+            <category><![CDATA[ide]]></category>
+            <category><![CDATA[initial-setup]]></category>
+            <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
             <title><![CDATA[Debiased LLM-as-a-Judge Evaluation]]></title>
             <description><![CDATA[Removes the systematic distortions of a model judge before its scores gate a release: swaps the order of each pairwise comparison, grades narrow pass/fail rubric items that cite evidence, supplies a reference answer and a judge from another model family, and measures the agreement with human labels first]]></description>
             <link>https://agentic-patterns.com/patterns/debiased-llm-as-a-judge-evaluation</link>
@@ -20,6 +34,20 @@
             <category><![CDATA[judge-calibration]]></category>
             <category><![CDATA[human-alignment]]></category>
             <category><![CDATA[evaluation]]></category>
+            <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Human-in-the-Loop Approval Framework]]></title>
+            <description><![CDATA[Systematically insert human approval gates for designated high-risk functions while maintaining agent autonomy for safe operations, with multi-channel approval interfaces and comprehensive audit trails.]]></description>
+            <link>https://agentic-patterns.com/patterns/human-in-loop-approval-framework</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/human-in-loop-approval-framework</guid>
+            <category><![CDATA[UX & Collaboration]]></category>
+            <category><![CDATA[human-oversight]]></category>
+            <category><![CDATA[safety]]></category>
+            <category><![CDATA[approvals]]></category>
+            <category><![CDATA[risk-management]]></category>
+            <category><![CDATA[collaboration]]></category>
+            <category><![CDATA[slack-integration]]></category>
             <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
         </item>
         <item>
@@ -255,36 +283,6 @@
             <category><![CDATA[context-monitoring]]></category>
             <category><![CDATA[pre-tool-use]]></category>
             <category><![CDATA[post-tool-use]]></category>
-            <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Inference-Time Scaling]]></title>
-            <description><![CDATA[Spends extra compute at inference time with best-of-N sampling, longer reasoning, self-refinement, search, and verification to improve output quality]]></description>
-            <link>https://agentic-patterns.com/patterns/inference-time-scaling</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/inference-time-scaling</guid>
-            <category><![CDATA[Orchestration & Control]]></category>
-            <category><![CDATA[scaling]]></category>
-            <category><![CDATA[inference]]></category>
-            <category><![CDATA[compute]]></category>
-            <category><![CDATA[reasoning]]></category>
-            <category><![CDATA[performance]]></category>
-            <category><![CDATA[o1-model]]></category>
-            <category><![CDATA[test-time-compute]]></category>
-            <category><![CDATA[search]]></category>
-            <category><![CDATA[verification]]></category>
-            <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Initializer-Maintainer Dual Agent Architecture]]></title>
-            <description><![CDATA[Uses a one-time initializer agent to create the feature list, progress files, and bootstrap script, then a coding agent that resumes from them one feature per session]]></description>
-            <link>https://agentic-patterns.com/patterns/initializer-maintainer-dual-agent</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/initializer-maintainer-dual-agent</guid>
-            <category><![CDATA[Orchestration & Control]]></category>
-            <category><![CDATA[long-running-agents]]></category>
-            <category><![CDATA[session-handoff]]></category>
-            <category><![CDATA[lifecycle-specialization]]></category>
-            <category><![CDATA[project-bootstrap]]></category>
-            <category><![CDATA[incremental-development]]></category>
             <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
         </item>
     </channel>

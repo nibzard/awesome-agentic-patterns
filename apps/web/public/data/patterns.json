@@ -369,7 +369,8 @@
     "summary": "Agent generates initial files, boilerplate, and directory structure from a high-level description so developers start on core logic",
     "signals": [
       "Starting a new feature, module, or greenfield project",
-      "Standardized framework with repetitive boilerplate"
+      "Standardized framework with repetitive boilerplate",
+      "You want to review or fix the file structure before the core logic is written"
     ],
     "anti_signals": [
       "Integration with an old legacy codebase",
@@ -382,7 +383,9 @@
       "skill-library-evolution",
       "agent-friendly-workflow-design"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-11",
+    "last_reviewed": "2026-12-11",
+    "review_verdict": "scoped",
     "excerpt": "\n## Problem\nStarting a new feature, module, or codebase often involves writing a significant amount of boilerplate or foundational code. This can be time-consuming and repetitive for developers."
   },
   {
@@ -3655,7 +3658,9 @@
       "sandboxed-tool-authorization",
       "chain-of-thought-monitoring-interruption"
     ],
-    "updated_at": "2026-11-06",
+    "updated_at": "2026-12-11",
+    "last_reviewed": "2026-12-11",
+    "review_verdict": "changed",
     "excerpt": "\n## Problem\nAutonomous AI agents need to execute high-risk or irreversible operations (database modifications, production deployments, system configurations, API calls) but allowing unsupervised execution creates unacceptable safety and compliance risks. Blocking all such operations defeats the purpose of agent automation."
   },
   {
@@ -6777,6 +6782,8 @@
       "progressive-complexity-escalation"
     ],
     "updated_at": "2026-10-13",
+    "last_reviewed": "2026-12-11",
+    "review_verdict": "confirmed",
     "excerpt": "\n## Problem\nAI agents for tasks like coding can offer various levels of assistance, from simple completions to complex, multi-step operations. A one-size-fits-all approach to agent autonomy doesn't cater to the diverse needs of users or the varying complexity of tasks. Users need to fluidly shift between direct control and delegating tasks to the agent."
   },
   {

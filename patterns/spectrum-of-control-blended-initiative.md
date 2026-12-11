@@ -11,6 +11,8 @@ signals: ["Tasks range from small edits to multi-file features", "Users need to 
 anti_signals: ["Single task type that needs only one autonomy level", "Team cannot build and maintain several interaction modes"]
 related: ["seamless-background-to-foreground-handoff", "classify-then-act-for-background-agents", "inversion-of-control", "factory-over-assistant", "progressive-complexity-escalation"]
 updated_at: "2026-10-13"
+last_reviewed: "2026-12-11"
+review_verdict: "confirmed"
 ---
 
 ## Problem
