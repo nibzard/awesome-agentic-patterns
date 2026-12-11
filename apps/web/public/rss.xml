@@ -80,6 +80,22 @@
             <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
         </item>
         <item>
+            <title><![CDATA[Conditional Parallel Tool Execution]]></title>
+            <description><![CDATA[Runs a batch of tool calls in parallel when all are read-only and in sequence when any modifies state, then returns results in request order]]></description>
+            <link>https://agentic-patterns.com/patterns/parallel-tool-execution</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/parallel-tool-execution</guid>
+            <category><![CDATA[Orchestration & Control]]></category>
+            <category><![CDATA[parallel execution]]></category>
+            <category><![CDATA[tool orchestration]]></category>
+            <category><![CDATA[read-only tools]]></category>
+            <category><![CDATA[stateful tools]]></category>
+            <category><![CDATA[agent efficiency]]></category>
+            <category><![CDATA[agent safety]]></category>
+            <category><![CDATA[concurrency control]]></category>
+            <category><![CDATA[task scheduling]]></category>
+            <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
             <title><![CDATA[Debiased LLM-as-a-Judge Evaluation]]></title>
             <description><![CDATA[Removes the systematic distortions of a model judge before its scores gate a release: swaps the order of each pairwise comparison, grades narrow pass/fail rubric items that cite evidence, supplies a reference answer and a judge from another model family, and measures the agreement with human labels first]]></description>
             <link>https://agentic-patterns.com/patterns/debiased-llm-as-a-judge-evaluation</link>
@@ -282,21 +298,6 @@
             <category><![CDATA[mcp]]></category>
             <category><![CDATA[structured-output]]></category>
             <category><![CDATA[diagnostics]]></category>
-            <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Anchored Structured Context Compaction]]></title>
-            <description><![CDATA[Maintains a typed state block (pinned goal and constraints, verified decisions, an artifact registry, open blockers) and merges only the newly evicted span into it at each compaction, so that long sessions keep exact details instead of drifting]]></description>
-            <link>https://agentic-patterns.com/patterns/anchored-structured-context-compaction</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/anchored-structured-context-compaction</guid>
-            <category><![CDATA[Context & Memory]]></category>
-            <category><![CDATA[context-management]]></category>
-            <category><![CDATA[compaction]]></category>
-            <category><![CDATA[structured-summary]]></category>
-            <category><![CDATA[long-horizon-tasks]]></category>
-            <category><![CDATA[state-preservation]]></category>
-            <category><![CDATA[context-drift]]></category>
-            <category><![CDATA[agentic-memory]]></category>
             <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
         </item>
     </channel>

@@ -19,6 +19,8 @@ signals: ["Humans spend time scripting each step the agent takes", "Tasks have o
 anti_signals: ["No guardrails or telemetry exist to detect drift or overreach", "Tasks have vague success criteria that need step-by-step human judgement", "Every step is high risk and needs explicit human approval"]
 related: ["agent-friendly-workflow-design", "spectrum-of-control-blended-initiative", "progressive-complexity-escalation", "plan-then-execute-pattern", "llm-observability"]
 updated_at: '2026-10-13'
+last_reviewed: '2026-12-11'
+review_verdict: 'confirmed'
 ---
 
 ## Problem
