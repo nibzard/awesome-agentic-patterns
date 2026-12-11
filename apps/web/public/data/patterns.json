@@ -676,7 +676,9 @@
       "subagent-compilation-checker",
       "deterministic-security-scanning-build-loop"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-11",
+    "last_reviewed": "2026-12-11",
+    "review_verdict": "changed",
     "excerpt": "\n## Problem\nAs AI models generate increasing amounts of code, the bottleneck in software development shifts from code generation to code verification and review. Ensuring that AI-generated code is not only syntactically correct but also semantically correct, aligns with the intended functionality (especially if underspecified), and meets quality standards becomes crucial and time-consuming."
   },
   {
@@ -6112,6 +6114,8 @@
       "factory-over-assistant"
     ],
     "updated_at": "2026-10-13",
+    "last_reviewed": "2026-12-11",
+    "review_verdict": "confirmed",
     "excerpt": "\n## Problem\nPolishing a single prompt can't cover every edge-case; agents need ground truth to self-correct.\n\nAdditionally, agents need to integrate **human feedback** (positive and corrective) to improve session quality over time. Projects that better respond to user feedback have fewer corrections and better outcomes."
   },
   {
@@ -6674,7 +6678,9 @@
       "iterative-prompt-skill-refinement",
       "mcp-pattern-injection"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-11",
+    "last_reviewed": "2026-12-11",
+    "review_verdict": "changed",
     "excerpt": "\n## Problem\nAgents frequently solve similar problems across different sessions or workflows. Without a mechanism to preserve and reuse working code, agents must rediscover solutions each time, which wastes tokens and time. Organizations want agents to build up capability over time rather than starting from scratch every session."
   },
   {

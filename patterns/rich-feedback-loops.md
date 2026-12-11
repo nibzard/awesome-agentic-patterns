@@ -11,6 +11,8 @@ signals: ["Agent quality improves only after iterative critique or retries", "To
 anti_signals: ["No objective signal or tool output to feed back", "Runtime and cost of iterative passes are not acceptable"]
 related: ["stop-hook-auto-continue-pattern", "deterministic-grader-in-the-loop", "output-verification-loop", "workflow-evals-with-mocked-tools", "factory-over-assistant"]
 updated_at: "2026-10-13"
+last_reviewed: "2026-12-11"
+review_verdict: "confirmed"
 ---
 
 ## Problem
