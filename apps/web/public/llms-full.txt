@@ -1590,6 +1590,8 @@ sequenceDiagram
 
 ## How to use it
 
+**Currency (December 2026):** In Claude Code on current Claude models, a question about a codebase needs no index that you build. Claude delegates broad searches to its built-in Explore agent, and the recipe for a new codebase is a plain prompt in a fresh session. Cursor, whose site now shows the name Grok Build, also gives fewer details up front and lets the agent pull context with tools such as grep and semantic search. The pattern is valid when your organization already runs a code search or retrieval index over a large repository, or when your harness supplies that index as a search tool. Sources: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-11); [Common workflows](https://code.claude.com/docs/en/common-workflows) (modified 2026-12-08); [Create custom subagents](https://code.claude.com/docs/en/sub-agents) (modified 2026-12-11); [Set up Claude Code in a monorepo or large codebase](https://code.claude.com/docs/en/large-codebases) (modified 2026-12-08); [Codebase Indexing](https://roocodeinc.github.io/Roo-Code/features/codebase-indexing) (modified 2026-05-15); [Dynamic context discovery](https://cursor.com/blog/dynamic-context-discovery) (2026-01-06).
+
 - Use for onboarding to new codebases, exploring legacy systems, and answering repository-wide questions
 - Provide configuration files (e.g., CLAUDE.md) with project-specific instructions to guide agent behavior
 - Consider MCP (Model Context Protocol) integration for standardized tool and data source connectivity
@@ -1602,8 +1604,8 @@ sequenceDiagram
 
 ## References
 
-- Lukas Möller (Cursor) at 0:03:58: "...when initially getting started with a codebase that one might not be too knowledgeable about, that's using kind of the QA features a lot, using a lot of search... doing research in a codebase and figuring out how certain things interact with each other."
-- Aman Sanger (Cursor) at 0:05:50: "...as you got to places where you're really unfamiliar, like Lucas was describing when you're kind of coming into a new codebase, it's just there's this massive step function that you get from using these models."
+- Lukas Möller (Cursor) at 0:03:58: "...when initially getting started with a code base that one might not be too knowledgeable about that using kind of the QA features a lot using a lot of search... doing research in a code base and figuring out how certain things interact with each other."
+- Aman Sanger (Cursor) at 0:05:50: "...as you got to places where you're really unfamiliar with Lukas is describing and you're kind of coming into a new code base, it's just there's this massive step function that you get from using these models..."
 - Luo, Q., et al. (2024). "RepoAgent: An LLM-Powered Open-Source Framework for Repository-level Code Documentation Generation." [arXiv:2402.16667](https://arxiv.org/abs/2402.16667) - EMNLP 2024
 - Yang, J., et al. (2024). "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering." [arXiv:2405.15793](https://arxiv.org/abs/2405.15793) - NeurIPS 2024
 - Claude Code docs: codebase search and exploration workflows: https://code.claude.com/docs/en/common-workflows
@@ -16153,7 +16155,7 @@ Long-running agent conversations with many tool calls can suffer from **quadrati
 
 Maintain prompt cache efficiency through **exact prefix preservation**: append new messages instead of modifying existing ones, and order messages so that the stable content sits at the front.
 
-**Core insight**: prompt caches work only on **exact prefix matches**. If the first N tokens of a request match a previous request, the cached computation can be reused. Caching operates at the token level, not the message level: the cache checks token by token, independent of message boundaries.
+**Core insight**: prompt caches work only on **exact prefix matches**. If the first N tokens of a request match a previous request, the cached computation can be reused. The lookup happens at the breakpoints of the vendor: on GPT-5.6 and later, OpenAI checks message endings and explicit breakpoints, and Anthropic checks the content blocks up to a breakpoint with `cache_control`.
 
 **Message ordering strategy:**
 
@@ -16226,6 +16228,8 @@ graph TD
 
 ## How to use it
 
+**Currency (December 2026):** The exact-prefix rule holds on current models: OpenAI requires the entire rendered prefix to match on GPT-5.6 and later, and every active Claude model caches by prefix. Automatic caching on Anthropic moves the breakpoint, but the order of the content still applies. When tools must change, defer the definitions with tool search instead of changing the list; Claude Code defers MCP tools by default on supported models. In MCP revision 2026-07-28, a server sends `notifications/tools/list_changed` to clients that asked for `toolsListChanged`, so do not ask for them mid-conversation. Sources: [How Claude Code uses prompt caching](https://code.claude.com/docs/en/prompt-caching) (modified 2026-12-10); [Lessons from building Claude Code: Prompt caching is everything](https://claude.dev/blog/lessons-from-building-claude-code-prompt-caching-is-everything/) (2026-04-30); [Prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching) (date not shown); [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) (date not shown); [Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) (2026-07-28).
+
 **Prompt construction checklist:**
 
 1. Order messages by stability: static, then variable.
@@ -16239,11 +16243,11 @@ graph TD
 |-------------|----------------|------------|
 | Sandbox/approval mode | Modify permission message | Insert new `role=developer` message |
 | Working directory | Modify environment message | Insert new `role=user` message |
-| Tool list | Change mid-conversation | Avoid if possible; breaks cache |
+| Tool list | Change the definitions in the request | Keep the list that you send stable, and defer tool definitions with tool search |
 
 **MCP server considerations:**
 
-MCP servers can emit `notifications/tools/list_changed` to signal tool list changes. Avoid honoring this mid-conversation, because it breaks cache hits. Either delay the tool refresh until a conversation boundary or accept the cache miss as a necessary trade-off.
+In MCP revision 2026-07-28, servers send `notifications/tools/list_changed` to clients that opened a `subscriptions/listen` stream with `toolsListChanged: true`. Do not ask for these notifications mid-conversation, because a tool refresh breaks cache hits. Either delay the tool refresh until a conversation boundary, defer the tool definitions, or accept the cache miss as a necessary trade-off.
 
 **Compaction:**
 

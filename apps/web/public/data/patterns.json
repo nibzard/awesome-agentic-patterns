@@ -589,10 +589,12 @@
     "id": "agent-powered-codebase-qa-onboarding",
     "summary": "Agent indexes the codebase with embeddings and code graphs and answers natural-language questions about where code is and how it behaves",
     "signals": [
-      "Developers onboard to a large or unfamiliar codebase",
-      "Team explores legacy systems or asks repository-wide questions"
+      "An organization already runs a code search or retrieval index over a large repository, and the agent queries it",
+      "Developers onboard to a large or unfamiliar codebase and ask where code is and how it behaves",
+      "The harness supplies a prebuilt index as its search tool, as the codebase indexing of Roo Code does"
     ],
     "anti_signals": [
+      "A current Claude model in Claude Code answers the questions with its own search tools and the built-in Explore agent, so there is no index to build",
       "Codebase is small enough to read directly",
       "Team cannot keep indexes current as code changes"
     ],
@@ -602,7 +604,9 @@
       "curated-code-context-window",
       "dynamic-context-injection"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-11",
+    "last_reviewed": "2026-12-11",
+    "review_verdict": "scoped",
     "excerpt": "\n## Problem\nUnderstanding a large or unfamiliar codebase can be a significant challenge for developers, especially when onboarding to a new project or trying to debug a complex system. Manually searching and tracing code paths is time-consuming."
   },
   {
@@ -5928,7 +5932,9 @@
       "layered-configuration-context",
       "extended-coherence-work-sessions"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-11",
+    "last_reviewed": "2026-12-11",
+    "review_verdict": "changed",
     "excerpt": "\n## Problem\nLong-running agent conversations with many tool calls can suffer from **quadratic performance degradation**:\n\n- **Growing JSON payloads**: each iteration sends the entire conversation history to the API\n- **Expensive re-computation**: without caching, the model re-processes the same static content repeatedly\n- **ZDR constraints**: Zero Data Retention (ZDR) policies prevent server-side state, which rules out the `previous_response_id` optimization\n- **Configuration changes**: mid-conversation changes (sandbox, tools, working directory) can break cache efficiency"
   },
   {

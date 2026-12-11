@@ -10,7 +10,9 @@ summary: "Keeps static prompt content first in a fixed order and only appends ne
 signals: ["Long agent conversations with many tool calls", "Zero Data Retention rules out server-side conversation state", "Inference cost or latency grows as history grows"]
 anti_signals: ["Tool list or model must change mid-conversation", "Short single-turn requests with little repeated content"]
 related: ["context-window-auto-compaction", "progressive-tool-discovery", "surface-scoped-system-prompt", "layered-configuration-context", "extended-coherence-work-sessions"]
-updated_at: "2026-10-13"
+updated_at: "2026-12-11"
+last_reviewed: "2026-12-11"
+review_verdict: "changed"
 ---
 
 ## Problem
@@ -26,7 +28,7 @@ Long-running agent conversations with many tool calls can suffer from **quadrati
 
 Maintain prompt cache efficiency through **exact prefix preservation**: append new messages instead of modifying existing ones, and order messages so that the stable content sits at the front.
 
-**Core insight**: prompt caches work only on **exact prefix matches**. If the first N tokens of a request match a previous request, the cached computation can be reused. Caching operates at the token level, not the message level: the cache checks token by token, independent of message boundaries.
+**Core insight**: prompt caches work only on **exact prefix matches**. If the first N tokens of a request match a previous request, the cached computation can be reused. The lookup happens at the breakpoints of the vendor: on GPT-5.6 and later, OpenAI checks message endings and explicit breakpoints, and Anthropic checks the content blocks up to a breakpoint with `cache_control`.
 
 **Message ordering strategy:**
 
@@ -99,6 +101,8 @@ graph TD
 
 ## How to use it
 
+**Currency (December 2026):** The exact-prefix rule holds on current models: OpenAI requires the entire rendered prefix to match on GPT-5.6 and later, and every active Claude model caches by prefix. Automatic caching on Anthropic moves the breakpoint, but the order of the content still applies. When tools must change, defer the definitions with tool search instead of changing the list; Claude Code defers MCP tools by default on supported models. In MCP revision 2026-07-28, a server sends `notifications/tools/list_changed` to clients that asked for `toolsListChanged`, so do not ask for them mid-conversation. Sources: [How Claude Code uses prompt caching](https://code.claude.com/docs/en/prompt-caching) (modified 2026-12-10); [Lessons from building Claude Code: Prompt caching is everything](https://claude.dev/blog/lessons-from-building-claude-code-prompt-caching-is-everything/) (2026-04-30); [Prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching) (date not shown); [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) (date not shown); [Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) (2026-07-28).
+
 **Prompt construction checklist:**
 
 1. Order messages by stability: static, then variable.
@@ -112,11 +116,11 @@ graph TD
 |-------------|----------------|------------|
 | Sandbox/approval mode | Modify permission message | Insert new `role=developer` message |
 | Working directory | Modify environment message | Insert new `role=user` message |
-| Tool list | Change mid-conversation | Avoid if possible; breaks cache |
+| Tool list | Change the definitions in the request | Keep the list that you send stable, and defer tool definitions with tool search |
 
 **MCP server considerations:**
 
-MCP servers can emit `notifications/tools/list_changed` to signal tool list changes. Avoid honoring this mid-conversation, because it breaks cache hits. Either delay the tool refresh until a conversation boundary or accept the cache miss as a necessary trade-off.
+In MCP revision 2026-07-28, servers send `notifications/tools/list_changed` to clients that opened a `subscriptions/listen` stream with `toolsListChanged: true`. Do not ask for these notifications mid-conversation, because a tool refresh breaks cache hits. Either delay the tool refresh until a conversation boundary, defer the tool definitions, or accept the cache miss as a necessary trade-off.
 
 **Compaction:**
 
