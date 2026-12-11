@@ -156,7 +156,7 @@ def calibrate(judge_version, labeled):           # people gave a verdict for eac
 - A labeled slice costs human time, and each change of the judge needs a new pass.
 - The tie rate increases, because only a consistent win counts.
 - Narrow items can miss a quality that the rubric does not name.
-- The controls reduce the biases and do not remove them. An ensemble of judges lowers the self-preference bias (SPB) and does not remove it: it "helps mitigate SPB, but without fully eliminating it" ([Pombal, Rei, and Martins, 2026](https://arxiv.org/abs/2604.06996)). A structured evaluation in dimensions lowers the self-preference bias by 31.5% on average ([Yang and colleagues, 2026](https://arxiv.org/abs/2604.22891)). Calibrate the judge after the controls, and gate only on the items where the judge agrees with the people.
+- The controls reduce the biases and do not remove them. An ensemble of judges lowers the self-preference bias (SPB) and does not remove it: it "helps mitigate SPB, but without fully eliminating it" (Pombal, Rei, and Martins, 2026: [Self-Preference Bias in Rubric-Based Evaluation of Large Language Models](https://arxiv.org/abs/2604.06996)). A structured evaluation in dimensions lowers the self-preference bias by 31.5% on average (Yang and colleagues, 2026: [Quantifying and Mitigating Self-Preference Bias of LLM Judges](https://arxiv.org/abs/2604.22891)). Calibrate the judge after the controls, and gate only on the items where the judge agrees with the people.
 
 ### Failure modes
 
