@@ -18079,7 +18079,7 @@ When an AI agent interacts with a local development environment, it often needs 
 
 Provide a dedicated mechanism within the agent's interface (e.g., a special prefix like `!` or a specific command mode) that allows the user to directly issue a shell command to be executed in the local environment. Crucially, both the command itself and its full output (stdout and stderr) are automatically captured and injected into the agent's current conversational or working context.
 
-The `!` prefix syntax originates from IPython (2001). Among AI coding platforms, Claude Code documents it officially as shell mode; the examples below list other platforms' mechanisms, which are separate affordances and not a shared `!` convention.
+The `!` prefix syntax originates from IPython (2001). Claude Code documents it as shell mode. The Gemini CLI (command-line interface) documents the same prefix, and the page of the Cursor CLI shows `! shell`. The examples below list the mechanism of Claude Code and those of other platforms.
 
 This ensures that the agent is immediately aware of the command that was run and its results, allowing it to seamlessly incorporate this information into its ongoing tasks without requiring manual data transfer by the user.
 
@@ -18103,13 +18103,16 @@ sequenceDiagram
 ## Example
 
 -   Claude Code: typing `!ls -la` in interactive mode executes `ls -la` locally, and the command plus its output enter the conversation context (officially documented as shell mode).
--   Cursor: the agent can be granted terminal access and reads the results of commands it or the user runs in the IDE's integrated terminal - a UI-triggered mechanism, not a `!` prefix.
+-   Cursor: the page of the Cursor CLI says "Cursor is now Grok Build". The CLI has a Shell Mode, and the page shows `! shell`. The documentation of Grok Build says: "Grok Build runs shell commands directly in your terminal."
 -   Continue.dev: the assistant reads from the IDE's integrated terminal on demand, a different injection path again.
 -   OpenAI Code Interpreter: executes Python in a sandboxed cell and returns the output - same user-visible effect (command plus output become context), different mechanism.
 
 ## How to use it
 
+**Currency (December 2026):** The docs of Claude Code still document shell mode: a command with the prefix `!` runs locally, and the command and its output enter the conversation context. The command needs no approval from Claude and runs outside the sandbox, except in a session of strict sandbox mode. Claude responds to the output automatically; set `respondToBashCommands` to `false` to add the output without a response. Gemini CLI documents the same prefix, so the prefix is not limited to Claude Code. Sources: [Interactive mode](https://code.claude.com/docs/en/interactive-mode) (modified 2026-12-09); [CLI commands](https://geminicli.com/docs/reference/commands) (date not shown).
+
 - Use this when agent success depends on reliable tool invocation and environment setup.
+- In the shell mode of Claude Code, the command needs no approval from Claude. The command runs outside the sandbox, except in a session of strict sandbox mode. Claude responds to the output automatically, and the response costs the same as a normal prompt. Set `respondToBashCommands` to `false` in `settings.json` to add the output without a response.
 - Implement PTY-aware execution with graceful fallback for non-interactive commands.
 - Validate commands before execution (allowlist-based, dangerous pattern detection).
 - Capture full output (stdout, stderr, exit codes) for complete context.
@@ -19948,7 +19951,7 @@ When each engineer configures their AI agent independently:
 1. **Permission rules**: `permissions.allow`, `permissions.ask`, and `permissions.deny`, evaluated deny first, then ask, then allow
 2. **Hooks**: Event-triggered automation such as `PreToolUse` checks
 3. **Subagents**: Team-standard specialized agents, stored as `.claude/agents/*.md` files
-4. **Slash commands**: Shared workflows everyone can use
+4. **Skills**: Shared workflows that everyone can use; custom commands are skills now, and the files in `.claude/commands/` keep working
 5. **Settings layering**: Repo-level settings plus gitignored local overrides for personal additions
 
 ```json
@@ -19982,9 +19985,11 @@ When each engineer configures their AI agent independently:
 }
 ```
 
-Subagents are not entries in this file: each is a Markdown definition under `.claude/agents/` (for example `.claude/agents/security-review.md`), which the harness picks up automatically. Alongside the JSON config, keep an [`AGENTS.md`](https://agents.md) file for the prose rules — setup commands, test commands, code style. AGENTS.md is the cross-tool standard now read by Codex, Cursor, Gemini CLI, Claude Code, and other agents.
+Subagents are not entries in this file: each is a Markdown definition under `.claude/agents/` (for example `.claude/agents/security-review.md`), which the harness picks up automatically. Alongside the JSON config, keep an [`AGENTS.md`](https://agents.md) file for the prose rules — setup commands, test commands, code style. AGENTS.md is the cross-tool standard: the page of AGENTS.md lists Codex, Cursor, and Gemini CLI (a command-line interface), and it says that over 60k open-source projects use the format. By default, Claude Code reads `AGENTS.md` only when it finds no `CLAUDE.md` in the working directory or above it.
 
 ## How to use it
+
+**Currency (December 2026):** The docs of Claude Code still tell a team to commit `.claude/settings.json`: everyone who clones the repository gets the same permissions and hooks. Custom commands are skills now; the files in `.claude/commands/` keep working. The deny rules of the committed file apply right away. The allow rules and the hooks wait until each person accepts the trust dialog for that folder. Sources: [Settings files and precedence](https://code.claude.com/docs/en/settings) (modified 2026-12-08); [Extend Claude with skills](https://code.claude.com/docs/en/skills) (modified 2026-12-10); [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-10).
 
 **Implementation steps:**
 
@@ -19994,7 +19999,7 @@ Start with common settings all team members need:
 
 - Commands everyone runs (git, test runners, linters)
 - Sensitive paths no one should modify
-- Standard workflows as slash commands
+- Standard workflows as skills
 
 ### 2. Version control it
 
@@ -20006,7 +20011,7 @@ git push
 
 ### 3. Team adoption
 
-New team members automatically get the configuration when they clone:
+New team members get the deny rules when they clone. The allow rules and the hooks start after each person accepts the trust dialog for that folder:
 
 ```bash
 git clone repo
@@ -20037,7 +20042,7 @@ Most platforms merge layered configs with local overrides taking precedence.
 
 **Benefits observed in enterprise deployments (from transcript):**
 
-> "Companies that have really big deployments of Claude Code... have settings.json that you check into the code base... you can use this to pre-allow certain commands so you don't get permission prompted every time. And also to block certain commands... and share it with the whole team so everyone gets to use it." —Boris Cherny
+> "companies that have really big deployments of Claude Code... Having settings.json that you check into the code base... you can use this to pre-allow certain commands so you don't get permission prompted every time. And also to block certain commands... and share it with the whole team so everyone gets to use it." —Boris Cherny
 
 ## Trade-offs
 
@@ -20069,7 +20074,7 @@ Most platforms merge layered configs with local overrides taking precedence.
 
 ## References
 
-* Boris Cherny: "Companies that have really big deployments of Claude Code... having settings.json that you check into the code base is really important because you can use this to pre-allow certain commands so you don't get permission prompted every time. And also to block certain commands... and this way as an engineer I don't get prompted and I can check this in and share it with the whole team so everyone gets to use it."
+* Boris Cherny: "companies that have really big deployments of Claude Code... Having settings.json that you check into the code base is really important because you can use this to pre-allow certain commands so you don't get permission prompted every time. And also to block certain commands... And this way as an engineer, I don't get prompted and I can check this in and share it with the whole team so everyone gets to use it."
 * [AI & I Podcast: How to Use Claude Code Like the People Who Built It](https://every.to/podcast/transcript-how-to-use-claude-code-like-the-people-who-built-it)
 * [Claude Code permissions](https://code.claude.com/docs/en/permissions) — the documented allow/ask/deny rule schema and evaluation order
 * [Claude Code settings reference](https://code.claude.com/docs/en/settings-reference) — the documented settings file schema, including hooks events such as `PreToolUse`
@@ -21898,11 +21903,13 @@ async run_llm_and_tools(text):
   - LiveKit describes the history fix directly: "When interrupted, the agent stops speaking and automatically truncates its conversation history to include only the portion of the speech that the user heard before interruption". In its source, each TTS audio frame carries timed text, and an interrupted segment reports its playback position. The text that stays is "The text that actually reached the user, accounting for interruptions".
   - The adaptive interruption mode of LiveKit "uses an audio model to distinguish real interruptions from backchannel acknowledgments". Its tuning guide lists "Agent cuts users off mid-thought" and "Agent is interrupted by short acknowledgments" as common symptoms.
   - Pipecat processes an `InterruptionFrame` as a system frame. System frames outrank data and control frames in the queue of each processor, and the interruption cancels the current tasks of that processor.
-  - A tool is not stopped by the interruption in LiveKit: "A tool continues running in the background until it returns". For work that "takes more than a few seconds", its guide recommends an async tool, so that "the agent can keep talking and send progress updates while the tool runs".
+  - A regular tool is not stopped by the interruption in LiveKit: it "can't send progress updates, be cancelled, or stop the LLM from calling the same tool twice". For work that "takes more than a few seconds", its guide recommends an async tool, so that "the agent can keep talking and send progress updates while the tool runs".
   - For the wait, LiveKit shows "a pre-synthesized hold message" that "avoids TTS latency during tool execution". Pipecat ships the remark for a long wait as an optional extension, `WaitReassuranceLLMExtension`. Its default interval is 10 seconds of quiet, and it instructs the model: "Never report a result or a finding, never say the work is done, and ask no questions and make no offers or promises".
 - **Unverified / Unclear:** No source measures the effect of the hold message or gives a threshold for it. The interval of 10 seconds of Pipecat is the quiet time before a progress remark, not before the first acknowledgement. No source gives accuracy figures for the turn and interruption models. LiveKit licenses its turn detection models under a separate model license, and self-hosted use of adaptive mode counts toward a monthly development allowance.
 
 ## How to use it
+
+**Currency (December 2026):** The docs of LiveKit and of Pipecat still describe these loops for a pipeline that you assemble from speech-to-text, a language model, and text-to-speech. With a speech-to-speech service, such as Gemini Live or OpenAI Realtime, the provider can detect the end of the turn and the barge-in. LiveKit and Pipecat say so, and OpenAI writes that GPT‑Live‑1 avoids the handoffs of a chained pipeline. Use these loops when you control the turn logic of the pipeline. Sources: [Turns overview](https://docs.livekit.io/agents/build/turns/) (date not shown); [Interruptions](https://docs.pipecat.ai/pipecat/fundamentals/interruptions) (date not shown); [Build more natural voice experiences with GPT‑Live‑1 in the API](https://openai.com/index/introducing-gpt-live-1-in-the-api) (2026-09-10).
 
 1. **Start from the framework defaults.** LiveKit enables the turn detector by default, with an endpointing minimum delay of 0.5 seconds and a maximum of 3.0 seconds. Tune from measurements, not by feel.
 2. **Keep two detectors.** Use VAD for barge-in, because it is fast. Use the semantic detector for end of turn, because it must be correct. Do not use one model for both jobs.

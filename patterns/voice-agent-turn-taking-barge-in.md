@@ -8,18 +8,20 @@ source: "https://github.com/pipecat-ai/pipecat"
 tags: [voice-agents, turn-taking, barge-in, endpointing, vad, interruption-handling, realtime, telephony]
 summary: "Couples four control loops in a voice agent so that neither side talks over the other: semantic end-of-turn detection, adaptive barge-in that flushes the audio pipeline, truncation of the assistant message to the words the user heard, and a filler while a slow tool runs"
 signals:
-  - "The agent talks with users over live audio: phone, WebRTC, or an in-app voice widget"
+  - "The agent talks with users over live audio through a pipeline that you assemble from speech-to-text, a language model, and text-to-speech: phone, WebRTC (web real-time communication), or an in-app voice widget"
   - "A silence timer cuts users off when they pause to think, or noise and 'uh-huh' cut the agent off"
   - "After an interruption, the agent refers to words that it never finished saying"
   - "Tool calls leave dead air, so callers repeat themselves or hang up"
 anti_signals:
-  - "Push-to-talk or text chat, where turn boundaries are explicit"
+  - "Push-to-talk, text chat, or a one-way broadcast, where turn boundaries are explicit or the user does not speak"
   - "The utterance must play in full, such as a legal notice; make it uninterruptible instead"
-  - "A one-way broadcast with no speech from the user"
+  - "A speech-to-speech service, such as Gemini Live or OpenAI Realtime, detects the end of the turn and the barge-in on the side of the provider"
 evidence_grade: high
 related: ["chain-of-thought-monitoring-interruption", "spectrum-of-control-blended-initiative", "agent-circuit-breaker"]
 domains: ["customer-support", "telephony", "enterprise"]
-updated_at: "2026-11-25"
+updated_at: "2026-12-11"
+last_reviewed: "2026-12-11"
+review_verdict: "scoped"
 ---
 
 ## Problem
@@ -95,11 +97,13 @@ async run_llm_and_tools(text):
   - LiveKit describes the history fix directly: "When interrupted, the agent stops speaking and automatically truncates its conversation history to include only the portion of the speech that the user heard before interruption". In its source, each TTS audio frame carries timed text, and an interrupted segment reports its playback position. The text that stays is "The text that actually reached the user, accounting for interruptions".
   - The adaptive interruption mode of LiveKit "uses an audio model to distinguish real interruptions from backchannel acknowledgments". Its tuning guide lists "Agent cuts users off mid-thought" and "Agent is interrupted by short acknowledgments" as common symptoms.
   - Pipecat processes an `InterruptionFrame` as a system frame. System frames outrank data and control frames in the queue of each processor, and the interruption cancels the current tasks of that processor.
-  - A tool is not stopped by the interruption in LiveKit: "A tool continues running in the background until it returns". For work that "takes more than a few seconds", its guide recommends an async tool, so that "the agent can keep talking and send progress updates while the tool runs".
+  - A regular tool is not stopped by the interruption in LiveKit: it "can't send progress updates, be cancelled, or stop the LLM from calling the same tool twice". For work that "takes more than a few seconds", its guide recommends an async tool, so that "the agent can keep talking and send progress updates while the tool runs".
   - For the wait, LiveKit shows "a pre-synthesized hold message" that "avoids TTS latency during tool execution". Pipecat ships the remark for a long wait as an optional extension, `WaitReassuranceLLMExtension`. Its default interval is 10 seconds of quiet, and it instructs the model: "Never report a result or a finding, never say the work is done, and ask no questions and make no offers or promises".
 - **Unverified / Unclear:** No source measures the effect of the hold message or gives a threshold for it. The interval of 10 seconds of Pipecat is the quiet time before a progress remark, not before the first acknowledgement. No source gives accuracy figures for the turn and interruption models. LiveKit licenses its turn detection models under a separate model license, and self-hosted use of adaptive mode counts toward a monthly development allowance.
 
 ## How to use it
+
+**Currency (December 2026):** The docs of LiveKit and of Pipecat still describe these loops for a pipeline that you assemble from speech-to-text, a language model, and text-to-speech. With a speech-to-speech service, such as Gemini Live or OpenAI Realtime, the provider can detect the end of the turn and the barge-in. LiveKit and Pipecat say so, and OpenAI writes that GPT‑Live‑1 avoids the handoffs of a chained pipeline. Use these loops when you control the turn logic of the pipeline. Sources: [Turns overview](https://docs.livekit.io/agents/build/turns/) (date not shown); [Interruptions](https://docs.pipecat.ai/pipecat/fundamentals/interruptions) (date not shown); [Build more natural voice experiences with GPT‑Live‑1 in the API](https://openai.com/index/introducing-gpt-live-1-in-the-api) (2026-09-10).
 
 1. **Start from the framework defaults.** LiveKit enables the turn detector by default, with an endpointing minimum delay of 0.5 seconds and a maximum of 3.0 seconds. Tune from measurements, not by feel.
 2. **Keep two detectors.** Use VAD for barge-in, because it is fast. Use the semantic detector for end of turn, because it must be correct. Do not use one model for both jobs.

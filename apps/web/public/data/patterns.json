@@ -6570,7 +6570,9 @@
       "intelligent-bash-tool-execution",
       "context-budget-as-a-governed-resource"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-11",
+    "last_reviewed": "2026-12-11",
+    "review_verdict": "changed",
     "excerpt": "\n## Problem\nWhen an AI agent interacts with a local development environment, it often needs to execute shell commands (e.g., run linters, check git status, list files) and then use the output of these commands as context for its subsequent reasoning or actions. Manually copying and pasting command output into the prompt is tedious and error-prone."
   },
   {
@@ -7165,7 +7167,9 @@
       "compounding-engineering-pattern",
       "agent-friendly-workflow-design"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-11",
+    "last_reviewed": "2026-12-11",
+    "review_verdict": "changed",
     "excerpt": "\n## Problem\nWhen each engineer configures their AI agent independently:\n\n- **Inconsistent behavior**: Agents work differently for different team members\n- **Permission friction**: Everyone gets prompted for the same safe commands\n- **Duplicated effort**: Each person solves the same configuration problems\n- **Knowledge silos**: Good configurations don't spread across the team\n- **Onboarding overhead**: New team members start from scratch\n- **Security gaps**: No standardized rules about what agents can/can't touch"
   },
   {
@@ -7817,15 +7821,15 @@
     "id": "voice-agent-turn-taking-barge-in-handling",
     "summary": "Couples four control loops in a voice agent so that neither side talks over the other: semantic end-of-turn detection, adaptive barge-in that flushes the audio pipeline, truncation of the assistant message to the words the user heard, and a filler while a slow tool runs",
     "signals": [
-      "The agent talks with users over live audio: phone, WebRTC, or an in-app voice widget",
+      "The agent talks with users over live audio through a pipeline that you assemble from speech-to-text, a language model, and text-to-speech: phone, WebRTC (web real-time communication), or an in-app voice widget",
       "A silence timer cuts users off when they pause to think, or noise and 'uh-huh' cut the agent off",
       "After an interruption, the agent refers to words that it never finished saying",
       "Tool calls leave dead air, so callers repeat themselves or hang up"
     ],
     "anti_signals": [
-      "Push-to-talk or text chat, where turn boundaries are explicit",
+      "Push-to-talk, text chat, or a one-way broadcast, where turn boundaries are explicit or the user does not speak",
       "The utterance must play in full, such as a legal notice; make it uninterruptible instead",
-      "A one-way broadcast with no speech from the user"
+      "A speech-to-speech service, such as Gemini Live or OpenAI Realtime, detects the end of the turn and the barge-in on the side of the provider"
     ],
     "related": [
       "chain-of-thought-monitoring-interruption",
@@ -7837,7 +7841,9 @@
       "telephony",
       "enterprise"
     ],
-    "updated_at": "2026-11-25",
+    "updated_at": "2026-12-11",
+    "last_reviewed": "2026-12-11",
+    "review_verdict": "scoped",
     "excerpt": "\n## Problem\nA chat loop gets turn-taking for free. The user submits a message, and the agent replies after that. Live audio has no submit event. From a sound stream, the agent must decide when the user has finished and when the user has cut in.\n\n[Chain-of-Thought Monitoring & Interruption](chain-of-thought-monitoring-interruption.md) gives the user a stop button for reasoning that the user can read. A voice channel has no button. The user speaks, and the agent must recognize that speech as a stop signal.\n\nThe common port of a chat loop to audio uses one voice activity detector (VAD) and a silence timer. It fails in three ways:\n\n- **It cuts users off.** A pause after \"I'd like to book...\" starts the reply, and the agent talks over the rest of the sentence.\n- **It stops for anything.** A cough, a door, or a listener's \"uh-huh\" counts as speech, so the agent stops in the middle of an answer.\n- **It answers words that nobody heard.** After the agent is cut off, its complete reply stays in the conversation history. The next reply assumes that the user heard all of it.\n\nA fourth defect appears when the agent calls a tool. Speech stops, the caller hears silence, and many callers start to speak again or hang up."
   },
   {

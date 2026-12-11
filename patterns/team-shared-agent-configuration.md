@@ -25,7 +25,9 @@ summary: >-
 signals: ["Several engineers use the same agent on one repository", "Team members get the same permission prompts again and again", "Team needs standard rules for files the agent must not touch"]
 anti_signals: ["Solo developer with no shared repository", "Config would need secrets that cannot be committed"]
 related: ["layered-configuration-context", "sandboxed-tool-authorization", "versioned-constitution-governance", "compounding-engineering-pattern", "agent-friendly-workflow-design"]
-updated_at: '2026-10-13'
+updated_at: '2026-12-11'
+last_reviewed: '2026-12-11'
+review_verdict: 'changed'
 ---
 
 ## Problem
@@ -48,7 +50,7 @@ When each engineer configures their AI agent independently:
 1. **Permission rules**: `permissions.allow`, `permissions.ask`, and `permissions.deny`, evaluated deny first, then ask, then allow
 2. **Hooks**: Event-triggered automation such as `PreToolUse` checks
 3. **Subagents**: Team-standard specialized agents, stored as `.claude/agents/*.md` files
-4. **Slash commands**: Shared workflows everyone can use
+4. **Skills**: Shared workflows that everyone can use; custom commands are skills now, and the files in `.claude/commands/` keep working
 5. **Settings layering**: Repo-level settings plus gitignored local overrides for personal additions
 
 ```json
@@ -82,9 +84,11 @@ When each engineer configures their AI agent independently:
 }
 ```
 
-Subagents are not entries in this file: each is a Markdown definition under `.claude/agents/` (for example `.claude/agents/security-review.md`), which the harness picks up automatically. Alongside the JSON config, keep an [`AGENTS.md`](https://agents.md) file for the prose rules — setup commands, test commands, code style. AGENTS.md is the cross-tool standard now read by Codex, Cursor, Gemini CLI, Claude Code, and other agents.
+Subagents are not entries in this file: each is a Markdown definition under `.claude/agents/` (for example `.claude/agents/security-review.md`), which the harness picks up automatically. Alongside the JSON config, keep an [`AGENTS.md`](https://agents.md) file for the prose rules — setup commands, test commands, code style. AGENTS.md is the cross-tool standard: the page of AGENTS.md lists Codex, Cursor, and Gemini CLI (a command-line interface), and it says that over 60k open-source projects use the format. By default, Claude Code reads `AGENTS.md` only when it finds no `CLAUDE.md` in the working directory or above it.
 
 ## How to use it
+
+**Currency (December 2026):** The docs of Claude Code still tell a team to commit `.claude/settings.json`: everyone who clones the repository gets the same permissions and hooks. Custom commands are skills now; the files in `.claude/commands/` keep working. The deny rules of the committed file apply right away. The allow rules and the hooks wait until each person accepts the trust dialog for that folder. Sources: [Settings files and precedence](https://code.claude.com/docs/en/settings) (modified 2026-12-08); [Extend Claude with skills](https://code.claude.com/docs/en/skills) (modified 2026-12-10); [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-10).
 
 **Implementation steps:**
 
@@ -94,7 +98,7 @@ Start with common settings all team members need:
 
 - Commands everyone runs (git, test runners, linters)
 - Sensitive paths no one should modify
-- Standard workflows as slash commands
+- Standard workflows as skills
 
 ### 2. Version control it
 
@@ -106,7 +110,7 @@ git push
 
 ### 3. Team adoption
 
-New team members automatically get the configuration when they clone:
+New team members get the deny rules when they clone. The allow rules and the hooks start after each person accepts the trust dialog for that folder:
 
 ```bash
 git clone repo
@@ -137,7 +141,7 @@ Most platforms merge layered configs with local overrides taking precedence.
 
 **Benefits observed in enterprise deployments (from transcript):**
 
-> "Companies that have really big deployments of Claude Code... have settings.json that you check into the code base... you can use this to pre-allow certain commands so you don't get permission prompted every time. And also to block certain commands... and share it with the whole team so everyone gets to use it." —Boris Cherny
+> "companies that have really big deployments of Claude Code... Having settings.json that you check into the code base... you can use this to pre-allow certain commands so you don't get permission prompted every time. And also to block certain commands... and share it with the whole team so everyone gets to use it." —Boris Cherny
 
 ## Trade-offs
 
@@ -169,7 +173,7 @@ Most platforms merge layered configs with local overrides taking precedence.
 
 ## References
 
-* Boris Cherny: "Companies that have really big deployments of Claude Code... having settings.json that you check into the code base is really important because you can use this to pre-allow certain commands so you don't get permission prompted every time. And also to block certain commands... and this way as an engineer I don't get prompted and I can check this in and share it with the whole team so everyone gets to use it."
+* Boris Cherny: "companies that have really big deployments of Claude Code... Having settings.json that you check into the code base is really important because you can use this to pre-allow certain commands so you don't get permission prompted every time. And also to block certain commands... And this way as an engineer, I don't get prompted and I can check this in and share it with the whole team so everyone gets to use it."
 * [AI & I Podcast: How to Use Claude Code Like the People Who Built It](https://every.to/podcast/transcript-how-to-use-claude-code-like-the-people-who-built-it)
 * [Claude Code permissions](https://code.claude.com/docs/en/permissions) — the documented allow/ask/deny rule schema and evaluation order
 * [Claude Code settings reference](https://code.claude.com/docs/en/settings-reference) — the documented settings file schema, including hooks events such as `PreToolUse`

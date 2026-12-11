@@ -146,6 +146,20 @@
             <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
         </item>
         <item>
+            <title><![CDATA[Shell Command Contextualization]]></title>
+            <description><![CDATA[Lets the user run a shell command with a prefix such as ! and injects the command and its full output into the agent's context]]></description>
+            <link>https://agentic-patterns.com/patterns/shell-command-contextualization</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/shell-command-contextualization</guid>
+            <category><![CDATA[UX & Collaboration]]></category>
+            <category><![CDATA[shell integration]]></category>
+            <category><![CDATA[context management]]></category>
+            <category><![CDATA[local execution]]></category>
+            <category><![CDATA[bash]]></category>
+            <category><![CDATA[cli]]></category>
+            <category><![CDATA[interactive tools]]></category>
+            <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
             <title><![CDATA[Skill Library Evolution]]></title>
             <description><![CDATA[Saves working agent code as reusable skills in a skills directory, documents and tests them over time, and loads skill details only on demand]]></description>
             <link>https://agentic-patterns.com/patterns/skill-library-evolution</link>
@@ -160,6 +174,36 @@
             <category><![CDATA[on-demand-loading]]></category>
             <category><![CDATA[mcp]]></category>
             <category><![CDATA[lazy-loading]]></category>
+            <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Team-Shared Agent Configuration as Code]]></title>
+            <description><![CDATA[Check agent configuration into version control as code, enabling consistent behavior across teams, faster onboarding, and collaborative improvement through PRs and code review.]]></description>
+            <link>https://agentic-patterns.com/patterns/team-shared-agent-configuration</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/team-shared-agent-configuration</guid>
+            <category><![CDATA[UX & Collaboration]]></category>
+            <category><![CDATA[configuration]]></category>
+            <category><![CDATA[version-control]]></category>
+            <category><![CDATA[team-collaboration]]></category>
+            <category><![CDATA[permissions]]></category>
+            <category><![CDATA[consistency]]></category>
+            <category><![CDATA[onboarding]]></category>
+            <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Voice Agent Turn-Taking & Barge-In Handling]]></title>
+            <description><![CDATA[Couples four control loops in a voice agent so that neither side talks over the other: semantic end-of-turn detection, adaptive barge-in that flushes the audio pipeline, truncation of the assistant message to the words the user heard, and a filler while a slow tool runs]]></description>
+            <link>https://agentic-patterns.com/patterns/voice-agent-turn-taking-barge-in</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/voice-agent-turn-taking-barge-in</guid>
+            <category><![CDATA[UX & Collaboration]]></category>
+            <category><![CDATA[voice-agents]]></category>
+            <category><![CDATA[turn-taking]]></category>
+            <category><![CDATA[barge-in]]></category>
+            <category><![CDATA[endpointing]]></category>
+            <category><![CDATA[vad]]></category>
+            <category><![CDATA[interruption-handling]]></category>
+            <category><![CDATA[realtime]]></category>
+            <category><![CDATA[telephony]]></category>
             <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
         </item>
         <item>
@@ -247,45 +291,6 @@
             <category><![CDATA[token-estimation]]></category>
             <category><![CDATA[transcript-validation]]></category>
             <category><![CDATA[api-compaction]]></category>
-            <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Context-Minimization Pattern]]></title>
-            <description><![CDATA[Removes untrusted user text and tool output from context after it becomes a safe structured artifact, so later steps see only trusted data]]></description>
-            <link>https://agentic-patterns.com/patterns/context-minimization-pattern</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/context-minimization-pattern</guid>
-            <category><![CDATA[Context & Memory]]></category>
-            <category><![CDATA[context-hygiene]]></category>
-            <category><![CDATA[taint-removal]]></category>
-            <category><![CDATA[prompt-injection]]></category>
-            <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Continuous Autonomous Task Loop Pattern]]></title>
-            <description><![CDATA[Runs a loop where subagents pick the next task from a todo file, execute it in fresh context, commit it, and back off on rate limits]]></description>
-            <link>https://agentic-patterns.com/patterns/continuous-autonomous-task-loop-pattern</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/continuous-autonomous-task-loop-pattern</guid>
-            <category><![CDATA[Orchestration & Control]]></category>
-            <category><![CDATA[autonomous-execution]]></category>
-            <category><![CDATA[task-loop]]></category>
-            <category><![CDATA[rate-limiting]]></category>
-            <category><![CDATA[git-automation]]></category>
-            <category><![CDATA[cli-driven]]></category>
-            <category><![CDATA[stream-processing]]></category>
-            <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[CriticGPT-Style Code Review]]></title>
-            <description><![CDATA[Runs a specialized critic model over generated code to find bugs, security flaws, and quality issues, and feeds critical findings back for regeneration]]></description>
-            <link>https://agentic-patterns.com/patterns/criticgpt-style-evaluation</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/criticgpt-style-evaluation</guid>
-            <category><![CDATA[Reliability & Eval]]></category>
-            <category><![CDATA[evaluation]]></category>
-            <category><![CDATA[code-review]]></category>
-            <category><![CDATA[critique]]></category>
-            <category><![CDATA[quality-assurance]]></category>
-            <category><![CDATA[bug-detection]]></category>
-            <category><![CDATA[gpt-4]]></category>
             <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
         </item>
     </channel>
