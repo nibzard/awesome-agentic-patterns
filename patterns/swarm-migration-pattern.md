@@ -26,7 +26,9 @@ summary: >-
 signals: ["Migration touches many files that can change independently", "Good test coverage can verify each chunk", "Clear, unambiguous migration rules exist"]
 anti_signals: ["Fewer than about 10 files to migrate", "Files are tightly coupled and need coordinated changes", "Budget cannot cover many parallel agents"]
 related: ["sub-agent-spawning", "llm-map-reduce-pattern", "deterministic-zero-llm-orchestration", "recursive-best-of-n-delegation", "planner-worker-separation-for-long-running-agents"]
-updated_at: '2026-10-13'
+updated_at: '2026-12-11'
+last_reviewed: '2026-12-11'
+review_verdict: 'changed'
 ---
 
 ## Problem
@@ -72,7 +74,11 @@ graph TD
 
 ## How to use it
 
+**Currency (December 2026):** In Claude Code, the fan-out for a mechanical change is now a command: `/batch` splits one big change across many files into 5 to 30 units and shows the plan. After your approval, each unit gets its own worktree and opens a pull request or reports what happened. OpenAI writes that Codex removed Enzyme at Asana from a five-sentence prompt, with up to four agents in parallel and an engineer who reviewed every proposed change. The conditions did not change: the targets must be independent, the rules must be clear, and tests must verify each chunk. Sources: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-11); [Asana completed a years-long code migration in 2 weeks with Codex](https://openai.com/index/asana) (2026-08-18).
+
 **Implementation approach:**
+
+In Claude Code, start with the command `/batch` for one big mechanical change across many files. Write the fan-out in the prompt, as in the pseudo-code below, when your harness has no such command.
 
 ```pseudo
 # Main agent orchestration
@@ -115,7 +121,7 @@ for batch in batches:
 
 **Pros:**
 
-- **Massive parallelization**: Many chunks migrate concurrently instead of one at a time; no measured speedup figure is published for this pattern
+- **Massive parallelization**: Many chunks migrate concurrently instead of one at a time. OpenAI reports one measured case: with Codex, Asana completed a code migration in about two weeks, for which it projected roughly five more years at its prior pace.
 - **Easy verification**: Each subagent handles tractable chunk
 - **Fault isolation**: One subagent failing doesn't break others
 - **Reproducible**: Same migration applied consistently across all files
@@ -153,8 +159,8 @@ for batch in batches:
 
 ## References
 
-* Boris Cherny: "There's an increasing number of people internally at Anthropic using a lot of credits every month. Spending over a thousand bucks. The common use case is code migration. Framework A to framework B. The main agent makes a big to-do list for everything and map reduces over a bunch of subagents. Start 10 agents and go 10 at a time and migrate all the stuff over."
-* Boris Cherny: "Lint rules... there's some kind of lint rule you're rolling out, there's no auto fixer because static analysis can't really—it's too simplistic for it. Framework migrations... we just migrated from one testing framework to a different one. That's a pretty common one where it's super easy to verify the output."
+* Boris Cherny: "there’s actually an increasing number of people internally at Anthropic that are using a lot of credits every month. Like, you know, spending like over a thousand bucks every month. And this percent of people was growing actually pretty fast. And I think the common use case is code migration. And so what they’re doing is framework A to framework B. There’s the main agent, it makes a big to-do list for everything and then just kind of map reduces over a bunch of subagents. So you instruct Claude like, yeah, start 10 agents and then just go like, you know, 10 at a time and just migrate all the stuff over."
+* Boris Cherny: "I think the most classic is lint rules. So there’s, you know, there’s some kind of lint rule you’re rolling out, there’s no auto fixer because it’s like, you know, static analysis can’t really—it’s kind of too simplistic for it. I think other stuff is framework migrations. Like, we just migrated from one testing framework to a different one. That’s a pretty common one where it’s super easy to verify the output."
 * [AI & I Podcast: How to Use Claude Code Like the People Who Built It](https://every.to/podcast/transcript-how-to-use-claude-code-like-the-people-who-built-it)
 * [Cursor Blog: Scaling Agents](https://cursor.com/blog/scaling-agents) — Production use with hundreds of concurrent agents; case studies include Solid→React migration (+266K/-193K edits)
 * [Environment-in-the-Loop: Rethinking Code Migration with LLM-based Agents](https://arxiv.org/html/2602.09944v1) (2026) — academic treatment of LLM migration agents

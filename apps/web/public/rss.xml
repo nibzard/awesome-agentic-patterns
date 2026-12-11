@@ -21,6 +21,23 @@
             <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
         </item>
         <item>
+            <title><![CDATA[Agent-Driven Research]]></title>
+            <description><![CDATA[Agent plans its own queries, fans out parallel search workers across sources, reflects on evidence gaps, and iterates until it can write a sourced report]]></description>
+            <link>https://agentic-patterns.com/patterns/agent-driven-research</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/agent-driven-research</guid>
+            <category><![CDATA[Orchestration & Control]]></category>
+            <category><![CDATA[research]]></category>
+            <category><![CDATA[information retrieval]]></category>
+            <category><![CDATA[iterative process]]></category>
+            <category><![CDATA[autonomous search]]></category>
+            <category><![CDATA[web-search]]></category>
+            <category><![CDATA[parallel-agents]]></category>
+            <category><![CDATA[query-translation]]></category>
+            <category><![CDATA[grounding]]></category>
+            <category><![CDATA[citations]]></category>
+            <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
             <title><![CDATA[AI-Assisted Code Review / Verification]]></title>
             <description><![CDATA[Uses AI tools to flag issues, summarize change intent, and explain code so human reviewers focus on intent and business logic]]></description>
             <link>https://agentic-patterns.com/patterns/ai-assisted-code-review-verification</link>
@@ -90,6 +107,21 @@
             <category><![CDATA[slash commands]]></category>
             <category><![CDATA[at-mention]]></category>
             <category><![CDATA[interactive context]]></category>
+            <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Factory over Assistant]]></title>
+            <description><![CDATA[Spawns several autonomous agents in parallel with automated feedback loops such as tests and builds, and checks on them later instead of watching one agent]]></description>
+            <link>https://agentic-patterns.com/patterns/factory-over-assistant</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/factory-over-assistant</guid>
+            <category><![CDATA[Orchestration & Control]]></category>
+            <category><![CDATA[parallelism]]></category>
+            <category><![CDATA[autonomous-agents]]></category>
+            <category><![CDATA[factory]]></category>
+            <category><![CDATA[assistant]]></category>
+            <category><![CDATA[sidebar]]></category>
+            <category><![CDATA[orchestration]]></category>
+            <category><![CDATA[asynchronous-work]]></category>
             <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
         </item>
         <item>
@@ -177,6 +209,21 @@
             <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
         </item>
         <item>
+            <title><![CDATA[Swarm Migration Pattern]]></title>
+            <description><![CDATA[Main agent orchestrates 10+ parallel subagents working simultaneously on independent migration chunks for large-scale framework upgrades, lint rule rollouts, and API migrations.]]></description>
+            <link>https://agentic-patterns.com/patterns/swarm-migration-pattern</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/swarm-migration-pattern</guid>
+            <category><![CDATA[Orchestration & Control]]></category>
+            <category><![CDATA[swarm]]></category>
+            <category><![CDATA[map-reduce]]></category>
+            <category><![CDATA[migration]]></category>
+            <category><![CDATA[parallelization]]></category>
+            <category><![CDATA[sub-agents]]></category>
+            <category><![CDATA[scalability]]></category>
+            <category><![CDATA[framework-migration]]></category>
+            <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
             <title><![CDATA[Team-Shared Agent Configuration as Code]]></title>
             <description><![CDATA[Check agent configuration into version control as code, enabling consistent behavior across teams, faster onboarding, and collaborative improvement through PRs and code review.]]></description>
             <link>https://agentic-patterns.com/patterns/team-shared-agent-configuration</link>
@@ -250,47 +297,6 @@
             <category><![CDATA[state-preservation]]></category>
             <category><![CDATA[context-drift]]></category>
             <category><![CDATA[agentic-memory]]></category>
-            <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Compounding Engineering Pattern]]></title>
-            <description><![CDATA[After each feature, codifies agent mistakes and learnings into CLAUDE.md, slash commands, subagents, and hooks so the next feature is easier to build]]></description>
-            <link>https://agentic-patterns.com/patterns/compounding-engineering-pattern</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/compounding-engineering-pattern</guid>
-            <category><![CDATA[Learning & Adaptation]]></category>
-            <category><![CDATA[learning]]></category>
-            <category><![CDATA[feedback-loops]]></category>
-            <category><![CDATA[codification]]></category>
-            <category><![CDATA[prompts]]></category>
-            <category><![CDATA[slash-commands]]></category>
-            <category><![CDATA[onboarding]]></category>
-            <category><![CDATA[knowledge-sharing]]></category>
-            <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Context Window Anxiety Management]]></title>
-            <description><![CDATA[Enables a large context window but caps usage lower, and adds prompts that state the token budget so the model does not rush to finish]]></description>
-            <link>https://agentic-patterns.com/patterns/context-window-anxiety-management</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/context-window-anxiety-management</guid>
-            <category><![CDATA[Context & Memory]]></category>
-            <category><![CDATA[context-anxiety]]></category>
-            <category><![CDATA[token-management]]></category>
-            <category><![CDATA[premature-completion]]></category>
-            <category><![CDATA[model-behavior]]></category>
-            <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Context Window Auto-Compaction]]></title>
-            <description><![CDATA[Catches context overflow errors, compacts and validates the transcript with capped reserve headroom, and retries the request automatically]]></description>
-            <link>https://agentic-patterns.com/patterns/context-window-auto-compaction</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/context-window-auto-compaction</guid>
-            <category><![CDATA[Context & Memory]]></category>
-            <category><![CDATA[context-management]]></category>
-            <category><![CDATA[compaction]]></category>
-            <category><![CDATA[overflow-recovery]]></category>
-            <category><![CDATA[token-estimation]]></category>
-            <category><![CDATA[transcript-validation]]></category>
-            <category><![CDATA[api-compaction]]></category>
             <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
         </item>
     </channel>
