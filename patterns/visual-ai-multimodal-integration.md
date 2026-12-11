@@ -7,10 +7,12 @@ category: "Tool Use & Environment"
 source: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool"
 tags: [multimodal, vision, video, image-processing, visual-understanding, agent-capabilities]
 summary: "Adds multimodal models to the agent so it can analyze images, video, and screenshots and combine them with text to reason and act"
-signals: ["Tasks involve screenshots, charts, diagrams, or video", "Agent must debug UIs or extract data from visual documents", "Users want to show a problem instead of describing it"]
-anti_signals: ["All inputs are text only", "Budget cannot cover higher visual processing costs", "Visual data carries privacy risks that cannot be controlled"]
+signals: ["An agent loop must read screenshots or video frames and act on what it sees, as in UI debugging or computer use", "A pipeline sends many images, so image tokens are a cost that you must control", "You self-host an open multimodal model instead of a frontier model"]
+anti_signals: ["The task needs one image and a text answer: a current frontier model reads the image in the same request, with no integration", "All inputs are text only", "Visual data carries privacy risks that cannot be controlled"]
 related: ["three-stage-perception-architecture", "rendered-ui-finish-gate", "evidence-layered-evaluation-for-interactive-agents", "virtual-machine-operator-agent"]
-updated_at: "2026-10-13"
+updated_at: "2026-12-11"
+last_reviewed: "2026-12-11"
+review_verdict: "scoped"
 ---
 
 ## Problem
@@ -163,6 +165,8 @@ flowchart TD
 
 ## How to use it
 
+**Currency (December 2026):** A current frontier model reads an image in the same request as the text, so a task with one image needs no integration. Gemini 4 Hydrogen takes PDFs, charts, audio, and recorded video as input, so the provider also decides if you extract frames. The cost depends on the provider: Claude bills one visual token per patch of 28 × 28 pixels, and at OpenAI the caller sets a detail level with values that depend on the model. The API of Claude rejects a screenshot that is too large in the computer use toolset, so resize those images in your application. The pattern earns its cost for a loop that reads screenshots or video, for a pipeline with many images, or for a self-hosted open model. Sources: [Introducing Gemini 4 Hydrogen for Agentic Workflows](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen) (2026-11-12); [Vision](https://platform.claude.com/docs/en/build-with-claude/vision) (date not shown); [Images and vision](https://developers.openai.com/api/docs/guides/images-vision) (date not shown).
+
 - Use when tasks require visual understanding—UI debugging, document processing, image analysis, video comprehension, or code generation from screenshots.
 
 - **Choose provider by use case**: all frontier providers accept images, so pick by task fit and verify current capability against the provider's own documentation (for example Anthropic's computer-use tool for screenshot-driven agents, or an open-source multimodal model for self-hosting).
@@ -181,7 +185,6 @@ flowchart TD
 **Cons:**
 
 - Higher computational costs for visual processing
-- Larger model requirements
 - Potential privacy concerns with visual data
 - May require specialized infrastructure for video processing
 - Quality depends on visual model capabilities
