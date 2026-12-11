@@ -7389,10 +7389,10 @@ While layered configuration files provide good baseline context, agents often ne
 
 Implement mechanisms for users to dynamically inject context into the agent's working memory during a session. Common approaches include:
 
-- **File/Folder At-Mentions:** Allowing users to type a special character (e.g., `@`) followed by a file or folder path (e.g., `@src/components/Button.tsx` or `@app/tests/`). The agent then ingests the content of the specified file or a summary of the folder into its current context for the ongoing task.
-- **Custom Slash Commands:** Enabling users to define reusable, named prompts or instructions in separate files (e.g., in `~/.claude/commands/foo.md`). These can be invoked with a slash command (e.g., `/user:foo`), causing their content to be loaded into the agent's context. This is useful for frequently used complex instructions or context snippets.
+- **File/Folder At-Mentions:** Allowing users to type a special character (for example, `@`) followed by a file or folder path (for example, `@src/components/Button.tsx` or `@app/tests/`). The agent then ingests the content of the specified file or a listing of the folder into its current context for the ongoing task.
+- **Custom Slash Commands:** Enabling users to define reusable, named prompts or instructions as skills (for example, in `.claude/skills/<name>/SKILL.md`). These can be invoked with a slash command (for example, `/skill-name`), which loads the body of the skill into the agent's context. Claude Code can also start a skill when the task calls for it. This is useful for frequently used complex instructions or context snippets.
 
-These methods allow for a more fluid and efficient way to provide targeted context exactly when needed. Current agent harnesses carry the same idea further: Claude Code supports `@` file references and `@server:resource` mentions for MCP resources, slash-command skills invoked with `/skill-name`, and Agent Skills whose `SKILL.md` metadata loads on demand with full instructions fetched only when used.
+These methods allow for a more fluid and efficient way to provide targeted context exactly when needed. Current agent harnesses carry the same idea further: Claude Code supports `@` file references and mentions of MCP resources, skills invoked with `/skill-name` or started by Claude, and Agent Skills whose name and description load in every session, with the body read only when the task calls for it.
 
 **File at-mention mechanics** (folded in from the retired On-Demand File Fetch entry):
 
@@ -7431,8 +7431,10 @@ sequenceDiagram
 
 ## How to use it
 
+**Currency (December 2026):** In Claude Code on current Claude models, a mention of a file with `@` is still a user action, and a mention of a directory shows a listing and not the content. Custom commands have been merged into skills: Claude reads the body of a skill only when the task calls for it, and can start it without a command from you. One study of 2026 on three model families, read as an abstract only, found a gain near zero when a strong harness finds the passages by itself. The same study found a gain when the corpus is too large to read. The pattern earns its cost in an interactive session where a person knows which context the task needs, or when the corpus is too large to read. Sources: [Common workflows](https://code.claude.com/docs/en/common-workflows) (modified 2026-12-08); [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-10); [Extend Claude with skills](https://code.claude.com/docs/en/skills) (modified 2026-12-10); [Is Progressive Disclosure All You Need for Long-Context Agents?](https://arxiv.org/abs/2607.17598) (2026-07-20).
+
 - Use `@` mentions for specific files or folders the task needs now; reserve baseline configuration files for instructions that apply to every session.
-- Encapsulate repeated multi-step instructions as named slash commands or skills instead of pasting them each time.
+- Put repeated multi-step instructions in a skill instead of pasting them each time. Claude Code loads the body of a skill only when Claude uses it, and Claude can start a skill without you typing its command.
 - Keep commands and skills version-controlled so the team shares one definition.
 - Enforce path allowlists, file size limits, and credential scanning on whatever the injection mechanism can pull in.
 
@@ -8967,6 +8969,8 @@ workspace/
 
 ## How to use it
 
+**Currency (December 2026):** File-backed state still holds on current Claude models. The best practices of Claude Code start a fresh session from a written `SPEC.md`, and Claude Code keeps its own memory in files per project. An earlier harness of Anthropic handed the state to the next agent in an artifact at each context reset, until its author dropped the resets with Claude Opus 4.5. The context limit is no longer the usual trigger, because most current models have a 1M-token window with automatic compaction. The pattern earns its cost when steps are expensive to repeat, when a run can stop, or when several agents build on one state. Sources: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-10); [Harness design for long-running apps](https://www.anthropic.com/engineering/harness-design-long-running-apps) (2026-03-24); [How Claude remembers your project](https://code.claude.com/docs/en/memory) (modified 2026-12-11).
+
 **Best for:**
 
 - Multi-step workflows with expensive operations (API calls, data processing)
@@ -9035,10 +9039,9 @@ workspace/
 4. **Using framework primitives:**
 
    ```python
-   # FileStore previously shipped as langchain.storage; current releases
-   # expose it through the langchain-classic package
-   from langchain_classic.storage import FileStore
-   store = FileStore("agent_memory")
+   # The langchain-classic package exposes LocalFileStore
+   from langchain_classic.storage import LocalFileStore
+   store = LocalFileStore("agent_memory")
    store.mset([("step1", step1_data), ("step2", step2_data)])
    ```
 
@@ -11759,7 +11762,7 @@ Implement a system of layered configuration files (e.g., named `CLAUDE.md` or a 
 
 -   **Enterprise/Organizational Context:** A root-level file (`/<enterprise_root>/CLAUDE.md`) for policies or information shared across all projects in an organization.
 -   **User-Specific Global Context:** A file in the user's home directory (`~/.claude/CLAUDE.md`) for personal preferences, common tools, or notes shared across all their projects.
--   **Project-Specific Context:** A file within the project's root directory (`<project_root>/CLAUDE.md`), typically version-controlled, for project-specific instructions, architectural overviews, or key file descriptions.
+-   **Project-Specific Context:** A file within the project's root directory (`<project_root>/CLAUDE.md`), typically version-controlled, for project-specific instructions that the agent cannot work out from the code itself, such as the commands to confirm work and the decisions of the team.
 -   **Project-Local Context:** A local, non-version-controlled file (`<project_root>/CLAUDE.local.md`) for individual overrides, temporary notes, or secrets relevant to the project for that user.
 
 The agent intelligently merges or prioritizes these context layers, providing a rich, tailored baseline of information without manual intervention in each query.
@@ -11769,7 +11772,7 @@ Current Claude Code documentation extends the same layering with four mechanisms
 - **AGENTS.md interop**: Claude Code reads a repository's `AGENTS.md` in place of or alongside `CLAUDE.md`, so a repo set up for other coding agents works unchanged.
 - **Path-scoped rules**: `.claude/rules/*.md` files can carry a `paths` field so instructions load only when the agent works on matching files, keeping the baseline smaller.
 - **Imports**: `@path/to/import` in any memory file expands and loads the referenced file at launch (recursively, up to four hops).
-- **Auto memory**: alongside the layers you write, Claude writes its own learning notes per repository and loads them at the start of every session.
+- **Auto memory**: alongside the layers you write, Claude writes its own learning notes per repository. With auto memory on, the first 200 lines or 25KB of the index file `MEMORY.md` load at session start, and Claude reads the topic files on demand.
 
 ## Example (configuration hierarchy)
 
@@ -11795,6 +11798,8 @@ flowchart TD
 - **Practitioner origin:** popularized by Boris Cherny's account of Claude Code's design (interview linked below); limited formal academic literature
 
 ## How to use it
+
+**Currency (December 2026):** The layers still load in Claude Code, with rules that have a `paths` filter, imports, and `AGENTS.md`. On current Claude models, keep each layer short: Claude reads the repository itself, so write only what Claude cannot work out from the code, and put procedures in a skill. `/doctor prompt-audit` finds instructions that were written for older models, and Thoughtworks advises a check of each instruction against each new model. The pattern earns its cost when the layers hold commands, decisions, and team rules that apply in each session. Sources: [How Claude remembers your project](https://code.claude.com/docs/en/memory) (modified 2026-12-11); [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-10); [Agent instruction bloat](https://www.thoughtworks.com/radar/techniques/agent-instruction-bloat) (modified 2026-11-04); [AGENTS.md](https://agents.md) (date not shown).
 
 - Use this when model quality depends on selecting or retaining the right context.
 - Start with strict context budgets and explicit memory retention rules.

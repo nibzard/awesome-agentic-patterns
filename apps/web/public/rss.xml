@@ -37,6 +37,32 @@
             <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
         </item>
         <item>
+            <title><![CDATA[Dynamic Context Injection]]></title>
+            <description><![CDATA[Lets users inject files, folders, or saved prompts into the agent's context mid-session with @-mentions and custom slash commands]]></description>
+            <link>https://agentic-patterns.com/patterns/dynamic-context-injection</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/dynamic-context-injection</guid>
+            <category><![CDATA[Context & Memory]]></category>
+            <category><![CDATA[context management]]></category>
+            <category><![CDATA[dynamic context]]></category>
+            <category><![CDATA[lazy loading]]></category>
+            <category><![CDATA[slash commands]]></category>
+            <category><![CDATA[at-mention]]></category>
+            <category><![CDATA[interactive context]]></category>
+            <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Filesystem-Based Agent State]]></title>
+            <description><![CDATA[Agents persist intermediate results and working state to files, creating durable checkpoints that enable workflow resumption, recovery from failures, and support for long-running tasks.]]></description>
+            <link>https://agentic-patterns.com/patterns/filesystem-based-agent-state</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/filesystem-based-agent-state</guid>
+            <category><![CDATA[Context & Memory]]></category>
+            <category><![CDATA[state-management]]></category>
+            <category><![CDATA[persistence]]></category>
+            <category><![CDATA[resumption]]></category>
+            <category><![CDATA[long-running-tasks]]></category>
+            <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
             <title><![CDATA[Human-in-the-Loop Approval Framework]]></title>
             <description><![CDATA[Systematically insert human approval gates for designated high-risk functions while maintaining agent autonomy for safe operations, with multi-channel approval interfaces and comprehensive audit trails.]]></description>
             <link>https://agentic-patterns.com/patterns/human-in-loop-approval-framework</link>
@@ -48,6 +74,19 @@
             <category><![CDATA[risk-management]]></category>
             <category><![CDATA[collaboration]]></category>
             <category><![CDATA[slack-integration]]></category>
+            <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Layered Configuration Context]]></title>
+            <description><![CDATA[Loads context files from enterprise, user, project, and local levels automatically and merges them into the agent's baseline context]]></description>
+            <link>https://agentic-patterns.com/patterns/layered-configuration-context</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/layered-configuration-context</guid>
+            <category><![CDATA[Context & Memory]]></category>
+            <category><![CDATA[context management]]></category>
+            <category><![CDATA[configuration]]></category>
+            <category><![CDATA[scoped context]]></category>
+            <category><![CDATA[automatic loading]]></category>
+            <category><![CDATA[CLAUDE.md]]></category>
             <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
         </item>
         <item>
@@ -239,50 +278,6 @@
             <category><![CDATA[vector-db]]></category>
             <category><![CDATA[retrieval-augmented]]></category>
             <category><![CDATA[context-hint]]></category>
-            <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Feature List as Immutable Contract]]></title>
-            <description><![CDATA[Defines every feature up front in a JSON list with acceptance steps; the agent may only flip a feature to passing after it verifies it]]></description>
-            <link>https://agentic-patterns.com/patterns/feature-list-as-immutable-contract</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/feature-list-as-immutable-contract</guid>
-            <category><![CDATA[Orchestration & Control]]></category>
-            <category><![CDATA[scope-control]]></category>
-            <category><![CDATA[acceptance-criteria]]></category>
-            <category><![CDATA[anti-scope-creep]]></category>
-            <category><![CDATA[long-running-agents]]></category>
-            <category><![CDATA[task-management]]></category>
-            <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Harness Problem Report Tool]]></title>
-            <description><![CDATA[Gives an unattended agent one tool to report a broken task or environment, and returns a fixed acknowledgment that says the report was recorded and that nobody will answer during the run]]></description>
-            <link>https://agentic-patterns.com/patterns/harness-problem-report-tool</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/harness-problem-report-tool</guid>
-            <category><![CDATA[Reliability & Eval]]></category>
-            <category><![CDATA[unattended-agents]]></category>
-            <category><![CDATA[harness]]></category>
-            <category><![CDATA[environment-problems]]></category>
-            <category><![CDATA[reporting]]></category>
-            <category><![CDATA[observability]]></category>
-            <category><![CDATA[batch-jobs]]></category>
-            <category><![CDATA[tool-design]]></category>
-            <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Hook-Based Safety Guard Rails for Autonomous Code Agents]]></title>
-            <description><![CDATA[Runs small shell scripts on PreToolUse and PostToolUse hooks to block destructive commands, lint edits, and warn on context use outside the agent's reasoning]]></description>
-            <link>https://agentic-patterns.com/patterns/hook-based-safety-guard-rails</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/hook-based-safety-guard-rails</guid>
-            <category><![CDATA[Security & Safety]]></category>
-            <category><![CDATA[hooks]]></category>
-            <category><![CDATA[guard-rails]]></category>
-            <category><![CDATA[safety]]></category>
-            <category><![CDATA[autonomous-operation]]></category>
-            <category><![CDATA[destructive-command-blocking]]></category>
-            <category><![CDATA[context-monitoring]]></category>
-            <category><![CDATA[pre-tool-use]]></category>
-            <category><![CDATA[post-tool-use]]></category>
             <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
         </item>
     </channel>

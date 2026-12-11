@@ -2797,7 +2797,9 @@
       "progressive-tool-discovery",
       "self-identity-accumulation"
     ],
-    "updated_at": "2026-10-14",
+    "updated_at": "2026-12-11",
+    "last_reviewed": "2026-12-11",
+    "review_verdict": "changed",
     "excerpt": "\n## Problem\nWhile layered configuration files provide good baseline context, agents often need specific pieces of information (e.g., contents of a particular file, output of a script, predefined complex prompt) on-demand during an interactive session. Constantly editing static context files or pasting large chunks of text into prompts is inefficient."
   },
   {
@@ -3365,11 +3367,11 @@
     "summary": "Agents persist intermediate results and working state to files, creating durable checkpoints that enable workflow resumption, recovery from failures, and support for long-running tasks.",
     "signals": [
       "Multi-step workflows with expensive operations such as API calls or data processing",
-      "Tasks may be interrupted or exceed single-session context limits",
+      "Tasks may be interrupted, or a small model reaches its context limit in one session",
       "Several agents or sessions build on earlier work"
     ],
     "anti_signals": [
-      "Short tasks that finish in one session with cheap steps",
+      "Short tasks with cheap steps that fit in one session of a model with a large context window",
       "The execution environment has no persistent storage",
       "Concurrent writers with no file locking or atomic writes"
     ],
@@ -3380,7 +3382,9 @@
       "tracker-as-desired-state-reconciliation",
       "filesystem-mediated-host-delegation"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-11",
+    "last_reviewed": "2026-12-11",
+    "review_verdict": "scoped",
     "excerpt": "\n## Problem\nMany agent workflows are long-running or may be interrupted (by errors, timeouts, or user intervention). Keeping all intermediate state in the model's context window is fragile and doesn't persist across sessions. When failures occur or when agents hit context limits, work is lost and must restart from scratch."
   },
   {
@@ -4266,13 +4270,14 @@
     "id": "layered-configuration-context",
     "summary": "Loads context files from enterprise, user, project, and local levels automatically and merges them into the agent's baseline context",
     "signals": [
-      "Agent needs project or team instructions in every session",
+      "Agent needs instructions in every session that it cannot read in the repository or work out by itself",
       "Organization, user, and project need different baseline context",
-      "Same context is repeated manually in each prompt"
+      "The same facts or rules apply in each session of a project"
     ],
     "anti_signals": [
       "One-off tasks that need no persistent context",
-      "Context window is too small to hold several layers"
+      "The instructions describe the architecture or the file layout, which a current Claude model reads in the repository itself",
+      "A small model has a context window that is too small to hold several layers"
     ],
     "related": [
       "dynamic-context-injection",
@@ -4281,7 +4286,9 @@
       "surface-scoped-system-prompt",
       "versioned-constitution-governance"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-11",
+    "last_reviewed": "2026-12-11",
+    "review_verdict": "scoped",
     "excerpt": "\n## Problem\nAI agents require relevant context to perform effectively. Providing this context manually in every prompt is cumbersome, and a one-size-fits-all global context is often too broad or too narrow. Different projects, users, and organizational policies may require different baseline information for the agent."
   },
   {
