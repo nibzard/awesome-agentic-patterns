@@ -2236,6 +2236,8 @@
       "ops"
     ],
     "updated_at": "2026-11-25",
+    "last_reviewed": "2026-12-11",
+    "review_verdict": "confirmed",
     "excerpt": "\n## Problem\nAn enterprise agent that acts for a signed-in user has two common ways to authenticate a tool call. Both are defective.\n\n- **A shared service account or admin key.** The agent calls APIs with its own broad privilege. The API cannot apply the permissions of the user, because it never learns who asked. A prompt injection then spends the full privilege of the agent. This is the confused-deputy problem: the deputy has more privilege than the user and cannot tell a real request from an injected one.\n- **Token passthrough.** The agent forwards the access token of the user to each tool. That token is valid for every audience and scope that it was issued for. A third-party tool server (for example an MCP server) that receives the token can read it, and a broadly valid token can be replayed at other services.\n\nThe result is excess privilege in one direction and token leakage in the other. The audit trail is weak also: it records a service, not the pair of human and agent."
   },
   {
@@ -4940,6 +4942,8 @@
       "ops"
     ],
     "updated_at": "2026-11-25",
+    "last_reviewed": "2026-12-11",
+    "review_verdict": "confirmed",
     "excerpt": "\n## Problem\nOne agent deployment often serves many customers. Each customer must see only its own data. The content of one customer must not steer the agent for another.\n\nMost teams isolate the compute: one sandbox for each session. An agent keeps state in more places than a usual service, and each one can leak.\n\n- **Execution:** `/tmp`, mounted volumes, environment variables, and the memory of a warm process.\n- **Retrieval and memory:** vector indexes, conversation stores, and episodic memory that the agent reads and writes.\n- **Caches:** semantic response caches, tool-result caches, and provider prompt caches.\n- **Credentials and egress:** tokens, and the destinations that the agent can reach.\n\nThe model sits in the path of each plane. The OWASP threat list calls memory poisoning possible through \"exploiting shared memory allowing users to affect other users\". A sandbox around the process does not stop a shared index or a shared cache from returning the row of another tenant."
   },
   {
