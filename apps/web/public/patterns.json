@@ -519,7 +519,9 @@
       "code-over-api-pattern",
       "llm-observability"
     ],
-    "updated_at": "2026-11-23",
+    "updated_at": "2026-12-10",
+    "last_reviewed": "2026-12-10",
+    "review_verdict": "changed",
     "excerpt": "\n## Problem\nMost developer tools, CLIs, and application logs are designed for human consumption. They use color-coded, multi-line, or summarized outputs that are easy for a person to scan but can be difficult for an AI agent to parse reliably. This \"human-centric\" design creates noise and ambiguity, forcing the agent to waste tokens and effort on interpreting output rather than acting on it.\n\nThe same problem shows up across streams: a request leaves traces in the client, the server, and the database, each in its own log. A human debugger knows where to look. An agent must reconcile all three before it can reason about what went wrong."
   },
   {
@@ -5844,7 +5846,9 @@
       "context-minimization-pattern",
       "dynamic-context-injection"
     ],
-    "updated_at": "2026-11-23",
+    "updated_at": "2026-12-10",
+    "last_reviewed": "2026-12-10",
+    "review_verdict": "changed",
     "excerpt": "\n## Problem\nWhen agents have access to large tool catalogs (dozens to thousands of available tools), loading all tool definitions upfront consumes excessive context window space. Most tools will not be used in a given workflow, making this preloading wasteful and limiting the context available for the actual task.\n\nAs the Model Context Protocol (MCP) has grown, servers may expose 50+ tools each. Setups with 7+ servers were reported consuming 67k+ tokens just for tool descriptions at tool search's launch announcement, and the API docs describe a typical GitHub/Slack/Sentry/Grafana/Splunk multi-server setup at ~55k tokens of definitions. This creates:\n\n- **Context bloat**: preloaded tool descriptions consume tokens the task needs\n- **Latency**: more tools means more processing overhead on every request\n- **Discovery challenges**: agents must scan many irrelevant tools to find the right one\n- **Degraded selection**: tool selection accuracy normally drops past the 30–50 tool range"
   },
   {
@@ -7551,7 +7555,9 @@
       "infrastructure",
       "ops"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-10",
+    "last_reviewed": "2026-12-10",
+    "review_verdict": "changed",
     "excerpt": "\n## Problem\nAs agent capabilities grow, they need access to an expanding set of external tools — web search, image generation, competitor research, security scanning, video production, and more. Each tool typically requires its own API key, authentication flow, rate-limiting logic, and billing integration.\n\nThis creates several compounding problems:\n\n* **Credential sprawl**: Agents or their operators must manage dozens of API keys across different providers, each with different authentication schemes.\n* **Integration tax**: Every new tool requires custom integration code — error handling, retries, schema translation, and response normalization.\n* **Billing fragmentation**: Usage is scattered across many provider dashboards, making cost tracking and budget enforcement difficult.\n* **Discovery overhead**: Agents have no unified way to find what tools are available or what capabilities they can access."
   },
   {

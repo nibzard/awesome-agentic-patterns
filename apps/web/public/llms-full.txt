@@ -1408,7 +1408,7 @@ The same problem shows up across streams: a request leaves traces in the client,
 Consciously design and adapt tooling and logging to be "agent-first," prioritizing machine-readability over human ergonomics. The environment should cater to the agent's need for clear, structured, and unambiguous information.
 
 - **Unified Logging:** Instead of multiple log streams (client, server, database), consolidate them into a single, unified log. This gives the agent a single source of truth to monitor.
-- **Verbose, Structured Output:** Prefer verbose, structured formats like JSON lines over concise, human-readable text. An agent can parse structured data far more effectively and is not constrained by screen space. Use schemas like Pydantic (Python) or Zod (TypeScript) for type-safe structured outputs.
+- **Structured, Compact Output:** Prefer structured formats like JSON lines when the agent is the only reader. An agent can parse structured data far more effectively and is not constrained by screen space. But keep each response short and high in signal: the harness of GPT-5.6 caps the output of a tool at 10,000 tokens by default. Use schemas like Pydantic (Python) or Zod (TypeScript) for type-safe structured outputs.
 - **Agent-Aware CLIs:** Design new tools or add flags to existing tools (`--for-agent`, `--json`) that modify their output to be more explicit and less ambiguous for an AI. Assume the agent, not a human, is the primary consumer.
 - **Standardized Tool Protocol:** Use the Model Context Protocol (MCP) as the standard interface for agent-tool communication. Introduced in 2024 and donated to the Linux Foundation's Agentic AI Foundation in December 2025, MCP provides a universal "USB interface for agents."
 - **Code-First Tool Interface:** For complex workflows, LLMs generate code that calls tools rather than invoking them directly. Measured input-token reductions for code-mode tool calling range from 58.2% to 92.8% in Bifrost's benchmarks, because intermediate results stay in the execution environment instead of model context. See [Code-Over-API Pattern](code-over-api-pattern.md) for the full treatment.
@@ -1436,10 +1436,12 @@ sequenceDiagram
 
 ## How to use it
 
+**Currency (December 2026):** The pattern holds, with one limit. A post of Dremio says that an agent parses structured output more reliably than free text. Anthropic says that the best structure varies by task and agent. Keep each response compact: the harness of GPT-5.6 caps the output of a tool at 10,000 tokens by default, and Anthropic asks for responses that carry only high-signal information. The logging part moved to a standard: the revision of 2026-07-28 of MCP deprecates its Logging capability, and Claude Code exports metrics and events with OpenTelemetry. Sources: [Writing effective tools for AI agents](https://www.anthropic.com/engineering/writing-tools-for-agents) (2025-09-11); [How GPT-5.6 fuses frontier intelligence with frontier efficiency](https://openai.com/index/gpt-5-6-frontier-intelligence-efficiency) (2026-07-29); [Key Changes](https://modelcontextprotocol.io/specification/2026-07-28/changelog) (2026-07-28); [Monitoring](https://code.claude.com/docs/en/monitoring-usage) (modified 2026-12-10); [Why AI Agents Need a CLI, Not Just an MCP Server](https://www.dremio.com/blog/dremio-developer-cli-ai-agents) (2026-06-24).
+
 1. **Audit Current Tools:** Identify tools that produce human-centric output and either find agent-friendly alternatives or add structured output flags
-2. **Implement Unified Logging:** Consolidate multiple log sources into a single, structured stream that agents can monitor
+2. **Implement Unified Logging:** Send the logs, the metrics, and the traces of each service to one telemetry backend with OpenTelemetry, and give the agent access to that backend. The revision of 2026-07-28 of MCP deprecates the Logging capability and names stderr or OpenTelemetry as the replacement
 3. **Create Agent-Aware APIs:** When building new tools, prioritize machine-readable output formats and clear, unambiguous responses
-4. **Use Structured Formats:** Default to JSON, YAML, or other structured formats instead of free-form text output
+4. **Use Compact Structured Formats:** Default to JSON, YAML, or other structured formats instead of free-form text output when the agent is the only reader. Return only the fields that the task needs
 
 ## Trade-offs
 
@@ -16039,17 +16041,21 @@ servers/
 
 ## How to use it
 
-**When to enable:** Anthropic's guidance is to enable tool search at 10+ tools, when definitions exceed 10k tokens, or when aggregating 200+ tools across MCP servers. Standard tool calling is a better fit below 10 tools or under 100 tokens of definitions.
+**Currency (December 2026):** Tool search is a default of Claude Code and of the Claude Agent SDK (Software Development Kit) now: MCP tools are deferred and discovered on demand. For a direct call of the API, you set the search up yourself, and both server-side variants run on Claude Opus 5.5, Claude Sonnet 5.5, and Claude Haiku 5.5. The post on GPT-5.6 says that its harness can use deferred discovery, which makes tools surfaceable only when needed. The review pass found no measurement of 2026 on a current model: the accuracy numbers of Anthropic are from November 2025 and name Claude Opus 4 and Claude Opus 4.5. The revision of 2026-07-28 of MCP adds no tool search primitive, but it lets a client cache the results of `tools/list`. Sources: [Connect Claude Code to tools via MCP](https://code.claude.com/docs/en/mcp) (modified 2026-12-10); [Tool search tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool) (date not shown); [Scale to many tools with tool search](https://code.claude.com/docs/en/agent-sdk/tool-search) (modified 2026-11-12); [How GPT-5.6 fuses frontier intelligence with frontier efficiency](https://openai.com/index/gpt-5-6-frontier-intelligence-efficiency) (2026-07-29); [Key Changes](https://modelcontextprotocol.io/specification/2026-07-28/changelog) (2026-07-28).
+
+**When to enable:** You enable tool search yourself when you call the API directly or write your own client. Claude Code and the Agent SDK enable it for you. Anthropic's guidance for a direct call is to enable tool search at 10+ tools, when definitions exceed 10k tokens, or when aggregating 200+ tools across MCP servers. Standard tool calling is a better fit below 10 tools or under 100 tokens of definitions.
 
 **For MCP server creators:**
 
 - Enhance the server `instructions` field; it becomes more critical with tool search because it tells the agent when to search for your tools
 - Include rich descriptions, tags, and logical grouping to improve searchability
+- Mark a tool that must load upfront with `"anthropic/alwaysLoad": true` in its `_meta` object (Claude Code v2.1.285 or later): Claude Code then loads that tool upfront, and the other tools stay deferred by default
 
 **For MCP client creators:**
 
 - Provide a search interface over tool names, descriptions, argument names, and argument descriptions (agentic search) rather than a fixed embedding index
 - Cache tool definitions that are frequently requested together, and use LRU caching for recently used tools to minimize reload overhead
+- Cache the results of `tools/list`: the revision of 2026-07-28 of MCP asks servers for a fixed order and adds the fields `ttlMs` and `cacheScope` to each result
 - Allow an explicit opt-out for users who prefer preloading
 
 **Implementation considerations:**
@@ -21115,6 +21121,8 @@ result = gateway.get_result(job.job_id)
 
 ## How to use it
 
+**Currency (December 2026):** The pattern holds: one gateway still gives discovery, authentication, routing, and metering for many providers. Microsoft asks for a gateway in front of every MCP server. The revision of 2026-07-28 of MCP changes what that gateway must do: the protocol has no session handshake, and each request carries its method name in an HTTP header. A gateway can route, authorize, and meter on that header. Serve the revision of 2025-11-25 on the same endpoint for current clients. Sources: [What is a MCP Gateway? The Missing Piece for Enterprise AI Infrastructure](https://konghq.com/blog/learning-center/what-is-a-mcp-gateway) (2026-06-10); [The 2026-07-28 Specification](https://blog.modelcontextprotocol.io/posts/2026-07-28) (2026-07-28); [How AgentCore Gateway supports the MCP 2026-07-28 spec](https://aws.amazon.com/blogs/machine-learning/how-agentcore-gateway-supports-the-mcp-2026-07-28-spec) (2026-07-28); [The state of MCP security in 2026](https://techcommunity.microsoft.com/blog/microsoft-security-blog/the-state-of-mcp-security-in-2026/4531327) (2026-06-26).
+
 **Best for:**
 
 - Teams deploying agents that need 10+ external capabilities
@@ -21124,6 +21132,7 @@ result = gateway.get_result(job.job_id)
 **Implementation considerations:**
 
 - **Protocol choice**: MCP (Model Context Protocol) provides a natural fit since agents already speak it natively. The gateway acts as an MCP server exposing all tools.
+- **Protocol revisions**: The revision of 2026-07-28 of MCP removes the session handshake, and each request carries its method name in the HTTP header `Mcp-Method`. A gateway can route, authorize, and meter on that header without parsing the body. Serve that revision and the revision of 2025-11-25 on the same endpoint, so that existing clients keep working.
 - **Sync vs async**: Short tools (search, lookups) execute inline. Long tools (video generation, large scrapes) return a job ID and execute on background workers.
 - **Credential management**: Users can bring their own API keys for specific providers (BYOK) to reduce costs, while the gateway provides default keys for convenience.
 - **Schema normalization**: Each provider's response is normalized to a consistent output schema so agents don't need provider-specific parsing logic.
