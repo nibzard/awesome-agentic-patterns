@@ -1744,7 +1744,9 @@
       "tracker-as-desired-state-reconciliation",
       "deterministic-zero-llm-orchestration"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-10",
+    "last_reviewed": "2026-12-10",
+    "review_verdict": "changed",
     "excerpt": "\n## Problem\nTraditional development workflows require constant human intervention for task management:\n\n- **Manual Task Selection**: Developers spend time deciding what to work on next from todo lists\n- **Context Switching Overhead**: Moving between different types of tasks interrupts flow state\n- **Rate Limit Interruptions**: API rate limits break development momentum and require manual waiting\n- **Repetitive Git Operations**: Each task completion requires manual staging, committing, and status checking\n- **Error Recovery**: Failed tasks need manual diagnosis and restart\n\nThis manual orchestration reduces overall productivity and prevents developers from focusing on higher-level problem solving."
   },
   {
@@ -5446,12 +5448,12 @@
     "signals": [
       "Tool outputs contain untrusted content that can carry prompt injections",
       "The set of actions is known up front but parameters vary",
-      "Complex tasks benefit from a reviewed plan before execution"
+      "The order or the completeness of the steps matters, or a person must approve the plan before the work starts"
     ],
     "anti_signals": [
       "The next action depends on what earlier tool results reveal",
       "Poisoned output content, such as a bad email body, is the main risk",
-      "Simple task that a capable model can one-shot"
+      "A capable model plans the task internally, and no step needs the approval of a person"
     ],
     "related": [
       "action-selector-pattern",
@@ -5460,7 +5462,9 @@
       "context-minimization-pattern",
       "discrete-phase-separation"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-10",
+    "last_reviewed": "2026-12-10",
+    "review_verdict": "scoped",
     "excerpt": "\n## Problem\nWhen planning and execution are interleaved in one loop, untrusted tool outputs can influence which action is selected next. That makes the control flow itself attackable: a malicious intermediate result can redirect the agent into unsafe tools or unauthorized operations."
   },
   {
@@ -5693,6 +5697,8 @@
       "canary-rollout-and-automatic-rollback-for-agent-policy-changes"
     ],
     "updated_at": "2026-12-10",
+    "last_reviewed": "2026-12-10",
+    "review_verdict": "confirmed",
     "excerpt": "\n## Problem\nAgent scaffolding built for older models becomes unnecessary overhead as models improve:\n\n- **Prompt bloat**: System prompts accumulate instructions that newer models don't need\n- **Over-engineered flows**: Complex orchestration for tasks models can now handle directly\n- **Wasted tokens**: Paying for instructions the model already knows\n- **Slower execution**: Unnecessary steps add latency\n- **Maintenance burden**: More code to maintain for diminishing benefit\n\nThe risk runs in both directions. Models improve faster than scaffolding is removed, so existing systems accumulate debt. And new scaffolding is often built to last: a feature that takes three months to build, such as a sophisticated context compression scheme or a custom tool-chain for code editing, can be rendered obsolete overnight by the next model generation that performs the task natively."
   },
   {

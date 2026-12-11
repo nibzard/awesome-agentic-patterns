@@ -26,6 +26,8 @@ signals: ["A newer, more capable model is in production", "System prompts hold i
 anti_signals: ["No evals to detect quality loss after removal", "Instructions or code carry domain knowledge or safety constraints", "The work compounds over time and does not depend on model limitations", "The new model is not yet proven stable in production"]
 related: ["workflow-evals-with-mocked-tools", "compounding-engineering-pattern", "agent-assisted-scaffolding", "progressive-complexity-escalation", "canary-rollout-and-automatic-rollback-for-agent-policy-changes"]
 updated_at: "2026-12-10"
+last_reviewed: "2026-12-10"
+review_verdict: "confirmed"
 ---
 
 ## Problem
