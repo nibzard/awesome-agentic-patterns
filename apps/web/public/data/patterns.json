@@ -6177,13 +6177,15 @@
     "id": "rlaif-reinforcement-learning-from-ai-feedback",
     "summary": "Uses an AI model guided by written principles to critique outputs and label preferences, which train a reward model that optimizes the policy",
     "signals": [
-      "Human preference annotation is too expensive or slow to scale",
-      "Domain experts for labeling are scarce",
-      "Evaluation criteria can be written as explicit principles"
+      "You train the policy or the reward model yourself",
+      "Human preference labels are too expensive or slow to scale, or experts for the domain are scarce",
+      "The domain has no programmatic verifier that can serve as the reward",
+      "Evaluation criteria can be written as explicit principles or a rubric"
     ],
     "anti_signals": [
-      "No capable, well-aligned supervisory model for the target domain",
-      "Critical outputs need human validation that AI labels cannot replace"
+      "You only call a model through an API and you do not train it",
+      "The task has a programmatic check: use the check as the reward",
+      "No capable, well-aligned supervisory model for the target domain, or the outputs need a human validation that AI labels cannot replace"
     ],
     "related": [
       "self-critique-evaluator-loop",
@@ -6191,7 +6193,9 @@
       "inference-healed-code-review-reward",
       "variance-based-rl-sample-selection"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-11",
+    "last_reviewed": "2026-12-11",
+    "review_verdict": "scoped",
     "excerpt": "\n## Problem\nTraditional Reinforcement Learning from Human Feedback (RLHF) requires extensive human annotation for preference data, which is expensive (often $1+ per annotation), time-consuming, and difficult to scale. This creates a bottleneck in training aligned AI systems, especially when dealing with complex or specialized domains where human expertise is scarce or costly."
   },
   {
@@ -6948,6 +6952,8 @@
       "subagent-compilation-checker"
     ],
     "updated_at": "2026-10-13",
+    "last_reviewed": "2026-12-11",
+    "review_verdict": "confirmed",
     "excerpt": "\n## Problem\nFree-form agent outputs are difficult to validate, parse, and integrate with downstream systems. When agents return unstructured text, you face:\n\n- Unpredictable output formats requiring complex parsing\n- Difficult validation and error handling\n- Brittle integration with automated workflows\n- Inconsistent categorization and classification\n- Manual post-processing to extract structured data\n\nThis makes it nearly impossible to build reliable multi-step workflows where one agent's output feeds into another system or agent."
   },
   {
