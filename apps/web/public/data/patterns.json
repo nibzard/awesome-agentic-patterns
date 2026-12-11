@@ -960,7 +960,9 @@
       "agent-sdk-for-programmatic-control",
       "factory-over-assistant"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-11",
+    "last_reviewed": "2026-12-11",
+    "review_verdict": "changed",
     "excerpt": "\n## Problem\nLong-running refactors and flaky-fix cycles force developers into synchronous supervision. When the agent must wait on tests, build jobs, and deployment checks, human attention gets wasted on polling instead of decision-making. This bottleneck is worse in distributed teams where CI feedback arrives minutes later and context-switch cost is high."
   },
   {
@@ -3283,7 +3285,9 @@
       "agent-sdk-for-programmatic-control",
       "extended-coherence-work-sessions"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-11",
+    "last_reviewed": "2026-12-11",
+    "review_verdict": "changed",
     "excerpt": "\n## Problem\nAI model requests fail for varied and often opaque reasons. Simple retry logic fails to distinguish between:\n\n- **Transient failures** (timeouts, rate limits) that benefit from retry with backoff\n- **Semantic failures** (auth errors, billing issues) where retry is futile\n- **User aborts** where retry wastes resources and frustrates users\n\nAgents using multiple models or providers need intelligent fallback strategies that respect failure semantics, avoid retry loops, and provide clear diagnostics."
   },
   {
@@ -4415,6 +4419,8 @@
       "verbose-reasoning-transparency"
     ],
     "updated_at": "2026-10-13",
+    "last_reviewed": "2026-12-11",
+    "review_verdict": "confirmed",
     "excerpt": "\n## Problem\nAgents introduce **non-determinism**—the same input can produce different outputs. When agents do something sub-optimal, users flag it as a \"bug\" even if it's just prompt ambiguity. Debugging these issues requires tracing through complex multi-step workflows, but standard logging (CloudWatch, Lambda logs) is painful to navigate. Engineers need easy access to workflow execution details to debug quickly, or agents won't get adopted."
   },
   {

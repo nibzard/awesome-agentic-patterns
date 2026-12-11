@@ -36,6 +36,17 @@
             <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
         </item>
         <item>
+            <title><![CDATA[Background Agent with CI Feedback]]></title>
+            <description><![CDATA[Runs the agent in the background on its own branch and uses CI results as feedback to patch failures until green or blocked]]></description>
+            <link>https://agentic-patterns.com/patterns/background-agent-ci</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/background-agent-ci</guid>
+            <category><![CDATA[Feedback Loops]]></category>
+            <category><![CDATA[asynchronous]]></category>
+            <category><![CDATA[ci]]></category>
+            <category><![CDATA[feedback]]></category>
+            <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
             <title><![CDATA[Code-Over-API (Code Mode)]]></title>
             <description><![CDATA[Agent writes code that calls tools and processes data inside a sandbox, so only summaries and samples return to the context window instead of every intermediate result]]></description>
             <link>https://agentic-patterns.com/patterns/code-over-api-pattern</link>
@@ -79,6 +90,20 @@
             <category><![CDATA[slash commands]]></category>
             <category><![CDATA[at-mention]]></category>
             <category><![CDATA[interactive context]]></category>
+            <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Failover-Aware Model Fallback]]></title>
+            <description><![CDATA[Classifies each model failure by reason and falls back along a model chain only for retryable errors, failing fast on auth, billing, and user aborts]]></description>
+            <link>https://agentic-patterns.com/patterns/failover-aware-model-fallback</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/failover-aware-model-fallback</guid>
+            <category><![CDATA[Reliability & Eval]]></category>
+            <category><![CDATA[fallback]]></category>
+            <category><![CDATA[reliability]]></category>
+            <category><![CDATA[error-classification]]></category>
+            <category><![CDATA[multi-model]]></category>
+            <category><![CDATA[failover]]></category>
+            <category><![CDATA[resilience]]></category>
             <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
         </item>
         <item>
@@ -261,32 +286,6 @@
             <category><![CDATA[quality-assurance]]></category>
             <category><![CDATA[bug-detection]]></category>
             <category><![CDATA[gpt-4]]></category>
-            <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Curated Code Context Window]]></title>
-            <description><![CDATA[A search subagent finds the few relevant files for a task and injects only top snippets or summaries into the main coding agent's context]]></description>
-            <link>https://agentic-patterns.com/patterns/curated-code-context-window</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/curated-code-context-window</guid>
-            <category><![CDATA[Context & Memory]]></category>
-            <category><![CDATA[context-management]]></category>
-            <category><![CDATA[code-agent]]></category>
-            <category><![CDATA[file-selection]]></category>
-            <category><![CDATA[noise-reduction]]></category>
-            <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Deterministic Security Scanning Build Loop]]></title>
-            <description><![CDATA[Adds SAST, SCA, and secret scanners to the build target that the agent must run after each change, so scanner failures force the agent to fix the code]]></description>
-            <link>https://agentic-patterns.com/patterns/deterministic-security-scanning-build-loop</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/deterministic-security-scanning-build-loop</guid>
-            <category><![CDATA[Security & Safety]]></category>
-            <category><![CDATA[security]]></category>
-            <category><![CDATA[deterministic]]></category>
-            <category><![CDATA[build-loop]]></category>
-            <category><![CDATA[backpressure]]></category>
-            <category><![CDATA[static-analysis]]></category>
-            <category><![CDATA[supply-chain]]></category>
             <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
         </item>
     </channel>

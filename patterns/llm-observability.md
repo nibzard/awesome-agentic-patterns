@@ -24,6 +24,8 @@ signals: ["Multi-step agent workflows are hard to debug from raw logs", "Non-eng
 anti_signals: ["Simple, deterministic tools with no agent behavior", "Single-step operations where standard logs suffice", "Budget does not cover observability spend"]
 related: ["agent-first-tooling-and-logging", "out-of-process-provider-boundary-replay", "intent-level-cost-attribution", "chain-of-thought-monitoring-interruption", "verbose-reasoning-transparency"]
 updated_at: '2026-10-13'
+last_reviewed: '2026-12-11'
+review_verdict: 'confirmed'
 ---
 
 ## Problem
