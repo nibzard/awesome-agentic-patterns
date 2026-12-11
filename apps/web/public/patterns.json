@@ -2125,7 +2125,9 @@
       "research",
       "coding"
     ],
-    "updated_at": "2026-11-25",
+    "updated_at": "2026-12-11",
+    "last_reviewed": "2026-12-11",
+    "review_verdict": "contested",
     "excerpt": "\n## Problem\nA model judge (LLM-as-a-judge) is the usual grader for output that has no exact answer: the quality of a reply, a summary, a code review. The usual prompt asks for a holistic score, or for the better one of two candidates. That prompt makes systematic errors, and a release gate inherits each error.\n\n[Zheng et al.](https://arxiv.org/abs/2306.05685) measured the errors on MT-bench:\n\n- **Position bias.** \"Most LLM judges favor the first position\". With the default prompt, GPT-4 gave the same verdict after the two answers changed places in 65.0% of the cases, GPT-3.5 in 46.2%, and Claude-v1 in 23.8%.\n- **Verbosity bias.** The authors made 23 answers longer with no new information (a \"repetitive list\" attack). GPT-3.5 and Claude-v1 preferred the longer answer in 91.3% of the cases, and GPT-4 in 8.7%.\n- **Self-enhancement bias.** Compared to the humans, GPT-4 gave itself a win rate that was 10% higher. The authors add that their \"study cannot determine whether the models exhibit a self-enhancement bias\".\n\nA fourth limit is not a bias: the judge can be wrong on facts and on arithmetic. In the same study, GPT-4 called an incorrect answer correct in 14 of 20 math judgments. It can solve such a problem when you ask it separately, but it \"was misled by the provided answers\".\n\nEach error has a cost in an evaluation pipeline:\n\n- A judge that favors the first position makes the result depend on the order of the candidates.\n- A judge that favors length pays for padding. An agent that optimizes against that judge learns to write more, and not to write better.\n- A judge that scores its own model family higher hides the regressions of the other models.\n- A holistic score does not show which requirement failed, so the team does not know what to repair."
   },
   {
@@ -7423,6 +7425,8 @@
       "evaluation"
     ],
     "updated_at": "2026-11-25",
+    "last_reviewed": "2026-12-11",
+    "review_verdict": "confirmed",
     "excerpt": "\n## Problem\nA tool-using agent ends with a sentence such as \"I canceled order #42 and issued the refund\". A grader that reads that sentence cannot see what happened in the environment. Four outcomes share the same prose:\n\n- The agent did not make the API call.\n- The agent canceled the wrong order.\n- The agent canceled the correct order, but without the confirmation that the policy demands.\n- The agent succeeded in one run of five.\n\nThe two usual fixes also fail. Exact trajectory matching compares the tool calls with one reference run, and it fails each other valid path. [OSWorld](https://arxiv.org/abs/2404.07972) names this defect of earlier benchmarks: their \"non-execution-based evaluation assumes a single solution for each task and wrongfully penalizes alternative correct solutions\". One run hides the variance. [tau-bench](https://arxiv.org/abs/2406.12045) adds that \"the trajectory can be extremely diverse for the same task, and success criteria are multi-faceted\"."
   },
   {
@@ -7844,7 +7848,9 @@
       "anti-reward-hacking-grader-design",
       "progressive-autonomy-with-model-evolution"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-11",
+    "last_reviewed": "2026-12-11",
+    "review_verdict": "contested",
     "excerpt": "\n## Problem\nUnit tests, linters, and typecheckers validate individual components but do not test agent workflows end to end. It is easy to create prompts that do not work well although every underlying piece is correct. You need to validate that prompts and tools work together effectively as a system."
   },
   {

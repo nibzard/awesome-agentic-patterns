@@ -4,8 +4,39 @@
         <description><![CDATA[New and updated AI agent design patterns.]]></description>
         <link>https://agentic-patterns.com</link>
         <generator>RSS for Node</generator>
-        <lastBuildDate>Thu, 10 Dec 2026 00:00:00 GMT</lastBuildDate>
+        <lastBuildDate>Fri, 11 Dec 2026 00:00:00 GMT</lastBuildDate>
         <atom:link href="https://agentic-patterns.com/rss.xml" rel="self" type="application/rss+xml"/>
+        <item>
+            <title><![CDATA[Debiased LLM-as-a-Judge Evaluation]]></title>
+            <description><![CDATA[Removes the systematic distortions of a model judge before its scores gate a release: swaps the order of each pairwise comparison, grades narrow pass/fail rubric items that cite evidence, supplies a reference answer and a judge from another model family, and measures the agreement with human labels first]]></description>
+            <link>https://agentic-patterns.com/patterns/debiased-llm-as-a-judge-evaluation</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/debiased-llm-as-a-judge-evaluation</guid>
+            <category><![CDATA[Reliability & Eval]]></category>
+            <category><![CDATA[llm-as-a-judge]]></category>
+            <category><![CDATA[position-bias]]></category>
+            <category><![CDATA[verbosity-bias]]></category>
+            <category><![CDATA[self-enhancement-bias]]></category>
+            <category><![CDATA[rubric-based-eval]]></category>
+            <category><![CDATA[judge-calibration]]></category>
+            <category><![CDATA[human-alignment]]></category>
+            <category><![CDATA[evaluation]]></category>
+            <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Workflow Evals with Mocked Tools]]></title>
+            <description><![CDATA[Runs complete agent workflows against mocked tools in CI and checks which tools were called plus agent-as-judge quality criteria]]></description>
+            <link>https://agentic-patterns.com/patterns/workflow-evals-with-mocked-tools</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/workflow-evals-with-mocked-tools</guid>
+            <category><![CDATA[Reliability & Eval]]></category>
+            <category><![CDATA[evals]]></category>
+            <category><![CDATA[testing]]></category>
+            <category><![CDATA[ci-cd]]></category>
+            <category><![CDATA[mocked-tools]]></category>
+            <category><![CDATA[simulations]]></category>
+            <category><![CDATA[workflow-validation]]></category>
+            <category><![CDATA[end-to-end-testing]]></category>
+            <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
         <item>
             <title><![CDATA[Agent-First Tooling and Logging]]></title>
             <description><![CDATA[Designs logs and tool output for agent consumption with one unified log stream, structured JSON, and agent-aware CLI flags]]></description>
@@ -254,30 +285,6 @@
             <category><![CDATA[lifecycle-specialization]]></category>
             <category><![CDATA[project-bootstrap]]></category>
             <category><![CDATA[incremental-development]]></category>
-            <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[PII Tokenization]]></title>
-            <description><![CDATA[Replaces PII in tool results with placeholder tokens before the model sees them and restores the real values in outgoing tool calls]]></description>
-            <link>https://agentic-patterns.com/patterns/pii-tokenization</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/pii-tokenization</guid>
-            <category><![CDATA[Security & Safety]]></category>
-            <category><![CDATA[privacy]]></category>
-            <category><![CDATA[pii]]></category>
-            <category><![CDATA[security]]></category>
-            <category><![CDATA[mcp]]></category>
-            <category><![CDATA[data-protection]]></category>
-            <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Plan-Then-Execute Pattern]]></title>
-            <description><![CDATA[Has the LLM fix the full sequence of tool calls before it reads untrusted data, then runs that sequence so tool outputs change only parameters]]></description>
-            <link>https://agentic-patterns.com/patterns/plan-then-execute-pattern</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/plan-then-execute-pattern</guid>
-            <category><![CDATA[Orchestration & Control]]></category>
-            <category><![CDATA[planning]]></category>
-            <category><![CDATA[control-flow-integrity]]></category>
-            <category><![CDATA[prompt-injection]]></category>
             <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
         </item>
     </channel>

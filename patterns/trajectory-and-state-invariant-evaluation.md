@@ -20,6 +20,8 @@ evidence_grade: high
 related: ["workflow-evals-with-mocked-tools", "deterministic-grader-in-the-loop", "evidence-layered-evaluation-for-interactive-agents", "incident-to-eval-synthesis"]
 domains: ["customer-support", "ops", "evaluation"]
 updated_at: "2026-11-25"
+last_reviewed: "2026-12-11"
+review_verdict: "confirmed"
 ---
 
 ## Problem
