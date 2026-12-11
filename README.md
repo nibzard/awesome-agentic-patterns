@@ -97,6 +97,7 @@ The tables below are auto‑generated from the `patterns/` folder.
 - [Incident-to-Eval Synthesis](patterns/incident-to-eval-synthesis.md)
 - [Inference-Healed Code Review Reward](patterns/inference-healed-code-review-reward.md)
 - [Iterative Prompt & Skill Refinement](patterns/iterative-prompt-skill-refinement.md)
+- [Production Telemetry Feedback Loop](patterns/production-telemetry-feedback-loop.md)
 - [Reflection Loop](patterns/reflection.md)
 - [Rendered UI Finish Gate](patterns/rendered-ui-finish-gate.md)
 - [Rich Feedback Loops > Perfect Prompts](patterns/rich-feedback-loops.md)

@@ -2405,6 +2405,23 @@
       "summary": "Gives each skill an explicit, documented list of trigger phrases and patterns so input routes to skills predictably, with optional proactive activation"
     },
     {
+      "id": "production-telemetry-feedback-loop",
+      "title": "Production Telemetry Feedback Loop",
+      "category": "Feedback Loops",
+      "status": "proposed",
+      "slug": "production-telemetry-feedback-loop",
+      "tags": [
+        "telemetry",
+        "mcp",
+        "feedback-loop",
+        "static-analysis",
+        "seo",
+        "observability",
+        "prompt-injection"
+      ],
+      "summary": "Closes the post-deploy blind spot by pairing offline static telemetry auditors with read-only, injection-framed production MCP telemetry so coding agents diagnose live drops and propose verified code patches."
+    },
+    {
       "id": "progressive-autonomy-with-model-evolution",
       "title": "Progressive Autonomy with Model Evolution",
       "category": "Orchestration & Control",
@@ -4642,6 +4659,26 @@
     {
       "source": "precomputed-code-graph-lookup",
       "target": "agent-powered-codebase-qa-onboarding",
+      "type": "related"
+    },
+    {
+      "source": "production-telemetry-feedback-loop",
+      "target": "rich-feedback-loops-perfect-prompts",
+      "type": "related"
+    },
+    {
+      "source": "production-telemetry-feedback-loop",
+      "target": "incident-to-eval-synthesis",
+      "type": "related"
+    },
+    {
+      "source": "production-telemetry-feedback-loop",
+      "target": "llm-observability",
+      "type": "related"
+    },
+    {
+      "source": "production-telemetry-feedback-loop",
+      "target": "deterministic-grader-in-the-loop",
       "type": "related"
     },
     {

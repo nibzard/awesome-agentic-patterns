@@ -5620,6 +5620,48 @@
     "excerpt": "\n## Problem\nAgents with many skills face a routing problem: given a user's natural language input, which skill should handle it? The recognized mechanism in current skill systems is model judgment over descriptions: each skill declares a name and description, and the agent decides from those whether to load the full skill (the Agent Skills standard calls this progressive disclosure). That mechanism is flexible but probabilistic—users cannot predict exactly which phrasing activates which capability.\n\nAdditionally, agents may have skills that should activate *proactively* (without explicit request) when certain topics arise, but without explicit trigger lists, the agent may miss opportunities or activate inappropriately."
   },
   {
+    "title": "Production Telemetry Feedback Loop",
+    "status": "proposed",
+    "evidence_grade": "low",
+    "authors": [
+      "Liu Xiaopai (@liuxiaopai-ai)"
+    ],
+    "based_on": [
+      "A7s Analytics Engineering Suite (https://github.com/A7s-AI/a7s)"
+    ],
+    "category": "Feedback Loops",
+    "source": "https://github.com/A7s-AI/a7s",
+    "tags": [
+      "telemetry",
+      "mcp",
+      "feedback-loop",
+      "static-analysis",
+      "seo",
+      "observability",
+      "prompt-injection"
+    ],
+    "slug": "production-telemetry-feedback-loop",
+    "id": "production-telemetry-feedback-loop",
+    "summary": "Closes the post-deploy blind spot by pairing offline static telemetry auditors with read-only, injection-framed production MCP telemetry so coding agents diagnose live drops and propose verified code patches.",
+    "signals": [
+      "Coding agents ship web changes without seeing live 4xx/5xx errors, crawler blocks, or conversion drops",
+      "Teams want to correlate repository routing, metadata, and robots.txt rules with live traffic and search anomalies",
+      "Production telemetry must remain read-only by default while isolating untrusted visitor strings from agent instructions"
+    ],
+    "anti_signals": [
+      "Purely offline libraries or internal CLI tools with no web traffic or search exposure",
+      "Environments where production metrics cannot leave a closed network boundary even in read-only summary form"
+    ],
+    "related": [
+      "rich-feedback-loops",
+      "incident-to-eval-synthesis",
+      "llm-observability",
+      "deterministic-grader-in-the-loop"
+    ],
+    "updated_at": "2026-12-11",
+    "excerpt": "\n## Problem\nCoding agents operate with rich visibility into static source code, unit tests, and build logs, yet remain blind once a web application is deployed. Real-world regressions—such as duplicate analytics mounts inflating pageviews, `robots.txt` rules inadvertently blocking live AI search fetchers, renamed routes leaking organic search clicks into `404`s, or snippet changes triggering CTR drops—surface only in separate dashboards (analytics, Search Console, CDN edge logs, payment gateways).\n\nWhen engineers manually copy screenshots or ad-hoc excerpts from dashboards into an agent prompt, two failure modes arise:\n\n1. **Context fragmentation**: The agent sees isolated metrics without the corresponding route files, middleware, or `robots.txt` policies that caused them.\n2. **Unsafe tool exposure**: Naively granting an agent broad write credentials or passing raw visitor-controlled strings (URL paths, referrers, search queries, user agents) straight into context creates both accidental mutation risk and indirect prompt-injection surfaces."
+  },
+  {
     "title": "Progressive Autonomy with Model Evolution",
     "status": "production",
     "authors": [
