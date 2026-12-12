@@ -2343,7 +2343,9 @@
       "The quality attribute genuinely requires semantic judgement (factual correctness, tone-for-this-audience)",
       "You have no way to enumerate observable features of 'good'"
     ],
-    "updated_at": "2026-08-21",
+    "updated_at": "2026-12-12",
+    "last_reviewed": "2026-12-12",
+    "review_verdict": "contested",
     "excerpt": "\n## Problem\nAn agent that produces text is routinely asked to judge that text before shipping it: *is this argument sound, is this copy generic, does this read as machine-written?* The default move is to ask a model — LLM-as-judge, or an off-the-shelf classifier.\n\nBoth fail the agent in the same specific way: **the verdict is not actionable and not reproducible.**\n\n- A classifier returns `87% likely AI-generated`. There is no next move encoded in that number. The agent's only recourse is to rewrite blindly and re-roll.\n- An LLM judge returns a different score for the same input across runs, and drifts with model versions, so it cannot gate a pipeline or be asserted in a test.\n- Both make an *authorship* claim from *style* evidence, and are wrong in both directions.\n\nThe loop stalls because the feedback has no gradient."
   },
   {
@@ -3778,6 +3780,8 @@
       "The team cannot take on triage overhead for each incident"
     ],
     "updated_at": "2026-10-13",
+    "last_reviewed": "2026-12-12",
+    "review_verdict": "confirmed",
     "excerpt": "\n## Problem\nMany teams run agent evaluations, but the eval suite drifts away from real failures seen in production. Incidents get resolved operationally, yet the exact failure mode is rarely converted into a durable regression test. This creates repeat incidents and false confidence from stale benchmark sets."
   },
   {

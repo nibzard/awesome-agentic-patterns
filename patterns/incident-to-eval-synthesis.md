@@ -10,6 +10,8 @@ summary: "Converts each production incident into executable eval cases with pass
 signals: ["Production incidents recur after being fixed operationally", "The eval suite drifts away from failures seen in production", "Incident artifacts such as inputs, tool traces, and outputs can be captured"]
 anti_signals: ["No production traffic or incident history exists yet", "Incident data cannot be captured or redacted safely", "The team cannot take on triage overhead for each incident"]
 updated_at: "2026-10-13"
+last_reviewed: "2026-12-12"
+review_verdict: "confirmed"
 ---
 
 ## Problem

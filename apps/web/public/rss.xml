@@ -244,6 +244,20 @@
             <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
         </item>
         <item>
+            <title><![CDATA[Deterministic Grader in the Loop]]></title>
+            <description><![CDATA[Replace the LLM-as-judge in an agent's self-review loop with a deterministic scorer that returns the raw counts behind each sub-score, so the agent has something specific to fix.]]></description>
+            <link>https://agentic-patterns.com/patterns/deterministic-grader-in-the-loop</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/deterministic-grader-in-the-loop</guid>
+            <category><![CDATA[Feedback Loops]]></category>
+            <category><![CDATA[feedback-loop]]></category>
+            <category><![CDATA[self-critique]]></category>
+            <category><![CDATA[evaluation]]></category>
+            <category><![CDATA[determinism]]></category>
+            <category><![CDATA[llm-as-judge]]></category>
+            <category><![CDATA[reproducibility]]></category>
+            <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
             <title><![CDATA[Dual-Use Tool Design]]></title>
             <description><![CDATA[Builds each tool or skill as one CLI interface that both humans and agents call, with JSON output, exit codes, and the same permissions and logs]]></description>
             <link>https://agentic-patterns.com/patterns/dual-use-tool-design</link>
@@ -289,18 +303,6 @@
             <category><![CDATA[slash commands]]></category>
             <category><![CDATA[at-mention]]></category>
             <category><![CDATA[interactive context]]></category>
-            <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Egress Lockdown (No-Exfiltration Channel)]]></title>
-            <description><![CDATA[Starts from the sandbox of the harness and allowlists each outbound destination, so stolen data has no outbound channel on the paths that the control governs]]></description>
-            <link>https://agentic-patterns.com/patterns/egress-lockdown-no-exfiltration-channel</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/egress-lockdown-no-exfiltration-channel</guid>
-            <category><![CDATA[Security & Safety]]></category>
-            <category><![CDATA[network-sandbox]]></category>
-            <category><![CDATA[exfiltration]]></category>
-            <category><![CDATA[outbound-controls]]></category>
-            <category><![CDATA[security]]></category>
             <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
         </item>
     </channel>
