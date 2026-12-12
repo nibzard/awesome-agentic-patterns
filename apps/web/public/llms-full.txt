@@ -90,6 +90,8 @@ The contract has three properties that make it work between strangers:
 
 ## How to use it
 
+**Currency (December 2026):** The pattern names no model, and no page that this review opened tests it on a model. The flow holds: x402 is an open standard of the x402 Foundation, a project of the Linux Foundation with 40 members at its launch on 2026-07-14. The default payment client of the reference software development kits (SDKs) enforced no spending limit before 2026-08-18. TRM Labs puts the share that appears to be agentic at 0.6% to 7.5% of the screened x402 commerce. The pattern earns its cost when the buyer keeps its cap outside the model and outside any default of an SDK, and the provider sells a capability that agents seek. Sources: [Linux Foundation Announces Operational Launch of x402 Foundation to Standardize Internet-Native Payments for AI Agents and Applications](https://linuxfoundation.org/press/linux-foundation-announces-operational-launch-of-x402-foundation-to-standardize-internet-native-payments-for-ai-agents-and-applications) (2026-07-14); [x402 Agent-Payment SDK Flaws: Uncapped Spending and Silent Fixes](https://labs.cloudsecurityalliance.org/research/csa-research-note-x402-agent-payment-sdk-flaws-20261025-csa) (2026-10-25); [Who’s Actually Paying? Measuring AI Agent Payments Onchain](https://www.trmlabs.com/trm-tech-blog/whos-actually-paying-measuring-ai-agent-payments-onchain) (2026-09-09).
+
 - Use it when a capability decomposes into small, bounded, independently priced units (one summary, one extraction, one report) and buyers are programs rather than people.
 - Provider-side prerequisites: a deterministic pricing function, a wallet for receiving, and either a facilitator integration or your own on-chain verification step. Publish a well-known manifest describing endpoints and prices so indexers can list you.
 - Buyer-side prerequisites: a funded wallet, a hard per-task budget, and a per-call price cap passed alongside every purchase decision — never let the model decide spending policy inline without guardrails.
@@ -110,6 +112,7 @@ The contract has three properties that make it work between strangers:
 - Settlement latency, fees, and batching options depend on the payment scheme and network; measure unit economics for the intended workload.
 - Refunds/disputes are awkward once settlement is on-chain — quality guarantees need escrow or reputation layers on top.
 - Ecosystem liquidity is still early; discovery surfaces for payable endpoints are nascent.
+- Counter-evidence of 2026. TRM Labs estimates that the share of the screened x402 commerce that appears to be agentic is between 0.6% and 7.5% (2026-09-09). Chainalysis attributes much of the growth on Base to meme coin farming (2026-06-03). The default payment client of the reference SDKs enforced no spending limit before the fixed releases of 2026-08-18. The cap of the buyer must not depend on a default of an SDK.
 
 ## References
 
@@ -17749,6 +17752,8 @@ if passes_guardrails(delta):
 
 ## How to use it
 
+**Currency (December 2026):** Anthropic reports that Claude Opus 5.5 and Claude Sonnet 5.5 closed the loop on one benchmark task, CL-Bench 1.0, with Claude Managed Agents: they capture validated rules in memory. The same report says that a wrong or drifted note can be trusted later, and that a fixed rule on what to write reduced the gain for Claude Opus 5 and Claude Opus 4.7. Updates with no gate lowered the average math accuracy on the old domain from 83.9% to 81.6% in one study, and a gate on evidence kept it at 83.3%. Anthropic removed over 80% of the system prompt of Claude Code for Claude Opus 5 and Claude Fable 5 with no measurable loss on coding evaluations. The loop earns its cost for a repeated, low-risk task when a gate on evidence from outside the agent approves each change. Sources: [The components of agent memory](https://www.anthropic.com/research/components-of-agent-memory) (2026-11-06); [Does Recursive Self-Improvement Make AI Agents Forget?](https://dream.ischool.illinois.edu/blogs/recursive_self_improvement_agents_forget.html) (2026-10-14); [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (2026-12-08).
+
 - Best for low-risk domains with high-volume, well-defined workflows (e.g., formatting, style)
 - Requires strong guardrails: structural validation, intent preservation checks, change magnitude limits
 - Include version control integration and rollback capability
@@ -17760,6 +17765,8 @@ if passes_guardrails(delta):
 **Pros:** Rapid adaptation; data-driven improvements; no training infrastructure required.
 
 **Cons:** Risk of drift or jailbreak; prompt bloat; oscillation and instability.
+
+- Counter-evidence of 2026. Anthropic reports that a memory note that is wrong or that drifts can be read and trusted in a later session. The same report says that a fixed rule on what to write reduced the gain from memory for Claude Opus 5 and Claude Opus 4.7 (2026-11-06). A laboratory of the University of Illinois Urbana-Champaign reports that updates with no gate lowered the average math accuracy on the old domain from 83.9% to 81.6%. A gate on evidence kept it at 83.3% (2026-10-14). So the gate of each change must rest on evidence from outside the agent, and not on the critique of the agent alone.
 
 ## References
 
