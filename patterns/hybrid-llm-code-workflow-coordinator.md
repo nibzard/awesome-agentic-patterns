@@ -18,9 +18,11 @@ tags:
 slug: hybrid-llm-code-workflow-coordinator
 id: hybrid-llmcode-workflow-coordinator
 summary: "Lets each workflow pick an LLM or a code script as its coordinator, so teams prototype with the LLM and move to reviewed code when determinism matters"
-signals: ["Workflows start as quick LLM prototypes", "Some workflows cannot tolerate occasional LLM errors", "Critical workflow logic should go through code review"]
-anti_signals: ["The task is deterministic from the start, so write code directly", "Highly exploratory tasks that always need the LLM"]
-updated_at: '2026-10-13'
+signals: ["Workflows start as quick LLM prototypes", "Some workflows cannot tolerate occasional LLM errors", "Critical workflow logic should go through code review", "The logic of the workflow is stable, so a reviewed script can coordinate it"]
+anti_signals: ["The task is deterministic from the start, so write code directly", "Highly exploratory tasks that always need the LLM", "No one can maintain the two code paths, the LLM handler and the script"]
+updated_at: '2026-12-12'
+last_reviewed: '2026-12-12'
+review_verdict: 'scoped'
 ---
 
 ## Problem
@@ -78,6 +80,8 @@ graph LR
 ```
 
 ## How to use it
+
+**Currency (December 2026):** The sources of 2026 support code for stable logic, and no page that this review read measures the path from the LLM coordinator to a script on a current frontier model. The engineers of Anthropic judge a process step by step and write code where deterministic rules are enough. The Conductor tool of Microsoft routes between agents in a deterministic way, and its makers write that the orchestration layer consumes zero tokens. A preprint of 2026 reports that workflows compiled to code run with zero execution tokens; its abstract names no model. The LLM coordinator earns its cost for a prototype and for logic that changes often; move a workflow to a reviewed script when it must give the same result each time. Sources: [How Anthropic's engineers turn ideas into AI agents](https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents) (2026-12-07); [Conductor: Deterministic orchestration for multi-agent AI workflows](https://opensource.microsoft.com/blog/2026/05/14/conductor-deterministic-orchestration-for-multi-agent-ai-workflows) (2026-05-14); [Compiled AI: Deterministic Code Generation for LLM-Based Workflow Automation](https://arxiv.org/abs/2604.05150) (2026-04-06); [Building an internal agent: Code-driven vs LLM-driven workflows](https://lethain.com/agents-coordinators/) (2025-12-31).
 
 **Implementation:**
 

@@ -6642,6 +6642,8 @@ graph TB
 
 ## How to use it
 
+**Currency (December 2026):** The worktree for each session and the cloud worker are now features of the agent platforms, so a team does not build them. Claude Code has the flag `--worktree`, cloud sessions that start with `claude --cloud`, and dynamic workflows that run many subagents from a script. The Agents API of OpenAI delegates subtasks to subagents that work in parallel, and a sandbox of OpenAI is one option for the environment of the agent. One run of 1,000 agents on an early version of Claude Fable 5.2 gave each agent a sandbox on its own virtual machine, because one shared machine hit its limits at about 100 agents. The scheduling of dependent tasks and the order of the merges stay with your team, so add a coordinator only for work that splits into independent units. Sources: [Run parallel sessions with worktrees](https://code.claude.com/docs/en/worktrees) (modified 2026-12-11); [Claude Code in the cloud](https://code.claude.com/docs/en/claude-code-on-the-web) (modified 2026-12-11); [Orchestrate subagents at scale with dynamic workflows](https://code.claude.com/docs/en/workflows) (modified 2026-12-11); [Introducing the Agents API](https://openai.com/index/introducing-the-agents-api) (2026-09-10); [Safely scaling multi-agent teams with Claude Fable 5.2](https://claude.dev/blog/safely-scaling-multi-agent-teams-with-fable-5-2) (2026-11-09).
+
 **When to apply:**
 
 - Team-wide code migrations or refactoring
@@ -6658,8 +6660,9 @@ graph TB
    - Define dependencies and ordering constraints
 
 2. **Worker deployment:**
-   - Provision cloud workers (AWS, GCP, etc.)
-   - Initialize git worktrees for each worker
+   - Start each session in its own git worktree with the flag `--worktree`: `claude -w feature-auth` starts a session in a new worktree
+   - Start a session on a cloud worker with `claude --cloud` and a task description; each command starts one session that runs on its own
+   - Give each agent its own sandbox or worker when the team is large: at Anthropic, a shared machine hit its limits at about 100 agents
    - Configure agent sessions with task contexts
 
 3. **Parallel execution:**
@@ -10096,6 +10099,8 @@ graph LR
 ```
 
 ## How to use it
+
+**Currency (December 2026):** The sources of 2026 support code for stable logic, and no page that this review read measures the path from the LLM coordinator to a script on a current frontier model. The engineers of Anthropic judge a process step by step and write code where deterministic rules are enough. The Conductor tool of Microsoft routes between agents in a deterministic way, and its makers write that the orchestration layer consumes zero tokens. A preprint of 2026 reports that workflows compiled to code run with zero execution tokens; its abstract names no model. The LLM coordinator earns its cost for a prototype and for logic that changes often; move a workflow to a reviewed script when it must give the same result each time. Sources: [How Anthropic's engineers turn ideas into AI agents](https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents) (2026-12-07); [Conductor: Deterministic orchestration for multi-agent AI workflows](https://opensource.microsoft.com/blog/2026/05/14/conductor-deterministic-orchestration-for-multi-agent-ai-workflows) (2026-05-14); [Compiled AI: Deterministic Code Generation for LLM-Based Workflow Automation](https://arxiv.org/abs/2604.05150) (2026-04-06); [Building an internal agent: Code-driven vs LLM-driven workflows](https://lethain.com/agents-coordinators/) (2025-12-31).
 
 **Implementation:**
 
@@ -20413,6 +20418,8 @@ issue_creator:
 ```
 
 ## How to use it
+
+**Currency (December 2026):** The mechanism holds: Claude Code restricts a subagent by a list of tools, and no harness page that this review read checks a chain of tools for the three capabilities. An open-source policy engine in alpha blocks the outbound call of a session that read private data and untrusted content; a person assigns each tool to a capability in the config. A talk at a security conference of 2026 reports 0.0% leakage for a split across isolated components on models of OpenAI and of Anthropic, which its abstract does not name. OpenAI writes that most attacks of this kind fail in ChatGPT because the model refuses, and it adds controls in code. The pattern earns its cost when an agent combines the three capabilities and the runner enforces the rule in code. Sources: [Innocent until combined: Blocking the lethal trifecta with Omnigent Contextual Policies](https://www.databricks.com/blog/innocent-until-combined-blocking-lethal-trifecta-omnigent-contextual-policies) (2026-08-10); [Breaking the Lethal Trifecta: Secure Agentic Computing via Causal Isolation Architecture](https://www.usenix.org/conference/usenixsecurity26/presentation/tsao) (2026-08-13); [Designing AI agents to resist prompt injection](https://openai.com/index/designing-agents-to-resist-prompt-injection/) (2026-03-11); [Defend against indirect prompt injection attacks](https://learn.microsoft.com/en-us/security/zero-trust/sfi/defend-indirect-prompt-injection) (modified 2026-11-04); [Create custom subagents](https://code.claude.com/docs/en/sub-agents) (modified 2026-12-11).
 
 * Generate the manifest automatically from CI.
 * Your agent runner consults the manifest before constructing action plans.

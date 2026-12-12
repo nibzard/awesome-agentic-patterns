@@ -7,9 +7,11 @@ category: Orchestration & Control
 source: "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/"
 tags: [capability-segregation, least-privilege, tool-permissions]
 summary: "Splits tools into reader, processor, and writer classes with scoped permissions and blocks tool chains that combine private data, untrusted input, and external writes"
-signals: ["Agent tools read private data and also reach the network", "Untrusted input can reach tools that write or send data", "MCP or framework tools mix several capability classes"]
-anti_signals: ["All tools are read-only and local", "Team cannot maintain per-tool permission manifests"]
-updated_at: "2026-10-13"
+signals: ["Agent tools read private data and also reach the network", "Untrusted input can reach tools that write or send data", "MCP or framework tools mix several capability classes", "The agent runner can block a tool call in code, and a person maintains the capability list of each tool"]
+anti_signals: ["All tools are read-only and local", "Team cannot maintain per-tool permission manifests", "The capability list would come from the model or from a server that you do not trust, or the rule would be the only layer of defense"]
+updated_at: "2026-12-12"
+last_reviewed: "2026-12-12"
+review_verdict: "scoped"
 ---
 
 ## Problem
@@ -43,6 +45,8 @@ issue_creator:
 ```
 
 ## How to use it
+
+**Currency (December 2026):** The mechanism holds: Claude Code restricts a subagent by a list of tools, and no harness page that this review read checks a chain of tools for the three capabilities. An open-source policy engine in alpha blocks the outbound call of a session that read private data and untrusted content; a person assigns each tool to a capability in the config. A talk at a security conference of 2026 reports 0.0% leakage for a split across isolated components on models of OpenAI and of Anthropic, which its abstract does not name. OpenAI writes that most attacks of this kind fail in ChatGPT because the model refuses, and it adds controls in code. The pattern earns its cost when an agent combines the three capabilities and the runner enforces the rule in code. Sources: [Innocent until combined: Blocking the lethal trifecta with Omnigent Contextual Policies](https://www.databricks.com/blog/innocent-until-combined-blocking-lethal-trifecta-omnigent-contextual-policies) (2026-08-10); [Breaking the Lethal Trifecta: Secure Agentic Computing via Causal Isolation Architecture](https://www.usenix.org/conference/usenixsecurity26/presentation/tsao) (2026-08-13); [Designing AI agents to resist prompt injection](https://openai.com/index/designing-agents-to-resist-prompt-injection/) (2026-03-11); [Defend against indirect prompt injection attacks](https://learn.microsoft.com/en-us/security/zero-trust/sfi/defend-indirect-prompt-injection) (modified 2026-11-04); [Create custom subagents](https://code.claude.com/docs/en/sub-agents) (modified 2026-12-11).
 
 * Generate the manifest automatically from CI.
 * Your agent runner consults the manifest before constructing action plans.
