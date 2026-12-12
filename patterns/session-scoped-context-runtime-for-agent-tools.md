@@ -11,7 +11,9 @@ signals: ["Coding agents read the same files and command outputs many times per 
 anti_signals: ["Short sessions with few repeated reads", "Agents cannot be pointed at the runtime consistently"]
 tools: [mcp-server, editor-integration]
 domains: [coding]
-updated_at: "2026-10-13"
+updated_at: "2026-12-12"
+last_reviewed: "2026-12-12"
+review_verdict: "changed"
 ---
 
 ## Problem
@@ -41,7 +43,10 @@ on_tool_read(path, mode):
 
 ## How to use it
 
+**Currency (December 2026):** The revision of 2026-07-28 of MCP removed the protocol session, so a server that needs state across calls passes a server-minted handle as an ordinary tool argument. Most current Claude models have a 1M-token window, and on Claude Opus 5.5 a cache read costs $0.20 per million tokens next to $4 for input. Compact output still pays in one report: a team cut its cost per turn by 38% when it capped each tool output (2026-08-18; the article ran that test on DeepSeek). The vendor of the reference implementation states the condition of a payoff: daily use, sessions with much shell output, and a medium or large repository. The same vendor withdrew its earlier compression table and reports no quality study with and without the tool, so measure on your own repository first. Sources: [Key Changes](https://modelcontextprotocol.io/specification/2026-07-28/changelog) (modified 2026-11-24); [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-11); [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview) (date not shown); [Context Engineering in 2026: Why We Stopped Compacting Our Agent's Context](https://www.louisbouchard.ai/context-engineering-2026) (2026-08-18); [GitHub - yvgude/lean-ctx: LeanCTX is the Context Gateway for AI Systems.](https://github.com/yvgude/lean-ctx) (date not shown).
+
 - Expose read, search, shell, and tree operations through the runtime so routing is consistent.
+- Give the cache its scope with an explicit handle. The revision of 2026-07-28 of MCP has no protocol session, and a server that needs state across calls passes server-minted handles as ordinary tool arguments.
 - Default to a neutral automatic mode, then tighten to maps or signatures when the task only needs structure.
 - Invalidate or refresh on explicit edits, branch changes, or when the host signals a new subagent boundary.
 - Pair with existing context hygiene patterns (for example, auto-compaction or minimization) so hot cache entries still respect global window budgets.
@@ -50,7 +55,7 @@ on_tool_read(path, mode):
 
 - **Pros:** Fewer redundant tokens on repeated exploration; easier enforcement of “structure-first” context; can centralize policy for what leaves the workspace.
 - **Cons:** Additional moving parts and correctness responsibility (cache staleness, mode selection bugs); host integration work; behavior differs from stock tools unless agents are pointed at the runtime consistently.
-- **Evidence caveat:** the only public implementation cited here is the tool author's own repository (3.9k stars); no independent production adoption has been verified, so treat the reported compression behavior as vendor-reported until you measure it.
+- **Evidence caveat:** the only public implementation cited here is the tool author's own repository (4.0k stars on 2026-12-12); no independent production adoption has been verified, so treat the reported compression behavior as vendor-reported until you measure it.
 
 ## References
 

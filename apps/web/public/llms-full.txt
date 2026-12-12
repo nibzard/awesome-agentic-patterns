@@ -17536,7 +17536,7 @@ Implement **dual-hook architecture** for self-identity accumulation:
 2. **Refinement hook (Stop or PostCompact)**: Extract new insights and refine the profile as the session runs
 3. **Identity Document**: A persistent file (e.g., WHO_AM_I.md, SOUL.md) that evolves over time
 
-Before building this, check what your harness already automates: Claude Code's auto memory has the agent save typed learning notes (`user`, `feedback`, `project`, `reference`) that load into every session, and the Claude API memory tool offers the same store-and-retrieve loop for applications. An explicit identity document is worth keeping when you want one curated, user-editable profile rather than the harness's accumulating notes.
+Before building this, check what your harness already automates: Claude Code's auto memory has the agent save typed learning notes (`user`, `feedback`, `project`, `reference`) that load at the start of each session with auto memory on, and the Claude API memory tool offers the same store-and-retrieve loop for applications. An explicit identity document is worth keeping when you want one curated, user-editable profile rather than the harness's accumulating notes.
 
 ```mermaid
 sequenceDiagram
@@ -17590,10 +17590,12 @@ def stop_hook(turn_payload):
 - **Most Valuable Findings:**
   - Reflexion (Shinn et al., 2023) achieved 91% pass rate on HumanEval vs 80% baseline through episodic memory with self-reflection
   - MemGPT (Packer et al., 2023) demonstrates hierarchical memory systems with virtual context management in production
-  - Claude Code auto memory and the Claude memory tool ship adjacent capabilities (agent-written learnings loaded every session), showing the demand is real even where the identity document itself is not a product feature
+  - Claude Code auto memory and the Claude memory tool ship adjacent capabilities (agent-written learnings loaded at session start in Claude Code and read on demand with the memory tool), showing the demand is real even where the identity document itself is not a product feature
 - **Unverified / Unclear:** Long-term identity accumulation studies (multi-month) and conflict resolution mechanisms for contradictory identity statements
 
 ## How to use it
+
+**Currency (December 2026):** In Claude Code, the accumulation of user knowledge is now a platform feature: auto memory is on by default in local sessions, and the first 200 lines or 25KB of `MEMORY.md` load at session start. The hooks still work, with two limits: `hookSpecificOutput` requires `hookEventName`, and Claude Code caps `additionalContext` at 10,000 characters. An OpenAI cookbook of 2026-01-05 builds the same loop with hooks, with `gpt-5.2` as the model of its example. A benchmark of 2026 on personalized agents reports that memory agents offer marginal improvements and frequent reuse of invalid memories; its abstract names no model. The pattern earns its cost when the host gives no automatic memory, or when you want one profile that you read and edit yourself. Sources: [How Claude remembers your project](https://code.claude.com/docs/en/memory) (modified 2026-12-11); [Hooks reference](https://code.claude.com/docs/en/hooks) (modified 2026-12-11); [Context Engineering for Personalization - State Management with Long-Term Memory Notes](https://developers.openai.com/cookbook/examples/agents_sdk/context_personalization) (2026-01-05); [From Recall to Forgetting: Benchmarking Long-Term Memory for Personalized Agents](https://arxiv.org/abs/2604.20006) (2026-04-21).
 
 **Implementation:**
 
@@ -17617,6 +17619,7 @@ if whoami_path.exists():
 
     print(json.dumps({
         "hookSpecificOutput": {
+            "hookEventName": "SessionStart",
             "additionalContext": profile
         }
     }))
@@ -17709,7 +17712,7 @@ This document accumulates familiarity across sessions.
 - [Generative Agents: Interactive Simulacra of Human Behavior](https://arxiv.org/abs/2304.03442) - Park et al. (Stanford, 2023)
 - [MemGPT: Towards LLMs as Operating Systems](https://arxiv.org/abs/2310.08560) - Packer et al. (UC Berkeley, 2023)
 - [Claude Code Hooks Documentation](https://code.claude.com/docs/en/hooks) - hook events, budgets, and output handling (SessionEnd has no decision control and shares a 1.5-second budget, extendable to at most 60 seconds)
-- Claude Code auto memory (agent-written learnings loaded into every session): https://code.claude.com/docs/en/memory
+- Claude Code auto memory (agent-written learnings loaded at session start in sessions with auto memory on): https://code.claude.com/docs/en/memory
 - Claude memory tool: https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool
 
 ---
@@ -18000,7 +18003,10 @@ on_tool_read(path, mode):
 
 ## How to use it
 
+**Currency (December 2026):** The revision of 2026-07-28 of MCP removed the protocol session, so a server that needs state across calls passes a server-minted handle as an ordinary tool argument. Most current Claude models have a 1M-token window, and on Claude Opus 5.5 a cache read costs $0.20 per million tokens next to $4 for input. Compact output still pays in one report: a team cut its cost per turn by 38% when it capped each tool output (2026-08-18; the article ran that test on DeepSeek). The vendor of the reference implementation states the condition of a payoff: daily use, sessions with much shell output, and a medium or large repository. The same vendor withdrew its earlier compression table and reports no quality study with and without the tool, so measure on your own repository first. Sources: [Key Changes](https://modelcontextprotocol.io/specification/2026-07-28/changelog) (modified 2026-11-24); [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-11); [Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/overview) (date not shown); [Context Engineering in 2026: Why We Stopped Compacting Our Agent's Context](https://www.louisbouchard.ai/context-engineering-2026) (2026-08-18); [GitHub - yvgude/lean-ctx: LeanCTX is the Context Gateway for AI Systems.](https://github.com/yvgude/lean-ctx) (date not shown).
+
 - Expose read, search, shell, and tree operations through the runtime so routing is consistent.
+- Give the cache its scope with an explicit handle. The revision of 2026-07-28 of MCP has no protocol session, and a server that needs state across calls passes server-minted handles as ordinary tool arguments.
 - Default to a neutral automatic mode, then tighten to maps or signatures when the task only needs structure.
 - Invalidate or refresh on explicit edits, branch changes, or when the host signals a new subagent boundary.
 - Pair with existing context hygiene patterns (for example, auto-compaction or minimization) so hot cache entries still respect global window budgets.
@@ -18009,7 +18015,7 @@ on_tool_read(path, mode):
 
 - **Pros:** Fewer redundant tokens on repeated exploration; easier enforcement of “structure-first” context; can centralize policy for what leaves the workspace.
 - **Cons:** Additional moving parts and correctness responsibility (cache staleness, mode selection bugs); host integration work; behavior differs from stock tools unless agents are pointed at the runtime consistently.
-- **Evidence caveat:** the only public implementation cited here is the tool author's own repository (3.9k stars); no independent production adoption has been verified, so treat the reported compression behavior as vendor-reported until you measure it.
+- **Evidence caveat:** the only public implementation cited here is the tool author's own repository (4.0k stars on 2026-12-12); no independent production adoption has been verified, so treat the reported compression behavior as vendor-reported until you measure it.
 
 ## References
 

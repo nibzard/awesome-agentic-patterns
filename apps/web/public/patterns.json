@@ -6432,16 +6432,19 @@
     "id": "self-identity-accumulation",
     "summary": "Injects a persistent identity document at session start and updates it with new user insights at session end through lifecycle hooks",
     "signals": [
-      "Users re-explain preferences and goals every session",
+      "Users re-explain preferences and goals every session, and the host has no built-in cross-session memory",
       "Agent works with the same user over many sessions",
-      "Host supports session start and end hooks"
+      "The user wants one curated, editable profile of identity and boundaries",
+      "Host supports session start and stop hooks"
     ],
     "anti_signals": [
+      "The host already saves notes on the user across sessions, as auto memory does in Claude Code",
       "Agent must stay general rather than specialize to one user",
-      "No lifecycle hook infrastructure",
-      "Per-session token budget cannot hold the profile"
+      "No lifecycle hook infrastructure, or the profile exceeds the 10,000-character cap on `additionalContext` in Claude Code"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-12",
+    "last_reviewed": "2026-12-12",
+    "review_verdict": "scoped",
     "excerpt": "\n## Problem\nAI agents lack continuous memory across sessions. Each conversation starts from zero, causing:\n\n- **Lost familiarity**: The agent doesn't remember user preferences, goals, or working patterns\n- **Repetitive explanations**: Users must re-explain context and preferences each session\n- **Shallow relationships**: Agent cannot build deeper understanding of user's needs over time\n- **Generic responses**: Without accumulated context, agents default to generic behaviors\n\nWhile episodic memory systems store past *experiences*, they don't address the need for an evolving *self-identity*—who the agent is in relation to the user."
   },
   {
@@ -6547,7 +6550,9 @@
     "domains": [
       "coding"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-12",
+    "last_reviewed": "2026-12-12",
+    "review_verdict": "changed",
     "excerpt": "\n## Problem\nCoding agents read the same files and command outputs many times per session. Each hop typically pastes full text into the model context, so cost and latency grow with repetition and verbosity even when the underlying artifact has not changed."
   },
   {
