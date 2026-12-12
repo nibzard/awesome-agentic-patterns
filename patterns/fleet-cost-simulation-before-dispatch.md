@@ -11,10 +11,14 @@ signals:
   - "A fleet of agents draws on a shared resource budget (tokens, API calls, dollars) that renews slowly or not at all"
   - "Priority and fairness policies look correct in code review but starve low tiers under load"
   - "Budget exhaustion in production is expensive and noisy, while replaying the same load in a simulator is cheap and silent"
+  - "You have a rough cost model from real usage and a run-time control of the budget, and you want to test a change of the policy before it reaches production"
 anti_signals:
   - "A single agent with a simple per-request cost cap and no queue"
   - "Workloads whose cost distribution is unknowable, where simulation would only restate the assumptions fed into it"
-updated_at: "2026-10-17"
+  - "You want a result for production traffic: the papers of 2026 evaluate fleet policies on simulated workloads and leave production deployment open"
+updated_at: "2026-12-12"
+last_reviewed: "2026-12-12"
+review_verdict: "scoped"
 ---
 
 ## Problem
@@ -56,6 +60,8 @@ The mechanics that make this a real gate rather than a demo:
 - **Unverified / Unclear:** Simulation validates the policy logic against the workload model you wrote, not against production traffic. A workload distribution that misestimates task cost or arrival rate will make the verdicts confidently wrong — the evidence grade is capped for exactly this reason.
 
 ## How to use it
+
+**Currency (December 2026):** The pattern needs no model capability, and no page that the review read tests it on a named model. Two papers of 2026 evaluate a fleet policy in simulation: one runs a discrete-event simulation of a fleet with an irreversibility budget, and one compares four scheduling algorithms on simulated agent workloads. The second names the limit: its workloads are simulated, and production deployment would show more. One gateway checks the token budget on each request: each user has a token bucket, and a request gets a 429 when the bucket is empty. The pattern earns its cost when a fleet shares a scarce budget under priority tiers and the workload model comes from real usage. Sources: [The Irreversibility Budget: Fleet-Level Risk Accounting and Admission Control for Agent Operating Systems](https://arxiv.org/abs/2609.00275) (2026-08-31); [AgentRM: An OS-Inspired Resource Manager for LLM Agent Systems](https://arxiv.org/abs/2603.13110) (2026-03-13); [Rate limit token budgets](https://agentgateway.dev/docs/standalone/latest/documentation/llm/cost-controls/budget-limits/rate-limit) (date not shown).
 
 - **When:** You run multiple agents against a shared budget, you are about to change a priority/fairness policy, or you are sizing tier budgets for a new workload.
 - **Prerequisites:** A rough per-task cost model (tokens or dollars per task per tier) and the fleet's actual tier structure. The model can be coarse; wrong-but-plausible is usually enough to expose structural bugs like starvation.

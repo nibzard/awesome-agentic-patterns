@@ -508,6 +508,8 @@ flowchart TD
 
 ## How to use it
 
+**Currency (December 2026):** A study of 2026 on up to 12 frontier models finds that repeated submission broadly improves performance, but the value of parallel attempts varies by benchmark. Its models run to April 2026, its feedback condition stops a trajectory at the first correct submission, and it tests no adaptive branching. So no page that the review read supports the full controller on a current frontier model. A measured gain of the early stop comes from BEACON, in Findings of EMNLP 2026: it reduces average sampling by up to 80% on three math benchmarks with Qwen2.5-7B-Instruct and Grok-3-mini. The pattern earns its cost with a cheap objective check, when one success is enough, and after you measure the gain on your own model and tasks. Sources: [How Inference Compute Shapes Frontier LLM Evaluation](https://arxiv.org/abs/2606.17930) (2026-06-16); [BEACON: Bayesian Optimal Stopping for Efficient LLM Sampling](https://aclanthology.org/2026.findings-emnlp.105/) (date not shown); [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) (2026-01-09).
+
 Use when:
 
 - You're doing "best-of-N codegen + execution" in sandboxes
@@ -9271,6 +9273,8 @@ The mechanics that make this a real gate rather than a demo:
 - **Unverified / Unclear:** Simulation validates the policy logic against the workload model you wrote, not against production traffic. A workload distribution that misestimates task cost or arrival rate will make the verdicts confidently wrong — the evidence grade is capped for exactly this reason.
 
 ## How to use it
+
+**Currency (December 2026):** The pattern needs no model capability, and no page that the review read tests it on a named model. Two papers of 2026 evaluate a fleet policy in simulation: one runs a discrete-event simulation of a fleet with an irreversibility budget, and one compares four scheduling algorithms on simulated agent workloads. The second names the limit: its workloads are simulated, and production deployment would show more. One gateway checks the token budget on each request: each user has a token bucket, and a request gets a 429 when the bucket is empty. The pattern earns its cost when a fleet shares a scarce budget under priority tiers and the workload model comes from real usage. Sources: [The Irreversibility Budget: Fleet-Level Risk Accounting and Admission Control for Agent Operating Systems](https://arxiv.org/abs/2609.00275) (2026-08-31); [AgentRM: An OS-Inspired Resource Manager for LLM Agent Systems](https://arxiv.org/abs/2603.13110) (2026-03-13); [Rate limit token budgets](https://agentgateway.dev/docs/standalone/latest/documentation/llm/cost-controls/budget-limits/rate-limit) (date not shown).
 
 - **When:** You run multiple agents against a shared budget, you are about to change a priority/fairness policy, or you are sizing tier budgets for a new workload.
 - **Prerequisites:** A rough per-task cost model (tokens or dollars per task per tier) and the fleet's actual tier structure. The model can be coarse; wrong-but-plausible is usually enough to expose structural bugs like starvation.
