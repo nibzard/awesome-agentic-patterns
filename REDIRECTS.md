@@ -89,12 +89,18 @@ Each retired `/patterns/<slug>` path redirects permanently to its file in `princ
 
 ## Review Pass Redirect (December 2026)
 
-Configured as a permanent (301) redirect in `vercel.json`.
+Configured as permanent redirects in `vercel.json`. Vercel answers with HTTP 308 (measured on 2026-12-12).
 
 ### Pattern Retired After the Review Pass
 
 | Retired URL | Canonical Destination |
 |---|---|
-| `/patterns/context-window-anxiety-management` (+ `.md`) | `/patterns/context-window-auto-compaction` |
+| `/patterns/context-window-anxiety-management` | `/patterns/context-window-auto-compaction` |
+| `/patterns/context-window-anxiety-management/` (trailing slash) | `/patterns/context-window-auto-compaction` |
+| `/patterns/context-window-anxiety-management.md` | `/patterns/context-window-auto-compaction.md` |
+| `/patterns/context-window-anxiety-management.json` | `/patterns/context-window-auto-compaction.json` |
+| `/data/patterns/context-window-anxiety-management.json` | `/data/patterns/context-window-auto-compaction.json` |
+
+A redirect in `vercel.json` matches one exact path. The table lists each form of the address that the site served for the pattern before its retirement. The redirects of the two sections above match the path without a trailing slash (and the file that ends in `.md`, where the row says so). For those retired patterns, a path with a trailing slash and a file that ends in `.json` return 404.
 
 The review pass of December 2026 gave the pattern the verdict `superseded`: Anthropic reported in March 2026 that Claude Opus 4.5 largely removed the early wrap-up near the context limit. The paragraph `Show the real budget` moved to the pattern of the destination. The report of the pass is `research/pattern-review-pass-2026-12-report.md`.
