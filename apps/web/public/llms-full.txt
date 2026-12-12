@@ -8043,6 +8043,8 @@ flowchart TD
 
 ## How to use it
 
+**Currency (December 2026):** No page that this review opened tests this pattern on a current frontier model or reports a production implementation; the paper ran on GPT-4o, o1-mini, and DeepSeek-R1. With o1-mini, the method obtained regret on par with classic PSRL in a stochastic river of three states. The paper reports linear regret in a stochastic river of four states. In two deterministic tasks, a combination lock and Wordle, the paper reports the method with no run of classic PSRL, so the scope rests on the river tasks. The pattern earns its cost in a very small environment with stochastic transitions, a reward from outside the model, and a base model that plans well in it. Sources: [Toward Efficient Exploration by Large Language Model Agents](https://arxiv.org/html/2504.20997v2) (modified 2026-02-07).
+
 Wrap PSRL in a reusable prompt template or controller skeleton with explicit state variables (`posterior`, `reward`, `horizon`). Start in bounded environments with measurable reward signals and instrument posterior updates for debugging. For text-based environments, design a state abstraction (e.g., semantic hashing or embedding-based clustering) to map unstructured context to discrete MDP states.
 
 A workable order to build it in:
@@ -8067,7 +8069,7 @@ Related patterns: [Tree-of-Thought Reasoning](tree-of-thought-reasoning.md) and 
 * **Pros:** More sample-efficient exploration and better decision consistency under uncertainty.
 * **Cons:** Higher implementation complexity, sensitive reward design, additional compute overhead, and requires careful state abstraction for text environments.
 
-**Best for:** Small-to-medium state spaces (<10k states) where sample efficiency matters and reward signals are informative.
+**Best for:** Very small state spaces where sample efficiency matters and reward signals are informative. The paper reports regret on par with classic PSRL with o1-mini in a stochastic river of three states, and linear regret in a stochastic river of four states.
 
 **Production status:** While Thompson sampling is widely deployed for bandit problems (Netflix, Amazon, Spotify), PSRL embedded in LLM reasoning remains emerging with no verified production implementations.
 
@@ -11660,6 +11662,8 @@ class LATSAgent:
 - **Robust**: Less likely to get stuck in dead ends compared to linear approaches
 
 ## How to use it
+
+**Currency (December 2026):** No page that this review opened tests LATS on a model of 2026; the results of the paper are from 2023 on GPT-3.5 and GPT-4. Tree search still earns its cost when a test or a checker verifies each candidate solution. A method of 2026 adds a memory to MCTS and a judge model for the scores: it "significantly outperforms both stateless MCTS strategies", such as LATS, on ARC-AGI-2, with gpt-oss-120b, DeepSeek-V3.1-Terminus, and Gemini 3 Pro. A benchmark of ten agents names "the verification gap that undermines parallel scaling" and finds no consistent gain from additional test-time compute in realistic environments. For Claude Opus 5.5, Anthropic says to avoid scripted reasoning and to try a higher effort before you add instructions. Sources: [Language Agent Tree Search Unifies Reasoning Acting and Planning in Language Models](https://arxiv.org/abs/2310.04406) (2023-10-06); [When LLM Meets Tree Search: A Systematic View of Inference as Search in Large Language Models](https://arxiv.org/html/2608.30395v1) (2026-08-31); [Empirical-MCTS: Continuous Agent Evolution via Dual-Experience Monte Carlo Tree Search](https://arxiv.org/html/2602.04248v1) (2026-02-04); [Evaluating Test-Time Scaling of General LLM Agents](https://arxiv.org/html/2602.18998v2) (modified 2026-09-29); [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (2026-12-08).
 
 **When to use LATS:**
 - Complex reasoning tasks requiring strategic planning and multi-step decision making
@@ -21050,16 +21054,19 @@ select_best(queue)
 
 ## How to use it
 
+**Currency (December 2026):** No page that this review opened tests ToT on a model of 2026, and OpenAI writes that o1 "learns to try a different approach when the current one isn’t working" at inference time. A survey of 2026 calls tree search "most effective when the task admits reliable terminal verification or high-fidelity discrimination" and names "numeric checkers or unit tests" as the setting. On four open-weight models, a method of 2026 that samples, refines, and votes beat token-level beam search and lookahead decoding on math benchmarks. A benchmark of ten leading agents found no consistent gain from additional test-time compute in realistic environments. The pattern earns its cost when a test or a checker can verify the result, on a model that does not search well on its own, and with a budget for a tree. Sources: [Tree of Thoughts: Deliberate Problem Solving with Large Language Models](https://arxiv.org/abs/2305.10601) (2023-05-17); [Learning to reason with LLMs](https://openai.com/index/learning-to-reason-with-llms/) (2024-09-12); [When LLM Meets Tree Search: A Systematic View of Inference as Search in Large Language Models](https://arxiv.org/html/2608.30395v1) (2026-08-31); [Refining Over Resampling: Test-Time Self-Correction for LLM Reasoning](https://arxiv.org/abs/2608.05643) (2026-08-06); [Refining Over Resampling: Test-Time Self-Correction for LLM Reasoning](https://arxiv.org/html/2608.05643v1) (2026-08-06); [Evaluating Test-Time Scaling of General LLM Agents](https://arxiv.org/html/2602.18998v2) (modified 2026-09-29).
+
 Apply when tasks benefit from exploring many potential strategies—puzzles, code generation, or planning. Use heuristics or a value function to prune unpromising branches.
 
 Algorithm variants: BFS for exhaustive exploration, DFS for deep paths with limited memory, Beam search for memory-constrained scenarios with good heuristics.
 
-**Reasoning-model context (2024-2026):** RL-trained reasoning models such as OpenAI's o1 and its successors internalize much of this deliberate search at inference time ([Learning to Reason with LLMs](https://openai.com/index/learning-to-reason-with-llms/)). This pushes explicit ToT scaffolds toward verifier-guided work (where an external evaluator still prunes branches) and non-frontier models. See [Language Agent Tree Search (LATS)](language-agent-tree-search-lats.md) and [Inference-Time Scaling](inference-time-scaling.md).
+Related patterns: [Language Agent Tree Search (LATS)](language-agent-tree-search-lats.md) runs the search in an agent loop with environment feedback, and [Inference-Time Scaling](inference-time-scaling.md) covers more compute at answer time in general.
 
 ## Trade-offs
 
 * **Pros:** Covers more possibilities; improves reliability on hard search tasks (on Game of 24, the paper reports 4% accuracy for chain-of-thought prompting versus 74% for ToT); enables explicit backtracking from failed paths.
-* **Cons:** Higher compute cost (substantially more tokens than chain-of-thought; the paper does not publish a token multiplier); needs a good evaluation function to guide search; inherently slower latency. Best for complex planning, mathematical reasoning, and code generation—overkill for simple linear tasks.
+* **Cons:** Higher compute cost (substantially more tokens than chain-of-thought; the paper estimates 5 to 100 times more generated tokens than chain-of-thought); needs a good evaluation function to guide search; inherently slower latency. Best for complex planning, mathematical reasoning, and code generation—overkill for simple linear tasks.
+* **Counter-evidence of 2026:** On math benchmarks, a method that samples several attempts, refines each one, and votes improved over token-level beam search and lookahead decoding across four open-weight models (2026-08-06). A benchmark of ten leading agents found no consistent gain from additional test-time compute in realistic environments (modified 2026-09-29). No page that this review opened tests ToT itself on a model of 2026.
 
 ## References
 

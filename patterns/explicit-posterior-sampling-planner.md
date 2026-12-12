@@ -7,9 +7,11 @@ category: Orchestration & Control
 source: "https://arxiv.org/abs/2504.20997"
 tags: [RL, PSRL, exploration, planning, decision-making]
 summary: "Embeds Posterior Sampling for RL in the LLM's reasoning: sample a task model, plan, act, observe reward, and update the posterior"
-signals: ["Agent explores an uncertain environment and gets stuck on its first plausible strategy", "The environment gives measurable, informative reward signals", "The state space is small to medium or can be abstracted into discrete states"]
-anti_signals: ["No reliable reward signal is available", "Very large or unstructured state spaces with no good state abstraction", "Simple tasks where extra complexity and compute are not justified"]
-updated_at: "2026-11-25"
+signals: ["Agent explores an uncertain environment and gets stuck on its first plausible strategy", "The environment gives measurable, informative reward signals", "The environment has very few states with stochastic transitions: the paper reports regret on par with classic PSRL in a river of three states"]
+anti_signals: ["No reliable reward signal is available", "The state space is large or has no good state abstraction: the paper reports linear regret when its stochastic river grows from three states to four", "Simple tasks where extra complexity and compute are not justified"]
+updated_at: "2026-12-12"
+last_reviewed: "2026-12-12"
+review_verdict: "scoped"
 ---
 
 ## Problem
@@ -61,6 +63,8 @@ flowchart TD
 
 ## How to use it
 
+**Currency (December 2026):** No page that this review opened tests this pattern on a current frontier model or reports a production implementation; the paper ran on GPT-4o, o1-mini, and DeepSeek-R1. With o1-mini, the method obtained regret on par with classic PSRL in a stochastic river of three states. The paper reports linear regret in a stochastic river of four states. In two deterministic tasks, a combination lock and Wordle, the paper reports the method with no run of classic PSRL, so the scope rests on the river tasks. The pattern earns its cost in a very small environment with stochastic transitions, a reward from outside the model, and a base model that plans well in it. Sources: [Toward Efficient Exploration by Large Language Model Agents](https://arxiv.org/html/2504.20997v2) (modified 2026-02-07).
+
 Wrap PSRL in a reusable prompt template or controller skeleton with explicit state variables (`posterior`, `reward`, `horizon`). Start in bounded environments with measurable reward signals and instrument posterior updates for debugging. For text-based environments, design a state abstraction (e.g., semantic hashing or embedding-based clustering) to map unstructured context to discrete MDP states.
 
 A workable order to build it in:
@@ -85,7 +89,7 @@ Related patterns: [Tree-of-Thought Reasoning](tree-of-thought-reasoning.md) and 
 * **Pros:** More sample-efficient exploration and better decision consistency under uncertainty.
 * **Cons:** Higher implementation complexity, sensitive reward design, additional compute overhead, and requires careful state abstraction for text environments.
 
-**Best for:** Small-to-medium state spaces (<10k states) where sample efficiency matters and reward signals are informative.
+**Best for:** Very small state spaces where sample efficiency matters and reward signals are informative. The paper reports regret on par with classic PSRL with o1-mini in a stochastic river of three states, and linear regret in a stochastic river of four states.
 
 **Production status:** While Thompson sampling is widely deployed for bandit problems (Netflix, Amazon, Spotify), PSRL embedded in LLM reasoning remains emerging with no verified production implementations.
 

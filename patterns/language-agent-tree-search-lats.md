@@ -7,9 +7,11 @@ category: "Orchestration & Control"
 source: "https://arxiv.org/abs/2310.04406"
 tags: [search, monte-carlo, tree-search, reasoning, planning, reflection, evaluation]
 summary: "Runs Monte Carlo Tree Search over reasoning steps, with the LLM generating candidate actions and scoring partial solutions to pick the best path"
-signals: ["Task needs multi-step planning with many possible solution paths", "Linear ReAct or reflection loops get stuck in dead ends", "Budget allows 5-20x more LLM calls"]
-anti_signals: ["Task is simple or linear", "Real-time response is required", "Cost-sensitive application"]
-updated_at: "2026-10-13"
+signals: ["Task needs multi-step planning with many possible solution paths", "A test or a checker verifies each candidate solution", "Linear ReAct or reflection loops get stuck in dead ends", "The budget allows many LLM calls for one task"]
+anti_signals: ["Task is simple or linear, or the application is cost-sensitive", "Real-time response is required", "Only the model itself can score a branch: for a Claude model, try a higher effort level first"]
+updated_at: "2026-12-12"
+last_reviewed: "2026-12-12"
+review_verdict: "scoped"
 ---
 
 ## Problem
@@ -118,6 +120,8 @@ class LATSAgent:
 - **Robust**: Less likely to get stuck in dead ends compared to linear approaches
 
 ## How to use it
+
+**Currency (December 2026):** No page that this review opened tests LATS on a model of 2026; the results of the paper are from 2023 on GPT-3.5 and GPT-4. Tree search still earns its cost when a test or a checker verifies each candidate solution. A method of 2026 adds a memory to MCTS and a judge model for the scores: it "significantly outperforms both stateless MCTS strategies", such as LATS, on ARC-AGI-2, with gpt-oss-120b, DeepSeek-V3.1-Terminus, and Gemini 3 Pro. A benchmark of ten agents names "the verification gap that undermines parallel scaling" and finds no consistent gain from additional test-time compute in realistic environments. For Claude Opus 5.5, Anthropic says to avoid scripted reasoning and to try a higher effort before you add instructions. Sources: [Language Agent Tree Search Unifies Reasoning Acting and Planning in Language Models](https://arxiv.org/abs/2310.04406) (2023-10-06); [When LLM Meets Tree Search: A Systematic View of Inference as Search in Large Language Models](https://arxiv.org/html/2608.30395v1) (2026-08-31); [Empirical-MCTS: Continuous Agent Evolution via Dual-Experience Monte Carlo Tree Search](https://arxiv.org/html/2602.04248v1) (2026-02-04); [Evaluating Test-Time Scaling of General LLM Agents](https://arxiv.org/html/2602.18998v2) (modified 2026-09-29); [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (2026-12-08).
 
 **When to use LATS:**
 - Complex reasoning tasks requiring strategic planning and multi-step decision making

@@ -3122,14 +3122,16 @@
     "signals": [
       "Agent explores an uncertain environment and gets stuck on its first plausible strategy",
       "The environment gives measurable, informative reward signals",
-      "The state space is small to medium or can be abstracted into discrete states"
+      "The environment has very few states with stochastic transitions: the paper reports regret on par with classic PSRL in a river of three states"
     ],
     "anti_signals": [
       "No reliable reward signal is available",
-      "Very large or unstructured state spaces with no good state abstraction",
+      "The state space is large or has no good state abstraction: the paper reports linear regret when its stochastic river grows from three states to four",
       "Simple tasks where extra complexity and compute are not justified"
     ],
-    "updated_at": "2026-11-25",
+    "updated_at": "2026-12-12",
+    "last_reviewed": "2026-12-12",
+    "review_verdict": "scoped",
     "excerpt": "\n## Problem\nHeuristic planning loops often over-exploit the first plausible strategy and under-explore alternatives. In uncertain environments, this drives repeated dead ends, unstable learning, and high token/API spend with little information gain."
   },
   {
@@ -4259,15 +4261,18 @@
     "summary": "Runs Monte Carlo Tree Search over reasoning steps, with the LLM generating candidate actions and scoring partial solutions to pick the best path",
     "signals": [
       "Task needs multi-step planning with many possible solution paths",
+      "A test or a checker verifies each candidate solution",
       "Linear ReAct or reflection loops get stuck in dead ends",
-      "Budget allows 5-20x more LLM calls"
+      "The budget allows many LLM calls for one task"
     ],
     "anti_signals": [
-      "Task is simple or linear",
+      "Task is simple or linear, or the application is cost-sensitive",
       "Real-time response is required",
-      "Cost-sensitive application"
+      "Only the model itself can score a branch: for a Claude model, try a higher effort level first"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-12",
+    "last_reviewed": "2026-12-12",
+    "review_verdict": "scoped",
     "excerpt": "\n## Problem\nCurrent language agents often struggle with complex reasoning tasks that require exploration of multiple solution paths. Simple linear approaches like ReACT or basic reflection patterns can get stuck in local optima or fail to consider alternative strategies. This is particularly problematic for tasks requiring strategic planning, mathematical reasoning, or multi-step problem solving where early decisions significantly impact later outcomes."
   },
   {
@@ -7573,7 +7578,9 @@
       "Simple linear tasks",
       "Tight latency or token budget (explicit trees cost substantially more tokens than chain-of-thought)"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-12",
+    "last_reviewed": "2026-12-12",
+    "review_verdict": "contested",
     "excerpt": "\n## Problem\nLinear reasoning commits early to one path and can fail silently when intermediate assumptions are wrong. On complex planning or synthesis tasks, this causes premature convergence, weak recovery from mistakes, and missed alternatives that a broader search would discover."
   },
   {
