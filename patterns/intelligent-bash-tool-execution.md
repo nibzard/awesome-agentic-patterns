@@ -6,11 +6,11 @@ based_on: ["OpenClaw, formerly Clawdbot (https://github.com/openclaw/openclaw)"]
 category: "Tool Use & Environment"
 source: "https://github.com/openclaw/openclaw/blob/main/src/agents/bash-tools.exec-run.ts"
 tags: [bash, shell, pty, fallback, security, process-management, sandboxing]
-summary: "Runs agent shell commands through a multi-mode executor that uses a PTY when needed, falls back to direct exec, and manages approvals, background jobs, and signals"
+summary: "Runs agent shell commands through a multi-mode executor that uses a PTY when the caller asks for it, falls back to direct exec, and manages approvals, background jobs, and signals"
 signals: ["Agents run TTY-required CLIs or interactive tools", "Agents start long-running background processes that need tracking and cleanup", "Command execution needs approval modes such as deny, allowlist, or full"]
 anti_signals: ["Agents only run simple non-interactive commands", "The environment cannot install or compile a native PTY module and needs no TTY support"]
 related: ["virtual-machine-operator-agent", "sandboxed-tool-authorization", "shell-command-contextualization", "one-os-user-per-agent", "filesystem-mediated-host-delegation"]
-updated_at: "2026-10-13"
+updated_at: "2026-12-12"
 last_reviewed: "2026-12-11"
 review_verdict: "confirmed"
 ---
@@ -20,23 +20,21 @@ review_verdict: "confirmed"
 Secure, reliable command execution from agents is complex and error-prone:
 
 - **PTY requirements**: TTY-required CLIs (coding agents, terminal UIs) fail with direct exec
-- **Platform differences**: Linux and macOS behave differently for detached processes, signal handling
-- **Security concerns**: Arbitrary command execution needs approval workflows, elevated mode detection
+- **Security concerns**: Arbitrary command execution needs approval workflows, a request for the elevated mode
 - **Background management**: Long-running processes need tracking, output aggregation, and cleanup
 
 Agents need a multi-mode execution strategy that adapts to the command's requirements while maintaining security and reliability.
 
 ## Solution
 
-Multi-mode execution with adaptive fallback: direct exec → PTY, with automatic selection based on command requirements and runtime capabilities. The system handles PTY spawn failures gracefully, manages background processes, and provides security-aware approval workflows.
+Multi-mode execution with a fallback: direct exec → PTY. The caller sets the parameter `pty` for a command that needs a pseudo-terminal. The system handles PTY spawn failures gracefully, manages background processes, and provides security-aware approval workflows.
 
 **Core concepts:**
 
 - **Tool schema definition**: Bash commands invoked through structured tool interfaces (MCP, OpenAI Function Calling) with validated parameters.
-- **PTY-first for TTY-required commands**: Detects when commands need a pseudo-terminal (coding agents, interactive CLIs) and spawns via `node-pty`.
+- **PTY for commands that need a terminal**: The caller sets the parameter `pty` (the default is `false`) for commands that need a pseudo-terminal (coding agents, interactive CLIs), and the tool then spawns the process via `@lydell/node-pty`.
 - **Graceful PTY fallback**: If PTY spawn fails (module missing, platform unsupported), falls back to direct exec with a warning.
-- **Platform-specific handling**: macOS requires detached processes for proper signal propagation; Linux handles both modes.
-- **Security-aware modes**: Elevated mode detection with approval workflows (deny, allowlist, full).
+- **Security-aware modes**: The caller can request the elevated mode (the parameter `elevated`, the default is `false`). The security level (`deny`, `allowlist`, `full`) and the approval behavior (`off`, `on-miss`, `always`) then decide whether the command needs an approval; an elevated command skips approvals only when the policy already allows `full` and `off`.
 - **Background process registry**: Long-running processes tracked with session IDs, output tailing, and exit notifications.
 - **Output truncation**: Enforce `maxOutput` limits to prevent memory exhaustion for verbose processes.
 - **Proper signal propagation**: SIGTERM/SIGKILL delivered correctly to child processes on timeout or abort.
@@ -157,14 +155,13 @@ function killSession(session: ProcessSession) {
 2. **Handle PTY failures**: Wrap PTY spawn in try-catch and fall back to direct exec with appropriate warnings.
 3. **Configure security modes**: Set default security level (`deny`, `allowlist`, `full`) and approval behavior (`off`, `on-miss`, `always`).
 4. **Register background processes**: Add sessions to a registry for tracking, polling, and cleanup.
-5. **Propagate signals correctly**: Use SIGTERM then SIGKILL for graceful shutdown, and handle platform-specific detached process behavior.
+5. **Propagate signals correctly**: On an abort, `bash-tools.exec-run.ts` calls `run.kill()`.
 6. **Aggregate output**: Collect stdout/stderr into `aggregated` and maintain a `tail` for user notifications.
 7. **Enforce output limits**: Set `maxOutput` thresholds to prevent memory exhaustion on verbose processes.
 
 **Pitfalls to avoid:**
 
-- **Missing PTY module**: `node-pty` may not be available in all environments; always provide fallback.
-- **Signal handling differences**: macOS detached processes don't receive signals; use process groups or alternative signaling.
+- **Missing PTY module**: `@lydell/node-pty` may not be available in all environments; always provide fallback.
 - **Zombie processes**: Always handle the `"close"` event and clean up session registry entries.
 - **Output truncation**: Large outputs can overwhelm memory; enforce `maxOutput` limits and truncate middle sections.
 
@@ -176,14 +173,12 @@ function killSession(session: ProcessSession) {
 - **Graceful degradation**: Falls back to direct exec when PTY is unavailable.
 - **Security layers**: Multiple modes (deny, allowlist, full) provide flexible security policies.
 - **Background tracking**: Process registry enables long-running task management and cleanup.
-- **Platform awareness**: Handles macOS/Linux differences for signal propagation.
 
 **Cons/Considerations:**
 
-- **PTY dependency**: Requires `node-pty` native module, which may fail to compile in some environments.
+- **PTY dependency**: Requires `@lydell/node-pty` native module, which may fail to compile in some environments.
 - **Complexity**: Multi-mode execution increases code complexity and testing surface.
 - **Output buffering**: Aggregating all output in memory can exhaust RAM for long-running, verbose processes.
-- **Signal limitations**: Detached processes on macOS don't receive signals; requires workarounds.
 
 ## References
 
@@ -191,6 +186,6 @@ function killSession(session: ProcessSession) {
 - [OpenClaw bash-tools.exec-host-spawn.ts](https://github.com/openclaw/openclaw/blob/main/src/agents/bash-tools.exec-host-spawn.ts) - PTY versus child spawn modes
 - [OpenClaw bash-process-registry.ts](https://github.com/openclaw/openclaw/blob/main/src/agents/bash-process-registry.ts) - Background registry
 - [OpenClaw bash-tools.exec-approval-request.ts](https://github.com/openclaw/openclaw/blob/main/src/agents/bash-tools.exec-approval-request.ts) - Approval workflow
-- [Claude Code](https://claude.ai/code) - Tool-mediated bash execution with `run_in_background` support
+- [Claude Code](https://claude.ai/code) - Tool-mediated bash execution with `run_in_background` support. Since v2.1.285, background Bash and PowerShell commands stop after a time limit: 30 minutes by default and 2 hours at most
 - [Model Context Protocol](https://modelcontextprotocol.io) - Structured tool definition standard
 - Related: [Virtual Machine Operator Agent](/patterns/virtual-machine-operator-agent) for remote execution patterns

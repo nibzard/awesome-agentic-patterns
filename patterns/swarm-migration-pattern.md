@@ -20,13 +20,13 @@ tags:
 slug: swarm-migration-pattern
 id: swarm-migration-pattern
 summary: >-
-  Main agent orchestrates 10+ parallel subagents working simultaneously on
-  independent migration chunks for large-scale framework upgrades, lint rule
-  rollouts, and API migrations.
+  Main agent splits a large migration into independent chunks and orchestrates
+  parallel subagents on them, with a count that depends on the harness, for
+  framework upgrades, lint rule rollouts, and API migrations.
 signals: ["Migration touches many files that can change independently", "Good test coverage can verify each chunk", "Clear, unambiguous migration rules exist"]
 anti_signals: ["Fewer than about 10 files to migrate", "Files are tightly coupled and need coordinated changes", "Budget cannot cover many parallel agents"]
 related: ["sub-agent-spawning", "llm-map-reduce-pattern", "deterministic-zero-llm-orchestration", "recursive-best-of-n-delegation", "planner-worker-separation-for-long-running-agents"]
-updated_at: '2026-12-11'
+updated_at: '2026-12-12'
 last_reviewed: '2026-12-11'
 review_verdict: 'changed'
 ---
@@ -107,7 +107,7 @@ for batch in batches:
 
 **Real-world usage at Anthropic:**
 
-> "There's an increasing number of people internally at Anthropic that are using a lot of credits every month. Spending like over a thousand bucks every month. And this percent of people was growing actually pretty fast. The common use case is code migration... The main agent makes a big to-do list for everything and then just kind of map reduces over a bunch of subagents. You instruct Claude like, yeah, start 10 agents and then just go 10 at a time and just migrate all the stuff over." —Boris Cherny
+> "There's a bunch of people, there's actually an increasing number of people internally at Anthropic that are using a lot of credits every month. Like, you know, spending like over a thousand bucks every month. And this percent of people was growing actually pretty fast. And I think the common use case is code migration. And so what they're doing is framework A to framework B. There's the main agent, it makes a big to-do list for everything and then just kind of map reduces over a bunch of subagents. So you instruct Claude like, yeah, start 10 agents and then just go like, you know, 10 at a time and just migrate all the stuff over." —Boris Cherny
 
 **Common migration types:**
 
@@ -162,8 +162,8 @@ for batch in batches:
 * Boris Cherny: "there’s actually an increasing number of people internally at Anthropic that are using a lot of credits every month. Like, you know, spending like over a thousand bucks every month. And this percent of people was growing actually pretty fast. And I think the common use case is code migration. And so what they’re doing is framework A to framework B. There’s the main agent, it makes a big to-do list for everything and then just kind of map reduces over a bunch of subagents. So you instruct Claude like, yeah, start 10 agents and then just go like, you know, 10 at a time and just migrate all the stuff over."
 * Boris Cherny: "I think the most classic is lint rules. So there’s, you know, there’s some kind of lint rule you’re rolling out, there’s no auto fixer because it’s like, you know, static analysis can’t really—it’s kind of too simplistic for it. I think other stuff is framework migrations. Like, we just migrated from one testing framework to a different one. That’s a pretty common one where it’s super easy to verify the output."
 * [AI & I Podcast: How to Use Claude Code Like the People Who Built It](https://every.to/podcast/transcript-how-to-use-claude-code-like-the-people-who-built-it)
-* [Cursor Blog: Scaling Agents](https://cursor.com/blog/scaling-agents) — Production use with hundreds of concurrent agents; case studies include Solid→React migration (+266K/-193K edits)
+* [Scaling long-running autonomous coding](https://cursor.com/blog/scaling-agents) — a post on experiments that describes what Cursor learned from running hundreds of concurrent agents on a single project; Cursor calls the migration of Solid to React in its codebase "Another experiment": it took over three weeks, with +266K/-193K edits, and "It still needs careful review"
 * [Environment-in-the-Loop: Rethinking Code Migration with LLM-based Agents](https://arxiv.org/html/2602.09944v1) (2026) — academic treatment of LLM migration agents
-* [AI codebase migration agents at scale](https://tianpan.co/blog/2026/04/17/ai-codebase-migration-agents-scale) (2026) — practitioner report on running migration agents across a large codebase
-* [LLM-powered code migration at scale](https://zylos.ai/research/2026-04-18-llm-powered-code-migration-at-scale) (2026) — second practitioner report published the same week
+* [AI-Assisted Codebase Migration at Scale: Automating the Upgrades Nobody Wants to Touch](https://tianpan.co/blog/2026/04/17/ai-codebase-migration-agents-scale) (2026) — a guide that reports the numbers of Airbnb and Google: Airbnb migrated 3,500 test files in 6 weeks, against an estimate of 1.5 years of manual effort; in the 39 migrations that Google studied, 74% of the edits were AI-generated and the timeline was cut by 50%
+* [LLM-Powered Code Migration at Scale: From Years to Weeks](https://zylos.ai/research/2026-04-18-llm-powered-code-migration-at-scale) (2026) — a research note of a vendor that reports the results of Google (a 50% reduction in migration time across 39 ID-widening migrations), Stripe (a 10,000-line Scala-to-Java migration in four days), and Uber (a projected cut of the Java-to-Kotlin migration timeline from eight years to four)
 * Related patterns: this is the large-scale specialization of [Sub-Agent Spawning](sub-agent-spawning.md), which covers the general delegation mechanics; [Adaptive Sandbox Fan-Out Controller](adaptive-sandbox-fanout-controller.md) tunes sandbox batch size from early signals.

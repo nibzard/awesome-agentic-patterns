@@ -4,7 +4,7 @@ status: foundational
 authors:
   - Nikola Balic (@nibzard)
 based_on:
-  - Dexter Horthy (HumanLayer; the company later pivoted to a coding-agent IDE and its open-source SDK is deprecated)
+  - Dexter Horthy (HumanLayer)
 category: UX & Collaboration
 source: 'https://claude.com/blog/building-companies-with-claude-code'
 tags:
@@ -23,7 +23,7 @@ summary: >-
 signals: ["Agents run high-risk or irreversible operations such as production DB writes, payments, or deploys", "Compliance requires a record of who approved each sensitive action", "Humans can respond fast enough through Slack, email, or a dashboard"]
 anti_signals: ["All agent actions are safe or easily reversible", "No human is available to respond in time", "Approval volume would be so high that reviewers rubber-stamp requests"]
 related: ["exact-action-authorization-binding", "tier-auto-apply-by-mechanical-impact", "consequence-family-coverage-audit", "sandboxed-tool-authorization", "chain-of-thought-monitoring-interruption"]
-updated_at: '2026-12-11'
+updated_at: '2026-12-12'
 last_reviewed: '2026-12-11'
 review_verdict: 'changed'
 ---
@@ -193,7 +193,7 @@ approval_channels:
 
 ## References
 
-- [Building Companies with Claude Code](https://claude.com/blog/building-companies-with-claude-code) - HumanLayer's core product coordinates agent actions with "human approval steps" via Slack
+- [How three YC startups built their companies with Claude Code](https://claude.com/blog/building-companies-with-claude-code) - HumanLayer's core product coordinates agent actions with "human approval steps" via Slack
 - [HumanLayer on GitHub](https://github.com/humanlayer/humanlayer) - the repository now holds a workspace that runs coding agents and lets a team steer them from one place; the page does not describe the approval SDK
 - [12-Factor Agents](https://github.com/humanlayer/12-factor-agents) - Factor 7 covers contacting humans via tool calls
 - [Claude Code permissions](https://code.claude.com/docs/en/permissions) - permission modes plus allow/ask/deny rules as a maintained standard implementation

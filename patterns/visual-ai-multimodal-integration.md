@@ -6,11 +6,11 @@ based_on: ["Anthropic computer use", "OpenAI", "Google"]
 category: "Tool Use & Environment"
 source: "https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool"
 tags: [multimodal, vision, video, image-processing, visual-understanding, agent-capabilities]
-summary: "Adds multimodal models to the agent so it can analyze images, video, and screenshots and combine them with text to reason and act"
+summary: "Builds the integration that a frontier model with vision still needs: input pipelines for images and video frames, a loop driven by screenshots, and control of the cost of image tokens"
 signals: ["An agent loop must read screenshots or video frames and act on what it sees, as in UI debugging or computer use", "A pipeline sends many images, so image tokens are a cost that you must control", "You self-host an open multimodal model instead of a frontier model"]
 anti_signals: ["The task needs one image and a text answer: a current frontier model reads the image in the same request, with no integration", "All inputs are text only", "Visual data carries privacy risks that cannot be controlled"]
 related: ["three-stage-perception-architecture", "rendered-ui-finish-gate", "evidence-layered-evaluation-for-interactive-agents", "virtual-machine-operator-agent"]
-updated_at: "2026-12-11"
+updated_at: "2026-12-12"
 last_reviewed: "2026-12-11"
 review_verdict: "scoped"
 ---
@@ -171,7 +171,7 @@ flowchart TD
 
 - **Choose provider by use case**: all frontier providers accept images, so pick by task fit and verify current capability against the provider's own documentation (for example Anthropic's computer-use tool for screenshot-driven agents, or an open-source multimodal model for self-hosting).
 
-- **Optimize for costs**: Resize images to minimum viable size, use appropriate detail levels (low for general understanding, high for OCR), and consider cascading approaches (smaller models first, escalate when needed).
+- **Optimize for costs**: If you don't need the additional fidelity that high resolution provides, downsample images before sending to control token costs. OpenAI offers detail levels: `low` for coarse image understanding, `high` for standard high-fidelity image understanding, and `original`, when the model supports it, for tasks such as optical character recognition (OCR). Claude has a resolution tier for each model: high resolution for Claude 4.7 and later models, and a standard tier for all other models. Consider cascading approaches (smaller models first, escalate when needed).
 
 ## Trade-offs
 

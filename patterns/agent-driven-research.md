@@ -6,11 +6,11 @@ based_on: ["Danny Tarlow", "Connie Fan", "Justin Gage (Amplify Partners)", "Coli
 category: Orchestration & Control
 source: "https://eu.36kr.com/en/p/3352908436796289"
 tags: [research, information retrieval, iterative process, autonomous search, web-search, parallel-agents, query-translation, grounding, citations]
-summary: "Agent plans its own queries, fans out parallel search workers across sources, reflects on evidence gaps, and iterates until it can write a sourced report"
+summary: "Agent plans its own queries, runs searches that build on each other where the evidence has gaps, fans out parallel search workers for independent directions, and writes a report with sources"
 signals: ["Open-ended research question needs multiple search rounds", "Answer needs synthesis across many sources", "Answers need source citations or information beyond the training cutoff"]
 anti_signals: ["A single retrieval round or internal model knowledge answers the question", "Token cost or latency budget is tight"]
 related: ["sub-agent-spawning", "inference-time-scaling", "llm-map-reduce-pattern", "context-minimization-pattern", "output-verification-loop"]
-updated_at: "2026-12-11"
+updated_at: "2026-12-12"
 last_reviewed: "2026-12-11"
 review_verdict: "changed"
 ---
@@ -43,7 +43,7 @@ The key mechanism is a self-reflective iteration loop: after each search cycle, 
 
 **Coordinator and parallel search workers.** A common production shape splits the loop into two roles. A coordinating agent translates the question into search queries and fans out worker agents that run at the same time, then aggregates what they return:
 
-1. **Query translation**: Extract keywords from conversational context (SERP APIs impose a 32 keyword limit) and rewrite natural language into standardized semantic expressions
+1. **Query translation**: Extract keywords from conversational context (most SERP APIs accept a maximum of 32 keywords) and rewrite natural language into standardized semantic expressions
 2. **Operator selection**: Choose domain filters (one site, or one community), temporal filters (results from the last N months), and content-type filters
 3. **Parallel fan-out**: Spawn worker agents that each search a different domain, angle, or time range, and use different query variations
 4. **Deduplication and filtering**: The coordinator merges worker results, removes duplicates, and drops low-relevance snippets
@@ -95,12 +95,12 @@ flowchart TD
 ## Trade-offs
 
 * **Pros:** Enables autonomous multi-round investigation; adapts strategy based on findings; produces comprehensive, well-sourced outputs; grounding in cited sources reduces hallucination; parallel workers keep latency manageable.
-* **Cons:** Higher token cost; operators commonly estimate 5-10x versus single-round retrieval, though this is an estimate rather than a benchmarked figure. Increased latency from multiple LLM calls; external dependencies on search APIs; planning stability challenges; orchestration complexity adds states to debug; reliable tool calls require trained models.
+* **Cons:** Higher token cost: in the data of Anthropic, multi-agent systems use about 15 times more tokens than chats ([How we built our multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system), June 13, 2025). Increased latency from multiple LLM calls; external dependencies on search APIs; planning stability challenges; orchestration complexity adds states to debug; reliable tool calls require trained models.
 
 ## References
 
 - Primary source: [36kr interview with Connie Fan and Danny Tarlow (Gemini team) on agentic coding and search](https://eu.36kr.com/en/p/3352908436796289) — Tarlow on how developers work in a large codebase: "You would use code search, look at the file structure, click around, read some code" and "The agentic model mimics this approach."
-- [How AI web search works | Amplify Partners](https://www.amplifypartners.com/blog-posts/how-ai-web-search-works) - written by Justin Gage, published January 15, 2026; source for query translation, parallel workers, and the three search levels
+- [How AI web search works | Amplify Partners](https://www.amplifypartners.com/blog-posts/how-ai-web-search-works) - written by Justin Gage, published January 15, 2026; source for query translation, parallel workers, and the four types of AI web search
 - [Exa](https://exa.ai) and [Tavily](https://www.tavily.com) - agent-native search APIs that replace raw SERP integration
 - [Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) (Anthropic) — orchestrator and agent-loop patterns behind production research agents
 - ReAct (Reasoning + Acting): Foundational pattern establishing the Thought → Action → Observation loop; Yao et al., Princeton University & Google Research, ICLR 2023, [arXiv:2210.03629](https://arxiv.org/abs/2210.03629)

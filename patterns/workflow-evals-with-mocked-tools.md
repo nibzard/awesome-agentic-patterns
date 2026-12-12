@@ -20,9 +20,9 @@ slug: workflow-evals-with-mocked-tools
 id: workflow-evals-with-mocked-tools
 summary: "Runs complete agent workflows against mocked tools in CI and checks which tools were called plus agent-as-judge quality criteria"
 signals: ["Agent tools have side effects such as API or database writes", "Unit tests pass but prompts and tools fail together", "Need regression tests for agent behavior on each PR"]
-anti_signals: ["Results must act as a strict CI gate, since non-determinism makes them flaky", "Team cannot keep mocks in sync with real tools"]
+anti_signals: ["The release gate rests on a judge score alone, since that score is not stable from run to run", "Team cannot keep mocks in sync with real tools"]
 related: ["incident-to-eval-synthesis", "out-of-process-provider-boundary-replay", "evidence-layered-evaluation-for-interactive-agents", "anti-reward-hacking-grader-design", "progressive-autonomy-with-model-evolution"]
-updated_at: '2026-12-11'
+updated_at: '2026-12-12'
 last_reviewed: '2026-12-11'
 review_verdict: 'contested'
 ---

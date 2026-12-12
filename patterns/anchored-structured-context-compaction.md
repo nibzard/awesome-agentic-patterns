@@ -6,7 +6,7 @@ based_on: ["Anthropic Engineering (Effective Context Engineering)", "OpenAI Code
 category: "Context & Memory"
 source: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
 tags: [context-management, compaction, structured-summary, long-horizon-tasks, state-preservation, context-drift, agentic-memory]
-summary: "Maintains a typed state block (pinned goal and constraints, verified decisions, an artifact registry, open blockers) and merges only the newly evicted span into it at each compaction, so that long sessions keep exact details instead of drifting"
+summary: "Maintains a typed state block (pinned goal and constraints, verified decisions, an artifact registry, open blockers) and merges only the newly evicted span into it at each compaction, so that long sessions keep more facts, and keep exact details when the agent can look up the stored history"
 signals:
   - "A harness that writes its own summary compacts the session several times"
   - "Work depends on exact identifiers: file paths, record ids, schema versions, URLs"
@@ -19,7 +19,7 @@ anti_signals:
 evidence_grade: medium
 related: ["context-window-auto-compaction", "filesystem-based-agent-state", "prompt-caching-via-exact-prefix-preservation", "working-memory-via-todos"]
 domains: ["coding", "research", "ops"]
-updated_at: "2026-12-10"
+updated_at: "2026-12-12"
 last_reviewed: "2026-12-10"
 review_verdict: "scoped"
 ---
