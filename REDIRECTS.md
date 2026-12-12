@@ -50,29 +50,39 @@ No category page redirects needed as these were never standalone URLs.
 
 ---
 
+## How the redirects work
+
+- Each redirect in `vercel.json` matches one exact path. A path with a trailing slash is a different path.
+- The site serves five forms of the address of a pattern: `/patterns/<slug>`, `/patterns/<slug>/`, `/patterns/<slug>.md`, `/patterns/<slug>.json`, and `/data/patterns/<slug>.json`.
+- A retired pattern has one redirect for each of the five forms. When the destination is on this site, each form goes to the same form of the destination. When the destination is on another site, the five forms go to the same address.
+- Vercel answers with HTTP 308 for a redirect with `permanent: true` (measured on 2026-12-12).
+- When you add a redirect for a retired pattern, add one entry for each of the five forms.
+
+---
+
 ## Wave 2 Catalog Consolidation Redirects (November 2026)
 
-Configured as permanent (301) redirects in `vercel.json`.
+Configured as permanent redirects in `vercel.json`. Each retired URL has one redirect for each of the five forms of its address.
 
 ### Merged Duplicate Patterns
 
 | Retired URL | Canonical Destination |
 |---|---|
-| `/patterns/code-first-tool-interface-pattern` (+ `.md`) | `/patterns/code-over-api-pattern` |
+| `/patterns/code-first-tool-interface-pattern` | `/patterns/code-over-api-pattern` |
 | `/patterns/code-mode-mcp-tool-interface-improvement-pattern` | `/patterns/code-over-api-pattern` |
-| `/patterns/tool-search-lazy-loading` (+ `.md`) | `/patterns/progressive-tool-discovery` |
-| `/patterns/approval-bound-transactional-write` (+ `.md`) | `/patterns/exact-action-authorization-binding` |
-| `/patterns/patch-steering-via-prompted-tool-selection` (+ `.md`) | `/patterns/tool-use-steering-via-prompting` |
-| `/patterns/tool-selection-guide` (+ `.md`) | `/patterns/tool-use-steering-via-prompting` |
-| `/patterns/cli-first-skill-design` (+ `.md`) | `/patterns/dual-use-tool-design` |
-| `/patterns/spec-as-test-feedback-loop` (+ `.md`) | `/patterns/specification-driven-agent-development` |
-| `/patterns/ai-web-search-agent-loop` (+ `.md`) | `/patterns/agent-driven-research` |
-| `/patterns/cross-protocol-agent-discovery` (+ `.md`) | `/patterns/agent-first-tool-discovery` |
-| `/patterns/disposable-scaffolding-over-durable-features` (+ `.md`) | `/patterns/progressive-autonomy-with-model-evolution` |
+| `/patterns/tool-search-lazy-loading` | `/patterns/progressive-tool-discovery` |
+| `/patterns/approval-bound-transactional-write` | `/patterns/exact-action-authorization-binding` |
+| `/patterns/patch-steering-via-prompted-tool-selection` | `/patterns/tool-use-steering-via-prompting` |
+| `/patterns/tool-selection-guide` | `/patterns/tool-use-steering-via-prompting` |
+| `/patterns/cli-first-skill-design` | `/patterns/dual-use-tool-design` |
+| `/patterns/spec-as-test-feedback-loop` | `/patterns/specification-driven-agent-development` |
+| `/patterns/ai-web-search-agent-loop` | `/patterns/agent-driven-research` |
+| `/patterns/cross-protocol-agent-discovery` | `/patterns/agent-first-tool-discovery` |
+| `/patterns/disposable-scaffolding-over-durable-features` | `/patterns/progressive-autonomy-with-model-evolution` |
 
 ### Separated Principles (Moved to `principles/`)
 
-Each retired `/patterns/<slug>` path redirects permanently to its file in `principles/<slug>.md` on GitHub:
+Each form of the address of a retired `/patterns/<slug>` page redirects permanently to the file `principles/<slug>.md` of the repository on GitHub:
 
 - `burn-the-boats`
 - `latent-demand-product-discovery`
@@ -101,6 +111,6 @@ Configured as permanent redirects in `vercel.json`. Vercel answers with HTTP 308
 | `/patterns/context-window-anxiety-management.json` | `/patterns/context-window-auto-compaction.json` |
 | `/data/patterns/context-window-anxiety-management.json` | `/data/patterns/context-window-auto-compaction.json` |
 
-A redirect in `vercel.json` matches one exact path. The table lists each form of the address that the site served for the pattern before its retirement. The redirects of the two sections above match the path without a trailing slash (and the file that ends in `.md`, where the row says so). For those retired patterns, a path with a trailing slash and a file that ends in `.json` return 404.
+The table shows the five entries of one retired pattern. Each retired pattern of the section above has the same five entries.
 
 The review pass of December 2026 gave the pattern the verdict `superseded`: Anthropic reported in March 2026 that Claude Opus 4.5 largely removed the early wrap-up near the context limit. The paragraph `Show the real budget` moved to the pattern of the destination. The report of the pass is `research/pattern-review-pass-2026-12-report.md`.
