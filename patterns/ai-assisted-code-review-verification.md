@@ -10,7 +10,7 @@ summary: "Uses AI tools to flag issues, summarize change intent, and explain cod
 signals: ["AI generates more code than humans can review line by line", "Code review is the development bottleneck"]
 anti_signals: ["Team cannot tolerate false positives and alert fatigue", "Architectural decisions that need human-only judgment"]
 related: ["abstracted-code-representation-for-review", "output-verification-loop", "sub-agent-spawning", "subagent-compilation-checker", "deterministic-security-scanning-build-loop"]
-updated_at: "2026-12-11"
+updated_at: "2026-12-12"
 last_reviewed: "2026-12-11"
 review_verdict: "changed"
 ---
@@ -47,7 +47,7 @@ The goal is to make the code review process more efficient and reliable, buildin
 
 ## Trade-offs
 
-* **Pros:** Reduces time spent on routine review tasks; enables consistent enforcement of coding standards; can identify issues humans miss through multi-agent debate and self-critique loops.
+* **Pros:** Reduces time spent on routine review tasks; enables consistent enforcement of coding standards; can identify issues humans miss.
 * **Cons:** Risk of hallucination (reviewing non-existent code or making uncited claims); high false positive rates can lead to alert fatigue; teams heavily adopting AI assistants have seen significant increases in PR review time due to the volume of AI-generated changes requiring verification.
 
 ## References
@@ -58,4 +58,4 @@ The goal is to make the code review process more efficient and reliable, buildin
 
 - "Evaluating Large Language Models for Code Review" (arXiv 2505.20206, May 2025): GPT-4o achieved 68.50% classification accuracy with problem descriptions; performance declines significantly without context
 
-- "Automated Code Review In Practice" (arXiv 2412.18531, December 2024, ICSE 2025 SEIP): Industry case study of one internal tool built on Qodo's PR-Agent; median PR closure time rose from 5h52m to 8h20m after rollout. GitHub Copilot and CodeRabbit appear only as examples of the tool category, not as studied deployments.
+- "Automated Code Review In Practice" (arXiv 2412.18531, December 2024, ICSE 2025 SEIP): Industry case study of one internal tool built on Qodo's PR-Agent; average PR closure time rose from 5h52m to 8h20m after rollout. GitHub Copilot and CodeRabbit appear only as examples of the tool category, not as studied deployments.

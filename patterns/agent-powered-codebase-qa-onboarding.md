@@ -10,7 +10,7 @@ summary: "Agent indexes the codebase with embeddings and code graphs and answers
 signals: ["An organization already runs a code search or retrieval index over a large repository, and the agent queries it", "Developers onboard to a large or unfamiliar codebase and ask where code is and how it behaves", "The harness supplies a prebuilt index as its search tool, as the codebase indexing of Roo Code does"]
 anti_signals: ["A current Claude model in Claude Code answers the questions with its own search tools and the built-in Explore agent, so there is no index to build", "Codebase is small enough to read directly", "Team cannot keep indexes current as code changes"]
 related: ["precomputed-code-graph-lookup", "agentic-search-over-vector-embeddings", "curated-code-context-window", "dynamic-context-injection"]
-updated_at: "2026-12-11"
+updated_at: "2026-12-12"
 last_reviewed: "2026-12-11"
 review_verdict: "scoped"
 ---
@@ -41,7 +41,7 @@ sequenceDiagram
 
 ## Evidence
 
-- **Practitioner reports:** the Cursor founders describe Q&A and search as the main entry point when onboarding to an unfamiliar codebase (see quoted remarks in References)
+- **Practitioner reports:** the Cursor team (Cursor is now Grok Build) describes Q&A and search as one use case when onboarding to an unfamiliar codebase (see quoted remarks in References)
 - **Shipped products:** agentic codebase Q&A is a standard capability of current coding agents, for example Cursor (https://cursor.com/docs) and Claude Code's codebase search workflows (https://code.claude.com/docs/en/common-workflows)
 - **Research:** RepoAgent generates repository-level documentation with LLMs (EMNLP 2024); SWE-agent shows agent-computer interfaces enable autonomous software engineering (NeurIPS 2024)
 

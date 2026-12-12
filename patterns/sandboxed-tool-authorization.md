@@ -10,7 +10,7 @@ summary: "Filters an agent's tools through deny-first allow and deny patterns, p
 signals: ["Agents with different roles need different tool access", "Subagents must get stricter permissions than their parent", "Plugin tools must join policies without manual allowlist updates", "Development and production need different permissions"]
 anti_signals: ["Single agent with a small, fixed tool set", "Team cannot audit many per-agent policies"]
 related: ["lethal-trifecta-threat-model", "tool-capability-compartmentalization", "egress-lockdown-no-exfiltration-channel", "sub-agent-spawning", "policy-gated-tool-proxy"]
-updated_at: "2026-12-10"
+updated_at: "2026-12-12"
 last_reviewed: "2026-12-10"
 review_verdict: "changed"
 ---
@@ -171,5 +171,5 @@ The agent id comes from the session key (`resolveAgentIdFromSessionKey`), so one
 - [OpenClaw delegated-tool-policy.ts](https://github.com/openclaw/openclaw/blob/main/src/agents/delegated-tool-policy.ts) - Subagent/delegated inheritance and deny floors
 - [OpenClaw sandbox policies](https://github.com/openclaw/openclaw/tree/main/src/agents/sandbox) - Sandbox-specific policies
 - Beurer-Kellner et al. (2025). "Design Patterns for Securing LLM Agents against Prompt Injections." arXiv:2506.08837 - Action Selector pattern academic foundation
-- [Model Context Protocol](https://modelcontextprotocol.io) - Protocol standard for tool interoperability (Anthropic, 2025); tool authorization itself stays application-level
+- [Model Context Protocol](https://modelcontextprotocol.io) - Protocol standard for tool interoperability; its specification of 2026-07-28 defines authorization at the transport level
 - Related: [Egress Lockdown (No-Exfiltration Channel)](/patterns/egress-lockdown-no-exfiltration-channel) for security patterns

@@ -19,7 +19,7 @@ anti_signals:
 evidence_grade: high
 related: ["local-first-credential-broker", "policy-gated-tool-proxy", "exact-action-authorization-binding", "sandboxed-tool-authorization"]
 domains: ["enterprise", "security", "ops"]
-updated_at: "2026-11-25"
+updated_at: "2026-12-12"
 last_reviewed: "2026-12-11"
 review_verdict: "confirmed"
 ---
@@ -101,8 +101,8 @@ In a durable or background workflow, the exchange occurs inside each retryable s
 
 1. **Register the agent as its own OAuth client.** Authenticate it at the token endpoint, and present a token that represents the agent as the `actor_token`. RFC 8693 warns that without client authentication, anyone who holds a compromised token can exchange it for other tokens.
 2. **Fix the target of each tool in a server-side registry.** Send as `resource` the URL that the call will actually go to. Do not let the model select the resource or the audience.
-3. **Request one audience and the least scope.** RFC 8693 defines the requested rights as the product of all scopes at all target services, so each extra target increases what a leak can reach.
-4. **Let authorization-server policy decide.** The server can narrow the scope, refuse a target with `invalid_target`, or decline to add an `act` claim. Configure it to issue the composite tokens that your APIs expect.
+3. **Request one audience and the least scope.** RFC 8693 defines the requested rights as the Cartesian product of all scopes at all target services, so each extra target increases what a leak can reach.
+4. **Let authorization-server policy decide.** The server can narrow the scope, refuse a target with `invalid_target`, or decide not to add an `act` claim. Configure it to issue the composite tokens that your APIs expect.
 5. **Authorize and log on both identities.** The API validates the audience, the scope, and the expiry. It applies the permissions of the user to `sub`, and it records `sub` and `act` with each action.
 6. **Exchange inside each step of a durable run.** Treat an expired subject token as a distinct "re-consent required" result, not as an error to retry.
 7. **Sender-constrain tokens where possible.** RFC 9700 recommends mutual TLS or DPoP, so that a stolen token alone is not sufficient.

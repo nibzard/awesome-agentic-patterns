@@ -10,7 +10,7 @@ summary: "Keeps static prompt content first in a fixed order and only appends ne
 signals: ["Long agent conversations with many tool calls", "Zero Data Retention rules out server-side conversation state", "Inference cost or latency grows as history grows"]
 anti_signals: ["Tool list or model must change mid-conversation", "Short single-turn requests with little repeated content"]
 related: ["context-window-auto-compaction", "progressive-tool-discovery", "surface-scoped-system-prompt", "layered-configuration-context", "extended-coherence-work-sessions"]
-updated_at: "2026-12-11"
+updated_at: "2026-12-12"
 last_reviewed: "2026-12-11"
 review_verdict: "changed"
 ---
@@ -107,7 +107,7 @@ graph TD
 
 1. Order messages by stability: static, then variable.
 2. Never modify existing messages; always append new ones.
-3. Keep tool order consistent: enumerate tools in a deterministic order.
+3. Keep tool order consistent: enumerate tools in a deterministic order. The revision 2026-07-28 of MCP says that servers SHOULD return the tools of `tools/list` in a deterministic order to enable client-side caching and improve LLM prompt cache hit rates ([Key Changes](https://modelcontextprotocol.io/specification/2026-07-28/changelog)).
 4. For configuration changes, insert; do not update.
 
 **Handling configuration changes:**
@@ -178,7 +178,7 @@ function handleConfigChange(state: ConversationState, newConfig: SandboxConfig) 
 
 ## References
 
-* [Unrolling the Codex agent loop | OpenAI Blog](https://openai.com/index/unrolling-the-codex-agent-loop/) (September 11, 2026) — exact-prefix caching under ZDR, insert-don't-modify config changes, `tools/list_changed` cache misses, and the `/responses/compact` auto-compaction endpoint
+* [Unrolling the Codex agent loop | OpenAI](https://openai.com/index/unrolling-the-codex-agent-loop/) (January 23, 2026) — exact-prefix caching under ZDR, insert-don't-modify config changes, `tools/list_changed` cache misses, and the `/responses/compact` auto-compaction endpoint
 * [Prompt Caching Documentation | OpenAI](https://developers.openai.com/api/docs/guides/prompt-caching) — prefix-match rules, explicit breakpoints on newer models, cache pricing
 * [Prompt Caching | Anthropic](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) — `cache_control` breakpoints, TTLs, read pricing, minimum cacheable length
 * [Codex CLI | GitHub](https://github.com/openai/codex)

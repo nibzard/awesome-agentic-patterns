@@ -9,7 +9,7 @@ tags: [evaluation, code-review, critique, quality-assurance, bug-detection, gpt-
 summary: "Runs a specialized critic model over generated code to find bugs, security flaws, and quality issues, and feeds critical findings back for regeneration"
 signals: ["High volume of AI-generated code overwhelms human reviewers", "Security-sensitive code needs vulnerability checks before merge", "CI/CD pipelines need automated pre-commit review"]
 anti_signals: ["Review depends on full business context only humans have", "You cannot afford human verification of false positives", "Low commit volume where human review is sufficient"]
-updated_at: "2026-12-10"
+updated_at: "2026-12-12"
 last_reviewed: "2026-12-10"
 review_verdict: "changed"
 ---
@@ -134,4 +134,4 @@ sequenceDiagram
 - McAleese et al., [LLM Critics Help Catch LLM Bugs](https://arxiv.org/abs/2407.00215) (arXiv:2407.00215, June 2024, incl. Jan Leike) — the CriticGPT paper: RL-trained GPT-4 critic assisting human RLHF evaluators; 63% preference over human critiques, hallucinated-bug caveats. (The original `openai.com/research/criticgpt` announcement page is no longer available.)
 - [Constitutional AI: Harmlessness from AI Feedback (Anthropic, 2022)](https://arxiv.org/abs/2212.08073) - RLAIF foundation: replacing human annotation with AI feedback at lower cost
 - [Self-Taught Evaluators (Meta AI, 2024)](https://arxiv.org/abs/2408.02666) - Bootstrap critic models from synthetic data
-- [Evaluating LLMs for Code Review (2025)](https://arxiv.org/abs/2505.20206) - GPT-4o: 68.50% classification accuracy with context
+- [Evaluating Large Language Models for Code Review](https://arxiv.org/abs/2505.20206) (Cihan et al., 2025) - GPT-4o: 68.50% classification accuracy with context

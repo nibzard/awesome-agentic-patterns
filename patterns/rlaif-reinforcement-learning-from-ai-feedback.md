@@ -10,14 +10,14 @@ summary: "Uses an AI model guided by written principles to critique outputs and 
 signals: ["You train the policy or the reward model yourself", "Human preference labels are too expensive or slow to scale, or experts for the domain are scarce", "The domain has no programmatic verifier that can serve as the reward", "Evaluation criteria can be written as explicit principles or a rubric"]
 anti_signals: ["You only call a model through an API and you do not train it", "The task has a programmatic check: use the check as the reward", "No capable, well-aligned supervisory model for the target domain, or the outputs need a human validation that AI labels cannot replace"]
 related: ["self-critique-evaluator-loop", "anti-reward-hacking-grader-design", "inference-healed-code-review-reward", "variance-based-rl-sample-selection"]
-updated_at: "2026-12-11"
+updated_at: "2026-12-12"
 last_reviewed: "2026-12-11"
 review_verdict: "scoped"
 ---
 
 ## Problem
 
-Traditional Reinforcement Learning from Human Feedback (RLHF) requires extensive human annotation for preference data, which is expensive (often $1+ per annotation), time-consuming, and difficult to scale. This creates a bottleneck in training aligned AI systems, especially when dealing with complex or specialized domains where human expertise is scarce or costly.
+Traditional Reinforcement Learning from Human Feedback (RLHF) requires extensive human annotation for preference data, which is expensive (the RLAIF paper estimates that labeling by an LLM is over 10 times cheaper than human annotation), time-consuming, and difficult to scale. This creates a bottleneck in training aligned AI systems, especially when dealing with complex or specialized domains where human expertise is scarce or costly.
 
 ## Solution
 
@@ -28,7 +28,7 @@ RLAIF replaces human annotators with a supervisory AI model that generates prefe
 3. **Synthetic Training Data**: Generate high-quality training examples using the AI's own capabilities
 4. **Constitutional Principles**: Guide the feedback process with explicit rules rather than implicit human preferences
 
-This technique forms the foundation of Constitutional AI. Most production systems use hybrid approaches combining RLAIF (for scale) with RLHF (for quality validation).
+This technique forms the foundation of Constitutional AI.
 
 ## Example
 
@@ -94,7 +94,7 @@ class RLAIFAgent:
 
 - **Cost Efficiency**: Shifts labeling spend from human annotation to inference; the RLAIF paper reports alignment performance comparable to RLHF using AI-generated preferences
 - **Scalability**: Can generate unlimited feedback data without human bottlenecks
-- **Consistency**: AI feedback is more consistent than varying human annotators
+- **Consistency**: The same LLM labels each batch. For summarization, the RLAIF paper reports that its LLM labeler agrees with human preferences at 78%, near the agreement of 73% to 77% between human annotators
 - **Speed**: Near-instantaneous feedback generation
 
 **Cons:**
@@ -109,8 +109,8 @@ class RLAIFAgent:
 ## References
 
 - [Constitutional AI: Harmlessness from AI Feedback (Anthropic, 2022)](https://arxiv.org/abs/2212.08073)
-- [RLAIF: Scaling Reinforcement Learning from Human Feedback with AI Feedback (Google DeepMind, 2023)](https://arxiv.org/abs/2309.00267)
+- [RLAIF vs. RLHF: Scaling Reinforcement Learning from Human Feedback with AI Feedback (Google DeepMind, 2023)](https://arxiv.org/abs/2309.00267)
 - [Direct Preference Optimization: Your Language Model is Secretly a Reward Model (Rafailov et al., 2023)](https://arxiv.org/abs/2305.18290)
-- [The RLHF Book](https://rlhfbook.com/) — documents production adoption of AI-feedback and preference pipelines through 2025-2026
+- [The RLHF Book](https://rlhfbook.com/) — a book that details every optimization stage in using RLHF, from instruction tuning to the training of a reward model and then rejection sampling, reinforcement learning, on-policy distillation, and direct alignment algorithms
 - [Self-Taught Evaluators (Meta AI, 2024)](https://arxiv.org/abs/2408.02666)
 - [OpenAI's CriticGPT announcement (June 2024)](https://openai.com/index/finding-gpt4s-mistakes-with-gpt-4/)

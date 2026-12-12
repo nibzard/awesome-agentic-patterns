@@ -19,7 +19,7 @@ summary: "Replaces PII in tool results with placeholder tokens before the model 
 signals: ["Compliance rules such as GDPR, HIPAA, or CCPA apply to customer, HR, or medical records that reach the model context", "A later tool call needs the real value, and the agent routes the data without reading it"]
 anti_signals: ["Agent must reason over the actual content of the sensitive values", "Data contains no PII, or the model does not need the value and no tool call writes it back, so hard redaction is enough", "Tokenization would replace access controls and encryption instead of adding to them"]
 related: ["context-minimization-pattern", "lethal-trifecta-threat-model", "local-first-credential-broker", "policy-gated-tool-proxy", "sandboxed-tool-authorization"]
-updated_at: '2026-12-10'
+updated_at: '2026-12-12'
 last_reviewed: '2026-12-10'
 review_verdict: 'scoped'
 ---
@@ -142,7 +142,7 @@ Most effective when implemented in the MCP client layer, so it's transparent to 
 ## References
 
 * Anthropic Engineering: Code Execution with MCP (published 2025-11-04)
-* [Microsoft Presidio: Open-source PII detection and anonymization framework](https://microsoft.github.io/presidio/)
+* [Microsoft Presidio: Open-source PII detection and anonymization framework](https://data-privacy-stack.github.io/presidio/)
 * GDPR Article 4(5): Pseudonymization definition
 * NIST Privacy Framework
 

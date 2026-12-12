@@ -19,7 +19,7 @@ related: ["progressive-tool-discovery", "tool-capability-compartmentalization"]
 anti_patterns: ["direct-api-integration-per-tool"]
 tools: ["mcp-servers", "api-gateway", "tool-registry"]
 domains: ["tool-use", "infrastructure", "ops"]
-updated_at: "2026-12-10"
+updated_at: "2026-12-12"
 last_reviewed: "2026-12-10"
 review_verdict: "changed"
 ---
@@ -114,6 +114,7 @@ result = gateway.get_result(job.job_id)
 - Cost markup — gateway operators typically add a fee on top of provider costs
 - Vendor lock-in risk if the gateway uses proprietary protocols
 - Less control over provider-specific features or optimizations
+- Tool poisoning in an aggregated catalog: malicious instructions can hide in the description or the schema of one tool, and each agent that connects to the gateway reads them. Inspect the full schema before you approve a server, and put the tool list through a human approval step ([The state of MCP security in 2026](https://techcommunity.microsoft.com/blog/microsoft-security-blog/the-state-of-mcp-security-in-2026/4531327), June 26, 2026)
 
 ## References
 
@@ -122,5 +123,5 @@ result = gateway.get_result(job.job_id)
 - [IBM ContextForge (mcp-context-forge)](https://github.com/IBM/mcp-context-forge) — open-source MCP gateway with routing, composition, and observability
 - [Cloudflare AI Gateway](https://developers.cloudflare.com/ai-gateway/) — managed gateway with MCP support, caching, rate limiting, and analytics
 - [Composio](https://composio.dev) — hosted tool aggregation platform with authenticated tool access for agents
-- [ToolRouter](https://toolrouter.com) — a production implementation of this pattern listing 414 tools and 1,810 callable skills, reachable over MCP, CLI, and REST
+- [ToolRouter](https://toolrouter.com) — a production implementation of this pattern, reachable over MCP, CLI, and REST; its home page says "One connection gives your AI 430 tools and ready-made workflows"
 - Related: [Policy-Gated Tool Proxy](policy-gated-tool-proxy.md) — the same proxy architecture applied to policy enforcement rather than aggregation

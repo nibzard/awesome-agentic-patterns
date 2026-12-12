@@ -10,7 +10,7 @@ summary: "Lets users inject files, folders, or saved prompts into the agent's co
 signals: ["Interactive sessions need specific files or script output on demand", "Users often paste large text blocks or edit static context files", "Teams reuse the same complex instructions across sessions"]
 anti_signals: ["Non-interactive agents with no user in the session", "The needed context is static and fits in baseline configuration files", "You cannot enforce path allowlists and secret scanning on injected files"]
 related: ["layered-configuration-context", "shell-command-contextualization", "curated-code-context-window", "progressive-tool-discovery", "self-identity-accumulation"]
-updated_at: "2026-12-11"
+updated_at: "2026-12-12"
 last_reviewed: "2026-12-11"
 review_verdict: "changed"
 ---
@@ -79,8 +79,8 @@ sequenceDiagram
 
 ## References
 
-- Claude Code docs: common workflows covering `@` file references, `@server:resource` MCP resource mentions, and slash-command usage: https://code.claude.com/docs/en/common-workflows
+- Claude Code docs: common workflows covering `@` file references, directory references, and mentions of MCP resources: https://code.claude.com/docs/en/common-workflows
 - Claude Code docs: Agent Skills (progressive-disclosure `SKILL.md` invoked with `/skill-name`): https://code.claude.com/docs/en/skills
-- Boris Cherny on at-mentions and custom commands: [How to Use Claude Code Like the People Who Built It](https://every.to/podcast/transcript-how-to-use-claude-code-like-the-people-who-built-it) (secondary summary: [Mastering Claude Code](https://www.nibzard.com/claude-code))
+- Boris Cherny on custom commands: [How to Use Claude Code Like the People Who Built It](https://every.to/podcast/transcript-how-to-use-claude-code-like-the-people-who-built-it) (secondary summary: [Mastering Claude Code](https://www.nibzard.com/claude-code))
 - Aider: `/add`, `/drop` CLI commands with tree-sitter AST parsing — an independent implementation of file at-mention mechanics.
 - Beurer-Kellner, M., et al. (2025). "Design Patterns for Securing LLM Agents against Prompt Injections." arXiv:2506.08837.

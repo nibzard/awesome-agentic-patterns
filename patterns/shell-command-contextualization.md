@@ -10,7 +10,7 @@ summary: "Lets the user run a shell command with a prefix such as ! and injects 
 signals: ["Agent works in a local development environment", "Users paste command output into prompts by hand", "Agent needs linter, git, or file listing output to reason"]
 anti_signals: ["Agent has no local shell access", "Commands produce large output that inflates token costs"]
 related: ["dynamic-context-injection", "intelligent-bash-tool-execution", "context-budget-as-a-governed-resource"]
-updated_at: "2026-12-11"
+updated_at: "2026-12-12"
 last_reviewed: "2026-12-11"
 review_verdict: "changed"
 ---
@@ -53,7 +53,7 @@ sequenceDiagram
 
 ## How to use it
 
-**Currency (December 2026):** The docs of Claude Code still document shell mode: a command with the prefix `!` runs locally, and the command and its output enter the conversation context. The command needs no approval from Claude and runs outside the sandbox, except in a session of strict sandbox mode. Claude responds to the output automatically; set `respondToBashCommands` to `false` to add the output without a response. Gemini CLI documents the same prefix, so the prefix is not limited to Claude Code. Sources: [Interactive mode](https://code.claude.com/docs/en/interactive-mode) (modified 2026-12-09); [CLI commands](https://geminicli.com/docs/reference/commands) (date not shown).
+**Currency (December 2026):** The docs of Claude Code still document shell mode: a command with the prefix `!` runs locally, and the command and its output enter the conversation context. The command needs no approval from Claude and runs outside the sandbox, except in a session of strict sandbox mode. Claude responds to the output automatically; set `respondToBashCommands` to `false` to add the output without a response. Gemini CLI documents the same prefix, so the prefix is not limited to Claude Code. The page of Gemini CLI shows this banner: "Unpaid tier and Google One users: Gemini CLI was replaced by Antigravity CLI on June 18th, 2026." Sources: [Interactive mode](https://code.claude.com/docs/en/interactive-mode) (modified 2026-12-09); [CLI commands](https://geminicli.com/docs/reference/commands) (date not shown).
 
 - Use this when agent success depends on reliable tool invocation and environment setup.
 - In the shell mode of Claude Code, the command needs no approval from Claude. The command runs outside the sandbox, except in a session of strict sandbox mode. Claude responds to the output automatically, and the response costs the same as a normal prompt. Set `respondToBashCommands` to `false` in `settings.json` to add the output without a response.

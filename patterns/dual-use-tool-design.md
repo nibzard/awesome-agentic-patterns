@@ -29,7 +29,7 @@ summary: "Builds each tool or skill as one CLI interface that both humans and ag
 signals: ["You maintain separate tools for humans and agents", "Human and agent capabilities drift apart over time", "Tools have interactive prompts or output that agents cannot parse", "Skills must compose with Unix tools and scripts"]
 anti_signals: ["A tool is only ever used by one audience", "A separate specialized tool gives clearly better results for agents or humans", "Calls exceed about 100 per second or need complex object graphs and streaming"]
 related: ["agent-first-tooling-and-logging", "code-over-api-pattern", "cli-native-agent-orchestration", "llm-friendly-api-design", "skill-library-evolution"]
-updated_at: "2026-12-11"
+updated_at: "2026-12-12"
 last_reviewed: "2026-12-11"
 review_verdict: "changed"
 ---
@@ -123,14 +123,15 @@ trello.sh cards abc123 | jq '.[0].name'
 
 **Industry examples beyond Claude Code:**
 
-- **GitHub CLI**: `--json` flag enables programmatic consumption; same command works for humans and agents
-- **kubectl/AWS CLI**: `-o json` provides machine-readable output while preserving human-friendly defaults
+- **GitHub CLI**: the flag `--json <fields>` outputs JSON with the specified fields, and the same command works for humans and agents ([GitHub CLI manual](https://cli.github.com/manual/gh_pr_list))
+- **kubectl**: `-o json` gives machine-readable output, and "The default output format for all kubectl commands is the human readable plain-text format" ([kubectl](https://kubernetes.io/docs/reference/kubectl/))
+- **AWS CLI**: `--output json` gives machine-readable output; `--output` is a global option ([AWS CLI Command Reference](https://docs.aws.amazon.com/cli/latest/reference/))
 - **`--for-agent` convention**: proposed in the [Agent-First Tooling and Logging](agent-first-tooling-and-logging.md) pattern; treat it as a design convention rather than a shipped flag, since no vendor CLI documents one
 
 **Claude Code implementation examples:**
 
 - **Skills and commands**: `/commit`, `/pr`, `/feature-dev` work manually and in agent flows; a custom command is a skill, and Claude can invoke a skill without you typing its command
-- **Hooks**: Humans can trigger hooks manually; agents trigger them automatically
+- **Hooks**: The harness runs hooks automatically at points of the lifecycle; the `/hooks` menu lets the user read them
 - **Bash mode**: `!command` visible to both human and agent in same terminal
 - **Permissions**: Pre-allowed tools work the same whether human or agent invokes them
 
@@ -170,8 +171,8 @@ trello.sh cards abc123 | jq '.[0].name'
 
 ## References
 
-* [A Survey on Large Language Model based Human-Agent Systems](https://arxiv.org/abs/2505.00753) (arXiv:2505.00753, May 2025) — validates shared interfaces for effective human-agent collaboration
-* [Why Human-Agent Systems Should Precede AI Autonomy](https://arxiv.org/html/2506.09420v1) (arXiv:2506.09420, June 2025) — argues for designing tools for both humans and agents from the start
+* [LLM-Based Human-Agent Collaboration and Interaction Systems: A Survey](https://arxiv.org/abs/2505.00753) (arXiv:2505.00753, May 2025) — a survey of LLM-based human-agent systems that clarifies fundamental concepts, presents core components (environment and profiling, human feedback, interaction types, orchestration, and communication), explores emerging applications, and discusses unique challenges and opportunities arising from human-AI collaboration
+* [A Call for Collaborative Intelligence: Why Human-Agent Systems Should Precede AI Autonomy](https://arxiv.org/html/2506.09420v1) (arXiv:2506.09420, June 2025) — a position paper that questions the pursuit of fully autonomous AI agents and suggests LLM-based Human-Agent Systems (LLM-HAS), where AI works with humans rather than replacing them
 * Boris Cherny: "Tools were built for engineers, but now it's equal parts engineers and models... everything is dual use."
 * Boris Cherny: "I have a slash command for slash commit... I run it manually, but also Claude can run this for me. And this is pretty useful because we get to share this logic."
 * Cat Wu: "Claude Code has access to everything that an engineer does at the terminal. And I think when it comes to whether the tool should be dual use or not, I think making them dual use actually makes the tools a lot easier to understand. It just means that, okay, everything you can do, Claude can do. There’s nothing in between."
@@ -180,7 +181,7 @@ trello.sh cards abc123 | jq '.[0].name'
 * [Claude Code skills documentation](https://code.claude.com/docs/en/skills) — documents the skill layout: a `SKILL.md` folder per skill under `~/.claude/skills/`, with optional `scripts/` that the agent executes rather than loads into context
 * [Agent Skills open format](https://agentskills.io) and [anthropics/skills](https://github.com/anthropics/skills) — the open standard and Anthropic's repository; both define the skill format, not a CLI-first design rule
 * [Writing effective tools for agents](https://www.anthropic.com/engineering/writing-tools-for-agents) (Anthropic, 2025) — guidance on consolidated high-signal tools, namespacing, response formats, and actionable error messages
-* Unix Philosophy (Doug McIlroy): "Write programs that do one thing and do it well"; POSIX exit code conventions: IEEE Std 1003.1
+* McIlroy, Pinson, and Tague, [UNIX Time-Sharing System: Foreword](https://danluu.com/mcilroy-unix/) (transcription), DOI 10.1002/j.1538-7305.1978.tb02135.x - Bell System Technical Journal 57(6), pages 1899-1904, 1978. A maxim of the UNIX system is "Make each program do one thing well"; POSIX exit code conventions: IEEE Std 1003.1
 * Distinct from [Agent-First Tooling and Logging](agent-first-tooling-and-logging.md): that pattern optimizes tool output and logs for agent consumption, while this pattern keeps one interface serving both audiences
 * Distinct from [LLM-Friendly API Design](llm-friendly-api-design.md): that pattern shapes API structure and versioning for model consumption, while this pattern covers tools invokable by both humans and agents unchanged
 * [CLI-Native Agent Orchestration](cli-native-agent-orchestration.md) scripts the agent itself through its CLI rather than building skills as CLIs

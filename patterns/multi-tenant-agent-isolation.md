@@ -19,7 +19,7 @@ anti_signals:
 evidence_grade: high
 related: ["one-os-user-per-agent", "egress-lockdown-no-exfiltration-channel", "sandboxed-tool-authorization", "pii-tokenization"]
 domains: ["enterprise", "security", "ops"]
-updated_at: "2026-11-25"
+updated_at: "2026-12-12"
 last_reviewed: "2026-12-11"
 review_verdict: "confirmed"
 ---
@@ -85,7 +85,7 @@ search_memory_tool = Tool("search_memory", input={query: str},
 
 - **Evidence Grade:** `high` (a peer-reviewed production paper, platform documentation, and an industry threat model)
 - **Most Valuable Findings:**
-  - Agache et al. (NSDI 2020) describe Firecracker microVMs, which "combine the security and isolation properties provided by hardware virtualization technology with the speed and flexibility of containers". The paper reports that they supported millions of production workloads in AWS Lambda and Fargate.
+  - Agache et al. (NSDI 2020) describe Firecracker microVMs and report that they supported millions of production workloads in AWS Lambda and Fargate. The Firecracker README states that microVMs "combine the security and isolation properties provided by hardware virtualization technology with the speed and flexibility of containers".
   - The Firecracker README states that the security of a microVM "depends on a well configured Linux host operating system". Isolation is a property of the full stack, not of the VM alone.
   - Cloudflare describes each Durable Object as a globally unique, single-threaded compute instance with storage that is "private to its unique instance". It states also that instances of one class can share an isolate, so the object is a state boundary and not a sandbox for hostile code.
   - The OWASP *Agentic AI – Threats and Mitigations* document lists session isolation among the mitigations for memory poisoning. It advises teams to run agents in "sandboxed, isolated environments" and to reset or destroy the sandbox to block persistence.
