@@ -1146,6 +1146,8 @@ flowchart TD
 
 ## How to use it
 
+**Currency (December 2026):** A coding agent of 2026 writes the core logic too, and the tools of 2026 offer the plan as a checkpoint before the build. The documentation at cursor.com, now under the name Grok Build, describes a plan mode: you edit the plan before the agent builds. Claude Code has a plan mode too. Use the pattern when you want to fix the file structure before the logic is written. No source of 2026 measures the scaffold-only handoff itself. Sources: [Agents Window plan mode](https://cursor.com/docs/agent/plan-mode) (modified 2026-12-01); [Choose a permission mode](https://code.claude.com/docs/en/permission-modes) (modified 2026-12-10); [Agents in Orbs](https://ampcode.com/news/agents-in-orbs) (2026-06-30).
+
 **Best suited for:**
 
 -   New feature or module development
@@ -1168,7 +1170,7 @@ flowchart TD
 
 ## References
 
-- Lukas Möller (Cursor) mentions this at 0:03:40: "So I think for like initially laying out some code base, some new feature, it's very, very useful to just like use the agent feature to kind of get that started."
+- Lukas Möller (Cursor) mentions this at 0:03:40: "So I think for like initially laying out some code base, some new feature, it's very, very useful to just like use the Agent feature to kind of get that started."
 
 - Primary source: https://www.youtube.com/watch?v=BGgsoIgbT_Y
 
@@ -1222,7 +1224,7 @@ The key mechanism is a self-reflective iteration loop: after each search cycle, 
 5. **Reflection on gaps**: The coordinator identifies questions the findings raised but did not answer, and spawns more workers with narrower queries
 6. **Cited synthesis**: Maintain a per-session index that ties each claim to its source, so the final report can cite properly
 
-**Search depth follows need.** The source article describes three levels, analogous to autonomy levels: L1, where the model decides on its own when to search; L2, where the user explicitly triggers search; and L3, a multi-step iterative research mode for comprehensive coverage.
+**Search depth follows need.** The source article lists four types of AI web search. The types are no search, a default mode in which the model decides when to search, a dedicated search mode that the user starts, and a deep research mode. The article compares the four types to the levels of self-driving cars: the closer to L4, the more the model searches for a grounded answer.
 
 ```mermaid
 flowchart TD
@@ -1245,6 +1247,8 @@ flowchart TD
 
 ## How to use it
 
+**Currency (December 2026):** On a current frontier model, the research loop is a feature of the product: Anthropic writes that research in Claude runs on Claude Opus 5.5 and runs multiple searches that build on each other. One open model learns the loop in training: Tongyi DeepResearch has 30.5 billion parameters and trains end to end for deep research. Use the research mode or the web search tool of the provider first, and build your own loop only when that feature does not reach your sources or your citation rules. Parallel search workers still pay off when the question splits into independent directions: Google finds large gains from added agents on parallelizable tasks, and diminishing returns or drops on sequential workflows. The loop is expensive: Anthropic measured about 15 times the tokens of a chat for its multi-agent system, on models of 2025. Sources: [Use research on Claude](https://support.claude.com/en/articles/11088861-use-research-on-claude) (date not shown); [Tongyi DeepResearch Technical Report](https://arxiv.org/abs/2510.24701) (2025-10-28); [Towards a science of scaling agent systems: When and why agent systems work](https://research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work) (2026-01-28); [How we built our multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system) (2025-06-13).
+
 **When to implement:**
 
 - Open-ended research requiring strategy adaptation and multi-source synthesis
@@ -1258,6 +1262,7 @@ flowchart TD
 - **Caching**: Consider a cached web index for quick retrieval, using search APIs primarily for URL discovery and then pulling content directly
 - **Parallelization**: Web search is easily parallelizable; spawn multiple workers for speed
 - **Search like a person**: Do not stop at the first result; check multiple sources and iterate with refined queries
+- **Build or use**: Start with the research mode or the web search tool of the provider. Build your own loop when the product does not reach your sources, or when you must control each step. That loop costs more tokens: in the data of Anthropic, multi-agent systems use about 15 times more tokens than chats
 
 **Combinations:** Pair with a reflection loop for self-correction, and with agentic RAG for document retrieval over private sources.
 
@@ -1408,7 +1413,7 @@ The same problem shows up across streams: a request leaves traces in the client,
 Consciously design and adapt tooling and logging to be "agent-first," prioritizing machine-readability over human ergonomics. The environment should cater to the agent's need for clear, structured, and unambiguous information.
 
 - **Unified Logging:** Instead of multiple log streams (client, server, database), consolidate them into a single, unified log. This gives the agent a single source of truth to monitor.
-- **Verbose, Structured Output:** Prefer verbose, structured formats like JSON lines over concise, human-readable text. An agent can parse structured data far more effectively and is not constrained by screen space. Use schemas like Pydantic (Python) or Zod (TypeScript) for type-safe structured outputs.
+- **Structured, Compact Output:** Prefer structured formats like JSON lines when the agent is the only reader. An agent can parse structured data far more effectively and is not constrained by screen space. But keep each response short and high in signal: the harness of GPT-5.6 caps the output of a tool at 10,000 tokens by default. Use schemas like Pydantic (Python) or Zod (TypeScript) for type-safe structured outputs.
 - **Agent-Aware CLIs:** Design new tools or add flags to existing tools (`--for-agent`, `--json`) that modify their output to be more explicit and less ambiguous for an AI. Assume the agent, not a human, is the primary consumer.
 - **Standardized Tool Protocol:** Use the Model Context Protocol (MCP) as the standard interface for agent-tool communication. Introduced in 2024 and donated to the Linux Foundation's Agentic AI Foundation in December 2025, MCP provides a universal "USB interface for agents."
 - **Code-First Tool Interface:** For complex workflows, LLMs generate code that calls tools rather than invoking them directly. Measured input-token reductions for code-mode tool calling range from 58.2% to 92.8% in Bifrost's benchmarks, because intermediate results stay in the execution environment instead of model context. See [Code-Over-API Pattern](code-over-api-pattern.md) for the full treatment.
@@ -1436,10 +1441,12 @@ sequenceDiagram
 
 ## How to use it
 
+**Currency (December 2026):** The pattern holds, with one limit. A post of Dremio says that an agent parses structured output more reliably than free text. Anthropic says that the best structure varies by task and agent. Keep each response compact: the harness of GPT-5.6 caps the output of a tool at 10,000 tokens by default, and Anthropic asks for responses that carry only high-signal information. The logging part moved to a standard: the revision of 2026-07-28 of MCP deprecates its Logging capability, and Claude Code exports metrics and events with OpenTelemetry. Sources: [Writing effective tools for AI agents](https://www.anthropic.com/engineering/writing-tools-for-agents) (2025-09-11); [How GPT-5.6 fuses frontier intelligence with frontier efficiency](https://openai.com/index/gpt-5-6-frontier-intelligence-efficiency) (2026-07-29); [Key Changes](https://modelcontextprotocol.io/specification/2026-07-28/changelog) (2026-07-28); [Monitoring](https://code.claude.com/docs/en/monitoring-usage) (modified 2026-12-10); [Why AI Agents Need a CLI, Not Just an MCP Server](https://www.dremio.com/blog/dremio-developer-cli-ai-agents) (2026-06-24).
+
 1. **Audit Current Tools:** Identify tools that produce human-centric output and either find agent-friendly alternatives or add structured output flags
-2. **Implement Unified Logging:** Consolidate multiple log sources into a single, structured stream that agents can monitor
+2. **Implement Unified Logging:** Send the logs, the metrics, and the traces of each service to one telemetry backend with OpenTelemetry, and give the agent access to that backend. The revision of 2026-07-28 of MCP deprecates the Logging capability and names stderr or OpenTelemetry as the replacement
 3. **Create Agent-Aware APIs:** When building new tools, prioritize machine-readable output formats and clear, unambiguous responses
-4. **Use Structured Formats:** Default to JSON, YAML, or other structured formats instead of free-form text output
+4. **Use Compact Structured Formats:** Default to JSON, YAML, or other structured formats instead of free-form text output when the agent is the only reader. Return only the fields that the task needs
 
 ## Trade-offs
 
@@ -1583,6 +1590,8 @@ sequenceDiagram
 
 ## How to use it
 
+**Currency (December 2026):** In Claude Code on current Claude models, a question about a codebase needs no index that you build. Claude delegates broad searches to its built-in Explore agent, and the recipe for a new codebase is a plain prompt in a fresh session. Cursor, whose site now shows the name Grok Build, also gives fewer details up front and lets the agent pull context with tools such as grep and semantic search. The pattern is valid when your organization already runs a code search or retrieval index over a large repository, or when your harness supplies that index as a search tool. Sources: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-11); [Common workflows](https://code.claude.com/docs/en/common-workflows) (modified 2026-12-08); [Create custom subagents](https://code.claude.com/docs/en/sub-agents) (modified 2026-12-11); [Set up Claude Code in a monorepo or large codebase](https://code.claude.com/docs/en/large-codebases) (modified 2026-12-08); [Codebase Indexing](https://roocodeinc.github.io/Roo-Code/features/codebase-indexing) (modified 2026-05-15); [Dynamic context discovery](https://cursor.com/blog/dynamic-context-discovery) (2026-01-06).
+
 - Use for onboarding to new codebases, exploring legacy systems, and answering repository-wide questions
 - Provide configuration files (e.g., CLAUDE.md) with project-specific instructions to guide agent behavior
 - Consider MCP (Model Context Protocol) integration for standardized tool and data source connectivity
@@ -1595,8 +1604,8 @@ sequenceDiagram
 
 ## References
 
-- Lukas Möller (Cursor) at 0:03:58: "...when initially getting started with a codebase that one might not be too knowledgeable about, that's using kind of the QA features a lot, using a lot of search... doing research in a codebase and figuring out how certain things interact with each other."
-- Aman Sanger (Cursor) at 0:05:50: "...as you got to places where you're really unfamiliar, like Lucas was describing when you're kind of coming into a new codebase, it's just there's this massive step function that you get from using these models."
+- Lukas Möller (Cursor) at 0:03:58: "...when initially getting started with a code base that one might not be too knowledgeable about that using kind of the QA features a lot using a lot of search... doing research in a code base and figuring out how certain things interact with each other."
+- Aman Sanger (Cursor) at 0:05:50: "...as you got to places where you're really unfamiliar with Lukas is describing and you're kind of coming into a new code base, it's just there's this massive step function that you get from using these models..."
 - Luo, Q., et al. (2024). "RepoAgent: An LLM-Powered Open-Source Framework for Repository-level Code Documentation Generation." [arXiv:2402.16667](https://arxiv.org/abs/2402.16667) - EMNLP 2024
 - Yang, J., et al. (2024). "SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering." [arXiv:2405.15793](https://arxiv.org/abs/2405.15793) - NeurIPS 2024
 - Claude Code docs: codebase search and exploration workflows: https://code.claude.com/docs/en/common-workflows
@@ -1729,9 +1738,13 @@ The goal is to make the code review process more efficient and reliable, buildin
 
 ## How to use it
 
-- Integrate AI verification tools into the PR review process.
-- Prompt agents to explain their generated code or provide rationales for changes.
-- Focus human review on verifying alignment with high-level intent and business logic.
+**Currency (December 2026):** The AI reviewer is part of Claude Approvals, a system that is in beta now. In September 2026, the Code Review of Claude Code caught close to 80% of the real incidents in the evaluation of the Claude Code team. The split of the work moved from the type of the task to the risk of each change: a classifier identifies the risk and the scope of impact. A change of low risk lands when its signals are green, with one person or none. An AI reviewer alone is not enough when a person must still approve each change. Sources: [Our PRs doubled every 45 days. Here's how code review kept up.](https://claude.dev/blog/our-prs-doubled-every-45-days/) (2026-12-08).
+
+- Integrate AI verification tools into the PR review process. Let an AI reviewer do the first pass on each pull request before a person sees it. Tune the reviewer on the outcomes of your own changes: incidents, reverts, and fix-forwards (changes that fix a regression that the team introduced).
+- Prompt agents to explain their generated code or provide rationales for changes. When a check asks a person to review, let the check say why.
+- Focus human review on verifying alignment with high-level intent and business logic. Let the person who asked for the change confirm it. Keep a person on each change that touches billing, user data, security, login, credentials, or the architecture.
+- Classify each change by its risk and its scope of impact. Let a change of low risk land when its signals are green and one person approved it. Keep two persons on a change of high risk.
+- Measure the outcomes after the merge: incidents, reverts, and fix-forwards. Correct the classifier when a baseline moves.
 
 ## Trade-offs
 
@@ -1827,9 +1840,11 @@ def compact(history, anchored):
   - OpenAI describes the compaction of Codex: when tokens pass a threshold, the input becomes "a new, smaller list of items that is representative of the conversation". The Responses API adds a `/responses/compact` endpoint with an encrypted compaction item.
   - OpenClaw asks for a structured summary in an exact format (Goal, Constraints & Preferences, Progress with Done / In Progress / Blocked, Key Decisions, Next Steps, Critical Context) and instructs "Preserve exact file paths, function names, and error messages". When a previous summary exists, it sends the new messages with rules to preserve, add, and update.
   - OpenClaw keeps a tool call paired with its result at the split point, stores the files read and modified on the compaction entry, caps the summary length, and marks a summary `qualityDegraded` when its audit fails.
-- **Unverified / Unclear:** No source measures drift across repeated compactions or compares typed with free-form summaries. Anthropic and OpenAI do not describe incremental merging. The four sections and the harness-pinned goal are a synthesis of this entry.
+- **Unverified / Unclear:** No source compares the four sections of this entry with a free-form summary on a current frontier model. One replay on Claude Opus 5.5 (OpenClaw, 2026-12-06) measured the loss across three compactions: on the held-out windows, the old summary still kept 16.3% of the facts of the first window after three compactions. Anthropic and OpenAI do not describe incremental merging. The four sections and the harness-pinned goal are a synthesis of this entry.
 
 ## How to use it
+
+**Currency (December 2026):** On a current frontier model, the block helps, but a pointer to the stored history helps more. In a replay of production sessions on Claude Opus 5.5, a checkpoint with fixed sections raised the recall of probe questions from 51.2% to 55.4%, and to 68.9% with a lookup of the stored history. Without the lookup, only 15.0% of the facts of the first window were kept on the held-out windows after three compactions, against 16.3% with the old summary; these held-out chains all come from one session. On the Anthropic API, write your own summarization prompt and keep the goal, the constraints, and the exact identifiers outside the transcript; the compaction item of OpenAI is opaque. The full block earns its cost when your harness writes its own summary, several compactions must keep exact identifiers or pinned constraints, and the agent can look up the full history. Sources: [fix(compaction): keep goals, decisions and your messages across compactions](https://github.com/openclaw/openclaw/commit/c8f846db87bea6926e97d940eb772b07e619e6da) (2026-12-06); [Compaction overview](https://platform.claude.com/docs/en/build-with-claude/compaction) (date not shown); [Compaction](https://developers.openai.com/api/docs/guides/compaction) (date not shown).
 
 1. **Define the schema.** Give each section a name, a purpose, and a required format. Reject a summary that omits a section, and ask for one repair.
 2. **Pin what must not change.** Copy the goal and the constraints of the user verbatim, in code, from the messages of the user. Keep them outside the block that the model rewrites.
@@ -1843,7 +1858,7 @@ def compact(history, anchored):
 
 **Pros:**
 
-- The goal, the constraints, and the exact identifiers survive any number of compactions.
+- The goal, the constraints, and the exact identifiers are more likely to survive each compaction, but some facts are still lost after several compactions. Keep a pointer to the full history.
 - Failed approaches and settled decisions stay visible, so the agent does not repeat or reopen them.
 - The block is inspectable: a reviewer can read the state that the agent will see.
 - Each merge processes only the new span.
@@ -2433,7 +2448,7 @@ Long-running refactors and flaky-fix cycles force developers into synchronous su
 
 Run the agent asynchronously in the background with CI as the objective feedback channel. The agent pushes a branch, waits for CI results, patches failures, and repeats until policy-defined stopping conditions are met. Users are only pulled back in for approvals, ambiguous failures, or final review.
 
-Production implementations include GitHub Agentic Workflows, Cursor Background Agent, and OpenHands. On the Amp side this shows up as Orbs: cloud machines per thread that keep working after you disconnect ([Amp Orbs docs](https://ampcode.com/docs/orbs)). This pattern is about running the whole retry loop unattended in the background, not about designing the agent and repo so CI output is usable feedback.
+Production implementations include GitHub Agentic Workflows, Cursor Cloud Agents (formerly Background Agents), and OpenHands. On the Amp side this shows up as Orbs: cloud machines per thread that keep working after you disconnect ([Amp Orbs docs](https://ampcode.com/docs/orbs)). This pattern is about running the whole retry loop unattended in the background, not about designing the agent and repo so CI output is usable feedback.
 
 Key mechanics:
 - Branch-per-task isolation (often via cloud-based execution or git worktrees).
@@ -2458,7 +2473,10 @@ sequenceDiagram
 
 ## How to use it
 
+**Currency (December 2026):** The pattern holds, and its trigger is now a feature of the platforms. GitHub Agentic Workflows runs the agent inside GitHub Actions for tasks that include CI failure analysis, with read-only permissions by default. Cursor Automations starts when a GitHub check completes, and an Amp automation wakes the agent on deliveries such as GitHub CI results. Keep the human review of the outputs that the agent produces. The sources name no model version. Sources: [GitHub Agentic Workflows is now in public preview](https://github.blog/changelog/2026-06-11-github-agentic-workflows-is-now-in-public-preview) (2026-06-11); [Automations](https://cursor.com/docs/automations) (modified 2026-12-09); [Automations & Webhooks](https://ampcode.com/docs/orbs/automations) (date not shown); [GitHub Agentic Workflows](https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/about-github-agentic-workflows) (date not shown).
+
 - Start with deterministic tasks: dependency upgrades, lint migrations, flaky test triage.
+- Use the CI trigger of your platform when it has one. Cursor Automations starts when a GitHub check completes, and a workflow of GitHub Agentic Workflows can start after a failed workflow run.
 - Define retry budgets (`max_attempts`, `max_runtime`) and escalation triggers.
 - Use safe defaults: read-only permissions where possible, draft PRs for AI-generated changes.
 - Keep artifact links in notifications so humans can review failures quickly.
@@ -3253,10 +3271,12 @@ sequenceDiagram
 ## Evidence
 
 - **Anthropic** reports 150K → 2K tokens (98.7%) for tool definitions loaded on demand rather than upfront; its spreadsheet example returns 5 of 10,000 rows to the model.
-- **Bifrost**, a third-party implementation, measures 58.2–92.8% input-token reductions for code-mode tool calling at 508 tools.
-- **Cloudflare's** announcement reports qualitative benefits (fan-out efficiency, fewer round-trips) without numeric claims.
+- **Bifrost**, a third-party implementation, measures 58.2–92.8% input-token reductions for code-mode tool calling as the number of tools grows from 96 to 508.
+- **Cloudflare's** announcement of February 2026 reports that two tools, `search()` and `execute()`, give access to the entire Cloudflare API in about 1,000 tokens, and that Code Mode reduces input tokens by 99.9% for a large API.
 
 ## How to use it
+
+**Currency (December 2026):** In the internal evaluations of Anthropic on a production Claude model, programmatic tool calling reduced billed input tokens by roughly 38 percent on a 75-tool benchmark with no change in task accuracy. On long tasks, a benchmark of Pydantic on eight current models, with Claude Sonnet 5.5 among them, shows a cost lower by 58 percent and a wall time lower by 51 percent. The pattern does not pay on small jobs and on workflows with one sequential call per turn: on τ²-bench, programmatic tool calling left scores unchanged and cost roughly 8 percent more. The Claude API and Cloudflare offer the mechanism now, so build your own bindings only when no feature of the platforms fits your case. Code execution can reduce the number of points where a client approves an operation, so the tool handler on the server must enforce the approval of each operation. Sources: [Programmatic tool calling](https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling) (date not shown); [Code mode: make your agents 2x faster and 2x cheaper on long tasks](https://pydantic.dev/articles/why-code-mode-is-the-future) (2026-10-28); [Code Mode: give agents an entire API in 1,000 tokens](https://blog.cloudflare.com/code-mode-mcp) (2026-02-20); [Build a Code Mode MCP server](https://developers.cloudflare.com/agents/model-context-protocol/guides/build-codemode-mcp-server) (modified 2026-10-27).
 
 **Best for:**
 
@@ -3279,10 +3299,10 @@ sequenceDiagram
 
 **Implementation steps:**
 
-1. Design tool APIs as typed interfaces that are intuitive for code generation
-2. Implement secure bindings that control access to external resources
-3. Configure the sandbox with appropriate security constraints
-4. Let the model generate code against the provided APIs, execute it in isolation, and return only condensed results
+1. Use the feature of a platform when it offers one. On the Claude API, add the code execution tool of version `code_execution_20260120` or later, and set `allowed_callers` on each tool that the code can call. Cloudflare gives a Code Mode software development kit (SDK) and a server that applies Code Mode server-side
+2. Build your own bindings only when no platform feature fits your case. Then design typed tool interfaces, implement secure bindings, and configure the sandbox
+3. Keep the approval of each operation in the tool handler on the server. One run of generated code calls many tools, so the client has fewer points to approve an operation
+4. Let the model generate code against the APIs, execute the code in isolation, and return only condensed results
 
 **Execution environment options:**
 
@@ -3870,8 +3890,12 @@ flowchart TD
 
 ## How to use it
 
+**Currency (December 2026):** A preprint of 2026 reports that more parallel tool calls improved the performance on deep research benchmarks and reduced the number of turns; it names GPT-5-Medium for its result on BrowseComp (abstract only). The application programming interface (API) of Anthropic gives the rule of this pattern as advice: independent, read-only operations are usually safe to run in parallel, and tools with side effects might be better run sequentially. That API leaves the execution order to the harness, and Claude 4 and later models make parallel tool calls by default. The Tools pages of the Model Context Protocol (MCP) of 2025-06-18 and of 2026-07-28 name no read-only hint, so the classification of each tool stays in the harness. The gain is smaller when a model requests few tools in one turn; Claude Fable 5.1 may issue fewer parallel tool calls in long agent loops. Sources: [Parallel tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use) (date not shown); [W&D:Scaling Parallel Tool Calling for Efficient Deep Research Agents](https://arxiv.org/abs/2602.07359) (2026-02-07); [Tools](https://modelcontextprotocol.io/specification/2025-06-18/server/tools) (2025-06-18); [Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) (2026-07-28).
+
 -   Ensure each tool in your agent's toolkit has a clearly defined property indicating if it's `isReadOnly` or state-modifying.
 -   The agent's core execution loop, when processing a `tool_use` request involving multiple tools, should implement the conditional logic described above.
+-   With the application programming interface (API) of Anthropic, return one `tool_result` for each `tool_use` block, all together in the next user message. Put every `tool_result` block before any text content in that message. When you do not run a call, still return a `tool_result` for it with `is_error: true`.
+-   With that API, run the calls of a batch action of the computer use tool or the browser use tool in sequence, and stop at the first failure.
 -   Consider a default concurrency limit for parallel execution to avoid overwhelming system resources.
 -   When tools are executed in parallel, their individual results (which may arrive out of order) should be collected and then re-sorted to match the agent's original requested order before being passed back to the LLM or for further processing. This maintains predictability for the LLM.
 
@@ -3885,7 +3909,7 @@ flowchart TD
 -   **Cons/Considerations:**
     -   If a batch of tools contains mostly read-only operations but includes a single state-modifying operation early in the sequence, the entire batch might still be executed sequentially, limiting potential parallelism.
     -   The effectiveness relies on the accurate classification of tools as read-only or state-modifying. An incorrectly classified tool could lead to safety issues or missed optimization opportunities.
-    -   **Context Consumption:** Parallel execution burns through context windows faster as multiple results return simultaneously, which may contribute to [context anxiety](context-window-anxiety-management.md) in context-aware models.
+    -   **Context Consumption:** Parallel execution uses the context faster, because several results return in one turn. Most current Claude models have a 1M-token window and compaction happens on its own, so running out is rare. Claude Opus 4.5 largely removed the [context anxiety](context-window-anxiety-management.md) that Claude Sonnet 4.5 showed.
 
 ## References
 
@@ -4240,7 +4264,7 @@ Agents need automatic compaction that preserves essential information while stay
 
 ## Solution
 
-Automatic session compaction triggered by context overflow errors, with smart reserve tokens and lane-aware retry. The system detects overflow, compacts the session transcript, validates the result, and retries the request—all transparently to the user.
+Automatic session compaction at a token trigger, with capped reserve tokens and lane-aware retry. If an overflow error still arrives, the system detects it, compacts the session transcript, validates the result, and retries the request once—all transparently to the user.
 
 **Core concepts:**
 
@@ -4331,8 +4355,7 @@ function resolveEffectiveCompactionReserveTokens(params: {
   );
 }
 
-// Overflow-triggered compaction retries stop after this many attempts.
-export const MAX_OVERFLOW_COMPACTION_ATTEMPTS = 3;
+// After an overflow, the runner compacts once and retries once.
 ```
 
 **API-based compaction (OpenAI Responses API):**
@@ -4355,12 +4378,12 @@ currentMessages = compacted.items;
 
 This approach has advantages:
 - **Preserves latent understanding**: The `encrypted_content` maintains the model's compressed representation of the original conversation
-- **More efficient**: Server-side compaction is faster than client-side summarization
+- **More efficient**: Server-side compaction performs the compaction more efficiently than the summarization on the client
 - **Auto-compaction**: Can trigger automatically when `auto_compact_limit` is exceeded
 
 **Two complementary approaches:**
 
-This pattern describes **reactive compaction** (detect overflow, compact, retry). An alternative approach is **preventive filtering** (reduce context at ingestion), used by systems like HyperAgent for browser accessibility tree extraction. Preventive filtering can delay or eliminate the need for reactive compaction by keeping context leaner from the start.
+This pattern describes **reactive compaction** (compact at a token trigger, and recover an overflow with one compaction and one retry). An alternative approach is **preventive filtering** (reduce context at ingestion), used by systems like HyperAgent for browser accessibility tree extraction. Preventive filtering can delay or eliminate the need for reactive compaction by keeping context leaner from the start.
 
 **Lane-aware retry to prevent deadlocks:**
 
@@ -4383,25 +4406,29 @@ async function compactEmbeddedPiSession(params: CompactParams): Promise<CompactR
 - **Evidence Grade:** `high` (documented production implementations)
 - **Key Findings:**
   - OpenAI documents server-side compaction for Codex through the `/responses/compact` design (September 2026): a `compaction` item with `encrypted_content` preserves the model's compressed representation of the conversation, and `auto_compact_limit` triggers compaction automatically
-  - OpenClaw implements reactive, client-side compaction: overflow detection, a reserve cap of 25% of the context budget, and at most 3 overflow compaction attempts
+  - OpenClaw implements client-side compaction at a token trigger, with a reserve cap of 25% of the context budget; after an overflow, it compacts once and retries once (source of 2026-12-10)
   - The Pi coding agent (earendil-works/pi) supplies the embedded session compaction core that OpenClaw's runner builds on
   - Beurer-Kellner et al. (2025) catalog context minimization as a complementary defense that removes untrusted content from context; they report no quantitative token-reduction figure
 - **Unverified:** Whether other commercial products (Cursor, GitHub Copilot) publish their compaction strategies
 
 ## How to use it
 
-1. **Configure reserve headroom**: Set compaction reserve tokens, and cap them at a fraction of the context budget (OpenClaw uses 25%) so headroom cannot crowd out the prompt.
-2. **Handle overflow errors**: Catch API errors, detect overflow via error message matching, then trigger compaction.
-3. **Validate transcripts**: Apply model-specific validation (Anthropic turns, Gemini ordering) before retry.
-4. **Estimate post-compaction tokens**: Verify that compaction actually reduced token count before retrying.
-5. **Use lane queuing**: Run compaction through hierarchical lanes to avoid deadlocks with concurrent operations.
+**Currency (December 2026):** In Claude Code, in the Anthropic API (in beta), in the OpenAI Responses API, and in Codex, each product compacts when the tokens cross a threshold, before the window fills. The recovery of an overflow is a fallback, not the trigger, and with a 1M-token window and auto-compaction you rarely run out of context. Claude Code and Codex keep compaction on by default. In Claude Code, compaction near 400K tokens on a 1M-token model lowers the cost of long sessions, but each compaction has a price: the summary changes the prefix of the prompt cache. Set the trigger as a token threshold, keep one compaction and one retry for a real overflow, and name in the instructions what must survive. Sources: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-10); [Model configuration](https://code.claude.com/docs/en/model-config) (modified 2026-12-09); [Compaction](https://developers.openai.com/api/docs/guides/compaction) (date not shown); [Unrolling the Codex agent loop](https://openai.com/index/unrolling-the-codex-agent-loop) (2026-01-23); [Context engineering: memory, compaction, and tool clearing](https://platform.claude.com/cookbook/tool-use-context-engineering-context-engineering-tools) (2026-03-20).
+
+1. **Use the trigger of the provider first**: Claude Code, the Anthropic API (in beta), the OpenAI Responses API, and Codex compact when the tokens cross a threshold, before the window fills. Set that threshold. Do not wait for an overflow error.
+2. **Configure reserve headroom**: Set compaction reserve tokens, and cap them at a fraction of the context budget (OpenClaw uses 25%) so headroom cannot crowd out the prompt. In a harness that uses a reserve, the trigger is the window minus the reserve: compaction starts when the tokens pass that point.
+3. **Keep the recovery of an overflow as a fallback**: Catch the API error, detect overflow via error message matching, then compact once and retry once. Cap the attempts: OpenClaw and the Pi coding agent retry once after an overflow. The standalone compaction endpoint of OpenAI needs a window that still fits.
+4. **Validate transcripts**: Apply model-specific validation (Anthropic turns, Gemini ordering) before retry.
+5. **Estimate post-compaction tokens**: Verify that compaction actually reduced token count before retrying.
+6. **Decide what must survive**: Name it in the instructions or the prompt for the summary, where the product accepts them (Claude Code, the Anthropic API, and Codex). The default summary keeps the facts that are central to the task and loses obscure specifics. Keep the goal, the constraints, and the exact identifiers outside the transcript, in a file that the harness loads after the compaction. In Claude Code, that file is `CLAUDE.md`. For a typed block, see [Anchored Structured Context Compaction](anchored-structured-context-compaction.md).
+7. **Use lane queuing**: Run compaction through hierarchical lanes to avoid deadlocks with concurrent operations.
 
 **Pitfalls to avoid:**
 
 - **Aggressive floor setting**: Reserve tokens too high may leave insufficient room for actual conversation content.
 - **Missing model validation**: Skipping model-specific transcript validation can cause API errors on retry.
 - **Token estimation drift**: Estimation heuristics may diverge from actual token counts; treat estimates as sanity checks only.
-- **Infinite compaction loops**: If compaction fails to reduce tokens, avoid infinite retry loops. OpenClaw caps overflow compaction at 3 attempts.
+- **Infinite compaction loops**: If compaction fails to reduce tokens, avoid infinite retry loops. OpenClaw and the Pi coding agent compact once and retry once after an overflow.
 
 ## Trade-offs
 
@@ -4448,7 +4475,7 @@ In long agent sessions, raw user text and tool outputs often remain in-context l
 **Purge or redact** untrusted segments once they've served their purpose:
 
 - After transforming input into a safe intermediate (query, structured object), strip the original prompt from context.
-- Subsequent reasoning sees **only trusted data**, eliminating latent injections.
+- Subsequent reasoning sees **only the structured artifact**. This step stops the injection in the text that you remove. An injection that the model copies into the artifact is still there.
 - A **strong variant** also removes intermediate LLM outputs that may have been tainted.
 
 Treat context as a staged pipeline: ingest untrusted text, transform it, then aggressively discard the original tainted material. Keep only signed-off structured artifacts that downstream steps are allowed to consume.
@@ -4472,6 +4499,8 @@ flowchart LR
 ```
 
 ## How to use it
+
+**Currency (December 2026):** On a current frontier model, removal for security alone is no longer the first measure: Anthropic writes that Claude Opus 5.5 resists indirect prompt injection better than any earlier Opus model. The same page still calls the marking of pasted text one guardrail next to other prompt-injection defenses, and OpenAI writes that the system must constrain the impact of an attack that succeeds. The pattern still earns its cost when a later step must not depend on untrusted text, when a rule limits the data that you keep, or when the model does not resist injected instructions. Removal stops only the injection in the text that you remove: the model can copy an injection into the structured artifact. Combine the pattern with a sandbox for the actions of the agent and a confirmation by the user. Sources: [Prompting Claude Opus 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5) (date not shown); [Designing AI agents to resist prompt injection](https://openai.com/index/designing-agents-to-resist-prompt-injection) (2026-03-11); [Design Patterns for Securing LLM Agents against Prompt Injections](https://arxiv.org/html/2506.08837v3) (2025-06-27).
 
 Customer-service chat, medical Q&A, database query generation, any multi-turn flow where initial text shouldn't steer later steps.
 
@@ -4511,10 +4540,10 @@ This manual orchestration reduces overall productivity and prevents developers f
 
 Implement a continuous autonomous loop that handles task selection, execution, and completion without human intervention. This pattern operationalizes the **ReAct paradigm** (Thought → Action → Observation) as a continuous execution cycle:
 
-1. **Fresh Context Per Iteration**: Each task starts with a clean context to avoid contamination
-2. **Autonomous Task Selection**: Use specialized subagents to pick the next appropriate task
-3. **Automated Git Management**: Handle commits and status updates through dedicated subagents
-4. **Intelligent Rate Limit Handling**: Detect rate limits and implement exponential backoff
+1. **Fresh Context Per Iteration**: Each CLI call starts with an empty context. A focused context for each task still gives better answers and costs less. The model no longer needs the reset to stay on task: one harness of Anthropic dropped it for Claude Opus 4.5 (see the first paragraph of How to use it)
+2. **Autonomous Task Selection**: The agent that does the work picks the next task from the todo file. The original script used a separate subagent for this
+3. **Automated Git Management**: The same agent commits each finished task. The original script used a separate subagent for this
+4. **Rate Limit Handling**: Detect a rate limit and wait until the reset time that the error message names
 5. **Stream-Based Progress Tracking**: Real-time feedback through JSON streaming
 6. **Configurable Execution Limits**: Safety bounds to prevent runaway execution
 
@@ -4555,6 +4584,8 @@ sequenceDiagram
 
 ## How to use it
 
+**Currency (December 2026):** On current Claude models, the loop is a feature of the harness. `/goal` in Claude Code makes a model check a completion condition after each turn and start the next turn, and Claude Code stops the loop when Claude makes no progress. With Claude Opus 4.5, the reset of the context was no longer necessary to keep the model on task in one harness of Anthropic, which dropped the resets and ran long builds as one session. A fresh context for each task is still worth the cost, because a focused context gives better answers and costs less. Before a run goes unattended, give it a definition of done, a check of its own work, a cap on turns or spend, and a person who approves the result. Sources: [Keep Claude working toward a goal](https://code.claude.com/docs/en/goal) (modified 2026-12-10); [Harness design for long-running apps](https://www.anthropic.com/engineering/harness-design-long-running-apps) (2026-03-24); [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-10).
+
 ### Prerequisites
 
 - CLI agent tool (Claude Code, etc.) with autonomous execution capabilities
@@ -4565,7 +4596,7 @@ sequenceDiagram
 
 1. **Task File Setup**: Create structured todo file with discrete, actionable tasks
 2. **Configure Loop Script**: Set iteration limits and rate limit handling parameters
-3. **Subagent Configuration**: Define specialized agents for task selection and git operations
+3. **Task selection and commits**: Let the agent that does the work pick the next task and commit each finished task. The best practices of Claude Code say that a subagent costs extra tokens and does not make the answer better
 4. **Safety Configuration**: Set appropriate permission levels and monitoring
 5. **Launch Loop**: Start autonomous execution with configured parameters
 
@@ -4593,6 +4624,7 @@ Much of the external while-loop is now available inside Claude Code itself, so c
 - **Background sessions**: `claude --bg` starts a session as a background agent and returns immediately, printing the session ID and management commands.
 - **Budget caps**: `claude -p --max-budget-usd 5.00 "query"` stops the run once estimated API spend reaches the amount, including subagent spend.
 - **In-process stop-hook loops**: a Stop hook that restarts the agent when completion criteria are not met achieves the same unattended looping without an external script (see [Stop Hook Auto-Continue Pattern](stop-hook-auto-continue-pattern.md)).
+- **Completion goals**: `/goal` makes a small model check a completion condition after each turn, and Claude Code stops the loop when Claude makes no progress. A goal does not change your permission mode, so goal turns that run unattended need auto mode; `claude -p` with `--permission-mode auto` runs the loop of a goal in one invocation. In an interactive session on Claude Code v2.1.269 or later, an API rate limit pauses the goal; if the session waits for a usage limit to reset, Claude resumes toward the goal when it resets. See [Keep Claude working toward a goal](https://code.claude.com/docs/en/goal).
 
 The external shell loop is still the right choice when you need cross-tool orchestration (mixing CLIs from different vendors), custom rate-limit policy across processes, or progress accounting over the todo file with plain Unix tooling.
 
@@ -5551,7 +5583,7 @@ Each error has a cost in an evaluation pipeline:
 
 ## Solution
 
-Keep the model judge for the judgments that need semantics. Remove its distortions with four controls. Calibrate it before it gates anything.
+Keep the model judge for the judgments that need semantics. Reduce its distortions with four controls. Calibrate it before it gates anything.
 
 **1. Swap the positions.** For each pair, grade `(A, B)` and `(B, A)`. Count a win only if the same candidate wins in both orders. If the two verdicts disagree, call it a tie, or send the pair to a stronger judge or to a person. Zheng et al. name this the conservative approach: "only declare a win when an answer is preferred in both orders". At a large scale, assign the positions at random.
 
@@ -5634,6 +5666,8 @@ def calibrate(judge_version, labeled):           # people gave a verdict for eac
 
 ## How to use it
 
+**Currency (December 2026):** The biases are still present on the models of 2024 and 2025. A study finds a self-preference bias in rubric-based evaluation on GPT-5 and Claude 4.5 Sonnet and Haiku. A preprint that arXiv lists for NeurIPS 2026 finds that a longer and more comprehensive list changes the verdict of five judges in 28.6% of the cases on average. The four controls reduce the biases without removing them, and a judge with more reasoning is not less biased. The pattern earns its cost when people calibrate the judge on a labeled slice after the controls, and when the gate uses only the items on which the judge agrees with the people. Sources: [Self-Preference Bias in Rubric-Based Evaluation of Large Language Models](https://arxiv.org/abs/2604.06996) (2026-04-08); [Auditing the Judge: Human-Derived Bias Discovery, Quantification, and Mitigation in LLM Judges](https://arxiv.org/abs/2611.33065) (2026-11-24); [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) (2026-01-09).
+
 1. **Grade in code what code can grade.** Schema validity, arithmetic, exact strings, and tool-call arguments go to a code grader. Anthropic ranks it first: "Fastest and most reliable". Send to the judge only the items that need semantics.
 2. **Write one question per item.** Tie each item to one observable requirement and to a pass condition. Add a length budget as an item when a longer answer can improve the score.
 3. **Ask for the evidence before the verdict.** The judge quotes the candidate. Reject a verdict with no quote, or with a quote that is not in the candidate (see [Evidence Questions, Not Verdict Questions](evidence-questions-not-verdict-questions.md)).
@@ -5649,7 +5683,7 @@ def calibrate(judge_version, labeled):           # people gave a verdict for eac
 
 **Pros:**
 
-- A verdict does not depend on the order, the length, or the family of the candidates.
+- The controls reduce the effect of the order, the length, and the family of the candidates on a verdict.
 - Each verdict carries evidence, so a failed item shows the team what to repair.
 - The calibration numbers show on which kind of case the judge is reliable.
 - Code grades each invariant faster, and with no error.
@@ -5660,6 +5694,7 @@ def calibrate(judge_version, labeled):           # people gave a verdict for eac
 - A labeled slice costs human time, and each change of the judge needs a new pass.
 - The tie rate increases, because only a consistent win counts.
 - Narrow items can miss a quality that the rubric does not name.
+- The controls reduce the biases and do not remove them. An ensemble of judges lowers the self-preference bias (SPB) and does not remove it: it "helps mitigate SPB, but without fully eliminating it" (Pombal, Rei, and Martins, 2026: [Self-Preference Bias in Rubric-Based Evaluation of Large Language Models](https://arxiv.org/abs/2604.06996)). A structured evaluation in dimensions lowers the self-preference bias by 31.5% on average (Yang and colleagues, 2026: [Quantifying and Mitigating Self-Preference Bias of LLM Judges](https://arxiv.org/abs/2604.22891)). Calibrate the judge after the controls, and gate only on the items where the judge agrees with the people.
 
 ### Failure modes
 
@@ -7106,7 +7141,7 @@ Design all tools to be **dual-use**: equally accessible and useful to both human
 
 **Core principle**: "Everything you can do, Claude can do. There's nothing in between."
 
-**Academic support**: Validated by LLM-HAS research (arXiv:2505.00753, 2025) showing shared interfaces reduce coordination overhead and improve human-agent collaboration.
+**Related research**: A survey of LLM-based human-agent systems (arXiv:2505.00753, revised 2026) covers the environment, the human feedback, the interaction types, and the orchestration of these systems. Its full text reports no test of one interface that humans and agents share.
 
 **Key characteristics of dual-use tools:**
 
@@ -7165,6 +7200,8 @@ trello.sh cards abc123 | jq '.[0].name'
 
 ## How to use it
 
+**Currency (December 2026):** The pattern holds on the models of a test of Microsoft. Claude Sonnet 5, Claude Sonnet 4.6, and GPT-5.3-Codex each reached a correctness of 5/5 on a CLI with its flat arguments, with no rewrite for agents. The same CLI cost 4x to 11x more per task in JSON mode, and the two smaller models, Claude Haiku 4.5 and MAI-Code-1-Flash, gave fewer correct deployments in that mode. In Claude Code, a custom command is now a skill in the Agent Skills open standard. Keep one CLI for both callers, and build a separate tool for agents only when the shared CLI gives clearly worse results. Sources: [Don’t rewrite your CLI for agents](https://developer.microsoft.com/blog/dont-rewrite-your-cli-for-agents) (2026-07-07); [Extend Claude with skills - Claude Code Docs](https://code.claude.com/docs/en/skills) (modified 2026-12-11).
+
 **Design principles:**
 
 1. **Start with human ergonomics**: If it makes sense to humans, it usually makes sense to agents
@@ -7181,7 +7218,7 @@ trello.sh cards abc123 | jq '.[0].name'
 
 **Claude Code implementation examples:**
 
-- **Slash commands**: `/commit`, `/pr`, `/feature-dev` work manually and in agent flows
+- **Skills and commands**: `/commit`, `/pr`, `/feature-dev` work manually and in agent flows; a custom command is a skill, and Claude can invoke a skill without you typing its command
 - **Hooks**: Humans can trigger hooks manually; agents trigger them automatically
 - **Bash mode**: `!command` visible to both human and agent in same terminal
 - **Permissions**: Pre-allowed tools work the same whether human or agent invokes them
@@ -7226,7 +7263,7 @@ trello.sh cards abc123 | jq '.[0].name'
 * [Why Human-Agent Systems Should Precede AI Autonomy](https://arxiv.org/html/2506.09420v1) (arXiv:2506.09420, June 2025) — argues for designing tools for both humans and agents from the start
 * Boris Cherny: "Tools were built for engineers, but now it's equal parts engineers and models... everything is dual use."
 * Boris Cherny: "I have a slash command for slash commit... I run it manually, but also Claude can run this for me. And this is pretty useful because we get to share this logic."
-* Cat Wu: "Claude Code has access to everything that an engineer does at the terminal. Making them dual use actually makes the tools a lot easier to understand. Everything you can do, Claude can do. There's nothing in between."
+* Cat Wu: "Claude Code has access to everything that an engineer does at the terminal. And I think when it comes to whether the tool should be dual use or not, I think making them dual use actually makes the tools a lot easier to understand. It just means that, okay, everything you can do, Claude can do. There’s nothing in between."
 * [AI & I Podcast: How to Use Claude Code Like the People Who Built It](https://every.to/podcast/transcript-how-to-use-claude-code-like-the-people-who-built-it)
 * [Arcjet: Designing a CLI for AI agents](https://arcjet.com/blog/designing-a-cli-for-ai-agents) (June 2, 2026) - treats CLIs as interfaces that must serve human and agent callers at once
 * [Claude Code skills documentation](https://code.claude.com/docs/en/skills) — documents the skill layout: a `SKILL.md` folder per skill under `~/.claude/skills/`, with optional `scripts/` that the agent executes rather than loads into context
@@ -7372,10 +7409,10 @@ While layered configuration files provide good baseline context, agents often ne
 
 Implement mechanisms for users to dynamically inject context into the agent's working memory during a session. Common approaches include:
 
-- **File/Folder At-Mentions:** Allowing users to type a special character (e.g., `@`) followed by a file or folder path (e.g., `@src/components/Button.tsx` or `@app/tests/`). The agent then ingests the content of the specified file or a summary of the folder into its current context for the ongoing task.
-- **Custom Slash Commands:** Enabling users to define reusable, named prompts or instructions in separate files (e.g., in `~/.claude/commands/foo.md`). These can be invoked with a slash command (e.g., `/user:foo`), causing their content to be loaded into the agent's context. This is useful for frequently used complex instructions or context snippets.
+- **File/Folder At-Mentions:** Allowing users to type a special character (for example, `@`) followed by a file or folder path (for example, `@src/components/Button.tsx` or `@app/tests/`). The agent then ingests the content of the specified file or a listing of the folder into its current context for the ongoing task.
+- **Custom Slash Commands:** Enabling users to define reusable, named prompts or instructions as skills (for example, in `.claude/skills/<name>/SKILL.md`). These can be invoked with a slash command (for example, `/skill-name`), which loads the body of the skill into the agent's context. Claude Code can also start a skill when the task calls for it. This is useful for frequently used complex instructions or context snippets.
 
-These methods allow for a more fluid and efficient way to provide targeted context exactly when needed. Current agent harnesses carry the same idea further: Claude Code supports `@` file references and `@server:resource` mentions for MCP resources, slash-command skills invoked with `/skill-name`, and Agent Skills whose `SKILL.md` metadata loads on demand with full instructions fetched only when used.
+These methods allow for a more fluid and efficient way to provide targeted context exactly when needed. Current agent harnesses carry the same idea further: Claude Code supports `@` file references and mentions of MCP resources, skills invoked with `/skill-name` or started by Claude, and Agent Skills whose name and description load in every session, with the body read only when the task calls for it.
 
 **File at-mention mechanics** (folded in from the retired On-Demand File Fetch entry):
 
@@ -7414,8 +7451,10 @@ sequenceDiagram
 
 ## How to use it
 
+**Currency (December 2026):** In Claude Code on current Claude models, a mention of a file with `@` is still a user action, and a mention of a directory shows a listing and not the content. Custom commands have been merged into skills: Claude reads the body of a skill only when the task calls for it, and can start it without a command from you. One study of 2026 on three model families, read as an abstract only, found a gain near zero when a strong harness finds the passages by itself. The same study found a gain when the corpus is too large to read. The pattern earns its cost in an interactive session where a person knows which context the task needs, or when the corpus is too large to read. Sources: [Common workflows](https://code.claude.com/docs/en/common-workflows) (modified 2026-12-08); [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-10); [Extend Claude with skills](https://code.claude.com/docs/en/skills) (modified 2026-12-10); [Is Progressive Disclosure All You Need for Long-Context Agents?](https://arxiv.org/abs/2607.17598) (2026-07-20).
+
 - Use `@` mentions for specific files or folders the task needs now; reserve baseline configuration files for instructions that apply to every session.
-- Encapsulate repeated multi-step instructions as named slash commands or skills instead of pasting them each time.
+- Put repeated multi-step instructions in a skill instead of pasting them each time. Claude Code loads the body of a skill only when Claude uses it, and Claude can start a skill without you typing its command.
 - Keep commands and skills version-controlled so the team shares one definition.
 - Enforce path allowlists, file size limits, and credential scanning on whatever the injection mechanism can pull in.
 
@@ -8369,6 +8408,8 @@ graph TD
 
 ## How to use it
 
+**Currency (December 2026):** In Claude Code, parallel sessions are now a feature: a session starts in a new worktree with `claude -w`, the desktop app runs several side by side, and cloud sessions run in the cloud. Cursor writes that you can run as many cloud agents as you want in parallel. The pattern still earns its cost when tests, builds, and linters can verify the output and you have more independent tasks than you can watch. OpenAI writes that Codex removed Enzyme at Asana from a five-sentence prompt, with up to four agents in parallel and an engineer who reviewed every proposed change. Watch the first runs of anything new before you trust it without supervision. Sources: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-11); [Cloud Agents](https://cursor.com/docs/background-agent) (modified 2026-12-09); [Asana completed a years-long code migration in 2 weeks with Codex](https://openai.com/index/asana) (2026-08-18).
+
 **Transitioning from assistant to factory:**
 
 **1. Shift your time investment:**
@@ -8394,10 +8435,11 @@ Instead of being the feedback loop yourself, set up:
 - Skills that encapsulate common operations
 - Linters and formatters that agents use
 
-**3. Use appropriate models for each mode:**
+**3. Set the conditions for a run without supervision:**
 
-- **Interactive mode**: Use "trigger happy" models like Opus for quick tasks
-- **Factory mode**: Use "lazy" research-oriented models like GPT-5.2 for autonomous work
+- **What done looks like**: Give the agent a goal condition, a spec file, or a failing test that it must turn green
+- **A limit and a sign-off**: Set what stops the run, where the result goes, and who approves the merge
+- **The first runs**: Watch the first few runs of anything new before you trust the agent without supervision
 
 **4. Embrace asynchronous workflows:**
 
@@ -8414,7 +8456,7 @@ user → spawn(agent1) + spawn(agent2) + spawn(agent3)
 
 **Practical example from AMP:**
 
-AMP is sunsetting their editor extensions (VS Code and JetBrains) because they believe:
+AMP announced on 2026-02-19 that it will end its editor extensions for VS Code and Cursor, because it believes:
 
 - The 1% of developers on the frontier only need to do 20% of their work in an editor
 - They aim to get that to 10% or 1%
@@ -8467,7 +8509,7 @@ The factory model is why AMP is killing their VS Code extension. The extension o
 ## References
 
 * [Raising an Agent Episode 9: The Assistant is Dead, Long Live the Factory](https://www.youtube.com/watch?v=2wjnV6F2arc) - AMP (Thorsten Ball, Quinn Slack, 2026-01-22); also at [ampcode.com/podcast/episode-9](https://ampcode.com/podcast/episode-9)
-* [Raising an Agent Episode 10](https://ampcode.com/podcast/episode-10) - AMP, 2026-02-05: announces the editor extension sunset ("the sidebar era is ending")
+* [Raising an Agent Episode 10](https://ampcode.com/podcast/episode-10) - AMP, 2026-02-05: announces that the editor extension will soon self-destruct ("We think the sidebar is dead.")
 * [The Coding Agent Is Dead](https://ampcode.com/news/the-coding-agent-is-dead) - AMP, 2026-02-19: written announcement that Amp for VS Code and Amp for JetBrains are being sunset
 * [OpenDevin: An Open Platform for AI Software Developers](https://arxiv.org/abs/2407.16741) - Wang et al., 2024 (later renamed OpenHands)
 * [AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation](https://arxiv.org/abs/2308.08155) - Wu et al. (Microsoft Research), 2023
@@ -8495,18 +8537,18 @@ Agents using multiple models or providers need intelligent fallback strategies t
 
 ## Solution
 
-Semantic error classification with intelligent fallback chains. Each failure is categorized into a specific reason type, and fallback behavior is tailored to that reason. Multi-model fallback chains are configured per-request, with provider-specific allowlists and cooldown tracking.
+Semantic error classification with intelligent fallback chains. Each failure is categorized into a specific reason type, and fallback behavior is tailored to that reason. Multi-model fallback chains are a default of the harness or a setting of a request, with cooldown tracking.
 
 **Core concepts:**
 
 - **Error classification**: Failures are mapped to semantic reason types (`timeout`, `rate_limit`, `auth`, `billing`, `format`, `context_overflow`), mapping provider-specific error codes to universal semantic types for consistent handling.
 - **Reason-aware fallback**: Different reasons trigger different fallback behaviors:
-  - `timeout`, `rate_limit`: Retry with next model in chain
-  - `auth`, `billing`: Fail immediately; retry won't help
+  - `timeout`, `rate_limit`: Move to the next model in the chain. OpenClaw first retries a rate limit on the same model within a bounded budget, then rotates the credential
+  - `auth`, `billing`: Disable or rotate the credential, then move to the next model. A retry on the same credential does not help
   - `format`, `context_overflow`: May retry with adjusted request
 - **User abort detection**: Distinguishes user-initiated aborts from timeout-induced aborts. User aborts rethrow immediately; timeouts trigger fallback.
-- **Multi-model chains**: Ordered list of `{provider, model}` candidates. Each attempt uses the next candidate until success or exhaustion.
-- **Provider allowlists**: Optional per-provider model restrictions prevent fallback to incompatible models.
+- **Multi-model chains**: Ordered list of `{provider, model}` candidates. OpenClaw retries the same model within a bounded budget first, then rotates the credential, and then moves to the next candidate.
+- **Model allowlists**: OpenClaw does not filter the fallbacks that you configure with its model allowlist. List only models that support your request.
 - **Diagnostics tracking**: Each failed attempt is recorded with error details, reason, status code, and provider/model for debugging.
 
 **Implementation sketch:**
@@ -8537,9 +8579,6 @@ async function runWithModelFallback<T>(params: {
       return { result, provider: candidate.provider, model: candidate.model, attempts };
     } catch (err) {
       const reason = classifyFailoverReason(err);
-      if (reason === "auth" || reason === "billing") {
-        throw err;  // Retry won't help
-      }
       if (isUserAbort(err)) {
         throw err;  // User canceled; don't fallback
       }
@@ -8593,11 +8632,14 @@ agents:
 
 ## How to use it
 
+**Currency (December 2026):** The pattern holds, but the source changed its policy, and the fallback chain is a setting of the harness or of the gateway. OpenClaw retries the same model with a bounded budget before it rotates a credential or changes the model, and auth and billing errors advance the fallback after OpenClaw disables or rotates the credential. OpenAI gives the other policy for these errors: do not switch routes for 401/403 errors or exhausted credits, and correct the cause. Use failover only when you can repeat a request safely and the other model meets the needs of the workflow. Let one layer control the retries across the application, the SDK, and the gateway. Sources: [Model failover](https://docs.openclaw.ai/concepts/model-failover) (date not shown); [Designing failover across OpenAI model providers](https://developers.openai.com/blog/designing-failover-across-openai-model-providers) (2026-10-14); [Router - Load Balancing](https://docs.litellm.ai/docs/routing) (date not shown).
+
 1. **Define fallback chains**: Specify ordered list of alternative models per use case (coding vs. general chat).
-2. **Configure allowlists**: Restrict fallback to models that support your request format (e.g., image models only).
-3. **Classify errors**: Map provider-specific error codes to semantic reasons for consistent handling.
+2. **List only capable fallbacks**: OpenClaw does not filter your fallback list with its model allowlist. List only models that support your request format (for example, image models only).
+3. **Classify errors**: Map provider-specific error codes to semantic reasons for consistent handling. Then set the policy for auth and billing errors: correct the cause, or disable the credential and move to the next model.
 4. **Track attempts**: Log each fallback attempt with provider, model, error, and reason for observability.
 5. **Handle exhaustion**: When all candidates fail, aggregate error messages to provide actionable feedback.
+6. **Use one retry owner**: Let the harness or the gateway control the retries. Retries in the application, the SDK, and the gateway multiply when each layer retries.
 
 **Pitfalls to avoid:**
 
@@ -8624,7 +8666,7 @@ agents:
 ## References
 
 - [OpenClaw model-fallback-runner.ts](https://github.com/openclaw/openclaw/blob/main/src/agents/model-fallback-runner.ts) - Fallback orchestration (`runWithModelFallback`)
-- [Release It!](https://www.pragmaticprogrammer.com/titles/mnee2) by Michael Nygard (2007) - Circuit Breaker pattern foundation
+- [Release It! Second Edition](https://pragprog.com/titles/mnee2/release-it-second-edition/) by Michael Nygard (2018) - Circuit Breaker pattern foundation
 - [OpenClaw failover-error.ts](https://github.com/openclaw/openclaw/blob/main/src/agents/failover-error.ts) - Error classification wrapper
 - [OpenClaw classification-rules.ts](https://github.com/openclaw/openclaw/blob/main/src/agents/failover/classification-rules.ts) - Reason classification rules for billing, rate limit, and overflow signals
 - [LiteLLM routing](https://docs.litellm.ai/docs/routing) - Independent implementation: router cooldowns, retries, and provider failover
@@ -8950,6 +8992,8 @@ workspace/
 
 ## How to use it
 
+**Currency (December 2026):** File-backed state still holds on current Claude models. The best practices of Claude Code start a fresh session from a written `SPEC.md`, and Claude Code keeps its own memory in files per project. An earlier harness of Anthropic handed the state to the next agent in an artifact at each context reset, until its author dropped the resets with Claude Opus 4.5. The context limit is no longer the usual trigger, because most current models have a 1M-token window with automatic compaction. The pattern earns its cost when steps are expensive to repeat, when a run can stop, or when several agents build on one state. Sources: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-10); [Harness design for long-running apps](https://www.anthropic.com/engineering/harness-design-long-running-apps) (2026-03-24); [How Claude remembers your project](https://code.claude.com/docs/en/memory) (modified 2026-12-11).
+
 **Best for:**
 
 - Multi-step workflows with expensive operations (API calls, data processing)
@@ -9018,10 +9062,9 @@ workspace/
 4. **Using framework primitives:**
 
    ```python
-   # FileStore previously shipped as langchain.storage; current releases
-   # expose it through the langchain-classic package
-   from langchain_classic.storage import FileStore
-   store = FileStore("agent_memory")
+   # The langchain-classic package exposes LocalFileStore
+   from langchain_classic.storage import LocalFileStore
+   store = LocalFileStore("agent_memory")
    store.mset([("step1", step1_data), ("step2", step2_data)])
    ```
 
@@ -9811,6 +9854,8 @@ sequenceDiagram
 
 ## How to use it
 
+**Currency (December 2026):** New terminal and VS Code sessions of Claude Code start in auto mode, where a classifier model reviews actions before they run. Keep a human gate for the operations that need a named approver, because the classifier can be wrong: an explicit `ask` rule prompts in auto mode. A survey of 203 developers found that 61% of those who reviewed the generated code carefully still often approved at least one type of agent action without close review. Anthropic measured that experienced users shift from approving each action to monitoring the agent and intervening when needed. The revision of 2026-07-28 of the Model Context Protocol (MCP) carries an `elicitation/create` request in an `InputRequiredResult`. Sources: [Choose a permission mode](https://code.claude.com/docs/en/permission-modes) (modified 2026-12-10); [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-10); [From Delegation to Action Approval: An Exploratory Study of Developers' Practices in Collaborating with AI Coding Agents](https://arxiv.org/abs/2611.10058) (2026-11-06); [Measuring AI agent autonomy in practice](https://www.anthropic.com/research/measuring-agent-autonomy) (2026-02-18); [Elicitation](https://modelcontextprotocol.io/specification/2026-07-28/client/elicitation) (2026-07-28).
+
 **When to apply:**
 
 - Production database operations (DELETE, DROP, ALTER)
@@ -9834,7 +9879,7 @@ sequenceDiagram
 }
 ```
 
-Commands on the `ask` list pause the agent until a human answers the permission prompt, which is the same gate-then-resume flow the Slack-based implementations use.
+Commands on the `ask` list pause the agent until a human answers the permission prompt, which is the same gate-then-resume flow the Slack-based implementations use. The `ask` list is the human gate: in auto mode, Claude Code asks you when an explicit `ask` rule matches a tool. Auto mode is the built-in starting mode of interactive terminal and VS Code sessions. In auto mode, a classifier model reviews actions before they run, and you approve an action that the classifier blocks.
 
 **Interrupt pattern (LangGraph):**
 
@@ -9854,7 +9899,7 @@ app = workflow.compile(checkpointer=MemorySaver())
 
 **Protocol-level elicitation (MCP):**
 
-An MCP server can pause mid-flow and send an `elicitation/create` request to the client, which renders the question and schema to the user and returns the answer to the agent. This gives any MCP-connected client the same interrupt semantics without a bespoke approval service.
+An MCP server can pause mid-flow and send an `elicitation/create` request to the client, which renders the question and schema to the user and returns the answer to the agent. This gives any MCP-connected client the same interrupt semantics without a bespoke approval service. In the revision of 2026-07-28, the server returns the request in an `InputRequiredResult`, and the client sends the answer in `inputResponses` when it retries the first request. The revisions of 2025-06-18 and 2025-11-25 send `elicitation/create` as a request that the server starts.
 
 **2. Configure approval channels:**
 
@@ -9909,7 +9954,7 @@ approval_channels:
 ## References
 
 - [Building Companies with Claude Code](https://claude.com/blog/building-companies-with-claude-code) - HumanLayer's core product coordinates agent actions with "human approval steps" via Slack
-- [HumanLayer on GitHub](https://github.com/humanlayer/humanlayer) - the open-source SDK is now largely deprecated ("the code here is pretty much all deprecated"); the company pivoted to a coding-agent IDE ([humanlayer.dev](https://www.humanlayer.dev))
+- [HumanLayer on GitHub](https://github.com/humanlayer/humanlayer) - the repository now holds a workspace that runs coding agents and lets a team steer them from one place; the page does not describe the approval SDK
 - [12-Factor Agents](https://github.com/humanlayer/12-factor-agents) - Factor 7 covers contacting humans via tool calls
 - [Claude Code permissions](https://code.claude.com/docs/en/permissions) - permission modes plus allow/ask/deny rules as a maintained standard implementation
 - [MCP elicitation specification](https://modelcontextprotocol.io/specification/2025-06-18/client/elicitation) - protocol-level mid-flow approval requests
@@ -11740,7 +11785,7 @@ Implement a system of layered configuration files (e.g., named `CLAUDE.md` or a 
 
 -   **Enterprise/Organizational Context:** A root-level file (`/<enterprise_root>/CLAUDE.md`) for policies or information shared across all projects in an organization.
 -   **User-Specific Global Context:** A file in the user's home directory (`~/.claude/CLAUDE.md`) for personal preferences, common tools, or notes shared across all their projects.
--   **Project-Specific Context:** A file within the project's root directory (`<project_root>/CLAUDE.md`), typically version-controlled, for project-specific instructions, architectural overviews, or key file descriptions.
+-   **Project-Specific Context:** A file within the project's root directory (`<project_root>/CLAUDE.md`), typically version-controlled, for project-specific instructions that the agent cannot work out from the code itself, such as the commands to confirm work and the decisions of the team.
 -   **Project-Local Context:** A local, non-version-controlled file (`<project_root>/CLAUDE.local.md`) for individual overrides, temporary notes, or secrets relevant to the project for that user.
 
 The agent intelligently merges or prioritizes these context layers, providing a rich, tailored baseline of information without manual intervention in each query.
@@ -11750,7 +11795,7 @@ Current Claude Code documentation extends the same layering with four mechanisms
 - **AGENTS.md interop**: Claude Code reads a repository's `AGENTS.md` in place of or alongside `CLAUDE.md`, so a repo set up for other coding agents works unchanged.
 - **Path-scoped rules**: `.claude/rules/*.md` files can carry a `paths` field so instructions load only when the agent works on matching files, keeping the baseline smaller.
 - **Imports**: `@path/to/import` in any memory file expands and loads the referenced file at launch (recursively, up to four hops).
-- **Auto memory**: alongside the layers you write, Claude writes its own learning notes per repository and loads them at the start of every session.
+- **Auto memory**: alongside the layers you write, Claude writes its own learning notes per repository. With auto memory on, the first 200 lines or 25KB of the index file `MEMORY.md` load at session start, and Claude reads the topic files on demand.
 
 ## Example (configuration hierarchy)
 
@@ -11776,6 +11821,8 @@ flowchart TD
 - **Practitioner origin:** popularized by Boris Cherny's account of Claude Code's design (interview linked below); limited formal academic literature
 
 ## How to use it
+
+**Currency (December 2026):** The layers still load in Claude Code, with rules that have a `paths` filter, imports, and `AGENTS.md`. On current Claude models, keep each layer short: Claude reads the repository itself, so write only what Claude cannot work out from the code, and put procedures in a skill. `/doctor prompt-audit` finds instructions that were written for older models, and Thoughtworks advises a check of each instruction against each new model. The pattern earns its cost when the layers hold commands, decisions, and team rules that apply in each session. Sources: [How Claude remembers your project](https://code.claude.com/docs/en/memory) (modified 2026-12-11); [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-10); [Agent instruction bloat](https://www.thoughtworks.com/radar/techniques/agent-instruction-bloat) (modified 2026-11-04); [AGENTS.md](https://agents.md) (date not shown).
 
 - Use this when model quality depends on selecting or retaining the right context.
 - Start with strict context budgets and explicit memory retention rules.
@@ -14691,6 +14738,8 @@ send_email(
 
 ## How to use it
 
+**Currency (December 2026):** The mechanism holds: sources of 2026 describe the same three steps (detect personal data, replace it with a placeholder, restore the real value). A gateway or a proxy before the model call is the usual place for the layer. The pattern pays off in a stated scope: a regulated workflow in which a later tool call needs the real value, and the model sees only the token. Use a hard redaction for a field that the model must never see and that no tool call writes back. The sources of 2026 report no measured result on a current frontier model. Sources: [Developers: Stop 80% of PII Before Any LLM Call](https://mlflow.org/articles/pii-redaction-llm) (2026-09-14); [PII Redaction for MCP: Stop Leaking SaaS Data to LLMs](https://truto.one/blog/how-to-implement-pii-redaction-when-passing-saas-data-to-llms-via-mcp) (2026-04-30); [Code execution with MCP: Building more efficient agents](https://www.anthropic.com/engineering/code-execution-with-mcp) (2025-11-04).
+
 **Best for:**
 
 - Workflows processing customer data, HR records, medical information
@@ -14791,20 +14840,22 @@ for call in plan:
 
 ## How to use it
 
+**Currency (December 2026):** The security form holds: a fixed list of tool calls keeps untrusted tool output out of the control flow, and Microsoft still lists checks of plan flow and verification of risky actions. The workflow form is narrower on current Claude models: Anthropic says to avoid prescribed steps unless their order or completeness matters. Plan mode in Claude Code is a plan that a person approves, not a fixed list of tool calls. Use a reviewed plan when a person must approve the work or when the agent works on a larger task on its own. When tool outputs are untrusted, use the security form with its fixed list of allowed tool calls. Sources: [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (2026-12-08); [Choose a permission mode](https://code.claude.com/docs/en/permission-modes) (modified 2026-12-10); [Expanding our long-running agents research preview](https://cursor.com/blog/long-running-agents) (2026-02-12); [Design Patterns for Securing LLM Agents against Prompt Injections](https://arxiv.org/html/2506.08837v3) (2025-06-27); [Defend against indirect prompt injection attacks](https://learn.microsoft.com/en-us/security/zero-trust/sfi/defend-indirect-prompt-injection) (modified 2026-11-04).
+
 Great for email-and-calendar bots, SQL assistants, code-review helpers—any task where the action set is known but parameters vary.
 
 ### Claude Code Plan Mode
 
-Claude Code implements this pattern through "plan mode" which shifts the agent into planning-only mode:
+Claude Code offers the workflow form of this pattern through "plan mode": Claude researches and writes a plan, a person approves the plan, and Claude then runs the normal agent loop. Plan mode does not fix the sequence of tool calls, so it does not give the protection of a fixed list of tool calls against prompt injection in tool outputs:
 
 1. **User shifts to plan mode**: Explicitly request planning (e.g., shift+tab in Claude Code CLI)
-2. **Agent generates detailed plan**: Creates step-by-step approach without executing
+2. **Agent generates detailed plan**: Writes a step-by-step plan. Edits through the file tools of Claude are usually blocked until you approve the edit or the plan, but a shell command that runs during planning can change files
 3. **Human reviews and approves**: Can modify plan before execution
 4. **Execution phase**: Agent follows the approved plan
 
 **Effectiveness:**
 
-- Can **2-3x success rates** for complex tasks by aligning on approach first
+- In October 2025, Boris Cherny of Anthropic said in an interview that plan mode "can like two, three X success rates pretty easily if you align on the plan first". The statement names no measurement and no model
 - Prevents wasted work from wrong assumptions
 - Allows human expertise to guide agent execution
 
@@ -14812,9 +14863,9 @@ Claude Code implements this pattern through "plan mode" which shifts the agent i
 
 The threshold of what requires planning changes with each model generation:
 
-> "The boundary changes with every model in a surprising way. Newer models are more intelligent, so the boundary of what you need plan mode for got pushed out a little bit. Before you used to need to plan, now you don't." —Boris Cherny (Anthropic)
+> "So the boundary of what you need plan mode for got pushed out a little bit. Like before you used to need to plan, now you don't." —Boris Cherny (Anthropic, October 2025)
 
-This means simpler tasks that once required planning can now be one-shot with more capable models (e.g., Sonnet 4.5 vs. Opus 4.1).
+In the same interview, Cherny said that Claude Code will probably remove plan mode when Claude recognizes by itself that you want a plan first.
 
 ### LangGraph Plan-and-Execute
 
@@ -14830,8 +14881,8 @@ The archived `langchain.experimental.plan_and_execute` package has been supersed
 * Beurer-Kellner et al. (2025), §3.1 (2) Plan-Then-Execute.
 * He et al. (2025), "Plan-Then-Execute: An Empirical Study of User Trust and Team Performance When Using LLM Agents As A Daily Assistant" – https://arxiv.org/abs/2502.01390
 * LangGraph plan-and-execute tutorial: https://langchain-ai.github.io/langgraph/tutorials/plan-and-execute/plan-and-execute/
-* Boris Cherny (Anthropic): "Plan mode... you kind of have to understand the limits and where you get in the loop. Plan mode can 2-3x success rates pretty easily if you align on the plan first."
-* Boris Cherny: "The boundary changes with every model... newer models are more intelligent so the boundary of what you need plan mode for got pushed out."
+* Boris Cherny (Anthropic, October 2025): "And so you kind of have to understand the limits and you have to understand where you get in the loop. And so something like plan mode, it can like two, three X success rates pretty easily if you align on the plan first."
+* Boris Cherny (Anthropic, October 2025): "So the boundary of what you need plan mode for got pushed out a little bit. Like before you used to need to plan, now you don't."
 * [AI & I Podcast: How to Use Claude Code Like the People Who Built It](https://every.to/podcast/transcript-how-to-use-claude-code-like-the-people-who-built-it)
 * Related patterns: [Discrete Phase Separation](discrete-phase-separation.md) splits one task into separate research, planning, and implementation conversations with fresh context; this pattern freezes a single plan before untrusted tool output arrives.
 
@@ -16025,17 +16076,21 @@ servers/
 
 ## How to use it
 
-**When to enable:** Anthropic's guidance is to enable tool search at 10+ tools, when definitions exceed 10k tokens, or when aggregating 200+ tools across MCP servers. Standard tool calling is a better fit below 10 tools or under 100 tokens of definitions.
+**Currency (December 2026):** Tool search is a default of Claude Code and of the Claude Agent SDK (Software Development Kit) now: MCP tools are deferred and discovered on demand. For a direct call of the API, you set the search up yourself, and both server-side variants run on Claude Opus 5.5, Claude Sonnet 5.5, and Claude Haiku 5.5. The post on GPT-5.6 says that its harness can use deferred discovery, which makes tools surfaceable only when needed. The review pass found no measurement of 2026 on a current model: the accuracy numbers of Anthropic are from November 2025 and name Claude Opus 4 and Claude Opus 4.5. The revision of 2026-07-28 of MCP adds no tool search primitive, but it lets a client cache the results of `tools/list`. Sources: [Connect Claude Code to tools via MCP](https://code.claude.com/docs/en/mcp) (modified 2026-12-10); [Tool search tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool) (date not shown); [Scale to many tools with tool search](https://code.claude.com/docs/en/agent-sdk/tool-search) (modified 2026-11-12); [How GPT-5.6 fuses frontier intelligence with frontier efficiency](https://openai.com/index/gpt-5-6-frontier-intelligence-efficiency) (2026-07-29); [Key Changes](https://modelcontextprotocol.io/specification/2026-07-28/changelog) (2026-07-28).
+
+**When to enable:** You enable tool search yourself when you call the API directly or write your own client. Claude Code and the Agent SDK enable it for you. Anthropic's guidance for a direct call is to enable tool search at 10+ tools, when definitions exceed 10k tokens, or when aggregating 200+ tools across MCP servers. Standard tool calling is a better fit below 10 tools or under 100 tokens of definitions.
 
 **For MCP server creators:**
 
 - Enhance the server `instructions` field; it becomes more critical with tool search because it tells the agent when to search for your tools
 - Include rich descriptions, tags, and logical grouping to improve searchability
+- Mark a tool that must load upfront with `"anthropic/alwaysLoad": true` in its `_meta` object (Claude Code v2.1.285 or later): Claude Code then loads that tool upfront, and the other tools stay deferred by default
 
 **For MCP client creators:**
 
 - Provide a search interface over tool names, descriptions, argument names, and argument descriptions (agentic search) rather than a fixed embedding index
 - Cache tool definitions that are frequently requested together, and use LRU caching for recently used tools to minimize reload overhead
+- Cache the results of `tools/list`: the revision of 2026-07-28 of MCP asks servers for a fixed order and adds the fields `ttlMs` and `cacheScope` to each result
 - Allow an explicit opt-out for users who prefer preloading
 
 **Implementation considerations:**
@@ -16102,7 +16157,7 @@ Long-running agent conversations with many tool calls can suffer from **quadrati
 
 Maintain prompt cache efficiency through **exact prefix preservation**: append new messages instead of modifying existing ones, and order messages so that the stable content sits at the front.
 
-**Core insight**: prompt caches work only on **exact prefix matches**. If the first N tokens of a request match a previous request, the cached computation can be reused. Caching operates at the token level, not the message level: the cache checks token by token, independent of message boundaries.
+**Core insight**: prompt caches work only on **exact prefix matches**. If the first N tokens of a request match a previous request, the cached computation can be reused. The lookup happens at the breakpoints of the vendor: on GPT-5.6 and later, OpenAI checks message endings and explicit breakpoints, and Anthropic checks the content blocks up to a breakpoint with `cache_control`.
 
 **Message ordering strategy:**
 
@@ -16175,6 +16230,8 @@ graph TD
 
 ## How to use it
 
+**Currency (December 2026):** The exact-prefix rule holds on current models: OpenAI requires the entire rendered prefix to match on GPT-5.6 and later, and every active Claude model caches by prefix. Automatic caching on Anthropic moves the breakpoint, but the order of the content still applies. When tools must change, defer the definitions with tool search instead of changing the list; Claude Code defers MCP tools by default on supported models. In MCP revision 2026-07-28, a server sends `notifications/tools/list_changed` to clients that asked for `toolsListChanged`, so do not ask for them mid-conversation. Sources: [How Claude Code uses prompt caching](https://code.claude.com/docs/en/prompt-caching) (modified 2026-12-10); [Lessons from building Claude Code: Prompt caching is everything](https://claude.dev/blog/lessons-from-building-claude-code-prompt-caching-is-everything/) (2026-04-30); [Prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching) (date not shown); [Prompt caching](https://platform.claude.com/docs/en/build-with-claude/prompt-caching) (date not shown); [Tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) (2026-07-28).
+
 **Prompt construction checklist:**
 
 1. Order messages by stability: static, then variable.
@@ -16188,11 +16245,11 @@ graph TD
 |-------------|----------------|------------|
 | Sandbox/approval mode | Modify permission message | Insert new `role=developer` message |
 | Working directory | Modify environment message | Insert new `role=user` message |
-| Tool list | Change mid-conversation | Avoid if possible; breaks cache |
+| Tool list | Change the definitions in the request | Keep the list that you send stable, and defer tool definitions with tool search |
 
 **MCP server considerations:**
 
-MCP servers can emit `notifications/tools/list_changed` to signal tool list changes. Avoid honoring this mid-conversation, because it breaks cache hits. Either delay the tool refresh until a conversation boundary or accept the cache miss as a necessary trade-off.
+In MCP revision 2026-07-28, servers send `notifications/tools/list_changed` to clients that opened a `subscriptions/listen` stream with `toolsListChanged: true`. Do not ask for these notifications mid-conversation, because a tool refresh breaks cache hits. Either delay the tool refresh until a conversation boundary, defer the tool definitions, or accept the cache miss as a necessary trade-off.
 
 **Compaction:**
 
@@ -16709,6 +16766,8 @@ class RLAIFAgent:
 
 ## How to use it
 
+**Currency (December 2026):** In the public training reports, a check that you can execute now sits at the center of reinforcement learning, and some reports add a reward that comes from a model (a judge or a critic). Anthropic still uses its constitution at various stages of the training process of Claude, and Claude builds rankings of responses from it. The pattern earns its cost when you train the policy or the reward model yourself, and the domain has no programmatic verifier. Sources: [How frontier models train on outcomes in 2026](https://huggingface.co/blog/sergiopaniego/agentic-rl-2026) (2026-08-10); [Claude's new constitution](https://www.anthropic.com/news/claude-new-constitution) (2026-01-22).
+
 - Use this when you need scalable feedback for alignment training beyond human annotation capacity
 - Start with a well-aligned supervisory model capable of evaluating your target domain
 - Implement hybrid RLAIF/RLHF for critical applications where human validation is important
@@ -16730,7 +16789,7 @@ class RLAIFAgent:
 - **Chicken-and-Egg Problem**: Requires a capable supervisory model to train frontier models
 - **Principle Design**: Requires careful crafting of constitutional principles
 
-**Where AI feedback still fits (2026):** reinforcement learning from verifiable rewards (RLVR) now dominates domains with checkable answers, such as math and code. Learned AI-feedback rewards persist mainly in open-ended domains — writing quality, tone, safety — where no programmatic verifier exists.
+**Where AI feedback still fits:** reinforcement learning from verifiable rewards (RLVR) covers domains with checkable answers, such as math and code. One report (Kimi K2) uses feedback from a self-critic for work that a check cannot reach, and it anchors that critic to the verifiable side.
 
 ## References
 
@@ -16739,7 +16798,7 @@ class RLAIFAgent:
 - [Direct Preference Optimization: Your Language Model is Secretly a Reward Model (Rafailov et al., 2023)](https://arxiv.org/abs/2305.18290)
 - [The RLHF Book](https://rlhfbook.com/) — documents production adoption of AI-feedback and preference pipelines through 2025-2026
 - [Self-Taught Evaluators (Meta AI, 2024)](https://arxiv.org/abs/2408.02666)
-- [OpenAI's CriticGPT announcement (July 2024)](https://openai.com/research/criticgpt)
+- [OpenAI's CriticGPT announcement (June 2024)](https://openai.com/index/finding-gpt4s-mistakes-with-gpt-4/)
 
 ---
 
@@ -16763,7 +16822,7 @@ Agents need a policy system that supports pattern matching, deny precedence, opt
 
 ## Solution
 
-Pattern-based policies with deny precedence and inheritance. The approach aligns with the academic Action Selector pattern (Beurer-Kellner et al., 2025), which treats the LLM as an instruction decoder rather than a live controller, validates tool parameters against strict schemas before execution, and prevents tool outputs from re-entering the selector prompt without more validation.
+Pattern-based policies with deny precedence and inheritance. The approach relates to the academic Action Selector pattern (Beurer-Kellner et al., 2025). In that pattern, the agent "acts merely as an action selector": it translates a request into one or more predefined tool calls, and no feedback from these actions returns to the agent.
 
 **Core concepts:**
 
@@ -16846,27 +16905,31 @@ type DelegatedToolPolicy = {
 };
 
 // Effective deny set = floor ∪ inherited denylist ∪ requester snapshot.
-// Delegation can only narrow the parent surface, never widen it. The floor
-// keeps earlier revocations in force even if the requester config changes mid-run.
+// The floor keeps earlier revocations in force even if the requester config changes mid-run.
+// A sub-agent cannot widen its own surface. Only an operator-owned delegateToolsTo
+// grant lets a requesting agent hand work to a target agent with more tools.
 ```
 
 **Policy resolution across layers:**
 
-The effective policy for an agent is merged from four layers before the matcher runs:
+The effective policy for an agent is merged from five layers before the matcher runs:
 
-1. `globalPolicy`, from `config.tools`
-2. `agentPolicy`, from the agent's own `tools` block
-3. `providerPolicy`, from `tools.byProvider`, matched on `modelProvider` and `modelId`
-4. `profile`, the agent-level profile or the global one, expanded through the tool groups
+1. The tool profile, from `tools.profile` or the agent's `tools.profile` (a base allowlist)
+2. The provider tool profile, from `tools.byProvider[provider].profile` or the agent's `tools.byProvider[provider].profile`
+3. The global or per-agent tool policy, from `tools.allow` / `tools.deny` and `agents.entries.*.tools.allow` / `.deny`
+4. The provider tool policy, from `tools.byProvider[provider].allow/deny` and the agent's `tools.byProvider[provider].allow/deny`
+5. The sandbox tool policy, from `tools.sandbox.tools.allow` / `.deny` (only when the session is sandboxed)
 
 The agent id comes from the session key (`resolveAgentIdFromSessionKey`), so one runtime can host agents with different policies.
 
 ## How to use it
 
+**Currency (December 2026):** The mechanism holds in OpenClaw on 2026-12-10: deny-first patterns with `*` wildcards, tool groups, the profiles `minimal`, `coding`, `messaging`, and `full`, and a sub-agent restriction layer. The documentation lists five policy layers, and the sandbox tool policy is the fifth: it applies only when the session is sandboxed. A hidden sub-agent gets a hard-deny layer that ordinary `allow` and `alsoAllow` entries cannot override, and only an operator-owned `delegateToolsTo` grant lets a requesting agent hand work to a target agent with more tools. The documentation states that `allow: ["write"]` also enables `apply_patch`, and it does not give that rule for `exec`. Tool policy filters tools by name, so add a sandbox when you must limit what an allowed `exec` command does. Sources: [Sub-agent tool policy](https://docs.openclaw.ai/tools/subagents/tool-policy) (date not shown); [Sandbox vs tool policy vs elevated](https://docs.openclaw.ai/gateway/sandbox-vs-tool-policy-vs-elevated) (date not shown); [Configuration — tool policy](https://docs.openclaw.ai/gateway/config-tools/tool-policy) (date not shown).
+
 1. **Define tool groups**: group related tools (`group:fs`, `group:runtime`) for bulk policy rules.
 2. **Choose a profile**: select a predefined profile (`minimal`, `coding`, `messaging`, `full`) as the baseline.
 3. **Add explicit rules**: layer allow and deny rules on top of the profile.
-4. **Configure subagent restrictions**: add deny rules for spawned agents. A deny floor captured at spawn time survives later requester config changes.
+4. **Configure subagent restrictions**: add deny rules for spawned agents. A deny floor captured at spawn time survives later requester config changes. In OpenClaw, a hidden sub-agent also gets a hard-deny layer by default. Ordinary `allow` and `alsoAllow` entries cannot override it. A session spawned with `visible: true` does not get these built-in denies. Only an operator-owned `delegateToolsTo` grant on the requesting agent lets it hand work to a target agent with more tools. The grant is not a `sessions_spawn` argument.
 5. **Filter tools at runtime**: pass only the tools that the matcher allows to the agent.
 
 **Failure modes / gotchas:**
@@ -18034,7 +18097,7 @@ When an AI agent interacts with a local development environment, it often needs 
 
 Provide a dedicated mechanism within the agent's interface (e.g., a special prefix like `!` or a specific command mode) that allows the user to directly issue a shell command to be executed in the local environment. Crucially, both the command itself and its full output (stdout and stderr) are automatically captured and injected into the agent's current conversational or working context.
 
-The `!` prefix syntax originates from IPython (2001). Among AI coding platforms, Claude Code documents it officially as shell mode; the examples below list other platforms' mechanisms, which are separate affordances and not a shared `!` convention.
+The `!` prefix syntax originates from IPython (2001). Claude Code documents it as shell mode. The Gemini CLI (command-line interface) documents the same prefix, and the page of the Cursor CLI shows `! shell`. The examples below list the mechanism of Claude Code and those of other platforms.
 
 This ensures that the agent is immediately aware of the command that was run and its results, allowing it to seamlessly incorporate this information into its ongoing tasks without requiring manual data transfer by the user.
 
@@ -18058,13 +18121,16 @@ sequenceDiagram
 ## Example
 
 -   Claude Code: typing `!ls -la` in interactive mode executes `ls -la` locally, and the command plus its output enter the conversation context (officially documented as shell mode).
--   Cursor: the agent can be granted terminal access and reads the results of commands it or the user runs in the IDE's integrated terminal - a UI-triggered mechanism, not a `!` prefix.
+-   Cursor: the page of the Cursor CLI says "Cursor is now Grok Build". The CLI has a Shell Mode, and the page shows `! shell`. The documentation of Grok Build says: "Grok Build runs shell commands directly in your terminal."
 -   Continue.dev: the assistant reads from the IDE's integrated terminal on demand, a different injection path again.
 -   OpenAI Code Interpreter: executes Python in a sandboxed cell and returns the output - same user-visible effect (command plus output become context), different mechanism.
 
 ## How to use it
 
+**Currency (December 2026):** The docs of Claude Code still document shell mode: a command with the prefix `!` runs locally, and the command and its output enter the conversation context. The command needs no approval from Claude and runs outside the sandbox, except in a session of strict sandbox mode. Claude responds to the output automatically; set `respondToBashCommands` to `false` to add the output without a response. Gemini CLI documents the same prefix, so the prefix is not limited to Claude Code. Sources: [Interactive mode](https://code.claude.com/docs/en/interactive-mode) (modified 2026-12-09); [CLI commands](https://geminicli.com/docs/reference/commands) (date not shown).
+
 - Use this when agent success depends on reliable tool invocation and environment setup.
+- In the shell mode of Claude Code, the command needs no approval from Claude. The command runs outside the sandbox, except in a session of strict sandbox mode. Claude responds to the output automatically, and the response costs the same as a normal prompt. Set `respondToBashCommands` to `false` in `settings.json` to add the output without a response.
 - Implement PTY-aware execution with graceful fallback for non-interactive commands.
 - Validate commands before execution (allowlist-based, dangerous pattern detection).
 - Capture full output (stdout, stderr, exit codes) for complete context.
@@ -18461,12 +18527,14 @@ The agent sees only the skill description initially. When it invokes the skill, 
 
 ## How to use it
 
+**Currency (December 2026):** Claude Code has built-in support for skills now: it loads the description of each skill, and the body only when the model uses the skill. A large library still has a cost: each description stays in the context. With a pool of 100 skills, a preprint measured that only 3.3% of the skills that the agents used were the expected ones, on average for Codex with GPT-5.4 and Gemini CLI with Gemini-3.1-Pro-Preview. The rate of success changed little in that study. A skill that an agent writes still needs a gate: in February 2026, learned skills raised the resolve rate of gpt-5-mini, while the pass rate of Claude Sonnet 4.5 stayed at its maximum. Sources: [Extend Claude with skills](https://code.claude.com/docs/en/skills) (modified 2026-12-10); [Demystifying Agent Skills: Why They Work—Until They Don’t](https://arxiv.org/html/2608.14036v1) (2026-08-14); [Automatically Learning Skills for Coding Agents](http://gepa.dev/blog/2026/02/18/automatically-learning-skills-for-coding-agents) (2026-02-18).
+
 **Implementation phases:**
 
 1. **Ad-hoc to saved**: the agent writes code to solve the immediate problem. If the solution works, it saves the code to the `skills/` directory under a descriptive name (`skills/pdf_to_markdown.py`).
 2. **Saved to reusable**: refactor for generalization (parameterize hard-coded values), add basic error handling, and settle the function signature.
 3. **Reusable to documented**: add docstrings with purpose, parameters, returns, and examples. Include prerequisites and dependencies, and note when the skill was last tested or validated.
-4. **Documented to capability**: the agent discovers skills through a directory listing, the skills become part of its effective capability set, and skills compose into higher-level workflows.
+4. **Documented to capability**: write a `SKILL.md` file for each documented skill. In a harness that supports Agent Skills, the model discovers the skill through its name and its description, and skills compose into higher-level workflows.
 
 **Skill organization:**
 
@@ -18483,7 +18551,9 @@ skills/
     └── test_sentiment.py     # Validation tests for skills
 ```
 
-**Discovery:** list the skills directory and read the first docstring line of each file as its description. A skill without a docstring is not discoverable.
+**Discovery:** in a harness that supports Agent Skills, the harness loads the name and the description of each skill at the start. It loads the rest of the skill when the model uses it. Write the description so that it says when to use the skill. In a harness without that support, list the skills directory and read the first docstring line of each file as its description. A skill without a docstring is then not discoverable.
+
+**Gate each skill that the agent writes:** run the tasks with and without the skill before you add the skill to the library. Let a person approve each change of the library. Keep out a skill that the model does not use, or that makes a task slower.
 
 ## Trade-offs
 
@@ -18499,7 +18569,7 @@ skills/
 - Requires the discipline to save and organize skills
 - Skills can become stale or outdated
 - Needs maintenance and testing infrastructure
-- Agents must be prompted to check skills before they write new code
+- In a harness without support for Agent Skills, agents must be prompted to check skills before they write new code
 - Quality varies: not all saved code is good code
 
 **Anti-patterns to avoid:**
@@ -18518,7 +18588,7 @@ skills/
 - **Stale skills:** saved code goes out of date as its dependencies change. Review skill quality and relevance on a schedule, with a deprecation policy for outdated skills.
 - **Silent regressions:** a skill without a test can break without notice. Give each skill an example and a test case.
 
-**Maintenance and curation:** document from the start, prompt agents to check the library before they write new code, review and curate the library on a periodic schedule, keep documentation standards for new skills, and use version control to track skill evolution.
+**Maintenance and curation:** document from the start, review and curate the library on a periodic schedule, keep documentation standards for new skills, and use version control to track skill evolution. In a harness without support for Agent Skills, prompt agents to check the library before they write new code.
 
 ## References
 
@@ -19780,7 +19850,11 @@ graph TD
 
 ## How to use it
 
+**Currency (December 2026):** In Claude Code, the fan-out for a mechanical change is now a command: `/batch` splits one big change across many files into 5 to 30 units and shows the plan. After your approval, each unit gets its own worktree and opens a pull request or reports what happened. OpenAI writes that Codex removed Enzyme at Asana from a five-sentence prompt, with up to four agents in parallel and an engineer who reviewed every proposed change. The conditions did not change: the targets must be independent, the rules must be clear, and tests must verify each chunk. Sources: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-11); [Asana completed a years-long code migration in 2 weeks with Codex](https://openai.com/index/asana) (2026-08-18).
+
 **Implementation approach:**
+
+In Claude Code, start with the command `/batch` for one big mechanical change across many files. Write the fan-out in the prompt, as in the pseudo-code below, when your harness has no such command.
 
 ```pseudo
 # Main agent orchestration
@@ -19823,7 +19897,7 @@ for batch in batches:
 
 **Pros:**
 
-- **Massive parallelization**: Many chunks migrate concurrently instead of one at a time; no measured speedup figure is published for this pattern
+- **Massive parallelization**: Many chunks migrate concurrently instead of one at a time. OpenAI reports one measured case: with Codex, Asana completed a code migration in about two weeks, for which it projected roughly five more years at its prior pace.
 - **Easy verification**: Each subagent handles tractable chunk
 - **Fault isolation**: One subagent failing doesn't break others
 - **Reproducible**: Same migration applied consistently across all files
@@ -19861,8 +19935,8 @@ for batch in batches:
 
 ## References
 
-* Boris Cherny: "There's an increasing number of people internally at Anthropic using a lot of credits every month. Spending over a thousand bucks. The common use case is code migration. Framework A to framework B. The main agent makes a big to-do list for everything and map reduces over a bunch of subagents. Start 10 agents and go 10 at a time and migrate all the stuff over."
-* Boris Cherny: "Lint rules... there's some kind of lint rule you're rolling out, there's no auto fixer because static analysis can't really—it's too simplistic for it. Framework migrations... we just migrated from one testing framework to a different one. That's a pretty common one where it's super easy to verify the output."
+* Boris Cherny: "there’s actually an increasing number of people internally at Anthropic that are using a lot of credits every month. Like, you know, spending like over a thousand bucks every month. And this percent of people was growing actually pretty fast. And I think the common use case is code migration. And so what they’re doing is framework A to framework B. There’s the main agent, it makes a big to-do list for everything and then just kind of map reduces over a bunch of subagents. So you instruct Claude like, yeah, start 10 agents and then just go like, you know, 10 at a time and just migrate all the stuff over."
+* Boris Cherny: "I think the most classic is lint rules. So there’s, you know, there’s some kind of lint rule you’re rolling out, there’s no auto fixer because it’s like, you know, static analysis can’t really—it’s kind of too simplistic for it. I think other stuff is framework migrations. Like, we just migrated from one testing framework to a different one. That’s a pretty common one where it’s super easy to verify the output."
 * [AI & I Podcast: How to Use Claude Code Like the People Who Built It](https://every.to/podcast/transcript-how-to-use-claude-code-like-the-people-who-built-it)
 * [Cursor Blog: Scaling Agents](https://cursor.com/blog/scaling-agents) — Production use with hundreds of concurrent agents; case studies include Solid→React migration (+266K/-193K edits)
 * [Environment-in-the-Loop: Rethinking Code Migration with LLM-based Agents](https://arxiv.org/html/2602.09944v1) (2026) — academic treatment of LLM migration agents
@@ -19899,7 +19973,7 @@ When each engineer configures their AI agent independently:
 1. **Permission rules**: `permissions.allow`, `permissions.ask`, and `permissions.deny`, evaluated deny first, then ask, then allow
 2. **Hooks**: Event-triggered automation such as `PreToolUse` checks
 3. **Subagents**: Team-standard specialized agents, stored as `.claude/agents/*.md` files
-4. **Slash commands**: Shared workflows everyone can use
+4. **Skills**: Shared workflows that everyone can use; custom commands are skills now, and the files in `.claude/commands/` keep working
 5. **Settings layering**: Repo-level settings plus gitignored local overrides for personal additions
 
 ```json
@@ -19933,9 +20007,11 @@ When each engineer configures their AI agent independently:
 }
 ```
 
-Subagents are not entries in this file: each is a Markdown definition under `.claude/agents/` (for example `.claude/agents/security-review.md`), which the harness picks up automatically. Alongside the JSON config, keep an [`AGENTS.md`](https://agents.md) file for the prose rules — setup commands, test commands, code style. AGENTS.md is the cross-tool standard now read by Codex, Cursor, Gemini CLI, Claude Code, and other agents.
+Subagents are not entries in this file: each is a Markdown definition under `.claude/agents/` (for example `.claude/agents/security-review.md`), which the harness picks up automatically. Alongside the JSON config, keep an [`AGENTS.md`](https://agents.md) file for the prose rules — setup commands, test commands, code style. AGENTS.md is the cross-tool standard: the page of AGENTS.md lists Codex, Cursor, and Gemini CLI (a command-line interface), and it says that over 60k open-source projects use the format. By default, Claude Code reads `AGENTS.md` only when it finds no `CLAUDE.md` in the working directory or above it.
 
 ## How to use it
+
+**Currency (December 2026):** The docs of Claude Code still tell a team to commit `.claude/settings.json`: everyone who clones the repository gets the same permissions and hooks. Custom commands are skills now; the files in `.claude/commands/` keep working. The deny rules of the committed file apply right away. The allow rules and the hooks wait until each person accepts the trust dialog for that folder. Sources: [Settings files and precedence](https://code.claude.com/docs/en/settings) (modified 2026-12-08); [Extend Claude with skills](https://code.claude.com/docs/en/skills) (modified 2026-12-10); [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-10).
 
 **Implementation steps:**
 
@@ -19945,7 +20021,7 @@ Start with common settings all team members need:
 
 - Commands everyone runs (git, test runners, linters)
 - Sensitive paths no one should modify
-- Standard workflows as slash commands
+- Standard workflows as skills
 
 ### 2. Version control it
 
@@ -19957,7 +20033,7 @@ git push
 
 ### 3. Team adoption
 
-New team members automatically get the configuration when they clone:
+New team members get the deny rules when they clone. The allow rules and the hooks start after each person accepts the trust dialog for that folder:
 
 ```bash
 git clone repo
@@ -19988,7 +20064,7 @@ Most platforms merge layered configs with local overrides taking precedence.
 
 **Benefits observed in enterprise deployments (from transcript):**
 
-> "Companies that have really big deployments of Claude Code... have settings.json that you check into the code base... you can use this to pre-allow certain commands so you don't get permission prompted every time. And also to block certain commands... and share it with the whole team so everyone gets to use it." —Boris Cherny
+> "companies that have really big deployments of Claude Code... Having settings.json that you check into the code base... you can use this to pre-allow certain commands so you don't get permission prompted every time. And also to block certain commands... and share it with the whole team so everyone gets to use it." —Boris Cherny
 
 ## Trade-offs
 
@@ -20020,7 +20096,7 @@ Most platforms merge layered configs with local overrides taking precedence.
 
 ## References
 
-* Boris Cherny: "Companies that have really big deployments of Claude Code... having settings.json that you check into the code base is really important because you can use this to pre-allow certain commands so you don't get permission prompted every time. And also to block certain commands... and this way as an engineer I don't get prompted and I can check this in and share it with the whole team so everyone gets to use it."
+* Boris Cherny: "companies that have really big deployments of Claude Code... Having settings.json that you check into the code base is really important because you can use this to pre-allow certain commands so you don't get permission prompted every time. And also to block certain commands... And this way as an engineer, I don't get prompted and I can check this in and share it with the whole team so everyone gets to use it."
 * [AI & I Podcast: How to Use Claude Code Like the People Who Built It](https://every.to/podcast/transcript-how-to-use-claude-code-like-the-people-who-built-it)
 * [Claude Code permissions](https://code.claude.com/docs/en/permissions) — the documented allow/ask/deny rule schema and evaluation order
 * [Claude Code settings reference](https://code.claude.com/docs/en/settings-reference) — the documented settings file schema, including hooks events such as `PreToolUse`
@@ -21097,6 +21173,8 @@ result = gateway.get_result(job.job_id)
 
 ## How to use it
 
+**Currency (December 2026):** The pattern holds: one gateway still gives discovery, authentication, routing, and metering for many providers. Microsoft asks for a gateway in front of every MCP server. The revision of 2026-07-28 of MCP changes what that gateway must do: the protocol has no session handshake, and each request carries its method name in an HTTP header. A gateway can route, authorize, and meter on that header. Serve the revision of 2025-11-25 on the same endpoint for current clients. Sources: [What is a MCP Gateway? The Missing Piece for Enterprise AI Infrastructure](https://konghq.com/blog/learning-center/what-is-a-mcp-gateway) (2026-06-10); [The 2026-07-28 Specification](https://blog.modelcontextprotocol.io/posts/2026-07-28) (2026-07-28); [How AgentCore Gateway supports the MCP 2026-07-28 spec](https://aws.amazon.com/blogs/machine-learning/how-agentcore-gateway-supports-the-mcp-2026-07-28-spec) (2026-07-28); [The state of MCP security in 2026](https://techcommunity.microsoft.com/blog/microsoft-security-blog/the-state-of-mcp-security-in-2026/4531327) (2026-06-26).
+
 **Best for:**
 
 - Teams deploying agents that need 10+ external capabilities
@@ -21106,6 +21184,7 @@ result = gateway.get_result(job.job_id)
 **Implementation considerations:**
 
 - **Protocol choice**: MCP (Model Context Protocol) provides a natural fit since agents already speak it natively. The gateway acts as an MCP server exposing all tools.
+- **Protocol revisions**: The revision of 2026-07-28 of MCP removes the session handshake, and each request carries its method name in the HTTP header `Mcp-Method`. A gateway can route, authorize, and meter on that header without parsing the body. Serve that revision and the revision of 2025-11-25 on the same endpoint, so that existing clients keep working.
 - **Sync vs async**: Short tools (search, lookups) execute inline. Long tools (video generation, large scrapes) return a job ID and execute on background workers.
 - **Credential management**: Users can bring their own API keys for specific providers (BYOK) to reduce costs, while the gateway provides default keys for convenience.
 - **Schema normalization**: Each provider's response is normalized to a consistent output schema so agents don't need provider-specific parsing logic.
@@ -21550,7 +21629,10 @@ sequenceDiagram
 
 ## How to use it
 
-- Pick the isolation level to match the workload: full VMs for untrusted or long-lived work, microVMs or containers for fast per-task sandboxes.
+**Currency (December 2026):** The isolated machine is now a part of the platforms, so a team that uses one of them does not build it. Claude Managed Agents runs each session in a fresh Linux container, and the code execution tool of the Messages API runs code in a sandboxed container with no internet access. Codex, Claude Code, and Gemini CLI have a sandbox for the commands of the agent; OpenAI described the sandbox of Codex in a post of November 2026. Claude Managed Agents is in beta, and the user turns Bash sandboxing in Claude Code on with `/sandbox`. The platforms use containers and limits of the operating system for their sandboxes; a microVM platform, such as AWS Lambda MicroVMs, remains an option when you need stronger isolation. Sources: [Choosing an agent environment](https://platform.claude.com/docs/en/managed-agents/choosing-an-environment) (date not shown); [Code execution tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool) (date not shown); [Inside the Codex sandbox](https://openai.com/index/inside-the-codex-sandbox) (2026-11-18); [Running self-hosted AI agent sandboxes with AWS Lambda MicroVMs](https://aws.amazon.com/blogs/compute/running-self-hosted-ai-agent-sandboxes-with-aws-lambda-microvms) (2026-09-18).
+
+- Start with the sandbox that your platform ships: a managed agent platform, an API with a code execution tool, or a coding harness with a sandbox. Turn the sandbox on when the harness does not start it for you.
+- Build your own machine only when you write your own harness, or when the tools must run on infrastructure that you control. Then pick the isolation level to match the workload: full VMs for untrusted or long-lived work, microVMs or containers for fast per-task sandboxes.
 - Give the agent a scoped entry point (shell, file API, or screen) rather than raw host access, and snapshot or reset the filesystem between sessions.
 - Budget for cold starts: keep warm pools or reuse a session for multi-step tasks instead of provisioning per call.
 - Log everything that runs inside the machine so results and failures can be audited after the fact.
@@ -21734,6 +21816,8 @@ flowchart TD
 
 ## How to use it
 
+**Currency (December 2026):** A current frontier model reads an image in the same request as the text, so a task with one image needs no integration. Gemini 4 Hydrogen takes PDFs, charts, audio, and recorded video as input, so the provider also decides if you extract frames. The cost depends on the provider: Claude bills one visual token per patch of 28 × 28 pixels, and at OpenAI the caller sets a detail level with values that depend on the model. The API of Claude rejects a screenshot that is too large in the computer use toolset, so resize those images in your application. The pattern earns its cost for a loop that reads screenshots or video, for a pipeline with many images, or for a self-hosted open model. Sources: [Introducing Gemini 4 Hydrogen for Agentic Workflows](https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen) (2026-11-12); [Vision](https://platform.claude.com/docs/en/build-with-claude/vision) (date not shown); [Images and vision](https://developers.openai.com/api/docs/guides/images-vision) (date not shown).
+
 - Use when tasks require visual understanding—UI debugging, document processing, image analysis, video comprehension, or code generation from screenshots.
 
 - **Choose provider by use case**: all frontier providers accept images, so pick by task fit and verify current capability against the provider's own documentation (for example Anthropic's computer-use tool for screenshot-driven agents, or an open-source multimodal model for self-hosting).
@@ -21752,7 +21836,6 @@ flowchart TD
 **Cons:**
 
 - Higher computational costs for visual processing
-- Larger model requirements
 - Potential privacy concerns with visual data
 - May require specialized infrastructure for video processing
 - Quality depends on visual model capabilities
@@ -21846,11 +21929,13 @@ async run_llm_and_tools(text):
   - LiveKit describes the history fix directly: "When interrupted, the agent stops speaking and automatically truncates its conversation history to include only the portion of the speech that the user heard before interruption". In its source, each TTS audio frame carries timed text, and an interrupted segment reports its playback position. The text that stays is "The text that actually reached the user, accounting for interruptions".
   - The adaptive interruption mode of LiveKit "uses an audio model to distinguish real interruptions from backchannel acknowledgments". Its tuning guide lists "Agent cuts users off mid-thought" and "Agent is interrupted by short acknowledgments" as common symptoms.
   - Pipecat processes an `InterruptionFrame` as a system frame. System frames outrank data and control frames in the queue of each processor, and the interruption cancels the current tasks of that processor.
-  - A tool is not stopped by the interruption in LiveKit: "A tool continues running in the background until it returns". For work that "takes more than a few seconds", its guide recommends an async tool, so that "the agent can keep talking and send progress updates while the tool runs".
+  - A regular tool is not stopped by the interruption in LiveKit: it "can't send progress updates, be cancelled, or stop the LLM from calling the same tool twice". For work that "takes more than a few seconds", its guide recommends an async tool, so that "the agent can keep talking".
   - For the wait, LiveKit shows "a pre-synthesized hold message" that "avoids TTS latency during tool execution". Pipecat ships the remark for a long wait as an optional extension, `WaitReassuranceLLMExtension`. Its default interval is 10 seconds of quiet, and it instructs the model: "Never report a result or a finding, never say the work is done, and ask no questions and make no offers or promises".
 - **Unverified / Unclear:** No source measures the effect of the hold message or gives a threshold for it. The interval of 10 seconds of Pipecat is the quiet time before a progress remark, not before the first acknowledgement. No source gives accuracy figures for the turn and interruption models. LiveKit licenses its turn detection models under a separate model license, and self-hosted use of adaptive mode counts toward a monthly development allowance.
 
 ## How to use it
+
+**Currency (December 2026):** The docs of LiveKit and of Pipecat still describe these loops for a pipeline that you assemble from speech-to-text, a language model, and text-to-speech. With a speech-to-speech service, such as Gemini Live or OpenAI Realtime, the provider can detect the end of the turn and the barge-in. LiveKit and Pipecat say so, and OpenAI writes that GPT‑Live‑1 avoids the handoffs of a chained pipeline. Use these loops when you control the turn logic of the pipeline. Sources: [Turns overview](https://docs.livekit.io/agents/build/turns/) (date not shown); [Interruptions](https://docs.pipecat.ai/pipecat/fundamentals/interruptions) (date not shown); [Build more natural voice experiences with GPT‑Live‑1 in the API](https://openai.com/index/introducing-gpt-live-1-in-the-api) (2026-09-10).
 
 1. **Start from the framework defaults.** LiveKit enables the turn detector by default, with an endpointing minimum delay of 0.5 seconds and a maximum of 3.0 seconds. Tune from measurements, not by feel.
 2. **Keep two detectors.** Use VAD for barge-in, because it is fast. Use the semantic detector for end of turn, because it must be correct. Do not use one model for both jobs.
@@ -21953,6 +22038,8 @@ evals:
 
 ## How to use it
 
+**Currency (December 2026):** A run of a live model against fixed tool results is still the form of a regression test of an agent. In one dated run of 2026-09-07 on three cases, Claude Fable 5.1 and Gemini 3.8 Flash gave the same tool sequence in 18 structural runs, and the judge gave the maximum score to each answer. The words of an agent still vary from run to run. A hard invariant can block a release, and a judge score is one signal to investigate. The pattern earns its cost when the tools have side effects, when the team keeps each mock near the real tool, and when only the hard invariants block the pull request. Sources: [AI Agent Regression Testing After a Prompt or Model Change](https://openrouter.ai/blog/tutorials/ai-agent-regression-testing-after-a-prompt-or-model-change) (2026-09-30); [How to test AI agents](https://www.honeyhive.ai/learn/testing-ai-agents) (modified 2026-11-03); [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) (2026-01-09).
+
 **Best for:** agent workflows where tools have side effects (APIs, databases), CI/CD pipelines that need workflow validation, prompt engineering and optimization, and regression testing for agent behavior changes.
 
 **1. Create a mock layer for tools:**
@@ -22036,6 +22123,7 @@ The article notes that the evals work "not nearly as well as I hoped it would" b
 - **Non-deterministic**: LLM variability makes flaky tests common
 - **Mock maintenance and tuning overhead**: mocks must stay in sync with real tool behavior, and prompts and mock responses need continuous adjustment
 - **Limited signal**: mixed pass/fail results provide ambiguous guidance
+- **Counter-evidence (December 2026):** a structural check can gate a release. With the tool results and the judge fixed, OpenRouter ran three cases three times on each of Claude Fable 5.1 and Gemini 3.8 Flash on 2026-09-07 ([OpenRouter, 2026](https://openrouter.ai/blog/tutorials/ai-agent-regression-testing-after-a-prompt-or-model-change)). The 18 structural runs gave the same tool sequence, and the judge gave the maximum score to each answer. The guide says: "Treat a broken hard invariant as a release blocker and a score drop as something to investigate." Anthropic expects that a regression eval "should have a nearly 100% pass rate" ([Anthropic, 2026](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)). In that guide, the weak signal is the judge score, and the hard invariant blocks the release.
 
 **Operational challenges:**
 

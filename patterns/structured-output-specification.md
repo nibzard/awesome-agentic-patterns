@@ -24,6 +24,8 @@ signals: ["Agent output feeds databases, APIs, or other agents", "Classification
 anti_signals: ["Task needs open-ended free-form text", "Output shape changes too often to keep a schema"]
 related: ["action-selector-pattern", "llm-map-reduce-pattern", "discrete-phase-separation", "reasoning-token-firewall", "subagent-compilation-checker"]
 updated_at: '2026-10-13'
+last_reviewed: '2026-12-11'
+review_verdict: 'confirmed'
 ---
 
 ## Problem

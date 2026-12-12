@@ -7,10 +7,12 @@ category: "Reliability & Eval"
 source: "https://arxiv.org/abs/2212.08073"
 tags: [rlhf, rlaif, constitutional-ai, synthetic-data, feedback, alignment, evaluation]
 summary: "Uses an AI model guided by written principles to critique outputs and label preferences, which train a reward model that optimizes the policy"
-signals: ["Human preference annotation is too expensive or slow to scale", "Domain experts for labeling are scarce", "Evaluation criteria can be written as explicit principles"]
-anti_signals: ["No capable, well-aligned supervisory model for the target domain", "Critical outputs need human validation that AI labels cannot replace"]
+signals: ["You train the policy or the reward model yourself", "Human preference labels are too expensive or slow to scale, or experts for the domain are scarce", "The domain has no programmatic verifier that can serve as the reward", "Evaluation criteria can be written as explicit principles or a rubric"]
+anti_signals: ["You only call a model through an API and you do not train it", "The task has a programmatic check: use the check as the reward", "No capable, well-aligned supervisory model for the target domain, or the outputs need a human validation that AI labels cannot replace"]
 related: ["self-critique-evaluator-loop", "anti-reward-hacking-grader-design", "inference-healed-code-review-reward", "variance-based-rl-sample-selection"]
-updated_at: "2026-10-13"
+updated_at: "2026-12-11"
+last_reviewed: "2026-12-11"
+review_verdict: "scoped"
 ---
 
 ## Problem
@@ -79,6 +81,8 @@ class RLAIFAgent:
 
 ## How to use it
 
+**Currency (December 2026):** In the public training reports, a check that you can execute now sits at the center of reinforcement learning, and some reports add a reward that comes from a model (a judge or a critic). Anthropic still uses its constitution at various stages of the training process of Claude, and Claude builds rankings of responses from it. The pattern earns its cost when you train the policy or the reward model yourself, and the domain has no programmatic verifier. Sources: [How frontier models train on outcomes in 2026](https://huggingface.co/blog/sergiopaniego/agentic-rl-2026) (2026-08-10); [Claude's new constitution](https://www.anthropic.com/news/claude-new-constitution) (2026-01-22).
+
 - Use this when you need scalable feedback for alignment training beyond human annotation capacity
 - Start with a well-aligned supervisory model capable of evaluating your target domain
 - Implement hybrid RLAIF/RLHF for critical applications where human validation is important
@@ -100,7 +104,7 @@ class RLAIFAgent:
 - **Chicken-and-Egg Problem**: Requires a capable supervisory model to train frontier models
 - **Principle Design**: Requires careful crafting of constitutional principles
 
-**Where AI feedback still fits (2026):** reinforcement learning from verifiable rewards (RLVR) now dominates domains with checkable answers, such as math and code. Learned AI-feedback rewards persist mainly in open-ended domains — writing quality, tone, safety — where no programmatic verifier exists.
+**Where AI feedback still fits:** reinforcement learning from verifiable rewards (RLVR) covers domains with checkable answers, such as math and code. One report (Kimi K2) uses feedback from a self-critic for work that a check cannot reach, and it anchors that critic to the verifiable side.
 
 ## References
 
@@ -109,4 +113,4 @@ class RLAIFAgent:
 - [Direct Preference Optimization: Your Language Model is Secretly a Reward Model (Rafailov et al., 2023)](https://arxiv.org/abs/2305.18290)
 - [The RLHF Book](https://rlhfbook.com/) — documents production adoption of AI-feedback and preference pipelines through 2025-2026
 - [Self-Taught Evaluators (Meta AI, 2024)](https://arxiv.org/abs/2408.02666)
-- [OpenAI's CriticGPT announcement (July 2024)](https://openai.com/research/criticgpt)
+- [OpenAI's CriticGPT announcement (June 2024)](https://openai.com/index/finding-gpt4s-mistakes-with-gpt-4/)

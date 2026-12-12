@@ -10,7 +10,9 @@ summary: "Agent plans its own queries, fans out parallel search workers across s
 signals: ["Open-ended research question needs multiple search rounds", "Answer needs synthesis across many sources", "Answers need source citations or information beyond the training cutoff"]
 anti_signals: ["A single retrieval round or internal model knowledge answers the question", "Token cost or latency budget is tight"]
 related: ["sub-agent-spawning", "inference-time-scaling", "llm-map-reduce-pattern", "context-minimization-pattern", "output-verification-loop"]
-updated_at: "2026-11-23"
+updated_at: "2026-12-11"
+last_reviewed: "2026-12-11"
+review_verdict: "changed"
 ---
 
 ## Problem
@@ -48,7 +50,7 @@ The key mechanism is a self-reflective iteration loop: after each search cycle, 
 5. **Reflection on gaps**: The coordinator identifies questions the findings raised but did not answer, and spawns more workers with narrower queries
 6. **Cited synthesis**: Maintain a per-session index that ties each claim to its source, so the final report can cite properly
 
-**Search depth follows need.** The source article describes three levels, analogous to autonomy levels: L1, where the model decides on its own when to search; L2, where the user explicitly triggers search; and L3, a multi-step iterative research mode for comprehensive coverage.
+**Search depth follows need.** The source article lists four types of AI web search. The types are no search, a default mode in which the model decides when to search, a dedicated search mode that the user starts, and a deep research mode. The article compares the four types to the levels of self-driving cars: the closer to L4, the more the model searches for a grounded answer.
 
 ```mermaid
 flowchart TD
@@ -71,6 +73,8 @@ flowchart TD
 
 ## How to use it
 
+**Currency (December 2026):** On a current frontier model, the research loop is a feature of the product: Anthropic writes that research in Claude runs on Claude Opus 5.5 and runs multiple searches that build on each other. One open model learns the loop in training: Tongyi DeepResearch has 30.5 billion parameters and trains end to end for deep research. Use the research mode or the web search tool of the provider first, and build your own loop only when that feature does not reach your sources or your citation rules. Parallel search workers still pay off when the question splits into independent directions: Google finds large gains from added agents on parallelizable tasks, and diminishing returns or drops on sequential workflows. The loop is expensive: Anthropic measured about 15 times the tokens of a chat for its multi-agent system, on models of 2025. Sources: [Use research on Claude](https://support.claude.com/en/articles/11088861-use-research-on-claude) (date not shown); [Tongyi DeepResearch Technical Report](https://arxiv.org/abs/2510.24701) (2025-10-28); [Towards a science of scaling agent systems: When and why agent systems work](https://research.google/blog/towards-a-science-of-scaling-agent-systems-when-and-why-agent-systems-work) (2026-01-28); [How we built our multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system) (2025-06-13).
+
 **When to implement:**
 
 - Open-ended research requiring strategy adaptation and multi-source synthesis
@@ -84,6 +88,7 @@ flowchart TD
 - **Caching**: Consider a cached web index for quick retrieval, using search APIs primarily for URL discovery and then pulling content directly
 - **Parallelization**: Web search is easily parallelizable; spawn multiple workers for speed
 - **Search like a person**: Do not stop at the first result; check multiple sources and iterate with refined queries
+- **Build or use**: Start with the research mode or the web search tool of the provider. Build your own loop when the product does not reach your sources, or when you must control each step. That loop costs more tokens: in the data of Anthropic, multi-agent systems use about 15 times more tokens than chats
 
 **Combinations:** Pair with a reflection loop for self-correction, and with agentic RAG for document retrieval over private sources.
 

@@ -10,7 +10,9 @@ summary: "Classifies each model failure by reason and falls back along a model c
 signals: ["The agent calls models from multiple providers or models", "Timeouts and rate limits interrupt requests", "Blind retries waste calls on auth or billing errors"]
 anti_signals: ["A single model with no alternative provider", "Downstream parsing cannot handle output differences between models", "Extra latency and API charges from failed attempts are not acceptable"]
 related: ["agent-circuit-breaker", "budget-aware-model-routing-with-hard-cost-caps", "agent-sdk-for-programmatic-control", "extended-coherence-work-sessions"]
-updated_at: "2026-10-13"
+updated_at: "2026-12-11"
+last_reviewed: "2026-12-11"
+review_verdict: "changed"
 ---
 
 ## Problem
@@ -25,18 +27,18 @@ Agents using multiple models or providers need intelligent fallback strategies t
 
 ## Solution
 
-Semantic error classification with intelligent fallback chains. Each failure is categorized into a specific reason type, and fallback behavior is tailored to that reason. Multi-model fallback chains are configured per-request, with provider-specific allowlists and cooldown tracking.
+Semantic error classification with intelligent fallback chains. Each failure is categorized into a specific reason type, and fallback behavior is tailored to that reason. Multi-model fallback chains are a default of the harness or a setting of a request, with cooldown tracking.
 
 **Core concepts:**
 
 - **Error classification**: Failures are mapped to semantic reason types (`timeout`, `rate_limit`, `auth`, `billing`, `format`, `context_overflow`), mapping provider-specific error codes to universal semantic types for consistent handling.
 - **Reason-aware fallback**: Different reasons trigger different fallback behaviors:
-  - `timeout`, `rate_limit`: Retry with next model in chain
-  - `auth`, `billing`: Fail immediately; retry won't help
+  - `timeout`, `rate_limit`: Move to the next model in the chain. OpenClaw first retries a rate limit on the same model within a bounded budget, then rotates the credential
+  - `auth`, `billing`: Disable or rotate the credential, then move to the next model. A retry on the same credential does not help
   - `format`, `context_overflow`: May retry with adjusted request
 - **User abort detection**: Distinguishes user-initiated aborts from timeout-induced aborts. User aborts rethrow immediately; timeouts trigger fallback.
-- **Multi-model chains**: Ordered list of `{provider, model}` candidates. Each attempt uses the next candidate until success or exhaustion.
-- **Provider allowlists**: Optional per-provider model restrictions prevent fallback to incompatible models.
+- **Multi-model chains**: Ordered list of `{provider, model}` candidates. OpenClaw retries the same model within a bounded budget first, then rotates the credential, and then moves to the next candidate.
+- **Model allowlists**: OpenClaw does not filter the fallbacks that you configure with its model allowlist. List only models that support your request.
 - **Diagnostics tracking**: Each failed attempt is recorded with error details, reason, status code, and provider/model for debugging.
 
 **Implementation sketch:**
@@ -67,9 +69,6 @@ async function runWithModelFallback<T>(params: {
       return { result, provider: candidate.provider, model: candidate.model, attempts };
     } catch (err) {
       const reason = classifyFailoverReason(err);
-      if (reason === "auth" || reason === "billing") {
-        throw err;  // Retry won't help
-      }
       if (isUserAbort(err)) {
         throw err;  // User canceled; don't fallback
       }
@@ -123,11 +122,14 @@ agents:
 
 ## How to use it
 
+**Currency (December 2026):** The pattern holds, but the source changed its policy, and the fallback chain is a setting of the harness or of the gateway. OpenClaw retries the same model with a bounded budget before it rotates a credential or changes the model, and auth and billing errors advance the fallback after OpenClaw disables or rotates the credential. OpenAI gives the other policy for these errors: do not switch routes for 401/403 errors or exhausted credits, and correct the cause. Use failover only when you can repeat a request safely and the other model meets the needs of the workflow. Let one layer control the retries across the application, the SDK, and the gateway. Sources: [Model failover](https://docs.openclaw.ai/concepts/model-failover) (date not shown); [Designing failover across OpenAI model providers](https://developers.openai.com/blog/designing-failover-across-openai-model-providers) (2026-10-14); [Router - Load Balancing](https://docs.litellm.ai/docs/routing) (date not shown).
+
 1. **Define fallback chains**: Specify ordered list of alternative models per use case (coding vs. general chat).
-2. **Configure allowlists**: Restrict fallback to models that support your request format (e.g., image models only).
-3. **Classify errors**: Map provider-specific error codes to semantic reasons for consistent handling.
+2. **List only capable fallbacks**: OpenClaw does not filter your fallback list with its model allowlist. List only models that support your request format (for example, image models only).
+3. **Classify errors**: Map provider-specific error codes to semantic reasons for consistent handling. Then set the policy for auth and billing errors: correct the cause, or disable the credential and move to the next model.
 4. **Track attempts**: Log each fallback attempt with provider, model, error, and reason for observability.
 5. **Handle exhaustion**: When all candidates fail, aggregate error messages to provide actionable feedback.
+6. **Use one retry owner**: Let the harness or the gateway control the retries. Retries in the application, the SDK, and the gateway multiply when each layer retries.
 
 **Pitfalls to avoid:**
 
@@ -154,7 +156,7 @@ agents:
 ## References
 
 - [OpenClaw model-fallback-runner.ts](https://github.com/openclaw/openclaw/blob/main/src/agents/model-fallback-runner.ts) - Fallback orchestration (`runWithModelFallback`)
-- [Release It!](https://www.pragmaticprogrammer.com/titles/mnee2) by Michael Nygard (2007) - Circuit Breaker pattern foundation
+- [Release It! Second Edition](https://pragprog.com/titles/mnee2/release-it-second-edition/) by Michael Nygard (2018) - Circuit Breaker pattern foundation
 - [OpenClaw failover-error.ts](https://github.com/openclaw/openclaw/blob/main/src/agents/failover-error.ts) - Error classification wrapper
 - [OpenClaw classification-rules.ts](https://github.com/openclaw/openclaw/blob/main/src/agents/failover/classification-rules.ts) - Reason classification rules for billing, rate limit, and overflow signals
 - [LiteLLM routing](https://docs.litellm.ai/docs/routing) - Independent implementation: router cooldowns, retries, and provider failover

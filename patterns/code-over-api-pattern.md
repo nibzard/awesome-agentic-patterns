@@ -23,7 +23,9 @@ summary: "Agent writes code that calls tools and processes data inside a sandbox
 signals: ["Data-heavy workflows over spreadsheets, databases, or logs", "A workflow has a clear sequence of tool calls you can map out upfront", "Fan-out over many items would overflow context with direct tool calls", "Token cost or latency matters"]
 anti_signals: ["No secure sandboxed code execution environment is available", "Open-ended research where each next step depends on the last result", "LLM reasoning is needed between tool calls, such as per-item personalization", "Single one-off tool calls or small results that fit easily in context"]
 related: ["code-then-execute-pattern", "dual-use-tool-design", "virtual-machine-operator-agent", "llm-friendly-api-design", "session-scoped-context-runtime-for-agent-tools"]
-updated_at: "2026-11-23"
+updated_at: "2026-12-11"
+last_reviewed: "2026-12-11"
+review_verdict: "changed"
 ---
 
 ## Problem
@@ -121,10 +123,12 @@ sequenceDiagram
 ## Evidence
 
 - **Anthropic** reports 150K → 2K tokens (98.7%) for tool definitions loaded on demand rather than upfront; its spreadsheet example returns 5 of 10,000 rows to the model.
-- **Bifrost**, a third-party implementation, measures 58.2–92.8% input-token reductions for code-mode tool calling at 508 tools.
-- **Cloudflare's** announcement reports qualitative benefits (fan-out efficiency, fewer round-trips) without numeric claims.
+- **Bifrost**, a third-party implementation, measures 58.2–92.8% input-token reductions for code-mode tool calling as the number of tools grows from 96 to 508.
+- **Cloudflare's** announcement of February 2026 reports that two tools, `search()` and `execute()`, give access to the entire Cloudflare API in about 1,000 tokens, and that Code Mode reduces input tokens by 99.9% for a large API.
 
 ## How to use it
+
+**Currency (December 2026):** In the internal evaluations of Anthropic on a production Claude model, programmatic tool calling reduced billed input tokens by roughly 38 percent on a 75-tool benchmark with no change in task accuracy. On long tasks, a benchmark of Pydantic on eight current models, with Claude Sonnet 5.5 among them, shows a cost lower by 58 percent and a wall time lower by 51 percent. The pattern does not pay on small jobs and on workflows with one sequential call per turn: on τ²-bench, programmatic tool calling left scores unchanged and cost roughly 8 percent more. The Claude API and Cloudflare offer the mechanism now, so build your own bindings only when no feature of the platforms fits your case. Code execution can reduce the number of points where a client approves an operation, so the tool handler on the server must enforce the approval of each operation. Sources: [Programmatic tool calling](https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling) (date not shown); [Code mode: make your agents 2x faster and 2x cheaper on long tasks](https://pydantic.dev/articles/why-code-mode-is-the-future) (2026-10-28); [Code Mode: give agents an entire API in 1,000 tokens](https://blog.cloudflare.com/code-mode-mcp) (2026-02-20); [Build a Code Mode MCP server](https://developers.cloudflare.com/agents/model-context-protocol/guides/build-codemode-mcp-server) (modified 2026-10-27).
 
 **Best for:**
 
@@ -147,10 +151,10 @@ sequenceDiagram
 
 **Implementation steps:**
 
-1. Design tool APIs as typed interfaces that are intuitive for code generation
-2. Implement secure bindings that control access to external resources
-3. Configure the sandbox with appropriate security constraints
-4. Let the model generate code against the provided APIs, execute it in isolation, and return only condensed results
+1. Use the feature of a platform when it offers one. On the Claude API, add the code execution tool of version `code_execution_20260120` or later, and set `allowed_callers` on each tool that the code can call. Cloudflare gives a Code Mode software development kit (SDK) and a server that applies Code Mode server-side
+2. Build your own bindings only when no platform feature fits your case. Then design typed tool interfaces, implement secure bindings, and configure the sandbox
+3. Keep the approval of each operation in the tool handler on the server. One run of generated code calls many tools, so the client has fewer points to approve an operation
+4. Let the model generate code against the APIs, execute the code in isolation, and return only condensed results
 
 **Execution environment options:**
 

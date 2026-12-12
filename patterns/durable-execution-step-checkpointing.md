@@ -20,6 +20,8 @@ evidence_grade: high
 related: ["filesystem-based-agent-state", "exact-action-authorization-binding", "human-in-loop-approval-framework", "dead-mans-switch-for-scheduled-agent-jobs"]
 domains: ["ops", "enterprise", "coding"]
 updated_at: "2026-11-25"
+last_reviewed: "2026-12-11"
+review_verdict: "confirmed"
 ---
 
 ## Problem

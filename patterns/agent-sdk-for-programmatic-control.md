@@ -11,6 +11,8 @@ signals: ["Agent must run in CI/CD pipelines or scheduled jobs", "Batch processi
 anti_signals: ["Microservices architecture that prefers REST or gRPC APIs", "High-frequency calls or real-time streaming", "Task needs conversational clarification"]
 related: ["cli-native-agent-orchestration", "surface-scoped-system-prompt", "failover-aware-model-fallback", "sandboxed-tool-authorization", "llm-observability"]
 updated_at: "2026-10-13"
+last_reviewed: "2026-12-11"
+review_verdict: "confirmed"
 ---
 
 ## Problem

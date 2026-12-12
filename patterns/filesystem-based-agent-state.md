@@ -18,10 +18,12 @@ summary: >-
   Agents persist intermediate results and working state to files, creating durable
   checkpoints that enable workflow resumption, recovery from failures, and support
   for long-running tasks.
-signals: ["Multi-step workflows with expensive operations such as API calls or data processing", "Tasks may be interrupted or exceed single-session context limits", "Several agents or sessions build on earlier work"]
-anti_signals: ["Short tasks that finish in one session with cheap steps", "The execution environment has no persistent storage", "Concurrent writers with no file locking or atomic writes"]
+signals: ["Multi-step workflows with expensive operations such as API calls or data processing", "Tasks may be interrupted, or a small model reaches its context limit in one session", "Several agents or sessions build on earlier work"]
+anti_signals: ["Short tasks with cheap steps that fit in one session of a model with a large context window", "The execution environment has no persistent storage", "Concurrent writers with no file locking or atomic writes"]
 related: ["episodic-memory-retrieval-injection", "cross-cycle-consensus-relay", "proactive-agent-state-externalization", "tracker-as-desired-state-reconciliation", "filesystem-mediated-host-delegation"]
-updated_at: '2026-10-13'
+updated_at: '2026-12-11'
+last_reviewed: '2026-12-11'
+review_verdict: 'scoped'
 ---
 
 ## Problem
@@ -82,6 +84,8 @@ workspace/
 ```
 
 ## How to use it
+
+**Currency (December 2026):** File-backed state still holds on current Claude models. The best practices of Claude Code start a fresh session from a written `SPEC.md`, and Claude Code keeps its own memory in files per project. An earlier harness of Anthropic handed the state to the next agent in an artifact at each context reset, until its author dropped the resets with Claude Opus 4.5. The context limit is no longer the usual trigger, because most current models have a 1M-token window with automatic compaction. The pattern earns its cost when steps are expensive to repeat, when a run can stop, or when several agents build on one state. Sources: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-10); [Harness design for long-running apps](https://www.anthropic.com/engineering/harness-design-long-running-apps) (2026-03-24); [How Claude remembers your project](https://code.claude.com/docs/en/memory) (modified 2026-12-11).
 
 **Best for:**
 
@@ -151,10 +155,9 @@ workspace/
 4. **Using framework primitives:**
 
    ```python
-   # FileStore previously shipped as langchain.storage; current releases
-   # expose it through the langchain-classic package
-   from langchain_classic.storage import FileStore
-   store = FileStore("agent_memory")
+   # The langchain-classic package exposes LocalFileStore
+   from langchain_classic.storage import LocalFileStore
+   store = LocalFileStore("agent_memory")
    store.mset([("step1", step1_data), ("step2", step2_data)])
    ```
 

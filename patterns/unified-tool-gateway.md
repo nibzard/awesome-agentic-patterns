@@ -19,7 +19,9 @@ related: ["progressive-tool-discovery", "tool-capability-compartmentalization"]
 anti_patterns: ["direct-api-integration-per-tool"]
 tools: ["mcp-servers", "api-gateway", "tool-registry"]
 domains: ["tool-use", "infrastructure", "ops"]
-updated_at: "2026-10-13"
+updated_at: "2026-12-10"
+last_reviewed: "2026-12-10"
+review_verdict: "changed"
 ---
 
 ## Problem
@@ -77,6 +79,8 @@ result = gateway.get_result(job.job_id)
 
 ## How to use it
 
+**Currency (December 2026):** The pattern holds: one gateway still gives discovery, authentication, routing, and metering for many providers. Microsoft asks for a gateway in front of every MCP server. The revision of 2026-07-28 of MCP changes what that gateway must do: the protocol has no session handshake, and each request carries its method name in an HTTP header. A gateway can route, authorize, and meter on that header. Serve the revision of 2025-11-25 on the same endpoint for current clients. Sources: [What is a MCP Gateway? The Missing Piece for Enterprise AI Infrastructure](https://konghq.com/blog/learning-center/what-is-a-mcp-gateway) (2026-06-10); [The 2026-07-28 Specification](https://blog.modelcontextprotocol.io/posts/2026-07-28) (2026-07-28); [How AgentCore Gateway supports the MCP 2026-07-28 spec](https://aws.amazon.com/blogs/machine-learning/how-agentcore-gateway-supports-the-mcp-2026-07-28-spec) (2026-07-28); [The state of MCP security in 2026](https://techcommunity.microsoft.com/blog/microsoft-security-blog/the-state-of-mcp-security-in-2026/4531327) (2026-06-26).
+
 **Best for:**
 
 - Teams deploying agents that need 10+ external capabilities
@@ -86,6 +90,7 @@ result = gateway.get_result(job.job_id)
 **Implementation considerations:**
 
 - **Protocol choice**: MCP (Model Context Protocol) provides a natural fit since agents already speak it natively. The gateway acts as an MCP server exposing all tools.
+- **Protocol revisions**: The revision of 2026-07-28 of MCP removes the session handshake, and each request carries its method name in the HTTP header `Mcp-Method`. A gateway can route, authorize, and meter on that header without parsing the body. Serve that revision and the revision of 2025-11-25 on the same endpoint, so that existing clients keep working.
 - **Sync vs async**: Short tools (search, lookups) execute inline. Long tools (video generation, large scrapes) return a job ID and execute on background workers.
 - **Credential management**: Users can bring their own API keys for specific providers (BYOK) to reduce costs, while the gateway provides default keys for convenience.
 - **Schema normalization**: Each provider's response is normalized to a consistent output schema so agents don't need provider-specific parsing logic.

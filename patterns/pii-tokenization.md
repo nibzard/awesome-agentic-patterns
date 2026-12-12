@@ -16,10 +16,12 @@ tags:
 slug: pii-tokenization
 id: pii-tokenization
 summary: "Replaces PII in tool results with placeholder tokens before the model sees them and restores the real values in outgoing tool calls"
-signals: ["Agent workflows handle customer, HR, or medical records", "Compliance rules such as GDPR, HIPAA, or CCPA apply", "Agent routes data between tools without needing to read raw values"]
-anti_signals: ["Agent must reason over the actual content of the sensitive values", "Data contains no PII", "Tokenization would replace access controls and encryption instead of adding to them"]
+signals: ["Compliance rules such as GDPR, HIPAA, or CCPA apply to customer, HR, or medical records that reach the model context", "A later tool call needs the real value, and the agent routes the data without reading it"]
+anti_signals: ["Agent must reason over the actual content of the sensitive values", "Data contains no PII, or the model does not need the value and no tool call writes it back, so hard redaction is enough", "Tokenization would replace access controls and encryption instead of adding to them"]
 related: ["context-minimization-pattern", "lethal-trifecta-threat-model", "local-first-credential-broker", "policy-gated-tool-proxy", "sandboxed-tool-authorization"]
-updated_at: '2026-10-13'
+updated_at: '2026-12-10'
+last_reviewed: '2026-12-10'
+review_verdict: 'scoped'
 ---
 
 ## Problem
@@ -76,6 +78,8 @@ send_email(
 ```
 
 ## How to use it
+
+**Currency (December 2026):** The mechanism holds: sources of 2026 describe the same three steps (detect personal data, replace it with a placeholder, restore the real value). A gateway or a proxy before the model call is the usual place for the layer. The pattern pays off in a stated scope: a regulated workflow in which a later tool call needs the real value, and the model sees only the token. Use a hard redaction for a field that the model must never see and that no tool call writes back. The sources of 2026 report no measured result on a current frontier model. Sources: [Developers: Stop 80% of PII Before Any LLM Call](https://mlflow.org/articles/pii-redaction-llm) (2026-09-14); [PII Redaction for MCP: Stop Leaking SaaS Data to LLMs](https://truto.one/blog/how-to-implement-pii-redaction-when-passing-saas-data-to-llms-via-mcp) (2026-04-30); [Code execution with MCP: Building more efficient agents](https://www.anthropic.com/engineering/code-execution-with-mcp) (2025-11-04).
 
 **Best for:**
 

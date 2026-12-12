@@ -19,7 +19,9 @@ anti_signals:
 evidence_grade: high
 related: ["deterministic-grader-in-the-loop", "anti-reward-hacking-grader-design", "workflow-evals-with-mocked-tools", "rlaif-reinforcement-learning-from-ai-feedback"]
 domains: ["evaluation", "research", "coding"]
-updated_at: "2026-11-25"
+updated_at: "2026-12-11"
+last_reviewed: "2026-12-11"
+review_verdict: "contested"
 ---
 
 ## Problem
@@ -43,7 +45,7 @@ Each error has a cost in an evaluation pipeline:
 
 ## Solution
 
-Keep the model judge for the judgments that need semantics. Remove its distortions with four controls. Calibrate it before it gates anything.
+Keep the model judge for the judgments that need semantics. Reduce its distortions with four controls. Calibrate it before it gates anything.
 
 **1. Swap the positions.** For each pair, grade `(A, B)` and `(B, A)`. Count a win only if the same candidate wins in both orders. If the two verdicts disagree, call it a tie, or send the pair to a stronger judge or to a person. Zheng et al. name this the conservative approach: "only declare a win when an answer is preferred in both orders". At a large scale, assign the positions at random.
 
@@ -126,6 +128,8 @@ def calibrate(judge_version, labeled):           # people gave a verdict for eac
 
 ## How to use it
 
+**Currency (December 2026):** The biases are still present on the models of 2024 and 2025. A study finds a self-preference bias in rubric-based evaluation on GPT-5 and Claude 4.5 Sonnet and Haiku. A preprint that arXiv lists for NeurIPS 2026 finds that a longer and more comprehensive list changes the verdict of five judges in 28.6% of the cases on average. The four controls reduce the biases without removing them, and a judge with more reasoning is not less biased. The pattern earns its cost when people calibrate the judge on a labeled slice after the controls, and when the gate uses only the items on which the judge agrees with the people. Sources: [Self-Preference Bias in Rubric-Based Evaluation of Large Language Models](https://arxiv.org/abs/2604.06996) (2026-04-08); [Auditing the Judge: Human-Derived Bias Discovery, Quantification, and Mitigation in LLM Judges](https://arxiv.org/abs/2611.33065) (2026-11-24); [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) (2026-01-09).
+
 1. **Grade in code what code can grade.** Schema validity, arithmetic, exact strings, and tool-call arguments go to a code grader. Anthropic ranks it first: "Fastest and most reliable". Send to the judge only the items that need semantics.
 2. **Write one question per item.** Tie each item to one observable requirement and to a pass condition. Add a length budget as an item when a longer answer can improve the score.
 3. **Ask for the evidence before the verdict.** The judge quotes the candidate. Reject a verdict with no quote, or with a quote that is not in the candidate (see [Evidence Questions, Not Verdict Questions](evidence-questions-not-verdict-questions.md)).
@@ -141,7 +145,7 @@ def calibrate(judge_version, labeled):           # people gave a verdict for eac
 
 **Pros:**
 
-- A verdict does not depend on the order, the length, or the family of the candidates.
+- The controls reduce the effect of the order, the length, and the family of the candidates on a verdict.
 - Each verdict carries evidence, so a failed item shows the team what to repair.
 - The calibration numbers show on which kind of case the judge is reliable.
 - Code grades each invariant faster, and with no error.
@@ -152,6 +156,7 @@ def calibrate(judge_version, labeled):           # people gave a verdict for eac
 - A labeled slice costs human time, and each change of the judge needs a new pass.
 - The tie rate increases, because only a consistent win counts.
 - Narrow items can miss a quality that the rubric does not name.
+- The controls reduce the biases and do not remove them. An ensemble of judges lowers the self-preference bias (SPB) and does not remove it: it "helps mitigate SPB, but without fully eliminating it" (Pombal, Rei, and Martins, 2026: [Self-Preference Bias in Rubric-Based Evaluation of Large Language Models](https://arxiv.org/abs/2604.06996)). A structured evaluation in dimensions lowers the self-preference bias by 31.5% on average (Yang and colleagues, 2026: [Quantifying and Mitigating Self-Preference Bias of LLM Judges](https://arxiv.org/abs/2604.22891)). Calibrate the judge after the controls, and gate only on the items where the judge agrees with the people.
 
 ### Failure modes
 

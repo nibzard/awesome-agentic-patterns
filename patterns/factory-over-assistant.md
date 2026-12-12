@@ -10,7 +10,9 @@ summary: "Spawns several autonomous agents in parallel with automated feedback l
 signals: ["Models can work autonomously for long periods", "Tests, builds, and linters can verify agent output without a human", "You have many independent tasks to run at once"]
 anti_signals: ["Exploratory work where you do not yet know what you want", "Tasks need frequent human guidance or domain knowledge not written down", "Quick iterations where interactive feedback is faster"]
 related: ["custom-sandboxed-background-agent", "seamless-background-to-foreground-handoff", "spectrum-of-control-blended-initiative", "agent-modes-by-model-personality", "llm-observability"]
-updated_at: "2026-10-13"
+updated_at: "2026-12-11"
+last_reviewed: "2026-12-11"
+review_verdict: "changed"
 ---
 
 ## Problem
@@ -73,6 +75,8 @@ graph TD
 
 ## How to use it
 
+**Currency (December 2026):** In Claude Code, parallel sessions are now a feature: a session starts in a new worktree with `claude -w`, the desktop app runs several side by side, and cloud sessions run in the cloud. Cursor writes that you can run as many cloud agents as you want in parallel. The pattern still earns its cost when tests, builds, and linters can verify the output and you have more independent tasks than you can watch. OpenAI writes that Codex removed Enzyme at Asana from a five-sentence prompt, with up to four agents in parallel and an engineer who reviewed every proposed change. Watch the first runs of anything new before you trust it without supervision. Sources: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-11); [Cloud Agents](https://cursor.com/docs/background-agent) (modified 2026-12-09); [Asana completed a years-long code migration in 2 weeks with Codex](https://openai.com/index/asana) (2026-08-18).
+
 **Transitioning from assistant to factory:**
 
 **1. Shift your time investment:**
@@ -98,10 +102,11 @@ Instead of being the feedback loop yourself, set up:
 - Skills that encapsulate common operations
 - Linters and formatters that agents use
 
-**3. Use appropriate models for each mode:**
+**3. Set the conditions for a run without supervision:**
 
-- **Interactive mode**: Use "trigger happy" models like Opus for quick tasks
-- **Factory mode**: Use "lazy" research-oriented models like GPT-5.2 for autonomous work
+- **What done looks like**: Give the agent a goal condition, a spec file, or a failing test that it must turn green
+- **A limit and a sign-off**: Set what stops the run, where the result goes, and who approves the merge
+- **The first runs**: Watch the first few runs of anything new before you trust the agent without supervision
 
 **4. Embrace asynchronous workflows:**
 
@@ -118,7 +123,7 @@ user → spawn(agent1) + spawn(agent2) + spawn(agent3)
 
 **Practical example from AMP:**
 
-AMP is sunsetting their editor extensions (VS Code and JetBrains) because they believe:
+AMP announced on 2026-02-19 that it will end its editor extensions for VS Code and Cursor, because it believes:
 
 - The 1% of developers on the frontier only need to do 20% of their work in an editor
 - They aim to get that to 10% or 1%
@@ -171,7 +176,7 @@ The factory model is why AMP is killing their VS Code extension. The extension o
 ## References
 
 * [Raising an Agent Episode 9: The Assistant is Dead, Long Live the Factory](https://www.youtube.com/watch?v=2wjnV6F2arc) - AMP (Thorsten Ball, Quinn Slack, 2026-01-22); also at [ampcode.com/podcast/episode-9](https://ampcode.com/podcast/episode-9)
-* [Raising an Agent Episode 10](https://ampcode.com/podcast/episode-10) - AMP, 2026-02-05: announces the editor extension sunset ("the sidebar era is ending")
+* [Raising an Agent Episode 10](https://ampcode.com/podcast/episode-10) - AMP, 2026-02-05: announces that the editor extension will soon self-destruct ("We think the sidebar is dead.")
 * [The Coding Agent Is Dead](https://ampcode.com/news/the-coding-agent-is-dead) - AMP, 2026-02-19: written announcement that Amp for VS Code and Amp for JetBrains are being sunset
 * [OpenDevin: An Open Platform for AI Software Developers](https://arxiv.org/abs/2407.16741) - Wang et al., 2024 (later renamed OpenHands)
 * [AutoGen: Enabling Next-Gen LLM Applications via Multi-Agent Conversation](https://arxiv.org/abs/2308.08155) - Wu et al. (Microsoft Research), 2023

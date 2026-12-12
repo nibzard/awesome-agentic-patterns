@@ -10,7 +10,9 @@ summary: "Gives the agent a dedicated virtual machine where it can run code, ins
 signals: ["Tasks need code execution, package installs, or system tools", "Agent must work as a general-purpose computer operator", "Isolation from the host system is required"]
 anti_signals: ["Tasks are only text or code generation with no execution", "Cold-start latency of VMs or containers is not acceptable"]
 related: ["code-over-api-pattern", "intelligent-bash-tool-execution", "egress-lockdown-no-exfiltration-channel", "one-os-user-per-agent", "custom-sandboxed-background-agent"]
-updated_at: "2026-10-13"
+updated_at: "2026-12-11"
+last_reviewed: "2026-12-11"
+review_verdict: "changed"
 ---
 
 ## Problem
@@ -55,7 +57,10 @@ sequenceDiagram
 
 ## How to use it
 
-- Pick the isolation level to match the workload: full VMs for untrusted or long-lived work, microVMs or containers for fast per-task sandboxes.
+**Currency (December 2026):** The isolated machine is now a part of the platforms, so a team that uses one of them does not build it. Claude Managed Agents runs each session in a fresh Linux container, and the code execution tool of the Messages API runs code in a sandboxed container with no internet access. Codex, Claude Code, and Gemini CLI have a sandbox for the commands of the agent; OpenAI described the sandbox of Codex in a post of November 2026. Claude Managed Agents is in beta, and the user turns Bash sandboxing in Claude Code on with `/sandbox`. The platforms use containers and limits of the operating system for their sandboxes; a microVM platform, such as AWS Lambda MicroVMs, remains an option when you need stronger isolation. Sources: [Choosing an agent environment](https://platform.claude.com/docs/en/managed-agents/choosing-an-environment) (date not shown); [Code execution tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool) (date not shown); [Inside the Codex sandbox](https://openai.com/index/inside-the-codex-sandbox) (2026-11-18); [Running self-hosted AI agent sandboxes with AWS Lambda MicroVMs](https://aws.amazon.com/blogs/compute/running-self-hosted-ai-agent-sandboxes-with-aws-lambda-microvms) (2026-09-18).
+
+- Start with the sandbox that your platform ships: a managed agent platform, an API with a code execution tool, or a coding harness with a sandbox. Turn the sandbox on when the harness does not start it for you.
+- Build your own machine only when you write your own harness, or when the tools must run on infrastructure that you control. Then pick the isolation level to match the workload: full VMs for untrusted or long-lived work, microVMs or containers for fast per-task sandboxes.
 - Give the agent a scoped entry point (shell, file API, or screen) rather than raw host access, and snapshot or reset the filesystem between sessions.
 - Budget for cold starts: keep warm pools or reuse a session for multi-step tasks instead of provisioning per call.
 - Log everything that runs inside the machine so results and failures can be audited after the fact.

@@ -8,18 +8,20 @@ source: "https://www.anthropic.com/engineering/effective-context-engineering-for
 tags: [context-management, compaction, structured-summary, long-horizon-tasks, state-preservation, context-drift, agentic-memory]
 summary: "Maintains a typed state block (pinned goal and constraints, verified decisions, an artifact registry, open blockers) and merges only the newly evicted span into it at each compaction, so that long sessions keep exact details instead of drifting"
 signals:
-  - "Sessions run long enough to compact several times"
+  - "A harness that writes its own summary compacts the session several times"
   - "Work depends on exact identifiers: file paths, record ids, schema versions, URLs"
   - "Earlier constraints or failed approaches come back after a compaction"
   - "The task has a fixed goal with hard constraints that must not change"
 anti_signals:
   - "Sessions fit in the context window without compaction"
   - "Conversational sessions where exact identifiers do not matter"
-  - "Server-side compaction already returns state that the task can trust"
+  - "Server-side compaction already returns state that the task can trust, or its compaction item is opaque: then you cannot write the block, so keep the goal, the constraints, and the exact identifiers outside the transcript"
 evidence_grade: medium
 related: ["context-window-auto-compaction", "filesystem-based-agent-state", "prompt-caching-via-exact-prefix-preservation", "working-memory-via-todos"]
 domains: ["coding", "research", "ops"]
-updated_at: "2026-11-25"
+updated_at: "2026-12-10"
+last_reviewed: "2026-12-10"
+review_verdict: "scoped"
 ---
 
 ## Problem
@@ -92,9 +94,11 @@ def compact(history, anchored):
   - OpenAI describes the compaction of Codex: when tokens pass a threshold, the input becomes "a new, smaller list of items that is representative of the conversation". The Responses API adds a `/responses/compact` endpoint with an encrypted compaction item.
   - OpenClaw asks for a structured summary in an exact format (Goal, Constraints & Preferences, Progress with Done / In Progress / Blocked, Key Decisions, Next Steps, Critical Context) and instructs "Preserve exact file paths, function names, and error messages". When a previous summary exists, it sends the new messages with rules to preserve, add, and update.
   - OpenClaw keeps a tool call paired with its result at the split point, stores the files read and modified on the compaction entry, caps the summary length, and marks a summary `qualityDegraded` when its audit fails.
-- **Unverified / Unclear:** No source measures drift across repeated compactions or compares typed with free-form summaries. Anthropic and OpenAI do not describe incremental merging. The four sections and the harness-pinned goal are a synthesis of this entry.
+- **Unverified / Unclear:** No source compares the four sections of this entry with a free-form summary on a current frontier model. One replay on Claude Opus 5.5 (OpenClaw, 2026-12-06) measured the loss across three compactions: on the held-out windows, the old summary still kept 16.3% of the facts of the first window after three compactions. Anthropic and OpenAI do not describe incremental merging. The four sections and the harness-pinned goal are a synthesis of this entry.
 
 ## How to use it
+
+**Currency (December 2026):** On a current frontier model, the block helps, but a pointer to the stored history helps more. In a replay of production sessions on Claude Opus 5.5, a checkpoint with fixed sections raised the recall of probe questions from 51.2% to 55.4%, and to 68.9% with a lookup of the stored history. Without the lookup, only 15.0% of the facts of the first window were kept on the held-out windows after three compactions, against 16.3% with the old summary; these held-out chains all come from one session. On the Anthropic API, write your own summarization prompt and keep the goal, the constraints, and the exact identifiers outside the transcript; the compaction item of OpenAI is opaque. The full block earns its cost when your harness writes its own summary, several compactions must keep exact identifiers or pinned constraints, and the agent can look up the full history. Sources: [fix(compaction): keep goals, decisions and your messages across compactions](https://github.com/openclaw/openclaw/commit/c8f846db87bea6926e97d940eb772b07e619e6da) (2026-12-06); [Compaction overview](https://platform.claude.com/docs/en/build-with-claude/compaction) (date not shown); [Compaction](https://developers.openai.com/api/docs/guides/compaction) (date not shown).
 
 1. **Define the schema.** Give each section a name, a purpose, and a required format. Reject a summary that omits a section, and ask for one repair.
 2. **Pin what must not change.** Copy the goal and the constraints of the user verbatim, in code, from the messages of the user. Keep them outside the block that the model rewrites.
@@ -108,7 +112,7 @@ def compact(history, anchored):
 
 **Pros:**
 
-- The goal, the constraints, and the exact identifiers survive any number of compactions.
+- The goal, the constraints, and the exact identifiers are more likely to survive each compaction, but some facts are still lost after several compactions. Keep a pointer to the full history.
 - Failed approaches and settled decisions stay visible, so the agent does not repeat or reopen them.
 - The block is inspectable: a reviewer can read the state that the agent will see.
 - Each merge processes only the new span.

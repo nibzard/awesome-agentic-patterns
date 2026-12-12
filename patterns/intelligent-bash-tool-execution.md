@@ -11,6 +11,8 @@ signals: ["Agents run TTY-required CLIs or interactive tools", "Agents start lon
 anti_signals: ["Agents only run simple non-interactive commands", "The environment cannot install or compile a native PTY module and needs no TTY support"]
 related: ["virtual-machine-operator-agent", "sandboxed-tool-authorization", "shell-command-contextualization", "one-os-user-per-agent", "filesystem-mediated-host-delegation"]
 updated_at: "2026-10-13"
+last_reviewed: "2026-12-11"
+review_verdict: "confirmed"
 ---
 
 ## Problem

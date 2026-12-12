@@ -20,6 +20,8 @@ evidence_grade: high
 related: ["one-os-user-per-agent", "egress-lockdown-no-exfiltration-channel", "sandboxed-tool-authorization", "pii-tokenization"]
 domains: ["enterprise", "security", "ops"]
 updated_at: "2026-11-25"
+last_reviewed: "2026-12-11"
+review_verdict: "confirmed"
 ---
 
 ## Problem

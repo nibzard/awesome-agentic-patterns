@@ -10,7 +10,9 @@ summary: "Runs a loop where subagents pick the next task from a todo file, execu
 signals: ["A todo file holds discrete, well-defined tasks", "Manual task selection and Git commits slow down work", "Rate limits interrupt long agent sessions"]
 anti_signals: ["Tasks are complex or poorly defined", "Each task decision needs human oversight", "Elevated execution permissions are not allowed"]
 related: ["stop-hook-auto-continue-pattern", "filesystem-based-agent-state", "cross-cycle-consensus-relay", "tracker-as-desired-state-reconciliation", "deterministic-zero-llm-orchestration"]
-updated_at: "2026-10-13"
+updated_at: "2026-12-10"
+last_reviewed: "2026-12-10"
+review_verdict: "changed"
 ---
 
 ## Problem
@@ -29,10 +31,10 @@ This manual orchestration reduces overall productivity and prevents developers f
 
 Implement a continuous autonomous loop that handles task selection, execution, and completion without human intervention. This pattern operationalizes the **ReAct paradigm** (Thought → Action → Observation) as a continuous execution cycle:
 
-1. **Fresh Context Per Iteration**: Each task starts with a clean context to avoid contamination
-2. **Autonomous Task Selection**: Use specialized subagents to pick the next appropriate task
-3. **Automated Git Management**: Handle commits and status updates through dedicated subagents
-4. **Intelligent Rate Limit Handling**: Detect rate limits and implement exponential backoff
+1. **Fresh Context Per Iteration**: Each CLI call starts with an empty context. A focused context for each task still gives better answers and costs less. The model no longer needs the reset to stay on task: one harness of Anthropic dropped it for Claude Opus 4.5 (see the first paragraph of How to use it)
+2. **Autonomous Task Selection**: The agent that does the work picks the next task from the todo file. The original script used a separate subagent for this
+3. **Automated Git Management**: The same agent commits each finished task. The original script used a separate subagent for this
+4. **Rate Limit Handling**: Detect a rate limit and wait until the reset time that the error message names
 5. **Stream-Based Progress Tracking**: Real-time feedback through JSON streaming
 6. **Configurable Execution Limits**: Safety bounds to prevent runaway execution
 
@@ -73,6 +75,8 @@ sequenceDiagram
 
 ## How to use it
 
+**Currency (December 2026):** On current Claude models, the loop is a feature of the harness. `/goal` in Claude Code makes a model check a completion condition after each turn and start the next turn, and Claude Code stops the loop when Claude makes no progress. With Claude Opus 4.5, the reset of the context was no longer necessary to keep the model on task in one harness of Anthropic, which dropped the resets and ran long builds as one session. A fresh context for each task is still worth the cost, because a focused context gives better answers and costs less. Before a run goes unattended, give it a definition of done, a check of its own work, a cap on turns or spend, and a person who approves the result. Sources: [Keep Claude working toward a goal](https://code.claude.com/docs/en/goal) (modified 2026-12-10); [Harness design for long-running apps](https://www.anthropic.com/engineering/harness-design-long-running-apps) (2026-03-24); [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-10).
+
 ### Prerequisites
 
 - CLI agent tool (Claude Code, etc.) with autonomous execution capabilities
@@ -83,7 +87,7 @@ sequenceDiagram
 
 1. **Task File Setup**: Create structured todo file with discrete, actionable tasks
 2. **Configure Loop Script**: Set iteration limits and rate limit handling parameters
-3. **Subagent Configuration**: Define specialized agents for task selection and git operations
+3. **Task selection and commits**: Let the agent that does the work pick the next task and commit each finished task. The best practices of Claude Code say that a subagent costs extra tokens and does not make the answer better
 4. **Safety Configuration**: Set appropriate permission levels and monitoring
 5. **Launch Loop**: Start autonomous execution with configured parameters
 
@@ -111,6 +115,7 @@ Much of the external while-loop is now available inside Claude Code itself, so c
 - **Background sessions**: `claude --bg` starts a session as a background agent and returns immediately, printing the session ID and management commands.
 - **Budget caps**: `claude -p --max-budget-usd 5.00 "query"` stops the run once estimated API spend reaches the amount, including subagent spend.
 - **In-process stop-hook loops**: a Stop hook that restarts the agent when completion criteria are not met achieves the same unattended looping without an external script (see [Stop Hook Auto-Continue Pattern](stop-hook-auto-continue-pattern.md)).
+- **Completion goals**: `/goal` makes a small model check a completion condition after each turn, and Claude Code stops the loop when Claude makes no progress. A goal does not change your permission mode, so goal turns that run unattended need auto mode; `claude -p` with `--permission-mode auto` runs the loop of a goal in one invocation. In an interactive session on Claude Code v2.1.269 or later, an API rate limit pauses the goal; if the session waits for a usage limit to reset, Claude resumes toward the goal when it resets. See [Keep Claude working toward a goal](https://code.claude.com/docs/en/goal).
 
 The external shell loop is still the right choice when you need cross-tool orchestration (mixing CLIs from different vendors), custom rate-limit policy across processes, or progress accounting over the todo file with plain Unix tooling.
 

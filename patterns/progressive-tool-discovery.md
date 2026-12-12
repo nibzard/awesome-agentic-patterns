@@ -21,7 +21,9 @@ summary: "Load only core tools upfront and let the agent discover the rest on de
 signals: ["Agent has 20 or more tools or integrations", "Tool definitions take a large part of the context window", "MCP servers or plugin architectures expose many capabilities", "Multiple MCP servers are enabled simultaneously"]
 anti_signals: ["Agent needs most of its tools in every workflow", "Fewer than 10 tools with definitions under 100 tokens", "Extra discovery calls before execution are not acceptable"]
 related: ["context-minimization-pattern", "dynamic-context-injection"]
-updated_at: "2026-11-23"
+updated_at: "2026-12-10"
+last_reviewed: "2026-12-10"
+review_verdict: "changed"
 ---
 
 ## Problem
@@ -110,17 +112,21 @@ servers/
 
 ## How to use it
 
-**When to enable:** Anthropic's guidance is to enable tool search at 10+ tools, when definitions exceed 10k tokens, or when aggregating 200+ tools across MCP servers. Standard tool calling is a better fit below 10 tools or under 100 tokens of definitions.
+**Currency (December 2026):** Tool search is a default of Claude Code and of the Claude Agent SDK (Software Development Kit) now: MCP tools are deferred and discovered on demand. For a direct call of the API, you set the search up yourself, and both server-side variants run on Claude Opus 5.5, Claude Sonnet 5.5, and Claude Haiku 5.5. The post on GPT-5.6 says that its harness can use deferred discovery, which makes tools surfaceable only when needed. The review pass found no measurement of 2026 on a current model: the accuracy numbers of Anthropic are from November 2025 and name Claude Opus 4 and Claude Opus 4.5. The revision of 2026-07-28 of MCP adds no tool search primitive, but it lets a client cache the results of `tools/list`. Sources: [Connect Claude Code to tools via MCP](https://code.claude.com/docs/en/mcp) (modified 2026-12-10); [Tool search tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool) (date not shown); [Scale to many tools with tool search](https://code.claude.com/docs/en/agent-sdk/tool-search) (modified 2026-11-12); [How GPT-5.6 fuses frontier intelligence with frontier efficiency](https://openai.com/index/gpt-5-6-frontier-intelligence-efficiency) (2026-07-29); [Key Changes](https://modelcontextprotocol.io/specification/2026-07-28/changelog) (2026-07-28).
+
+**When to enable:** You enable tool search yourself when you call the API directly or write your own client. Claude Code and the Agent SDK enable it for you. Anthropic's guidance for a direct call is to enable tool search at 10+ tools, when definitions exceed 10k tokens, or when aggregating 200+ tools across MCP servers. Standard tool calling is a better fit below 10 tools or under 100 tokens of definitions.
 
 **For MCP server creators:**
 
 - Enhance the server `instructions` field; it becomes more critical with tool search because it tells the agent when to search for your tools
 - Include rich descriptions, tags, and logical grouping to improve searchability
+- Mark a tool that must load upfront with `"anthropic/alwaysLoad": true` in its `_meta` object (Claude Code v2.1.285 or later): Claude Code then loads that tool upfront, and the other tools stay deferred by default
 
 **For MCP client creators:**
 
 - Provide a search interface over tool names, descriptions, argument names, and argument descriptions (agentic search) rather than a fixed embedding index
 - Cache tool definitions that are frequently requested together, and use LRU caching for recently used tools to minimize reload overhead
+- Cache the results of `tools/list`: the revision of 2026-07-28 of MCP asks servers for a fixed order and adds the fields `ttlMs` and `cacheScope` to each result
 - Allow an explicit opt-out for users who prefer preloading
 
 **Implementation considerations:**

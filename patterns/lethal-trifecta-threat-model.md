@@ -11,6 +11,8 @@ signals: ["Agent reads private data and also processes untrusted content", "Agen
 anti_signals: ["Agent has no access to private data", "Agent has no way to communicate externally"]
 related: ["egress-lockdown-no-exfiltration-channel", "dual-llm-pattern", "context-minimization-pattern", "tool-capability-compartmentalization", "sandboxed-tool-authorization"]
 updated_at: "2026-10-13"
+last_reviewed: "2026-12-10"
+review_verdict: "confirmed"
 ---
 
 ## Problem

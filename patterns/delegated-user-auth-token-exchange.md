@@ -20,6 +20,8 @@ evidence_grade: high
 related: ["local-first-credential-broker", "policy-gated-tool-proxy", "exact-action-authorization-binding", "sandboxed-tool-authorization"]
 domains: ["enterprise", "security", "ops"]
 updated_at: "2026-11-25"
+last_reviewed: "2026-12-11"
+review_verdict: "confirmed"
 ---
 
 ## Problem
