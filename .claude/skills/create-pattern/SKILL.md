@@ -70,6 +70,8 @@ In both cases, set `updated_at` to the date of the change, and:
 - Use absolute paths for images, for example `/image.jpeg`, because relative paths fail on Vercel.
 - Keep vendor and product links as examples. For an external contributor, links are usually `github.com`, `github.io`, or neutral references.
 
+For a new pattern, also set `last_reviewed` to the date of the pull request. Leave `review_verdict` unset, because only a review pass sets it. For an update, leave both fields as they are. "Review Record" in `SCHEMA.md` defines the two fields.
+
 ## Check the result
 
 Run these commands from the repository root, in this order:

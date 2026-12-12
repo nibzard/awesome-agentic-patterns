@@ -10,6 +10,7 @@ summary: "One sentence that says what the pattern does (the solution, not the pr
 signals: ["Condition when a developer should use this pattern", "Another concrete condition"]
 anti_signals: ["Condition when this pattern is the wrong choice", "Another concrete condition"]
 updated_at: "YYYY-MM-DD" # Required: date of the last content change; keeps generated data deterministic
+last_reviewed: "YYYY-MM-DD" # Date of the last check of the claims against a current model; for a new pattern, the date of the pull request
 # Optional evidence metadata for research-informed updates
 # evidence_grade: unknown  # one of: high, medium, low, mixed, unknown
 # evidence_snapshot: "1-2 high-signal findings + key uncertainty"

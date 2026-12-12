@@ -33,6 +33,7 @@ summary: "One sentence that says what the pattern does (the solution, not the pr
 signals: ["When this pattern helps"]  # 2-4 items; shown as "Use when"
 anti_signals: ["When it is a bad fit"]  # 2-3 items; shown as "Avoid when"
 updated_at: "2026-11-23"  # Required: YYYY-MM-DD date of last substantive change
+last_reviewed: "2026-12-10"  # Date of the last check of the claims against a current model; for a new pattern, the date of the pull request
 ---
 ```
 
@@ -54,10 +55,13 @@ related: ["other-pattern-id"]
 anti_patterns: ["opposing-pattern-id"]
 tools: ["tool-type-1", "tool-type-2"]
 domains: ["coding", "research", "ops"]
+review_verdict: "scoped"  # Set by a review pass only: confirmed, scoped, changed, contested, superseded, unverified
 ---
 ```
 
 `maturity` is deprecated. The four-tier `status` supersedes it, so do not add it to a new pattern.
+
+`last_reviewed` and `review_verdict` are the review record of a pattern. "Review Record" in [`SCHEMA.md`](SCHEMA.md) defines the two fields and the currency block that goes with each verdict other than `confirmed`.
 
 See [`SCHEMA.md`](SCHEMA.md) for complete field definitions and enum values.
 
