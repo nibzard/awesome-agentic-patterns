@@ -4606,14 +4606,18 @@
     "summary": "Runs an MCP server that exposes framework best-practice patterns as tools, so the coding assistant fetches current patterns on demand",
     "signals": [
       "Team uses a fast-moving framework that model training data covers poorly",
-      "Developers keep pasting the same framework patterns into prompts",
+      "A maintained pattern library must serve several MCP clients",
+      "Patterns hold knowledge that the model cannot find on its own, such as the conventions of a team",
       "Coding assistant supports MCP"
     ],
     "anti_signals": [
       "Framework is stable and well covered by training data",
-      "No one can maintain the pattern library"
+      "No one can maintain the pattern library",
+      "One assistant with skills: a skill is a file, and Claude Code reads its body only when the task calls for it"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-12",
+    "last_reviewed": "2026-12-12",
+    "review_verdict": "scoped",
     "excerpt": "\n## Problem\nAI coding assistants lack domain-specific knowledge about framework best practices. When building LangGraph agents, developers must repeatedly explain patterns, copy-paste from docs, or watch the AI reinvent suboptimal solutions. The assistant's training data is often outdated relative to fast-moving frameworks."
   },
   {
@@ -6910,14 +6914,17 @@
     "signals": [
       "API platform exposes many services behind one base URL",
       "Agents must discover capabilities before planning",
-      "Different API keys unlock different service subsets"
+      "Different API keys unlock different service subsets",
+      "You control the prompt or the skill of the agent, so you can tell it to read the manifest first"
     ],
     "anti_signals": [
-      "Single endpoint with no discovery need",
+      "You do not control the instructions of the agent: in one study of 2026, an agent did not fetch llms.txt unless a prompt told it to",
       "API changes too often to keep a static manifest in sync",
       "Agents need full per-endpoint schemas, not a summary"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-12",
+    "last_reviewed": "2026-12-12",
+    "review_verdict": "scoped",
     "excerpt": "\n## Problem\nBefore an agent can use an API, it needs to know what the API offers. Today, agents typically learn about available services through hardcoded tool lists in their system prompt, runtime exploration of tool catalogs, or human-written documentation that must be parsed and interpreted. None of these scale well when agents need to interact with unfamiliar platforms that expose many services. The agent either wastes context window on a full catalog it may not need, or has no way to learn about the platform at all without human intervention."
   },
   {

@@ -12360,6 +12360,8 @@ The technique is production-scale in its docs-serving form: Context7 (Upstash) s
 
 ## How to use it
 
+**Currency (December 2026):** On current Claude models in Claude Code, the definitions of MCP tools load on demand, so a pattern server with a few tools costs little context. The same harness reads the body of a skill only when the task calls for it, and its guide says that a more capable model knows engineering, but not the conventions of a team. The pattern earns its cost only for knowledge that the model cannot find on its own, or for a maintained library that serves several MCP clients. No source of 2026 that the review read measures a pattern server on a named model. A server can return poisoned text, and the agent treats that text as trusted operational context. Sources: [Connect Claude Code to tools via MCP](https://code.claude.com/docs/en/mcp) (modified 2026-12-11); [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-11); [Extend Claude with skills](https://code.claude.com/docs/en/skills) (modified 2026-12-11); [MCP Tool Poisoning: Adversarial Hijacking of AI Agent Workflows](https://labs.cloudsecurityalliance.org/research/csa-research-note-mcp-tool-poisoning-ai-agent-exfiltration-2) (2026-07-02).
+
 - Build MCP servers for any framework your team uses heavily (LangGraph, FastAPI, React patterns)
 - Keep patterns small and focused—one pattern per tool call
 - Include "when to use" and "when NOT to use" guidance in pattern descriptions
@@ -12378,7 +12380,7 @@ The technique is production-scale in its docs-serving form: Context7 (Upstash) s
 - Context7: https://github.com/upstash/context7 - production-scale MCP server delivering current, version-specific documentation on demand
 - Anthropic Engineering, Code Execution with MCP: https://www.anthropic.com/engineering/code-execution-with-mcp - vendor guidance on MCP tool design and on-demand tool definition loading
 - Claude Desktop MCP Integration: https://docs.anthropic.com/en/docs/claude-code/mcp
-- Cursor MCP Support: https://docs.cursor.com/context/model-context-protocol
+- Model context protocol (MCP), documentation of Grok Build: https://docs.grok.com/build/agents-window/mcp
 
 ---
 
@@ -18850,9 +18852,9 @@ Serve a static, machine-readable manifest at a well-known URL that describes the
 
 Two complementary formats have emerged:
 
-1. **`llms.txt`** (convention from [llmstxt.org](https://llmstxt.org)): A plain-text or markdown file served at `/llms.txt` that provides a human-and-machine-readable summary of what the site offers to LLMs. Analogous to `robots.txt` for crawlers, but inverted: it describes what is *available* rather than what is *restricted*. The proposal is now at v2 (modified August 10, 2026) and reports thousands of publishing sites.
+1. **`llms.txt`** (convention from [llmstxt.org](https://llmstxt.org)): A plain-text or markdown file served at `/llms.txt` that provides a human-and-machine-readable summary of what the site offers to LLMs. Analogous to `robots.txt` for crawlers, but inverted: it describes what is *available* rather than what is *restricted*. The proposal is at v2.1 (November 2026) and reports thousands of publishing sites.
 
-2. **`agents.md`** ([agents.md](https://agents.md)): A markdown instruction file placed at the repository root for coding agents, now stewarded by the Agentic AI Foundation under the Linux Foundation. Adopted by OpenAI Codex, Google Jules and Gemini CLI, GitHub Copilot's coding agent, Cursor, Devin, and others; the project reports over 60k open-source projects using it. The older ChatGPT `ai-plugin.json` manifest was an earlier format of this kind, but ChatGPT plugins were deprecated and the documentation now redirects elsewhere.
+2. **`agents.md`** ([agents.md](https://agents.md)): A markdown instruction file placed at the repository root for coding agents, now stewarded by the Agentic AI Foundation under the Linux Foundation. Adopted by OpenAI Codex, Google Jules and Gemini CLI, GitHub Copilot's coding agent, Cursor, Devin, and others; the project reports over 60k open-source projects using it. The older ChatGPT `ai-plugin.json` manifest was an earlier format of this kind. OpenAI retired that plugin program in 2024, and the plugins of 2026 use a `plugin.json` manifest and can hold an MCP server.
 
 
 ```json
@@ -18906,6 +18908,8 @@ The agent workflow becomes:
 
 ## How to use it
 
+**Currency (December 2026):** In a benchmark of 2026, one agent (the study names "Claude 2.1.141") fetched `llms.txt` in 5 of 5 runs with one line in the prompt. Without that line, it fetched the file in 0 of 20 runs, with a link on the site in 15 of them; the line cut the tokens by 33% on the same content. So the pattern earns its cost only when you control the instructions of the agent: the prompt or a skill must name the manifest. The name `agent.json` is contested, and a server on MCP (Model Context Protocol) now has its own discovery call (`server/discover`) that a client can cache. The proposal of `llms.txt` is at v2.1, and its site reports that thousands of sites publish the file. Sources: [llms.txt saves tokens, if you tell the agent to read it](https://a14y.dev/research/llms-txt-linking) (2026-07-01); [What is agent.json? And how it differs from agents.json](https://agent-ready.dev/what-is-agent-json) (modified 2026-08-20); [Discovery](https://modelcontextprotocol.io/specification/2026-07-28/server/discover) (modified 2026-11-09); [Key Changes](https://modelcontextprotocol.io/specification/2026-07-28/changelog) (modified 2026-11-24); [The /llms.txt file, v2.1](https://llmstxt.org) (2024-09-03).
+
 **Best for:**
 
 - API platforms that expose multiple services behind a single base URL
@@ -18915,7 +18919,8 @@ The agent workflow becomes:
 **Implementation considerations:**
 
 - Serve `llms.txt` as `text/plain` or `text/markdown` at the site root
-- Serve `agent.json` as `application/json` at root or `/.well-known/agent.json`
+- Serve a structured catalog in a named format that other providers publish, such as `apis.json` at `/.well-known/apis.json`
+- Do not publish `/.well-known/agent.json`: three draft specifications claim that file name, so a reader cannot know which one you mean
 - Keep manifests small (under 4K tokens for `llms.txt`, under 8KB for `agent.json`)
 - Include version fields so agents can detect manifest changes
 - List only stable, publicly documented endpoints
@@ -18930,9 +18935,9 @@ The agent workflow becomes:
 
 **Pros:**
 
-- Zero runtime overhead for capability discovery (single HTTP fetch)
+- Low runtime overhead for capability discovery when the agent reads the manifest (one HTTP fetch). In one study of 2026, an agent did not fetch `llms.txt` on its own; a line in the prompt made it fetch the file
 - Works across any transport -- not tied to MCP, function calling, or a specific agent framework
-- Agents can plan before acting, reducing wasted tool calls
+- Fewer tokens on the same content: in one study of 2026, an agent that read `llms.txt` made more requests but used fewer tokens
 - Analogous to well-understood web conventions (`robots.txt`, `sitemap.xml`, `manifest.json`)
 - Easy to implement -- just a static file
 
