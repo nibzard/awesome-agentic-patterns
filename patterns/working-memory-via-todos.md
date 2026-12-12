@@ -7,9 +7,11 @@ category: Context & Memory
 source: "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
 tags: [context, memory, working-memory, state, todo-tracking, dependencies, session-management]
 summary: "Keeps an explicit task list with status, blockers, and next steps during the session so agent and user can track progress"
-signals: ["Complex multi-step tasks with dependencies", "Agent forgets or repeats tasks after context switches", "Several work streams run in the same session"]
-anti_signals: ["Simple single-step tasks", "Tasks that finish in seconds or quick questions"]
-updated_at: "2026-10-13"
+signals: ["A weaker or older model loses track of a multi-step task without a written plan", "An application logs task activity or renders a progress display from the task tool calls", "An unattended agent loop needs a checklist of the task parts that the model updates", "A stronger model repeats checks after an edit, and a plan of open steps lowers the cost"]
+anti_signals: ["A newer model in Claude Code, when no application reads the task tool calls", "Simple single-step tasks", "Tasks that finish in seconds or quick questions"]
+updated_at: "2026-12-12"
+last_reviewed: "2026-12-12"
+review_verdict: "scoped"
 ---
 
 ## Problem
@@ -80,12 +82,15 @@ stateDiagram-v2
 
 ## How to use it
 
+**Currency (December 2026):** In Claude Code, newer models track multi-step work without a written todo list, and the task tools are on by default only on Opus 4.7, Sonnet 4.6, Haiku 4.5, and earlier models. On a newer model in Claude Code, opt in only when your application reads those tool calls, to log task activity or to render a progress display. For unattended runs, the prompting guide of Claude Opus 5.5 still says to keep the parts of a task in a checklist that the model updates, such as a to-do tool or a file. One study found that a plan scaffold raised the success of weaker models and mainly saved cost for stronger models, with little change in accuracy. That study ran on Nemotron-3 30B, 120B, and 550B, and on Mistral-Medium-3.5-128B. Sources: [Track todos](https://code.claude.com/docs/en/agent-sdk/todo-tracking) (modified 2026-11-16); [Prompting Claude Opus 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5) (date not shown); [An Empirical Study of Harness Design for Coding Agents](https://arxiv.org/abs/2609.20804) (2026-09-17).
+
 **When to use:**
 
-- Working on complex multi-step tasks
+- A weaker model loses track of a multi-step task without a written plan, or a plan of open steps lowers the cost on a stronger model
 - Need to track blocked tasks and dependencies
 - Want to maintain session state across operations
-- Multiple parallel work streams
+- Your application logs task activity or renders its own progress display from the task tool calls
+- An unattended agent loop needs a checklist of the task parts that the model updates
 
 **Implementation approach:**
 

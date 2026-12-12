@@ -15254,6 +15254,8 @@ class ProactiveStateManager:
 
 ## How to use it
 
+**Currency (December 2026):** The source of the pattern observed Claude Sonnet 4.5, and Claude Opus 4.5 largely removed the context anxiety on its own. In tests of Anthropic, the notes of Claude Opus 5.5 kept its current goal and next steps, and a fixed rule on what to write lowered the gain of Opus 5 and Opus 4.7. Steering helped older models most: on Claude Sonnet 4.6, a prompt to read the memory files and to test theories nearly doubled the score. On one benchmark, Claude wrote hand-off notes that nothing picked up (an illustrative result), and a wrong note can be trusted in a later session. The pattern earns its cost on an older model, or in a harness with no built-in memory, when a later session, a subagent, or a memory system reads the notes. Sources: [The components of agent memory](https://www.anthropic.com/research/components-of-agent-memory) (2026-11-06); [Harness design for long-running apps](https://www.anthropic.com/engineering/harness-design-long-running-apps) (2026-03-24); [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (2026-12-08); [Rebuilding Devin for Claude Sonnet 4.5: Lessons and Challenges](https://cognition.com/blog/devin-sonnet-4-5-lessons-and-challenges) (2025-09-29).
+
 Best applied in scenarios where agents work on extended tasks:
 
 - **Long-Running Development Sessions**: Multi-hour coding projects requiring state continuity
@@ -22183,12 +22185,15 @@ stateDiagram-v2
 
 ## How to use it
 
+**Currency (December 2026):** In Claude Code, newer models track multi-step work without a written todo list, and the task tools are on by default only on Opus 4.7, Sonnet 4.6, Haiku 4.5, and earlier models. On a newer model in Claude Code, opt in only when your application reads those tool calls, to log task activity or to render a progress display. For unattended runs, the prompting guide of Claude Opus 5.5 still says to keep the parts of a task in a checklist that the model updates, such as a to-do tool or a file. One study found that a plan scaffold raised the success of weaker models and mainly saved cost for stronger models, with little change in accuracy. That study ran on Nemotron-3 30B, 120B, and 550B, and on Mistral-Medium-3.5-128B. Sources: [Track todos](https://code.claude.com/docs/en/agent-sdk/todo-tracking) (modified 2026-11-16); [Prompting Claude Opus 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5) (date not shown); [An Empirical Study of Harness Design for Coding Agents](https://arxiv.org/abs/2609.20804) (2026-09-17).
+
 **When to use:**
 
-- Working on complex multi-step tasks
+- A weaker model loses track of a multi-step task without a written plan, or a plan of open steps lowers the cost on a stronger model
 - Need to track blocked tasks and dependencies
 - Want to maintain session state across operations
-- Multiple parallel work streams
+- Your application logs task activity or renders its own progress display from the task tool calls
+- An unattended agent loop needs a checklist of the task parts that the model updates
 
 **Implementation approach:**
 

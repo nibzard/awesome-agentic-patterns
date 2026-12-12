@@ -5656,15 +5656,18 @@
     "id": "proactive-agent-state-externalization",
     "summary": "Gives agents note templates, completeness checks, and an external memory fallback so self-written notes keep objectives, decisions, and knowledge gaps",
     "signals": [
-      "Agent works on multi-hour or multi-session tasks",
-      "Agent already writes its own summary or changelog files",
-      "Main agent must pass state to subagents"
+      "An older model works on multi-hour or multi-session tasks, and its own notes miss its goal or its gaps",
+      "A later session, a subagent, or a memory system reads the notes that the agent writes",
+      "The main agent must pass state to subagents, or the harness has no built-in memory"
     ],
     "anti_signals": [
+      "A frontier model whose own notes already keep its goal and its validated rules",
       "Short single-session tasks",
       "Documentation tokens cost more than the continuity they give"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-12",
+    "last_reviewed": "2026-12-12",
+    "review_verdict": "scoped",
     "excerpt": "\n## Problem\nModern models like Claude Sonnet 4.5 proactively attempt to externalize their state by writing summaries and notes (e.g., `CHANGELOG.md`, `SUMMARY.md`) to the file system without explicit prompting. However:\n\n- Self-generated notes are often incomplete or miss crucial context\n- Models may spend more tokens on documentation than actual problem-solving\n- Performance can degrade when agents rely exclusively on their own summaries\n- Knowledge gaps emerge from inadequate self-documentation\n- Behavior intensifies near context window limits as a coping mechanism\n\nWhen the harness auto-compacts context (see [Context Window Auto-Compaction](context-window-auto-compaction.md)), the trigger changes: the agent no longer faces a hard wall that forces externalization, and compaction's own summary can lull it into skipping note-writing. If you rely on externalized notes, run compaction late or explicitly re-prompt for notes after each compaction event."
   },
   {
@@ -7957,15 +7960,19 @@
     "id": "working-memory-via-task-tracking",
     "summary": "Keeps an explicit task list with status, blockers, and next steps during the session so agent and user can track progress",
     "signals": [
-      "Complex multi-step tasks with dependencies",
-      "Agent forgets or repeats tasks after context switches",
-      "Several work streams run in the same session"
+      "A weaker or older model loses track of a multi-step task without a written plan",
+      "An application logs task activity or renders a progress display from the task tool calls",
+      "An unattended agent loop needs a checklist of the task parts that the model updates",
+      "A stronger model repeats checks after an edit, and a plan of open steps lowers the cost"
     ],
     "anti_signals": [
+      "A newer model in Claude Code, when no application reads the task tool calls",
       "Simple single-step tasks",
       "Tasks that finish in seconds or quick questions"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-12",
+    "last_reviewed": "2026-12-12",
+    "review_verdict": "scoped",
     "excerpt": "\n## Problem\nDuring complex multi-step tasks, AI agents lose track of:\n- What tasks are pending, in progress, or completed\n- Which tasks are blocked by dependencies\n- Verification steps that need to run\n- Next actions after context switches\n\nThis leads to redundant work, forgotten tasks, and confused users."
   },
   {
