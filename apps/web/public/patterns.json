@@ -996,15 +996,18 @@
     "id": "black-box-skill-invocation",
     "summary": "Shares skills through input and output schemas only and runs them on the provider side, so prompts and code never cross the boundary",
     "signals": [
-      "Agents from different organizations collaborate without exposing proprietary logic",
-      "Provider wants to offer a skill without revealing its implementation",
-      "Collaboration is temporary and trust must expire"
+      "Provider must share a skill with a peer in another organization without exposing its prompts or code",
+      "Each peer runs an endpoint that its owner controls",
+      "Collaboration is temporary and trust must end when the objective completes"
     ],
     "anti_signals": [
       "Caller must inspect, debug, or verify how the skill ran",
-      "Schemas cannot express valid inputs for the skill"
+      "Schemas cannot express valid inputs for the skill",
+      "A remote MCP (Model Context Protocol) server or an A2A (Agent2Agent) agent can serve the capability, and trust does not need to end with the objective"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-12",
+    "last_reviewed": "2026-12-12",
+    "review_verdict": "scoped",
     "excerpt": "\n## Problem\nWhen agents collaborate by sharing skills, the typical approach exposes implementation details: source code, prompts, internal logic, and model configurations. This creates knowledge leakage — a collaborator's agent can learn and replicate proprietary workflows after a single interaction.\n\nTraditional mitigations (NDAs, API gateways, access control lists) constrain humans but do not constrain agent memory. Once an agent observes implementation details during collaboration, the knowledge cannot be \"unlearned.\""
   },
   {
@@ -4952,6 +4955,8 @@
       "Extra latency per transaction is not acceptable"
     ],
     "updated_at": "2026-10-13",
+    "last_reviewed": "2026-12-12",
+    "review_verdict": "confirmed",
     "excerpt": "\n## Problem\nAI agents that can initiate wallet actions may issue unsafe transactions under prompt drift, buggy loops, or compromised prompts. If spending approvals are handled directly inside agent prompts or application logic, safety constraints are easy to bypass. The risk compounds when one agent has wallet access, reads untrusted content, and can make outbound network calls: prompt-injection payloads then have a direct path to funds."
   },
   {

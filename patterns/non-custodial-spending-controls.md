@@ -10,6 +10,8 @@ summary: "Puts a policy layer between the agent and the transaction signer that 
 signals: ["Agent can start wallet or payment transactions", "Spending rules must not depend on prompt logic", "Every spend decision needs an audit log"]
 anti_signals: ["Agent never moves funds", "Extra latency per transaction is not acceptable"]
 updated_at: "2026-10-13"
+last_reviewed: "2026-12-12"
+review_verdict: "confirmed"
 ---
 
 ## Problem
