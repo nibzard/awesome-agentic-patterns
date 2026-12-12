@@ -9,7 +9,9 @@ tags: [agent-first, human-dx, regression, optimization, tooling, codebase-design
 summary: "Optimizes tooling, CLIs, tests, and docs for agents first, with one-command verify loops and machine-readable output, even if human DX regresses"
 signals: ["Agents will use a workflow about 10x more than humans", "Agents cannot verify their own changes automatically", "The workflow is automatable and well-defined"]
 anti_signals: ["The workflow needs human creativity or judgment", "Humans are the primary users and agents rarely touch it", "The team is not committed to agent-first development"]
-updated_at: "2026-10-13"
+updated_at: "2026-12-12"
+last_reviewed: "2026-12-12"
+review_verdict: "contested"
 ---
 
 ## Problem
@@ -72,6 +74,8 @@ Practical examples:
 
 ## How to use it
 
+**Currency (December 2026):** The decision still earns its cost when the repository gives the agent no command that verifies a change. The best practices of Claude Code ask you to give Claude a check that comes back pass or fail, and to keep CLAUDE.md short. Claude models from Claude Opus 5 on check their own work without being asked, so look for the missing check before you blame the model. Two studies of 2026 give different results on the context file: one finds a median runtime that is 28.64% lower with an AGENTS.md file. The other finds no general gain in task success and an inference cost that is more than 20% higher, so evaluate the file before you adopt it. Sources: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-11); [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (2026-12-08); [On the Impact of AGENTS.md Files on the Efficiency of AI Coding Agents](https://arxiv.org/abs/2601.20404) (2026-01-28); [Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?](https://arxiv.org/abs/2602.11988) (2026-02-12).
+
 **Areas where agent optimization may differ from human optimization:**
 
 **1. Command interfaces**
@@ -90,7 +94,7 @@ Practical examples:
 - Minimal verbose output
 ```
 
-**Established examples:** Modern CLIs universally support JSON output for agent consumption—GitHub CLI (`--json`), kubectl (`-o json`), AWS CLI (`--output json`), Terraform (`output -json`).
+**Established examples:** Many common CLIs support JSON output for agent consumption: GitHub CLI (`--json`, on the commands that support it), kubectl (`-o json`), AWS CLI (`--output json`), and Terraform (`output -json`).
 
 **2. Documentation and knowledge**
 
@@ -188,6 +192,7 @@ When faced with a choice between human and agent optimization:
 - **Team resistance**: Developers may resist "worse" tools
 - **Hybrid team challenges**: Some team members may not use agents as much
 - **Lock-in risk**: Heavy investment in agent-specific patterns
+- **Counter-evidence of 2026 on context files**: Two studies of 2026 give different results on the AGENTS.md file. One study finds that the presence of an AGENTS.md file goes with a median runtime that is 28.64% lower and a comparable completion behavior. The other study finds that context files do not generally improve the task success and increase the inference cost by more than 20% on average. The second study finds context files useful for non-standard coding practices, and advises that you evaluate the file before you deploy it.
 
 **The psychological shift:**
 
