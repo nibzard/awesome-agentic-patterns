@@ -136,7 +136,9 @@
       "Tasks need open-ended tool use or frequent new capabilities",
       "Main risk is poisoned parameters passed to approved tools"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-12",
+    "last_reviewed": "2026-12-12",
+    "review_verdict": "contested",
     "excerpt": "\n## Problem\nIn tool-enabled agents, untrusted data from emails, web pages, and API responses is often fed back into the model between steps. That creates a control-flow vulnerability: injected text can influence which action the agent chooses next, enabling control-flow hijacking. Even if individual tools are safe, a compromised action-selection loop can trigger harmful sequences at the orchestration layer and enable cascading prompt injection attacks."
   },
   {
@@ -1087,7 +1089,9 @@
       "Task complexity cannot be classified reliably",
       "Team cannot maintain an extra routing control plane"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-12",
+    "last_reviewed": "2026-12-12",
+    "review_verdict": "contested",
     "excerpt": "\n## Problem\nAgent systems often route every request to the strongest model by default, which quietly inflates cost and reduces throughput under load. Soft budget guidance in prompts is not enough because model selection happens in control code, not language outputs. Teams need deterministic guardrails that preserve quality for hard tasks while preventing runaway token spend for routine work."
   },
   {
@@ -4811,14 +4815,16 @@
     "summary": "Splits complex code edits across specialized models: a retrieval model gathers context, a large model writes the changes, and smaller models apply them",
     "signals": [
       "Multi-file code edits need broad context plus precise changes",
-      "One model is too costly or too weak for all sub-tasks",
+      "One phase needs a different model because of cost, speed, or capability, such as a small model on routine steps",
       "Phases can pass distilled results instead of full history"
     ],
     "anti_signals": [
-      "Simple edits that one model handles well",
+      "One model finds the context and applies the edits well in one loop",
       "Team cannot afford to debug a multi-stage pipeline"
     ],
-    "updated_at": "2026-03-11",
+    "updated_at": "2026-12-12",
+    "last_reviewed": "2026-12-12",
+    "review_verdict": "scoped",
     "excerpt": "\n## Problem\nA single large language model, even if powerful, may not be optimally suited for all sub-tasks involved in a complex operation like multi-file code editing. Tasks such as understanding broad context, generating precise code, and applying edits might benefit from specialized model capabilities."
   },
   {

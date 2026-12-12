@@ -22,6 +22,18 @@
             <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
         </item>
         <item>
+            <title><![CDATA[Action-Selector Pattern]]></title>
+            <description><![CDATA[LLM maps user intent to a pre-approved action ID with schema-validated parameters, and tool outputs never return to the selector]]></description>
+            <link>https://agentic-patterns.com/patterns/action-selector-pattern</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/action-selector-pattern</guid>
+            <category><![CDATA[Orchestration & Control]]></category>
+            <category><![CDATA[prompt-injection]]></category>
+            <category><![CDATA[control-flow]]></category>
+            <category><![CDATA[safety]]></category>
+            <category><![CDATA[tool-use]]></category>
+            <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
             <title><![CDATA[Adaptive Sandbox Fan-Out Controller]]></title>
             <description><![CDATA[Starts a small batch of parallel sandboxes, then scales up, stops early, or refines the prompt based on early success, variance, and error signals]]></description>
             <link>https://agentic-patterns.com/patterns/adaptive-sandbox-fanout-controller</link>
@@ -142,6 +154,19 @@
             <category><![CDATA[prompt-protection]]></category>
             <category><![CDATA[inter-agent]]></category>
             <category><![CDATA[trust]]></category>
+            <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Budget-Aware Model Routing with Hard Cost Caps]]></title>
+            <description><![CDATA[Routes each request to the cheapest model that meets its needs under hard cost caps, and escalates only when quality gates fail]]></description>
+            <link>https://agentic-patterns.com/patterns/budget-aware-model-routing-with-hard-cost-caps</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/budget-aware-model-routing-with-hard-cost-caps</guid>
+            <category><![CDATA[Orchestration & Control]]></category>
+            <category><![CDATA[routing]]></category>
+            <category><![CDATA[cost-control]]></category>
+            <category><![CDATA[multi-model]]></category>
+            <category><![CDATA[orchestration]]></category>
+            <category><![CDATA[reliability]]></category>
             <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
         </item>
         <item>
@@ -272,34 +297,6 @@
             <category><![CDATA[quality-assurance]]></category>
             <category><![CDATA[bug-detection]]></category>
             <category><![CDATA[gpt-4]]></category>
-            <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Curated Code Context Window]]></title>
-            <description><![CDATA[A search subagent finds the few relevant files for a task and injects only top snippets or summaries into the main coding agent's context]]></description>
-            <link>https://agentic-patterns.com/patterns/curated-code-context-window</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/curated-code-context-window</guid>
-            <category><![CDATA[Context & Memory]]></category>
-            <category><![CDATA[context-management]]></category>
-            <category><![CDATA[code-agent]]></category>
-            <category><![CDATA[file-selection]]></category>
-            <category><![CDATA[noise-reduction]]></category>
-            <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Debiased LLM-as-a-Judge Evaluation]]></title>
-            <description><![CDATA[Reduces the systematic distortions of a model judge before its scores gate a release: swaps the order of each pairwise comparison, grades narrow pass/fail rubric items that cite evidence, supplies a reference answer and a judge from another model family, and measures the agreement with human labels first]]></description>
-            <link>https://agentic-patterns.com/patterns/debiased-llm-as-a-judge-evaluation</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/debiased-llm-as-a-judge-evaluation</guid>
-            <category><![CDATA[Reliability & Eval]]></category>
-            <category><![CDATA[llm-as-a-judge]]></category>
-            <category><![CDATA[position-bias]]></category>
-            <category><![CDATA[verbosity-bias]]></category>
-            <category><![CDATA[self-enhancement-bias]]></category>
-            <category><![CDATA[rubric-based-eval]]></category>
-            <category><![CDATA[judge-calibration]]></category>
-            <category><![CDATA[human-alignment]]></category>
-            <category><![CDATA[evaluation]]></category>
             <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
         </item>
     </channel>

@@ -422,9 +422,11 @@ execute(action)
   - The source paper describes the pattern as an "LLM-modulated 'switch' statement" with no action feedback returned to the agent
   - Caveat: mainstream function-calling APIs (OpenAI, Anthropic, LangChain) return tool outputs to the model, so they implement the allowlist-plus-schema-validation half of this pattern but not the no-feedback half
   - Does NOT protect against parameter poisoning—malicious data can still influence parameters passed to approved tools
-- **Unverified:** Detailed quantitative evaluation results from source paper
+- **Unverified:** Adoption in products. The source paper presents ten case studies and reports no quantitative evaluation.
 
 ## How to use it
+
+**Currency (December 2026):** Among the sources below, no test of 2026 measures this pattern on a named model. Anthropic writes that Claude Opus 5.5 resists indirect prompt injection better than any earlier Opus model, and that you must treat its tags for pasted text as one guardrail beside other prompt-injection defenses. The Cloud Security Alliance wrote in April 2026 that indirect prompt injection has crossed the line from proof-of-concept to live exploitation. Guidance that Microsoft updated on 2026-11-04 still recommends an allowlist of tools and a deterministic check of the parameters before execution. The pattern earns its cost when an allowed action can cause damage that a wrong answer cannot undo, and when the guarantee must come from the design and not from the model. Sources: [Prompting Claude Opus 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5) (date not shown); [Indirect Prompt Injection Goes Operational](https://labs.cloudsecurityalliance.org/research/csa-research-note-indirect-prompt-injection-in-the-wild-2026) (2026-04-26); [Reduce autonomous agentic AI risk](https://learn.microsoft.com/en-us/security/zero-trust/sfi/manage-agentic-risk) (modified 2026-11-04).
 
 Provide a hard allowlist of actions (API calls, SQL templates, page links) and version it like an API contract. Use strict schema validation (e.g., Pydantic, JSON Schema) for all parameters. Use it for customer-service bots, routing assistants, kiosk flows, and approval systems where allowed actions are finite and auditable.
 
@@ -432,6 +434,7 @@ Provide a hard allowlist of actions (API calls, SQL templates, page links) and v
 
 * **Pros:** Near-immunity to prompt injection; trivial to audit.
 * **Cons:** Limited flexibility; new capabilities require code updates.
+* **Counter-evidence of 2026.** Anthropic writes that Claude Opus 5.5 "resists indirect prompt injection, meaning instructions that arrive through tool results, webpages, and on-screen or browser content, better than any earlier Opus model." The same guide says that its tags for pasted text "can be imitated, so treat this as one guardrail alongside other prompt-injection defenses". Other sources of 2026 still call for deterministic defenses. The Cloud Security Alliance wrote that indirect prompt injection "has crossed the line from proof-of-concept to live exploitation" (2026-04-26). Guidance of Microsoft (modified 2026-11-04) says: "Implement allowlist tools and validate parameters deterministically before execution." None of these sources tests the no-feedback variant on a named model.
 
 ## References
 
@@ -2729,6 +2732,8 @@ if quality_gate.failed(result) and policy.can_escalate(task_type):
 
 ## How to use it
 
+**Currency (December 2026):** Several providers now offer hard caps. Claude Code has `--max-budget-usd` to stop a run in print mode, OpenAI returns a 429 error for requests that pass a hard spend limit, and Google Cloud added spend caps in 2026. On current Claude models, the best practices of Claude Code say that Sonnet costs less on routine work, and that Haiku is a good fit for subagents with simple jobs. Two studies of 2026 (abstract only) find that learned routers and commercial routers often do not beat a simple baseline. Start with fixed rules by task type and with the caps of the provider, and add a router only when it beats that baseline on your own tasks. Sources: [CLI reference](https://code.claude.com/docs/en/cli-reference) (modified 2026-12-11); [Rate limits](https://developers.openai.com/api/docs/guides/rate-limits) (date not shown); [We’re going to need default hard budget caps on pretty much everything](https://simonwillison.net/2026/oct/3/default-hard-budget-caps) (2026-10-03); [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-11); [LLMRouterBench: A Massive Benchmark and Unified Framework for LLM Routing](https://arxiv.org/abs/2601.07206) (2026-01-12); [Most of the LLM Routing Gap Is Task Type](https://arxiv.org/abs/2608.23023) (2026-08-24).
+
 - Use it when model bills are growing faster than product value.
 - Start with high-volume workflows where quality targets are measurable.
 - Add routing telemetry: selected model, estimated cost, actual cost, escalation reason.
@@ -2739,6 +2744,7 @@ if quality_gate.failed(result) and policy.can_escalate(task_type):
 
 * **Pros:** Predictable spending, better capacity planning, and clear escalation policy.
 * **Cons:** More control-plane complexity and risk of under-powering hard requests if classification is weak.
+* **Counter-evidence of 2026.** Two studies find that many routers do not beat a simple baseline. LLMRouterBench covers 33 models and 10 routing baselines, and it reports that "several recent approaches, including commercial routers, fail to reliably outperform a simple baseline" (2026-01-12). A second study reports that "Learned routers often fail to beat simply always calling the strongest model" (2026-08-24). The same study reports that its static table, with one model for each task type, answered 262 of 294 questions at $3.33 per run, against 245 at $7.69 for the best single model. The study fitted and scored the table on the same 294 questions, with no holdout. The two results come from the abstracts of the papers.
 
 ## References
 
@@ -13018,6 +13024,8 @@ flowchart TD
 
 ## How to use it
 
+**Currency (December 2026):** The split still pays when a phase needs a different model, and Cursor wrote in January 2026 that it uses the model best suited for each role rather than one universal model. In the evaluation of Cursor, semantic search over an embedding index improved response accuracy by 12.5% on average. A benchmark of 2026 (abstract only) found small open-weight models sufficient for much routine, structured tool use, so a small model can take a routine phase. Claude Opus 4.6 improved substantially on long-context retrieval, a capability that a harness of Anthropic had been built to supplement, so that model needs less help with retrieval. No page of 2026 that this review opened describes a separate model that applies edits. Sources: [Securely indexing large codebases](https://cursor.com/blog/secure-codebase-indexing) (2026-01-27); [Scaling long-running autonomous coding](https://cursor.com/blog/scaling-agents) (2026-01-14); [AgentFloor: How Far Up the tool use Ladder Can Small Open-Weight Models Go?](https://arxiv.org/abs/2605.00334) (2026-05-01); [Harness design for long-running apps](https://www.anthropic.com/engineering/harness-design-long-running-apps) (2026-03-24).
+
 - Use this when tasks need explicit control flow between planning, execution, and fallback.
 - Start with one high-volume workflow before applying it across all agent lanes.
 - Define ownership for each phase so failures can be routed and recovered quickly.
@@ -13030,7 +13038,7 @@ flowchart TD
 
 ## References
 
-- Aman Sanger (Cursor) discusses this at 0:01:34: "...when you kind of mix the intelligence of a model like 3.5 Sonnet with a few other kind of custom models we use for retrieval and then applying the edits made by this larger model, you now have the ability to do kind of multi-file edits."
+- Aman Sanger (Cursor) discusses this at 0:01:34: "...when you kind of mix the intelligence of a model like 3.5 Sonnet with a few other kind of custom models we use for retrieval and then applying the edits made by this larger model, you now have the ability to do kind of multi file edits."
 - [Building Companies with Claude Code](https://claude.com/blog/building-companies-with-claude-code) - Model-specific task delegation: Opus 4.1 for research and complex planning, Sonnet 4.5 for implementation execution
 - Chen, L., Zaharia, M., & Zou, J. (2023). [FrugalGPT: How to Use Large Language Models More Cheaply](https://arxiv.org/abs/2305.05176) - LLM cascading achieves cost reduction through multi-model orchestration
 - Lewis, P., Perez, E., Piktus, A., et al. (2020). [Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://arxiv.org/abs/2005.11401) - Separating retrieval from generation improves performance
