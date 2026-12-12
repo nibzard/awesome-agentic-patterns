@@ -18,7 +18,9 @@ summary: "Gives the agent tools, a high-level objective, and guardrails, then le
 signals: ["Humans spend time scripting each step the agent takes", "Tasks have objective success criteria such as passing tests", "Guardrails and checkpoints can be enforced at risky boundaries"]
 anti_signals: ["No guardrails or telemetry exist to detect drift or overreach", "Tasks have vague success criteria that need step-by-step human judgement", "Every step is high risk and needs explicit human approval"]
 related: ["agent-friendly-workflow-design", "spectrum-of-control-blended-initiative", "progressive-complexity-escalation", "plan-then-execute-pattern", "llm-observability"]
-updated_at: '2026-10-13'
+updated_at: '2026-12-12'
+last_reviewed: '2026-12-11'
+review_verdict: 'confirmed'
 ---
 
 ## Problem
@@ -47,15 +49,15 @@ sequenceDiagram
 
 **Most Valuable Findings:**
 
-- Academic validation from multiple 2025 papers (MI9 governance framework, Beurer-Kellner et al. security patterns) confirms external control layers are essential for agent safety
-- The practice of letting the model decide which tools to run is now the common definition of an agent (see Willison's 2025 definitional post in References)
+- Academic validation from multiple 2025 papers (MI9 governance framework, Beurer-Kellner et al. security patterns) supports external control layers for agent safety
+- The practice of letting the model decide which tools to run is a widely used definition of an agent (see Willison's 2025 definitional post in References)
 
 ## How to use it
 
 - Start with bounded tasks where success criteria are objective (tests pass, migration complete, docs generated).
 - Give explicit constraints: allowed tools, time budget, and escalation conditions.
 - Require checkpoints at risky boundaries (schema changes, deploy steps, external write actions).
-- Measure autonomy win-rate (target >80%) and human intervention rate per task class.
+- Measure autonomy win-rate and human intervention rate per task class.
 
 ## Trade-offs
 
@@ -64,9 +66,9 @@ sequenceDiagram
 
 ## References
 
-* [Raising An Agent - Episode 1](https://ampcode.com/podcast/episode-1), "It's a big bird, it can catch its own food." (AMP, March 6, 2025)
-* Simon Willison, [What is an agent?](https://simonwillison.net/2025/Sep/18/agents/) (September 18, 2025) — the model deciding which tools to run as the settled definition of an agent
-* MI9: Runtime Governance Framework (arXiv:2508.03858v3, 2025)
+* [Raising An Agent - Episode 1](https://ampcode.com/podcast/episode-1), "it's a big bird and can catch its own food." (AMP, March 6, 2025)
+* Simon Willison, [I think "agent" may finally have a widely enough agreed upon definition to be useful jargon now](https://simonwillison.net/2025/Sep/18/agents/) (September 18, 2025) — the model deciding which tools to run as a widely used definition of an agent
+* MI9: Runtime Governance Framework (arXiv:2508.03858v4, 2025)
 * Beurer-Kellner et al., Design Patterns for Securing LLM Agents (arXiv:2506.08837, 2025)
 * Related: [Spectrum of Control / Blended Initiative](spectrum-of-control-blended-initiative.md) — the calibrated-autonomy companion. Distinct from that pattern: it adjusts how much initiative the agent gets per task, while this one hands over orchestration wholesale inside guardrails.
 

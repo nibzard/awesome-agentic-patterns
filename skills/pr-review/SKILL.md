@@ -62,6 +62,7 @@ For pattern submissions, check the repository's exact contract before debating f
   `signals`
   `anti_signals`
   `updated_at` in `YYYY-MM-DD` form
+- `last_reviewed` in `YYYY-MM-DD` form: the validator warns when it is missing. For a new pattern it is the date of the PR. Only a review pass sets `review_verdict`.
 - `based_on` is optional, but a contributor-owned source must be disclosed in `authors` / `based_on`
 - `source_link` is invalid here; use `source`
 - Required content sections (enforced with `--check-content`):

@@ -57,7 +57,7 @@ URL: https://agentic-patterns.com/patterns/agent-assisted-scaffolding
 Markdown: https://agentic-patterns.com/patterns/agent-assisted-scaffolding.md
 
 ### agent-driven-research
-Agent-Driven Research: Agent plans its own queries, fans out parallel search workers across sources, reflects on evidence gaps, and iterates until it can write a sourced report
+Agent-Driven Research: Agent plans its own queries, runs searches that build on each other where the evidence has gaps, fans out parallel search workers for independent directions, and writes a report with sources
 URL: https://agentic-patterns.com/patterns/agent-driven-research
 Markdown: https://agentic-patterns.com/patterns/agent-driven-research.md
 
@@ -92,7 +92,7 @@ URL: https://agentic-patterns.com/patterns/ai-assisted-code-review-verification
 Markdown: https://agentic-patterns.com/patterns/ai-assisted-code-review-verification.md
 
 ### anchored-structured-context-compaction
-Anchored Structured Context Compaction: Maintains a typed state block (pinned goal and constraints, verified decisions, an artifact registry, open blockers) and merges only the newly evicted span into it at each compaction, so that long sessions keep exact details instead of drifting
+Anchored Structured Context Compaction: Maintains a typed state block (pinned goal and constraints, verified decisions, an artifact registry, open blockers) and merges only the newly evicted span into it at each compaction, so that long sessions keep more facts, and keep exact details when the agent can look up the stored history
 URL: https://agentic-patterns.com/patterns/anchored-structured-context-compaction
 Markdown: https://agentic-patterns.com/patterns/anchored-structured-context-compaction.md
 
@@ -187,7 +187,7 @@ URL: https://agentic-patterns.com/patterns/commitment-ledger-reality-gated-credi
 Markdown: https://agentic-patterns.com/patterns/commitment-ledger-reality-gated-credit.md
 
 ### compounding-engineering-pattern
-Compounding Engineering Pattern: After each feature, codifies agent mistakes and learnings into CLAUDE.md, slash commands, subagents, and hooks so the next feature is easier to build
+Compounding Engineering Pattern: After each feature, codifies agent mistakes and learnings into rules with their reasons, skills, hooks, tests, and auto memory, so the next feature is easier to build
 URL: https://agentic-patterns.com/patterns/compounding-engineering-pattern
 Markdown: https://agentic-patterns.com/patterns/compounding-engineering-pattern.md
 
@@ -206,13 +206,8 @@ Context Budget as a Governed Resource: Measures always-loaded context per source
 URL: https://agentic-patterns.com/patterns/context-budget-as-a-governed-resource
 Markdown: https://agentic-patterns.com/patterns/context-budget-as-a-governed-resource.md
 
-### context-window-anxiety-management
-Context Window Anxiety Management: Enables a large context window but caps usage lower, and adds prompts that state the token budget so the model does not rush to finish
-URL: https://agentic-patterns.com/patterns/context-window-anxiety-management
-Markdown: https://agentic-patterns.com/patterns/context-window-anxiety-management.md
-
 ### context-window-auto-compaction
-Context Window Auto-Compaction: Catches context overflow errors, compacts and validates the transcript with capped reserve headroom, and retries the request automatically
+Context Window Auto-Compaction: Compacts a session when the tokens cross a threshold, with capped reserve headroom and validation of the transcript, and retries once after an overflow
 URL: https://agentic-patterns.com/patterns/context-window-auto-compaction
 Markdown: https://agentic-patterns.com/patterns/context-window-auto-compaction.md
 
@@ -222,7 +217,7 @@ URL: https://agentic-patterns.com/patterns/context-minimization-pattern
 Markdown: https://agentic-patterns.com/patterns/context-minimization-pattern.md
 
 ### continuous-autonomous-task-loop-pattern
-Continuous Autonomous Task Loop Pattern: Runs a loop where subagents pick the next task from a todo file, execute it in fresh context, commit it, and back off on rate limits
+Continuous Autonomous Task Loop Pattern: Runs a loop that picks the next task from a todo file, executes it, commits it, and waits out rate limits
 URL: https://agentic-patterns.com/patterns/continuous-autonomous-task-loop-pattern
 Markdown: https://agentic-patterns.com/patterns/continuous-autonomous-task-loop-pattern.md
 
@@ -272,7 +267,7 @@ URL: https://agentic-patterns.com/patterns/dead-mans-switch-for-scheduled-agent-
 Markdown: https://agentic-patterns.com/patterns/dead-mans-switch-for-scheduled-agent-jobs.md
 
 ### debiased-llm-as-a-judge-evaluation
-Debiased LLM-as-a-Judge Evaluation: Removes the systematic distortions of a model judge before its scores gate a release: swaps the order of each pairwise comparison, grades narrow pass/fail rubric items that cite evidence, supplies a reference answer and a judge from another model family, and measures the agreement with human labels first
+Debiased LLM-as-a-Judge Evaluation: Reduces the systematic distortions of a model judge before its scores gate a release: swaps the order of each pairwise comparison, grades narrow pass/fail rubric items that cite evidence, supplies a reference answer and a judge from another model family, and measures the agreement with human labels first
 URL: https://agentic-patterns.com/patterns/debiased-llm-as-a-judge-evaluation
 Markdown: https://agentic-patterns.com/patterns/debiased-llm-as-a-judge-evaluation.md
 
@@ -357,7 +352,7 @@ URL: https://agentic-patterns.com/patterns/dynamic-context-injection
 Markdown: https://agentic-patterns.com/patterns/dynamic-context-injection.md
 
 ### egress-lockdown-no-exfiltration-channel
-Egress Lockdown (No-Exfiltration Channel): Puts the agent behind a default-deny egress firewall with allowlisted destinations so stolen data has no outbound channel
+Egress Lockdown (No-Exfiltration Channel): Starts from the sandbox of the harness and allowlists each outbound destination, so stolen data has no outbound channel on the paths that the control governs
 URL: https://agentic-patterns.com/patterns/egress-lockdown-no-exfiltration-channel
 Markdown: https://agentic-patterns.com/patterns/egress-lockdown-no-exfiltration-channel.md
 
@@ -407,7 +402,7 @@ URL: https://agentic-patterns.com/patterns/factory-over-assistant
 Markdown: https://agentic-patterns.com/patterns/factory-over-assistant.md
 
 ### failover-aware-model-fallback
-Failover-Aware Model Fallback: Classifies each model failure by reason and falls back along a model chain only for retryable errors, failing fast on auth, billing, and user aborts
+Failover-Aware Model Fallback: Classifies each model failure by reason, falls back along a model chain for retryable errors, changes the credential for auth and billing errors, and stops on user aborts
 URL: https://agentic-patterns.com/patterns/failover-aware-model-fallback
 Markdown: https://agentic-patterns.com/patterns/failover-aware-model-fallback.md
 
@@ -487,12 +482,12 @@ URL: https://agentic-patterns.com/patterns/inference-time-scaling
 Markdown: https://agentic-patterns.com/patterns/inference-time-scaling.md
 
 ### initializer-maintainer-dual-agent
-Initializer-Maintainer Dual Agent Architecture: Uses a one-time initializer agent to create the feature list, progress files, and bootstrap script, then a coding agent that resumes from them one feature per session
+Initializer-Maintainer Dual Agent Architecture: Uses a one-time initializer agent to create the feature list, progress files, and bootstrap script, then a coding agent that builds the features from that plan, in one continuous session or in several sessions
 URL: https://agentic-patterns.com/patterns/initializer-maintainer-dual-agent
 Markdown: https://agentic-patterns.com/patterns/initializer-maintainer-dual-agent.md
 
 ### intelligent-bash-tool-execution
-Intelligent Bash Tool Execution: Runs agent shell commands through a multi-mode executor that uses a PTY when needed, falls back to direct exec, and manages approvals, background jobs, and signals
+Intelligent Bash Tool Execution: Runs agent shell commands through a multi-mode executor that uses a PTY when the caller asks for it, falls back to direct exec, and manages approvals, background jobs, and signals
 URL: https://agentic-patterns.com/patterns/intelligent-bash-tool-execution
 Markdown: https://agentic-patterns.com/patterns/intelligent-bash-tool-execution.md
 
@@ -897,7 +892,7 @@ URL: https://agentic-patterns.com/patterns/surface-scoped-system-prompt
 Markdown: https://agentic-patterns.com/patterns/surface-scoped-system-prompt.md
 
 ### swarm-migration-pattern
-Swarm Migration Pattern: Main agent orchestrates 10+ parallel subagents working simultaneously on independent migration chunks for large-scale framework upgrades, lint rule rollouts, and API migrations.
+Swarm Migration Pattern: Main agent splits a large migration into independent chunks and orchestrates parallel subagents on them, with a count that depends on the harness, for framework upgrades, lint rule rollouts, and API migrations.
 URL: https://agentic-patterns.com/patterns/swarm-migration-pattern
 Markdown: https://agentic-patterns.com/patterns/swarm-migration-pattern.md
 
@@ -927,7 +922,7 @@ URL: https://agentic-patterns.com/patterns/tool-use-incentivization-via-reward-s
 Markdown: https://agentic-patterns.com/patterns/tool-use-incentivization-via-reward-shaping.md
 
 ### tool-use-steering-via-prompting
-Tool Use Steering via Prompting: Tells the agent in the prompt which tool to use for each task type, which patch format to emit, how to learn a custom tool, and which shorthands map to tool sequences
+Tool Use Steering via Prompting: Tells the agent in the prompt which tool to use for each task type, which patch format to emit, how to learn a custom tool, and which shorthands map to tool sequences, but keeps only the rules that give the model knowledge that it does not have
 URL: https://agentic-patterns.com/patterns/tool-use-steering-via-prompting
 Markdown: https://agentic-patterns.com/patterns/tool-use-steering-via-prompting.md
 
@@ -977,7 +972,7 @@ URL: https://agentic-patterns.com/patterns/virtual-machine-operator-agent
 Markdown: https://agentic-patterns.com/patterns/virtual-machine-operator-agent.md
 
 ### visual-ai-multimodal-integration
-Visual AI Multimodal Integration: Adds multimodal models to the agent so it can analyze images, video, and screenshots and combine them with text to reason and act
+Visual AI Multimodal Integration: Builds the integration that a frontier model with vision still needs: input pipelines for images and video frames, a loop driven by screenshots, and control of the cost of image tokens
 URL: https://agentic-patterns.com/patterns/visual-ai-multimodal-integration
 Markdown: https://agentic-patterns.com/patterns/visual-ai-multimodal-integration.md
 

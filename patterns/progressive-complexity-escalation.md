@@ -17,9 +17,11 @@ tags:
 slug: progressive-complexity-escalation
 id: progressive-complexity-escalation
 summary: "Deploys agents on low-complexity, high-reliability tasks first and unlocks higher capability tiers when metrics and human review gates show proven reliability"
-signals: ["Deploying agents into production or regulated domains", "New agent capabilities have unproven reliability", "Errors in high-stakes operations are costly"]
-anti_signals: ["Full automation value is needed immediately", "No metrics or monitoring to decide tier promotion"]
-updated_at: '2026-10-13'
+signals: ["Deploying agents into production or regulated domains", "The reliability of the target model on the task is not measured", "Errors in high-stakes operations are costly"]
+anti_signals: ["Full automation value is needed immediately", "No metrics or monitoring to decide tier promotion", "Measurements already show that the model does the higher-tier task reliably"]
+updated_at: '2026-12-10'
+last_reviewed: '2026-12-10'
+review_verdict: 'scoped'
 ---
 
 ## Problem
@@ -49,7 +51,7 @@ Start with low-complexity, high-reliability tasks and unlock more complex capabi
 |------|-------|----------------|
 | 1 (deploy immediately) | Data entry and research, content categorization, information extraction, template-based generation | 2-3 items |
 | 2 (unlock with validation) | Multi-step workflows with human gates, conditional logic with structured outputs, integration with multiple tools, personalization and adaptation | 4-5 items |
-| 3 (future unlock) | Autonomous decision-making, complex reasoning chains, creative problem-solving, novel task generalization | 7+ items |
+| 3 (unlock last, on measured reliability) | Autonomous decision-making, complex reasoning chains, creative problem-solving, novel task generalization | 7+ items |
 
 **Unlock progressively:** performance metrics trigger capability expansion, human review gates come before promotion to a higher tier, A/B testing compares new capabilities against baselines, and rollout is gradual, with monitoring.
 
@@ -85,6 +87,8 @@ graph TD
 ```
 
 ## How to use it
+
+**Currency (December 2026):** The staged start still earns its cost when the reliability of the model on the task in your domain is not measured. The tier order is not a property of the model: a study of 2026 by Anthropic found that the autonomy that Claude could handle was higher than the autonomy that users granted. Anthropic also reports that Claude Opus 5.5 runs multihour coding tasks with little oversight. Measurements on the target model, not the tier table, decide the first tier and each promotion. Start each new gate in observe mode. Sources: [Measuring AI agent autonomy in practice](https://www.anthropic.com/research/measuring-agent-autonomy) (2026-02-18); [Prompting Claude Opus 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5) (date not shown); [Our PRs doubled every 45 days. Here's how code review kept up](https://claude.dev/blog/our-prs-doubled-every-45-days/) (2026-12-08); [How the Claude Code team thinks about verification](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification) (2026-11-16); [What we learned building agents at Vercel](https://vercel.com/blog/what-we-learned-building-agents-at-vercel) (2025-11-06).
 
 **When to apply:** deploying agents into production environments, building internal automation tools, customer-facing agent applications, high-stakes or regulated domains, and new agent capabilities with unproven reliability.
 
@@ -177,15 +181,15 @@ class AgentCapabilities {
 **Failure modes / gotchas:**
 
 - **Gates copied as defaults:** the thresholds above are illustrative. A gate that is not tuned to the domain promotes a tier too early or holds it back too long.
-- **Building ahead of the evidence:** infrastructure for Tier 3 built before Tier 1 is proven is engineering spent on capabilities the model cannot yet deliver.
+- **Building ahead of the evidence:** infrastructure for Tier 3 built before Tier 1 is proven is engineering spent on capabilities the model cannot yet deliver reliably in your domain.
 - **Promotion without rollback:** a promoted tier that misbehaves needs a way back to the human-gated path. Keep that path live after each promotion.
 
 ## References
 
-- [Vercel: What We Learned Building Agents](https://vercel.com/blog/what-we-learned-building-agents-at-vercel) - "Start with low-cognitive-load automation, then evolve as capabilities mature"
+- [Vercel: What We Learned Building Agents](https://vercel.com/blog/what-we-learned-building-agents-at-vercel) - "the highest likelihood of success for current-generation agentic AI comes from work that requires low cognitive load and high repetition from humans"
 - [Anthropic: Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) - Task complexity and model capability matching
 - [OpenAI: GPT Best Practices](https://platform.openai.com/docs/guides/prompt-engineering) - Matching task complexity to model strengths
-- Bengio et al. ["Curriculum Learning"](https://www.icml.cc/2009/papers/54.pdf) (ICML 2009) - Easy-to-hard training improves generalization
+- Bengio et al. ["Curriculum Learning"](https://doi.org/10.1145/1553374.1553380) (ICML 2009) - Easy-to-hard training improves generalization
 - Vygotsky, L. S. ["Mind in Society"](https://books.google.com/books?id=c3lAAAAAIAAJ) (1978) - Zone of Proximal Development: learning works best just beyond current independent ability
 - Wilson et al. ["The Eighty Five Percent Rule for optimal learning"](https://www.nature.com/articles/s41467-019-12552-4) (Nature Communications, 2019) - quantifies the optimal training error rate at about 15%
 - Dataiku, [Human-in-the-loop AI agents: governance design patterns](https://www.dataiku.com/blog/human-in-the-loop-ai-agents) (2026) - enterprise agent deployments as contained pilots with human review gates

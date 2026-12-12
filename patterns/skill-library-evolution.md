@@ -25,7 +25,9 @@ summary: "Saves working agent code as reusable skills in a skills directory, doc
 signals: ["Agents solve similar problems across sessions", "Agents rewrite the same code and waste tokens", "Many skills or MCP tools would bloat context if loaded up front"]
 anti_signals: ["One-off tasks with no repeated problems", "No capacity to test, review, and deprecate saved skills"]
 related: ["progressive-tool-discovery", "compounding-engineering-pattern", "dual-use-tool-design", "iterative-prompt-skill-refinement", "mcp-pattern-injection"]
-updated_at: '2026-10-13'
+updated_at: '2026-12-11'
+last_reviewed: '2026-12-11'
+review_verdict: 'changed'
 ---
 
 ## Problem
@@ -125,12 +127,14 @@ The agent sees only the skill description initially. When it invokes the skill, 
 
 ## How to use it
 
+**Currency (December 2026):** Claude Code has built-in support for skills now: it loads the description of each skill, and the body only when the model uses the skill. A large library still has a cost: each description stays in the context. With a pool of 100 skills, a preprint measured that only 3.3% of the skills that the agents used were the expected ones, on average for Codex with GPT-5.4 and Gemini CLI with Gemini-3.1-Pro-Preview. The rate of success changed little in that study. A skill that an agent writes still needs a gate: in February 2026, learned skills raised the resolve rate of gpt-5-mini, while the pass rate of Claude Sonnet 4.5 stayed at its maximum. Sources: [Extend Claude with skills](https://code.claude.com/docs/en/skills) (modified 2026-12-10); [Demystifying Agent Skills: Why They Work—Until They Don’t](https://arxiv.org/html/2608.14036v1) (2026-08-14); [Automatically Learning Skills for Coding Agents](http://gepa.dev/blog/2026/02/18/automatically-learning-skills-for-coding-agents) (2026-02-18).
+
 **Implementation phases:**
 
 1. **Ad-hoc to saved**: the agent writes code to solve the immediate problem. If the solution works, it saves the code to the `skills/` directory under a descriptive name (`skills/pdf_to_markdown.py`).
 2. **Saved to reusable**: refactor for generalization (parameterize hard-coded values), add basic error handling, and settle the function signature.
 3. **Reusable to documented**: add docstrings with purpose, parameters, returns, and examples. Include prerequisites and dependencies, and note when the skill was last tested or validated.
-4. **Documented to capability**: the agent discovers skills through a directory listing, the skills become part of its effective capability set, and skills compose into higher-level workflows.
+4. **Documented to capability**: write a `SKILL.md` file for each documented skill. In a harness that supports Agent Skills, the model discovers the skill through its name and its description, and skills compose into higher-level workflows.
 
 **Skill organization:**
 
@@ -147,7 +151,9 @@ skills/
     └── test_sentiment.py     # Validation tests for skills
 ```
 
-**Discovery:** list the skills directory and read the first docstring line of each file as its description. A skill without a docstring is not discoverable.
+**Discovery:** in a harness that supports Agent Skills, the harness loads the name and the description of each skill at the start. It loads the rest of the skill when the model uses it. Write the description so that it says when to use the skill. In a harness without that support, list the skills directory and read the first docstring line of each file as its description. A skill without a docstring is then not discoverable.
+
+**Gate each skill that the agent writes:** run the tasks with and without the skill before you add the skill to the library. Let a person approve each change of the library. Keep out a skill that the model does not use, or that makes a task slower.
 
 ## Trade-offs
 
@@ -163,7 +169,7 @@ skills/
 - Requires the discipline to save and organize skills
 - Skills can become stale or outdated
 - Needs maintenance and testing infrastructure
-- Agents must be prompted to check skills before they write new code
+- In a harness without support for Agent Skills, agents must be prompted to check skills before they write new code
 - Quality varies: not all saved code is good code
 
 **Anti-patterns to avoid:**
@@ -182,7 +188,7 @@ skills/
 - **Stale skills:** saved code goes out of date as its dependencies change. Review skill quality and relevance on a schedule, with a deprecation policy for outdated skills.
 - **Silent regressions:** a skill without a test can break without notice. Give each skill an example and a test case.
 
-**Maintenance and curation:** document from the start, prompt agents to check the library before they write new code, review and curate the library on a periodic schedule, keep documentation standards for new skills, and use version control to track skill evolution.
+**Maintenance and curation:** document from the start, review and curate the library on a periodic schedule, keep documentation standards for new skills, and use version control to track skill evolution. In a harness without support for Agent Skills, prompt agents to check the library before they write new code.
 
 ## References
 

@@ -20,9 +20,11 @@ slug: workflow-evals-with-mocked-tools
 id: workflow-evals-with-mocked-tools
 summary: "Runs complete agent workflows against mocked tools in CI and checks which tools were called plus agent-as-judge quality criteria"
 signals: ["Agent tools have side effects such as API or database writes", "Unit tests pass but prompts and tools fail together", "Need regression tests for agent behavior on each PR"]
-anti_signals: ["Results must act as a strict CI gate, since non-determinism makes them flaky", "Team cannot keep mocks in sync with real tools"]
+anti_signals: ["The release gate rests on a judge score alone, since that score is not stable from run to run", "Team cannot keep mocks in sync with real tools"]
 related: ["incident-to-eval-synthesis", "out-of-process-provider-boundary-replay", "evidence-layered-evaluation-for-interactive-agents", "anti-reward-hacking-grader-design", "progressive-autonomy-with-model-evolution"]
-updated_at: '2026-10-13'
+updated_at: '2026-12-12'
+last_reviewed: '2026-12-11'
+review_verdict: 'contested'
 ---
 
 ## Problem
@@ -76,6 +78,8 @@ evals:
 - **Unclear:** Optimal mock fidelity requirements for valid evaluation
 
 ## How to use it
+
+**Currency (December 2026):** A run of a live model against fixed tool results is still the form of a regression test of an agent. In one dated run of 2026-09-07 on three cases, Claude Fable 5.1 and Gemini 3.8 Flash gave the same tool sequence in 18 structural runs, and the judge gave the maximum score to each answer. The words of an agent still vary from run to run. A hard invariant can block a release, and a judge score is one signal to investigate. The pattern earns its cost when the tools have side effects, when the team keeps each mock near the real tool, and when only the hard invariants block the pull request. Sources: [AI Agent Regression Testing After a Prompt or Model Change](https://openrouter.ai/blog/tutorials/ai-agent-regression-testing-after-a-prompt-or-model-change) (2026-09-30); [How to test AI agents](https://www.honeyhive.ai/learn/testing-ai-agents) (modified 2026-11-03); [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) (2026-01-09).
 
 **Best for:** agent workflows where tools have side effects (APIs, databases), CI/CD pipelines that need workflow validation, prompt engineering and optimization, and regression testing for agent behavior changes.
 
@@ -160,6 +164,7 @@ The article notes that the evals work "not nearly as well as I hoped it would" b
 - **Non-deterministic**: LLM variability makes flaky tests common
 - **Mock maintenance and tuning overhead**: mocks must stay in sync with real tool behavior, and prompts and mock responses need continuous adjustment
 - **Limited signal**: mixed pass/fail results provide ambiguous guidance
+- **Counter-evidence (December 2026):** a structural check can gate a release. With the tool results and the judge fixed, OpenRouter ran three cases three times on each of Claude Fable 5.1 and Gemini 3.8 Flash on 2026-09-07 ([OpenRouter, 2026](https://openrouter.ai/blog/tutorials/ai-agent-regression-testing-after-a-prompt-or-model-change)). The 18 structural runs gave the same tool sequence, and the judge gave the maximum score to each answer. The guide says: "Treat a broken hard invariant as a release blocker and a score drop as something to investigate." Anthropic expects that a regression eval "should have a nearly 100% pass rate" ([Anthropic, 2026](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)). In that guide, the weak signal is the judge score, and the hard invariant blocks the release.
 
 **Operational challenges:**
 

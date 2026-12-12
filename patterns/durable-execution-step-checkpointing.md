@@ -19,7 +19,9 @@ anti_signals:
 evidence_grade: high
 related: ["filesystem-based-agent-state", "exact-action-authorization-binding", "human-in-loop-approval-framework", "dead-mans-switch-for-scheduled-agent-jobs"]
 domains: ["ops", "enterprise", "coding"]
-updated_at: "2026-11-25"
+updated_at: "2026-12-12"
+last_reviewed: "2026-12-11"
+review_verdict: "confirmed"
 ---
 
 ## Problem
@@ -84,7 +86,7 @@ on_workflow_failure():
 - **Evidence Grade:** `high` (three independent production engines document the same mechanism and failure modes)
 - **Most Valuable Findings:**
   - Temporal replays the workflow from the event history. Its docs name direct `Date.now()` calls, random values, and network calls outside an Activity as causes of non-determinism errors, and list LLM invocations as Activity work whose recorded result is reused on replay.
-  - Cloudflare describes each LLM and tool call as "a self-contained, individually retryable unit of work", states that a step "might be retried multiple times", and offers rollback handlers that run in reverse step-start order as saga-style compensation.
+  - Cloudflare describes each step as "a self-contained, individually retryable component of a Workflow", states that a step "might be retried multiple times", and offers rollback handlers that run in reverse step-start order as saga-style compensation.
   - DBOS checkpoints annotated workflows and steps in Postgres and resumes "from the last completed step". It lists operating an agent that relies on "unreliable or non-deterministic APIs" as a primary use case.
   - Brandur Leach's idempotency-key write-up supplies the recovery-point model: store the result against the key, then return the stored result when the same key arrives again.
 - **Unverified / Unclear:** No source measures agent-specific savings from skipped LLM calls. None of the three engines promises exactly-once external effects; all rely on idempotent steps. The Saga paper (1987) describes compensation for multi-service transactions, not agent workflows.

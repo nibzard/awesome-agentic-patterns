@@ -1,5 +1,5 @@
 // ABOUTME: Validates pattern front matter and section structure for all files under patterns/.
-// ABOUTME: With --check-content it also enforces evidence grades, referential integrity, status vs. evidence, and length guardrails.
+// ABOUTME: With --check-content it also enforces evidence grades, referential integrity, status vs. evidence, length guardrails, and the age of the review record.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -36,6 +36,18 @@ const COMPLEXITY_VALUES = ['low', 'medium', 'high'];
 const EFFORT_VALUES = ['hours', 'days', 'weeks'];
 const IMPACT_VALUES = ['low', 'medium', 'high'];
 
+const REVIEW_VERDICT_VALUES = ['confirmed', 'scoped', 'changed', 'contested', 'superseded', 'unverified'];
+const REVIEW_MAX_AGE_DAYS = 183;
+// Above this count, one summary line replaces one warning for each pattern without a review record.
+const REVIEW_SUMMARY_THRESHOLD = 10;
+const DATE_FORMAT = /^\d{4}-\d{2}-\d{2}$/;
+const DAY_MS = 24 * 60 * 60 * 1000;
+const TODAY = new Date().toISOString().slice(0, 10);
+const TODAY_MS = Date.parse(TODAY);
+const REVIEW_RECORD_HINT =
+  'Set last_reviewed to the date of the last check of the claims against a current model.';
+const NO_REVIEW_MESSAGE = `No review record. ${REVIEW_RECORD_HINT}`;
+
 const REQUIRED_HEADINGS = [
   'problem',
   'solution',
@@ -68,6 +80,14 @@ function isValidUrl(value: string): boolean {
 
 function isStringArray(value: unknown): value is string[] {
   return Array.isArray(value) && value.every((item) => typeof item === 'string');
+}
+
+function isIsoDate(value: string): boolean {
+  if (!DATE_FORMAT.test(value)) return false;
+  const [year, month, day] = value.split('-').map(Number);
+  // Date.parse accepts some impossible dates, so check the calendar by hand.
+  const daysInMonth = new Date(Date.UTC(year, month, 0)).getUTCDate();
+  return month >= 1 && month <= 12 && day >= 1 && day <= daysInMonth;
 }
 
 function normalizeHeading(text: string): string {
@@ -469,6 +489,37 @@ function validatePattern(
     });
   }
 
+  const lastReviewed = data.last_reviewed;
+  if (lastReviewed !== undefined && (typeof lastReviewed !== 'string' || !isIsoDate(lastReviewed))) {
+    issues.push({
+      file: filePath,
+      level: 'error',
+      field: 'last_reviewed',
+      message: 'last_reviewed must be a real date in YYYY-MM-DD format.',
+    });
+  }
+
+  if (
+    data.review_verdict !== undefined &&
+    (typeof data.review_verdict !== 'string' || !REVIEW_VERDICT_VALUES.includes(data.review_verdict))
+  ) {
+    issues.push({
+      file: filePath,
+      level: 'error',
+      field: 'review_verdict',
+      message: `review_verdict must be one of: ${REVIEW_VERDICT_VALUES.join(', ')}`,
+    });
+  }
+
+  if (data.review_verdict !== undefined && lastReviewed === undefined) {
+    issues.push({
+      file: filePath,
+      level: 'error',
+      field: 'last_reviewed',
+      message: 'review_verdict needs last_reviewed: the date of the review that set it.',
+    });
+  }
+
   if (checkContent) {
     issues.push(...validateHeadingStructure(filePath, content));
 
@@ -548,6 +599,32 @@ function validatePattern(
         message: `Pattern has ${lineCount} lines (>${MAX_PATTERN_LINES}); consider trimming to the 70-180 line target.`,
       });
     }
+
+    if (lastReviewed === undefined) {
+      issues.push({
+        file: filePath,
+        level: 'warn',
+        field: 'last_reviewed',
+        message: NO_REVIEW_MESSAGE,
+      });
+    } else if (typeof lastReviewed === 'string' && isIsoDate(lastReviewed)) {
+      const ageDays = (TODAY_MS - Date.parse(lastReviewed)) / DAY_MS;
+      if (ageDays < 0) {
+        issues.push({
+          file: filePath,
+          level: 'warn',
+          field: 'last_reviewed',
+          message: `Review date ${lastReviewed} is in the future (today is ${TODAY}).`,
+        });
+      } else if (ageDays > REVIEW_MAX_AGE_DAYS) {
+        issues.push({
+          file: filePath,
+          level: 'warn',
+          field: 'last_reviewed',
+          message: `Review is older than 6 months (${lastReviewed}); check the claims against a current model.`,
+        });
+      }
+    }
   }
 
   return issues;
@@ -585,6 +662,22 @@ function formatIssue(issue: ValidationIssue): string {
   return `${prefix} ${issue.file}:${issue.field}: ${issue.message}`;
 }
 
+function printWarnings(warnings: ValidationIssue[], patternCount: number): void {
+  const noReview = warnings.filter((warning) => warning.message === NO_REVIEW_MESSAGE);
+  const printed = warnings.filter((warning) => warning.message !== NO_REVIEW_MESSAGE);
+  if (noReview.length <= REVIEW_SUMMARY_THRESHOLD) {
+    printed.push(...noReview);
+  } else {
+    printed.unshift({
+      file: path.dirname(noReview[0].file),
+      level: 'warn',
+      field: 'last_reviewed',
+      message: `${noReview.length} of ${patternCount} patterns have no review record. ${REVIEW_RECORD_HINT}`,
+    });
+  }
+  printed.forEach((warning) => console.warn(formatIssue(warning)));
+}
+
 function isWholeCatalogRun(targets: string[]): boolean {
   if (targets.length === 0) return true;
   return targets.some((target) => {
@@ -614,7 +707,7 @@ function main(): void {
   const errors = issues.filter((issue) => issue.level === 'error');
   const warnings = issues.filter((issue) => issue.level === 'warn');
 
-  warnings.forEach((warning) => console.warn(formatIssue(warning)));
+  printWarnings(warnings, files.length);
   errors.forEach((error) => console.error(formatIssue(error)));
 
   process.exit(errors.length > 0 ? 1 : 0);

@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       all_links:
-        description: 'Check HTTP liveness for all URLs, not only source: URLs'
+        description: 'Check HTTP liveness for all URLs, not only source: URLs. The monthly schedule always checks all URLs'
         type: boolean
         default: false
 
@@ -34,7 +34,7 @@ jobs:
       - name: Audit citations and links
         run: |
           args=(--report citation-audit-report.md)
-          if [ "${{ inputs.all_links }}" = "true" ]; then
+          if [ "${{ inputs.all_links }}" = "true" ] || [ "${{ github.event_name }}" = "schedule" ]; then
             args+=(--all-links)
           fi
           bun run audit:citations "${args[@]}"

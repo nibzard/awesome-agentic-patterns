@@ -17,7 +17,9 @@ summary: "Runs the agent in the background on its own branch and uses CI results
 signals: ["Long-running refactors or dependency upgrades", "Developers wait and poll for CI results", "CI gives objective pass or fail signals"]
 anti_signals: ["No reliable CI suite exists", "Task needs frequent human decisions during the work"]
 related: ["custom-sandboxed-background-agent", "stop-hook-auto-continue-pattern", "seamless-background-to-foreground-handoff", "agent-sdk-for-programmatic-control", "factory-over-assistant"]
-updated_at: '2026-10-13'
+updated_at: '2026-12-11'
+last_reviewed: '2026-12-11'
+review_verdict: 'changed'
 ---
 
 ## Problem
@@ -28,7 +30,7 @@ Long-running refactors and flaky-fix cycles force developers into synchronous su
 
 Run the agent asynchronously in the background with CI as the objective feedback channel. The agent pushes a branch, waits for CI results, patches failures, and repeats until policy-defined stopping conditions are met. Users are only pulled back in for approvals, ambiguous failures, or final review.
 
-Production implementations include GitHub Agentic Workflows, Cursor Background Agent, and OpenHands. On the Amp side this shows up as Orbs: cloud machines per thread that keep working after you disconnect ([Amp Orbs docs](https://ampcode.com/docs/orbs)). This pattern is about running the whole retry loop unattended in the background, not about designing the agent and repo so CI output is usable feedback.
+Production implementations include GitHub Agentic Workflows, Cursor Cloud Agents (formerly Background Agents), and OpenHands. On the Amp side this shows up as Orbs: cloud machines per thread that keep working after you disconnect ([Amp Orbs docs](https://ampcode.com/docs/orbs)). This pattern is about running the whole retry loop unattended in the background, not about designing the agent and repo so CI output is usable feedback.
 
 Key mechanics:
 - Branch-per-task isolation (often via cloud-based execution or git worktrees).
@@ -53,7 +55,10 @@ sequenceDiagram
 
 ## How to use it
 
+**Currency (December 2026):** The pattern holds, and its trigger is now a feature of the platforms. GitHub Agentic Workflows runs the agent inside GitHub Actions for tasks that include CI failure analysis, with read-only permissions by default. Cursor Automations starts when a GitHub check completes, and an Amp automation wakes the agent on deliveries such as GitHub CI results. Keep the human review of the outputs that the agent produces. The sources name no model version. Sources: [GitHub Agentic Workflows is now in public preview](https://github.blog/changelog/2026-06-11-github-agentic-workflows-is-now-in-public-preview) (2026-06-11); [Automations](https://cursor.com/docs/automations) (modified 2026-12-09); [Automations & Webhooks](https://ampcode.com/docs/orbs/automations) (date not shown); [GitHub Agentic Workflows](https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/about-github-agentic-workflows) (date not shown).
+
 - Start with deterministic tasks: dependency upgrades, lint migrations, flaky test triage.
+- Use the CI trigger of your platform when it has one. Cursor Automations starts when a GitHub check completes, and a workflow of GitHub Agentic Workflows can start after a failed workflow run.
 - Define retry budgets (`max_attempts`, `max_runtime`) and escalation triggers.
 - Use safe defaults: read-only permissions where possible, draft PRs for AI-generated changes.
 - Keep artifact links in notifications so humans can review failures quickly.

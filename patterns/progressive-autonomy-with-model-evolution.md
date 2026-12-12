@@ -25,7 +25,9 @@ summary: "Treats scaffolding around the model as disposable: build the simplest 
 signals: ["A newer, more capable model is in production", "System prompts hold instructions written for older model weaknesses", "You plan tooling that compensates for a current model weakness", "Token cost or latency of scaffolding is noticeable"]
 anti_signals: ["No evals to detect quality loss after removal", "Instructions or code carry domain knowledge or safety constraints", "The work compounds over time and does not depend on model limitations", "The new model is not yet proven stable in production"]
 related: ["workflow-evals-with-mocked-tools", "compounding-engineering-pattern", "agent-assisted-scaffolding", "progressive-complexity-escalation", "canary-rollout-and-automatic-rollback-for-agent-policy-changes"]
-updated_at: "2026-12-10"
+updated_at: "2026-12-12"
+last_reviewed: "2026-12-10"
+review_verdict: "confirmed"
 ---
 
 ## Problem
@@ -127,7 +129,7 @@ Claude Code reports the same result on its own prompt: for Claude Opus 5 and Cla
 | Category | Safe to Remove | Always Keep |
 |----------|----------------|-------------|
 | Obvious instructions | ✓ | |
-| Step-by-step procedures | ✓ | |
+| Step-by-step procedures whose order or completeness does not matter | ✓ | |
 | Format specifications | ✓ | |
 | Orchestration wrappers and fallback routers tagged as temporary | ✓ | |
 | Domain knowledge | | ✓ |
@@ -138,13 +140,13 @@ Claude Code reports the same result on its own prompt: for Claude Opus 5 and Cla
 
 **Tools for prompt management:** Langfuse, LangSmith, Promptfoo (versioning, A/B testing, evaluation)
 
-**Real example from Claude Code:**
+**Real example from Claude Code (October 2025):**
 
 > "I just deleted like 2,000 tokens or something from the system prompt yesterday. Just because Sonnet 4.5 doesn't need it anymore. But Opus 4.1 did need it." —Boris Cherny
 
 **Boundary evolution:**
 
-> "The boundary changes with every model in a surprising way, where the newer models, they're more intelligent. So the boundary of what you need plan mode for got pushed out a little bit." —Boris Cherny
+> "The boundary changes with every model and in a surprising way, where the newer models, they're more intelligent. So the boundary of what you need plan mode for got pushed out a little bit." —Boris Cherny
 
 ## Trade-offs
 
@@ -159,7 +161,7 @@ Claude Code reports the same result on its own prompt: for Claude Opus 5 and Cla
 **Cons:**
 
 - **Requires testing**: Must validate that quality doesn't degrade, so this is unsafe without evals
-- **Lower polish for temporary code**: Accepts simpler, less robust implementations for disposable components
+- **Lower polish for temporary code**: Accepts simpler implementations with fewer safeguards for disposable components
 - **Discipline required**: Teams that cannot track disposal triggers keep the debt forever
 - **Version management**: May need different configs for different models during transition
 - **Documentation debt**: May lose understanding of why scaffolding was added; record the removal criteria when you build it
@@ -175,11 +177,11 @@ Claude Code reports the same result on its own prompt: for Claude Opus 5 and Cla
 ## References
 
 * Boris Cherny: "I just deleted like 2,000 tokens or something from the system prompt yesterday. Just because Sonnet 4.5 doesn't need it anymore. But Opus 4.1 did need it."
-* Boris Cherny: "There's this frontier where you need to give the model a hard enough task to really push the limit... I think this is a general trend of stuff that used to be scaffolding with a more advanced model, it gets pushed into the model itself. The model kind of tends to subsume everything over time."
-* Cat Wu: "We build most things that we think would improve Claude Code's capabilities, even if that means we'll have to get rid of it in three months. If anything, we hope that we will get rid of it in three months."
+* Boris Cherny: "There's this frontier where you need to give the model a hard enough task to really push the limit... I think this is a general trend of stuff that used to be scaffolding with a more advanced model, it gets pushed into the model itself. Right. And the model kind of tends to subsume everything over time."
+* Cat Wu: "I think we build most things that we think would improve Claude Code's capabilities, even if that means we'll have to get rid of it in three months. If anything, we hope that we will get rid of it in three months."
 * [AI & I Podcast: How to Use Claude Code Like the People Who Built It](https://every.to/podcast/transcript-how-to-use-claude-code-like-the-people-who-built-it)
 * [Amp: The Emperor Has No Clothes: Thorsten Ball on Latent Space (September 25, 2025)](https://www.youtube.com/watch?v=b4rOVZWLW6E) — quote origin, verified against the episode transcript: "What you want is... a scaffolding. Like you want to build a scaffolding around the model, a wooden scaffolding that if the model gets better or you have to switch it out, the scaffolding falls away. You know, like the bitter lesson. Like embrace that a lot of stuff might fall into the model as soon as the model gets better." Ball explains Amp deliberately restricts features added around the model so the harness stays replaceable.
-* [Extreme Harness Engineering for Token Billionaires: Latent Space (April 7, 2026)](https://www.latent.space/harness-eng) — 2026 evidence that the idea is current: reasoning models working without predefined scaffolds, with the harness reduced to a box the model orchestrates itself
+* [Extreme Harness Engineering for Token Billionaires: Ryan Lopopolo, OpenAI Frontier & Symphony, Latent Space (April 7)](https://latent.space/p/harness-eng) — the shift from predefined scaffolds to reasoning-model-led workflows, where the harness becomes the box and the model chooses how to proceed
 * Rich Sutton, [The Bitter Lesson](http://www.incompleteideas.net/IncIdeas/BitterLesson.html) (2019)
 * Anthropic, [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents): argues that smarter models require less prescriptive engineering, which is the core of this pattern
 * Lance Martin (Anthropic), [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (December 8, 2026) — the cost of four harness anti-patterns on a support-desk benchmark, and the `prompt-audit` and `harness-audit` commands

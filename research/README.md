@@ -21,6 +21,7 @@ Do not add these files here:
 ## Contents
 
 - [`pattern-catalogue-audit-2026-10-report.md`](./pattern-catalogue-audit-2026-10-report.md) — the full catalogue audit of October 2026. It examined 203 patterns on 2026-10-12 and 2026-10-13.
+- [`pattern-review-pass-2026-12-report.md`](./pattern-review-pass-2026-12-report.md) — the record of the review pass that started in December 2026. It holds the state of the art on 2026-12-10, the method of the pass, its decisions, and a table of results for each wave.
 
 ## Why the earlier reports were deleted
 

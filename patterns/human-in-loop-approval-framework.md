@@ -4,7 +4,7 @@ status: foundational
 authors:
   - Nikola Balic (@nibzard)
 based_on:
-  - Dexter Horthy (HumanLayer; the company later pivoted to a coding-agent IDE and its open-source SDK is deprecated)
+  - Dexter Horthy (HumanLayer)
 category: UX & Collaboration
 source: 'https://claude.com/blog/building-companies-with-claude-code'
 tags:
@@ -23,7 +23,9 @@ summary: >-
 signals: ["Agents run high-risk or irreversible operations such as production DB writes, payments, or deploys", "Compliance requires a record of who approved each sensitive action", "Humans can respond fast enough through Slack, email, or a dashboard"]
 anti_signals: ["All agent actions are safe or easily reversible", "No human is available to respond in time", "Approval volume would be so high that reviewers rubber-stamp requests"]
 related: ["exact-action-authorization-binding", "tier-auto-apply-by-mechanical-impact", "consequence-family-coverage-audit", "sandboxed-tool-authorization", "chain-of-thought-monitoring-interruption"]
-updated_at: '2026-11-06'
+updated_at: '2026-12-12'
+last_reviewed: '2026-12-11'
+review_verdict: 'changed'
 ---
 
 ## Problem
@@ -92,6 +94,8 @@ sequenceDiagram
 
 ## How to use it
 
+**Currency (December 2026):** New terminal and VS Code sessions of Claude Code start in auto mode, where a classifier model reviews actions before they run. Keep a human gate for the operations that need a named approver, because the classifier can be wrong: an explicit `ask` rule prompts in auto mode. A survey of 203 developers found that 61% of those who reviewed the generated code carefully still often approved at least one type of agent action without close review. Anthropic measured that experienced users shift from approving each action to monitoring the agent and intervening when needed. The revision of 2026-07-28 of the Model Context Protocol (MCP) carries an `elicitation/create` request in an `InputRequiredResult`. Sources: [Choose a permission mode](https://code.claude.com/docs/en/permission-modes) (modified 2026-12-10); [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-10); [From Delegation to Action Approval: An Exploratory Study of Developers' Practices in Collaborating with AI Coding Agents](https://arxiv.org/abs/2611.10058) (2026-11-06); [Measuring AI agent autonomy in practice](https://www.anthropic.com/research/measuring-agent-autonomy) (2026-02-18); [Elicitation](https://modelcontextprotocol.io/specification/2026-07-28/client/elicitation) (2026-07-28).
+
 **When to apply:**
 
 - Production database operations (DELETE, DROP, ALTER)
@@ -115,7 +119,7 @@ sequenceDiagram
 }
 ```
 
-Commands on the `ask` list pause the agent until a human answers the permission prompt, which is the same gate-then-resume flow the Slack-based implementations use.
+Commands on the `ask` list pause the agent until a human answers the permission prompt, which is the same gate-then-resume flow the Slack-based implementations use. The `ask` list is the human gate: in auto mode, Claude Code asks you when an explicit `ask` rule matches a tool. Auto mode is the built-in starting mode of interactive terminal and VS Code sessions. In auto mode, a classifier model reviews actions before they run, and you approve an action that the classifier blocks.
 
 **Interrupt pattern (LangGraph):**
 
@@ -135,7 +139,7 @@ app = workflow.compile(checkpointer=MemorySaver())
 
 **Protocol-level elicitation (MCP):**
 
-An MCP server can pause mid-flow and send an `elicitation/create` request to the client, which renders the question and schema to the user and returns the answer to the agent. This gives any MCP-connected client the same interrupt semantics without a bespoke approval service.
+An MCP server can pause mid-flow and send an `elicitation/create` request to the client, which renders the question and schema to the user and returns the answer to the agent. This gives any MCP-connected client the same interrupt semantics without a bespoke approval service. In the revision of 2026-07-28, the server returns the request in an `InputRequiredResult`, and the client sends the answer in `inputResponses` when it retries the first request. The revisions of 2025-06-18 and 2025-11-25 send `elicitation/create` as a request that the server starts.
 
 **2. Configure approval channels:**
 
@@ -189,8 +193,8 @@ approval_channels:
 
 ## References
 
-- [Building Companies with Claude Code](https://claude.com/blog/building-companies-with-claude-code) - HumanLayer's core product coordinates agent actions with "human approval steps" via Slack
-- [HumanLayer on GitHub](https://github.com/humanlayer/humanlayer) - the open-source SDK is now largely deprecated ("the code here is pretty much all deprecated"); the company pivoted to a coding-agent IDE ([humanlayer.dev](https://www.humanlayer.dev))
+- [How three YC startups built their companies with Claude Code](https://claude.com/blog/building-companies-with-claude-code) - HumanLayer's core product coordinates agent actions with "human approval steps" via Slack
+- [HumanLayer on GitHub](https://github.com/humanlayer/humanlayer) - the repository now holds a workspace that runs coding agents and lets a team steer them from one place; the page does not describe the approval SDK
 - [12-Factor Agents](https://github.com/humanlayer/12-factor-agents) - Factor 7 covers contacting humans via tool calls
 - [Claude Code permissions](https://code.claude.com/docs/en/permissions) - permission modes plus allow/ask/deny rules as a maintained standard implementation
 - [MCP elicitation specification](https://modelcontextprotocol.io/specification/2025-06-18/client/elicitation) - protocol-level mid-flow approval requests

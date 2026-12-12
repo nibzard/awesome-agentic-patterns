@@ -10,7 +10,9 @@ summary: "Returns compiler errors, test failures, lint output, and human feedbac
 signals: ["Agent quality improves only after iterative critique or retries", "Tools can emit structured errors, exit codes, or test results", "Users give frequent positive or corrective feedback"]
 anti_signals: ["No objective signal or tool output to feed back", "Runtime and cost of iterative passes are not acceptable"]
 related: ["stop-hook-auto-continue-pattern", "deterministic-grader-in-the-loop", "output-verification-loop", "workflow-evals-with-mocked-tools", "factory-over-assistant"]
-updated_at: "2026-10-13"
+updated_at: "2026-12-12"
+last_reviewed: "2026-12-11"
+review_verdict: "confirmed"
 ---
 
 ## Problem
@@ -35,7 +37,7 @@ The agent uses diagnostics to plan the next step, leading to emergent self-debug
 
 **Observed correlation (small sample):** in the author's own review of roughly 88 sessions across four personal projects, the projects with more positive feedback events (0-8 per project) ended with better outcomes than the correction-heavy ones. Treat this as a correlation in a tiny, non-random sample, not as evidence that reinforcement *causes* better outcomes. The earlier per-project table and its source analysis are no longer online and have been removed.
 
-Modern models like Claude Sonnet 4.5 are increasingly proactive in creating their own feedback loops by writing and executing short scripts and tests, even for seemingly simple verification tasks (e.g., using HTML inspection to verify React app behavior).
+Modern models like Claude Sonnet 4.5 are increasingly proactive in creating their own feedback loops by writing and executing short scripts and tests, even for seemingly simple verification tasks (for example, using HTML inspection to verify React app behavior). With Claude Opus 5 and later, do not add an instruction that asks the model to verify its work: the model does that by itself, and the instruction wastes tokens. Give the agent a way to verify its work with a strong feedback loop instead.
 
 Distinct from [Output Verification Loop](output-verification-loop.md), which verifies final output against criteria: this pattern is about rich feedback from every tool call plus human reactions within the session.
 
@@ -64,7 +66,7 @@ sequenceDiagram
 
 ## References
 
-* [Raising An Agent - Episode 1 (March 2025)](https://ampcode.com/podcast/episode-1) and [Episode 3 (March 2025)](https://ampcode.com/podcast/episode-3) - discussions on "give it errors, not bigger prompts."
+* [Raising An Agent - Episode 1 (March 2025)](https://ampcode.com/podcast/episode-1) - Thorsten: "it turns out if you give a model the same kind of feedback, it gets better at writing code"
 * [Cognition: Rebuilding Devin for Claude Sonnet 4.5](https://cognition.com/blog/devin-sonnet-4-5-lessons-and-challenges) - observes proactive testing behavior and custom script creation for feedback loops
 * [Reflexion: Language Agents with Verbal Reinforcement Learning](https://arxiv.org/abs/2303.11366) (Shinn et al., 2023) - agents learn from past failures through self-reflection and memory
 * [Self-Refine: Iterative Refinement with Self-Feedback](https://arxiv.org/abs/2303.17651) (Madaan et al., 2023) - iterative refinement with self-generated critique

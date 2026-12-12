@@ -151,6 +151,21 @@
       "type": "string",
       "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
     },
+    "last_reviewed": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "review_verdict": {
+      "type": "string",
+      "enum": [
+        "confirmed",
+        "scoped",
+        "changed",
+        "contested",
+        "superseded",
+        "unverified"
+      ]
+    },
     "$schema": {
       "type": "string"
     }

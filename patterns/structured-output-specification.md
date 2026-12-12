@@ -23,7 +23,9 @@ summary: >-
 signals: ["Agent output feeds databases, APIs, or other agents", "Classification or data extraction tasks", "Framework supports schema-constrained output"]
 anti_signals: ["Task needs open-ended free-form text", "Output shape changes too often to keep a schema"]
 related: ["action-selector-pattern", "llm-map-reduce-pattern", "discrete-phase-separation", "reasoning-token-firewall", "subagent-compilation-checker"]
-updated_at: '2026-10-13'
+updated_at: '2026-12-12'
+last_reviewed: '2026-12-11'
+review_verdict: 'confirmed'
 ---
 
 ## Problem
@@ -62,9 +64,9 @@ Constrain agent outputs using deterministic schemas that enforce structured, mac
 
 **Validate at generation time:**
 
-- Framework ensures LLM adheres to schema
+- The framework constrains the output to the schema in most cases
 - Type errors caught before reaching application code
-- Guaranteed parseable outputs
+- Parseable outputs in most cases
 
 **Example implementation:**
 
@@ -84,7 +86,7 @@ const LeadQualificationSchema = z.object({
 
 // Agent returns structured, validated output
 const result = await generateObject({
-  model: openai('gpt-4'),
+  model: openai('gpt-6.3-astra'),
   schema: LeadQualificationSchema,
   prompt: `Analyze this lead: ${leadData}`
 });
@@ -146,12 +148,12 @@ class AbuseAnalysis(BaseModel):
 
 ```python
 result = client.generate(
-    model="gpt-4",
+    model="gpt-6.3-astra",
     response_format=AbuseAnalysis,
     messages=[{"role": "user", "content": abuse_report}]
 )
 
-# result is guaranteed to match schema
+# the output matches the schema, except when the model refuses or stops at the token limit
 if result.requires_human_review:
     await send_to_human(result)
 else:
@@ -160,6 +162,7 @@ else:
 
 **4. Handle validation failures:**
 
+- Expect no valid object when the model refuses or the response is cut off at the `max_tokens` limit; handle that case as a failure
 - Retry with clarified prompt (3 attempts standard)
 - Fallback to human review
 - Log schema violations for prompt improvement
@@ -174,10 +177,10 @@ else:
 
 **Pros:**
 
-- **Reliability:** Guaranteed parseable outputs eliminate parsing errors
+- **Reliability:** Structured outputs are parseable in most cases and remove most parsing errors
 - **Type safety:** Compile-time checking in typed languages
 - **Integration:** Seamless connection to databases, APIs, workflows
-- **Validation:** Built-in constraint enforcement
+- **Validation:** The grammar enforces the types and the required fields; the SDK moves numerical and string constraints to the descriptions of the fields, so validate them in code
 - **Security (limited):** Output schemas constrain format, not content; they do not stop prompt injection carried inside field values
 - **Maintainability:** Explicit contracts between system components
 - **Testability:** Easy to verify output correctness
@@ -190,6 +193,7 @@ else:
 - **Framework dependency:** Relies on LLM provider schema support
 - **Over-specification:** Too strict schemas may cause generation failures
 - **Evolution friction:** Adapting schemas as requirements change
+- **Cache cost:** A change of `output_config.format` invalidates the prompt cache of the conversation, so keep the format stable in one conversation
 
 **Mitigation strategies:**
 

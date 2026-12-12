@@ -14,6 +14,17 @@ export type PatternStatus = 'proposed' | 'emerging' | 'production' | 'foundation
 export type EvidenceGrade = 'high' | 'medium' | 'low' | 'mixed' | 'unknown';
 
 /**
+ * Review verdict values: the result of the last review of a pattern against a current model
+ */
+export type ReviewVerdict =
+  | 'confirmed'
+  | 'scoped'
+  | 'changed'
+  | 'contested'
+  | 'superseded'
+  | 'unverified';
+
+/**
  * Pattern category values
  */
 export type PatternCategory =
@@ -74,6 +85,8 @@ export interface PatternEntry {
   tools?: string[];
   domains?: string[];
   updated_at?: string;
+  last_reviewed?: string;
+  review_verdict?: ReviewVerdict;
   body: string;
 }
 

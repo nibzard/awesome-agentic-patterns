@@ -10,7 +10,9 @@ summary: "Filters an agent's tools through deny-first allow and deny patterns, p
 signals: ["Agents with different roles need different tool access", "Subagents must get stricter permissions than their parent", "Plugin tools must join policies without manual allowlist updates", "Development and production need different permissions"]
 anti_signals: ["Single agent with a small, fixed tool set", "Team cannot audit many per-agent policies"]
 related: ["lethal-trifecta-threat-model", "tool-capability-compartmentalization", "egress-lockdown-no-exfiltration-channel", "sub-agent-spawning", "policy-gated-tool-proxy"]
-updated_at: "2026-10-13"
+updated_at: "2026-12-12"
+last_reviewed: "2026-12-10"
+review_verdict: "changed"
 ---
 
 ## Problem
@@ -26,7 +28,7 @@ Agents need a policy system that supports pattern matching, deny precedence, opt
 
 ## Solution
 
-Pattern-based policies with deny precedence and inheritance. The approach aligns with the academic Action Selector pattern (Beurer-Kellner et al., 2025), which treats the LLM as an instruction decoder rather than a live controller, validates tool parameters against strict schemas before execution, and prevents tool outputs from re-entering the selector prompt without more validation.
+Pattern-based policies with deny precedence and inheritance. The approach relates to the academic Action Selector pattern (Beurer-Kellner et al., 2025). In that pattern, the agent "acts merely as an action selector": it translates a request into one or more predefined tool calls, and no feedback from these actions returns to the agent.
 
 **Core concepts:**
 
@@ -109,27 +111,31 @@ type DelegatedToolPolicy = {
 };
 
 // Effective deny set = floor ∪ inherited denylist ∪ requester snapshot.
-// Delegation can only narrow the parent surface, never widen it. The floor
-// keeps earlier revocations in force even if the requester config changes mid-run.
+// The floor keeps earlier revocations in force even if the requester config changes mid-run.
+// A sub-agent cannot widen its own surface. Only an operator-owned delegateToolsTo
+// grant lets a requesting agent hand work to a target agent with more tools.
 ```
 
 **Policy resolution across layers:**
 
-The effective policy for an agent is merged from four layers before the matcher runs:
+The effective policy for an agent is merged from five layers before the matcher runs:
 
-1. `globalPolicy`, from `config.tools`
-2. `agentPolicy`, from the agent's own `tools` block
-3. `providerPolicy`, from `tools.byProvider`, matched on `modelProvider` and `modelId`
-4. `profile`, the agent-level profile or the global one, expanded through the tool groups
+1. The tool profile, from `tools.profile` or the agent's `tools.profile` (a base allowlist)
+2. The provider tool profile, from `tools.byProvider[provider].profile` or the agent's `tools.byProvider[provider].profile`
+3. The global or per-agent tool policy, from `tools.allow` / `tools.deny` and `agents.entries.*.tools.allow` / `.deny`
+4. The provider tool policy, from `tools.byProvider[provider].allow/deny` and the agent's `tools.byProvider[provider].allow/deny`
+5. The sandbox tool policy, from `tools.sandbox.tools.allow` / `.deny` (only when the session is sandboxed)
 
 The agent id comes from the session key (`resolveAgentIdFromSessionKey`), so one runtime can host agents with different policies.
 
 ## How to use it
 
+**Currency (December 2026):** The mechanism holds in OpenClaw on 2026-12-10: deny-first patterns with `*` wildcards, tool groups, the profiles `minimal`, `coding`, `messaging`, and `full`, and a sub-agent restriction layer. The documentation lists five policy layers, and the sandbox tool policy is the fifth: it applies only when the session is sandboxed. A hidden sub-agent gets a hard-deny layer that ordinary `allow` and `alsoAllow` entries cannot override, and only an operator-owned `delegateToolsTo` grant lets a requesting agent hand work to a target agent with more tools. The documentation states that `allow: ["write"]` also enables `apply_patch`, and it does not give that rule for `exec`. Tool policy filters tools by name, so add a sandbox when you must limit what an allowed `exec` command does. Sources: [Sub-agent tool policy](https://docs.openclaw.ai/tools/subagents/tool-policy) (date not shown); [Sandbox vs tool policy vs elevated](https://docs.openclaw.ai/gateway/sandbox-vs-tool-policy-vs-elevated) (date not shown); [Configuration — tool policy](https://docs.openclaw.ai/gateway/config-tools/tool-policy) (date not shown).
+
 1. **Define tool groups**: group related tools (`group:fs`, `group:runtime`) for bulk policy rules.
 2. **Choose a profile**: select a predefined profile (`minimal`, `coding`, `messaging`, `full`) as the baseline.
 3. **Add explicit rules**: layer allow and deny rules on top of the profile.
-4. **Configure subagent restrictions**: add deny rules for spawned agents. A deny floor captured at spawn time survives later requester config changes.
+4. **Configure subagent restrictions**: add deny rules for spawned agents. A deny floor captured at spawn time survives later requester config changes. In OpenClaw, a hidden sub-agent also gets a hard-deny layer by default. Ordinary `allow` and `alsoAllow` entries cannot override it. A session spawned with `visible: true` does not get these built-in denies. Only an operator-owned `delegateToolsTo` grant on the requesting agent lets it hand work to a target agent with more tools. The grant is not a `sessions_spawn` argument.
 5. **Filter tools at runtime**: pass only the tools that the matcher allows to the agent.
 
 **Failure modes / gotchas:**
@@ -165,5 +171,5 @@ The agent id comes from the session key (`resolveAgentIdFromSessionKey`), so one
 - [OpenClaw delegated-tool-policy.ts](https://github.com/openclaw/openclaw/blob/main/src/agents/delegated-tool-policy.ts) - Subagent/delegated inheritance and deny floors
 - [OpenClaw sandbox policies](https://github.com/openclaw/openclaw/tree/main/src/agents/sandbox) - Sandbox-specific policies
 - Beurer-Kellner et al. (2025). "Design Patterns for Securing LLM Agents against Prompt Injections." arXiv:2506.08837 - Action Selector pattern academic foundation
-- [Model Context Protocol](https://modelcontextprotocol.io) - Protocol standard for tool interoperability (Anthropic, 2025); tool authorization itself stays application-level
+- [Model Context Protocol](https://modelcontextprotocol.io) - Protocol standard for tool interoperability; its specification of 2026-07-28 defines authorization at the transport level
 - Related: [Egress Lockdown (No-Exfiltration Channel)](/patterns/egress-lockdown-no-exfiltration-channel) for security patterns

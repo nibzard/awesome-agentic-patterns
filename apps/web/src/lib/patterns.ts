@@ -91,6 +91,8 @@ async function loadAllPatterns(): Promise<PatternEntry[]> {
       tools: Array.isArray(data.tools) ? (data.tools as string[]) : undefined,
       domains: Array.isArray(data.domains) ? (data.domains as string[]) : undefined,
       updated_at: data.updated_at as string | undefined,
+      last_reviewed: data.last_reviewed as string | undefined,
+      review_verdict: data.review_verdict as string | undefined,
       body,
     });
   }
@@ -351,6 +353,8 @@ export interface PatternEntry {
   tools?: string[];
   domains?: string[];
   updated_at?: string;
+  last_reviewed?: string;
+  review_verdict?: string;
   body: string;
 }
 

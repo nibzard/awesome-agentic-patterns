@@ -10,7 +10,9 @@ summary: "Lets users inject files, folders, or saved prompts into the agent's co
 signals: ["Interactive sessions need specific files or script output on demand", "Users often paste large text blocks or edit static context files", "Teams reuse the same complex instructions across sessions"]
 anti_signals: ["Non-interactive agents with no user in the session", "The needed context is static and fits in baseline configuration files", "You cannot enforce path allowlists and secret scanning on injected files"]
 related: ["layered-configuration-context", "shell-command-contextualization", "curated-code-context-window", "progressive-tool-discovery", "self-identity-accumulation"]
-updated_at: "2026-10-14"
+updated_at: "2026-12-12"
+last_reviewed: "2026-12-11"
+review_verdict: "changed"
 ---
 
 ## Problem
@@ -21,10 +23,10 @@ While layered configuration files provide good baseline context, agents often ne
 
 Implement mechanisms for users to dynamically inject context into the agent's working memory during a session. Common approaches include:
 
-- **File/Folder At-Mentions:** Allowing users to type a special character (e.g., `@`) followed by a file or folder path (e.g., `@src/components/Button.tsx` or `@app/tests/`). The agent then ingests the content of the specified file or a summary of the folder into its current context for the ongoing task.
-- **Custom Slash Commands:** Enabling users to define reusable, named prompts or instructions in separate files (e.g., in `~/.claude/commands/foo.md`). These can be invoked with a slash command (e.g., `/user:foo`), causing their content to be loaded into the agent's context. This is useful for frequently used complex instructions or context snippets.
+- **File/Folder At-Mentions:** Allowing users to type a special character (for example, `@`) followed by a file or folder path (for example, `@src/components/Button.tsx` or `@app/tests/`). The agent then ingests the content of the specified file or a listing of the folder into its current context for the ongoing task.
+- **Custom Slash Commands:** Enabling users to define reusable, named prompts or instructions as skills (for example, in `.claude/skills/<name>/SKILL.md`). These can be invoked with a slash command (for example, `/skill-name`), which loads the body of the skill into the agent's context. Claude Code can also start a skill when the task calls for it. This is useful for frequently used complex instructions or context snippets.
 
-These methods allow for a more fluid and efficient way to provide targeted context exactly when needed. Current agent harnesses carry the same idea further: Claude Code supports `@` file references and `@server:resource` mentions for MCP resources, slash-command skills invoked with `/skill-name`, and Agent Skills whose `SKILL.md` metadata loads on demand with full instructions fetched only when used.
+These methods allow for a more fluid and efficient way to provide targeted context exactly when needed. Current agent harnesses carry the same idea further: Claude Code supports `@` file references and mentions of MCP resources, skills invoked with `/skill-name` or started by Claude, and Agent Skills whose name and description load in every session, with the body read only when the task calls for it.
 
 **File at-mention mechanics** (folded in from the retired On-Demand File Fetch entry):
 
@@ -63,8 +65,10 @@ sequenceDiagram
 
 ## How to use it
 
+**Currency (December 2026):** In Claude Code on current Claude models, a mention of a file with `@` is still a user action, and a mention of a directory shows a listing and not the content. Custom commands have been merged into skills: Claude reads the body of a skill only when the task calls for it, and can start it without a command from you. One study of 2026 on three model families, read as an abstract only, found a gain near zero when a strong harness finds the passages by itself. The same study found a gain when the corpus is too large to read. The pattern earns its cost in an interactive session where a person knows which context the task needs, or when the corpus is too large to read. Sources: [Common workflows](https://code.claude.com/docs/en/common-workflows) (modified 2026-12-08); [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-10); [Extend Claude with skills](https://code.claude.com/docs/en/skills) (modified 2026-12-10); [Is Progressive Disclosure All You Need for Long-Context Agents?](https://arxiv.org/abs/2607.17598) (2026-07-20).
+
 - Use `@` mentions for specific files or folders the task needs now; reserve baseline configuration files for instructions that apply to every session.
-- Encapsulate repeated multi-step instructions as named slash commands or skills instead of pasting them each time.
+- Put repeated multi-step instructions in a skill instead of pasting them each time. Claude Code loads the body of a skill only when Claude uses it, and Claude can start a skill without you typing its command.
 - Keep commands and skills version-controlled so the team shares one definition.
 - Enforce path allowlists, file size limits, and credential scanning on whatever the injection mechanism can pull in.
 
@@ -75,8 +79,8 @@ sequenceDiagram
 
 ## References
 
-- Claude Code docs: common workflows covering `@` file references, `@server:resource` MCP resource mentions, and slash-command usage: https://code.claude.com/docs/en/common-workflows
+- Claude Code docs: common workflows covering `@` file references, directory references, and mentions of MCP resources: https://code.claude.com/docs/en/common-workflows
 - Claude Code docs: Agent Skills (progressive-disclosure `SKILL.md` invoked with `/skill-name`): https://code.claude.com/docs/en/skills
-- Boris Cherny on at-mentions and custom commands: [How to Use Claude Code Like the People Who Built It](https://every.to/podcast/transcript-how-to-use-claude-code-like-the-people-who-built-it) (secondary summary: [Mastering Claude Code](https://www.nibzard.com/claude-code))
+- Boris Cherny on custom commands: [How to Use Claude Code Like the People Who Built It](https://every.to/podcast/transcript-how-to-use-claude-code-like-the-people-who-built-it) (secondary summary: [Mastering Claude Code](https://www.nibzard.com/claude-code))
 - Aider: `/add`, `/drop` CLI commands with tree-sitter AST parsing — an independent implementation of file at-mention mechanics.
 - Beurer-Kellner, M., et al. (2025). "Design Patterns for Securing LLM Agents against Prompt Injections." arXiv:2506.08837.

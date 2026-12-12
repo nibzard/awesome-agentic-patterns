@@ -16,6 +16,7 @@ anti_signals:
   - "Environments where production metrics cannot leave a closed network boundary even in read-only summary form"
 related: ["rich-feedback-loops", "incident-to-eval-synthesis", "llm-observability", "deterministic-grader-in-the-loop"]
 updated_at: "2026-12-11"
+last_reviewed: "2026-12-11"
 evidence_grade: low
 evidence_snapshot: "Observed in production web deployments using read-only MCP telemetry paired with offline static repository scanners; controlled multi-team benchmarks against manual triage workflows are not yet published."
 ---

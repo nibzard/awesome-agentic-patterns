@@ -11,7 +11,7 @@
 - `vercel deploy` - Deploy to Vercel
 
 ## Code Style & Patterns
-- Use YAML front-matter for all pattern files with: title, status, authors, category, source, tags, summary, signals, anti_signals, updated_at. `based_on` and the other optional fields are in `SCHEMA.md`.
+- Use YAML front-matter for all pattern files with: title, status, authors, category, source, tags, summary, signals, anti_signals, updated_at. Set `last_reviewed` on a new pattern to the date of the pull request. `based_on`, `review_verdict`, and the other optional fields are in `SCHEMA.md`.
 - Follow TEMPLATE.md structure: Problem → Solution → How to use it → Trade-offs → References
 - Use absolute paths for assets: `/image.jpeg` not `image.jpeg`. Relative paths can work locally but fail on Vercel.
 - Pattern categories: "Orchestration & Control", "Context & Memory", "Feedback Loops", "Learning & Adaptation", "Reliability & Eval", "Security & Safety", "Tool Use & Environment", "UX & Collaboration", "Uncategorized"
