@@ -11,13 +11,15 @@ maturity: early
 complexity: medium
 effort: days
 impact: high
-signals: ["Multi-step agent work", "Clear success or failure signal", "Need auditable learning history"]
-anti_signals: ["One-shot answers", "No observable outcome", "Highly sensitive data without retention policy"]
+signals: ["Multi-step agent work with a clear success or failure signal", "The outcome arrives after the action, from a merge, a reply, a test run, or an incident metric", "The model writes memory notes that it has not confirmed", "Need for an auditable learning history"]
+anti_signals: ["One-shot answers or work with no observable outcome", "A task with a check right after each answer, where a current Claude model marks a note as confirmed after the check", "Highly sensitive data without a retention policy"]
 prerequisites: ["Persistent ledger", "Outcome verifier", "Memory retrieval provenance"]
 related: ["episodic-memory-retrieval-injection", "memory-reinforcement-learning-memrl", "incident-to-eval-synthesis"]
 tools: ["memory-store", "verifier", "ledger"]
 domains: ["coding", "research", "operations"]
-updated_at: "2026-10-13"
+updated_at: "2026-12-12"
+last_reviewed: "2026-12-12"
+review_verdict: "scoped"
 ---
 
 ## Problem
@@ -80,6 +82,8 @@ This separates "the agent predicted this would help" from "reality confirmed it 
 - **Unverified / Unclear:** How to assign fractional credit across many retrieved memories remains implementation-specific; the reference implementation has no counterfactual harness yet.
 
 ## How to use it
+
+**Currency (December 2026):** Current Claude models apply the rule of this pattern in a benchmark of Anthropic, where Claude Sonnet 5 marked each answer as confirmed after the grader had checked it. Claude Opus 5.5 and Claude Sonnet 5.5 also captured validated rules in memory, with only a memory folder and general guidance in the harness. The ledger earns its cost when the model stores notes that it has not confirmed, as Claude Sonnet 4.6 did. It also earns its cost when the outcome arrives late or from outside, or when the work needs an audit trail. The reference implementation is self-reported and its engine is private. Sources: [The components of agent memory](https://www.anthropic.com/research/components-of-agent-memory) (2026-11-06); [GitHub - maxbaluev/accreted-intelligence: AccInt - local-first MCP Work Model for coding agents that learns from real outcomes.](https://github.com/maxbaluev/accreted-intelligence) (date not shown).
 
 Use this when an agent repeatedly works in the same environment and later reality can verify whether the action helped.
 

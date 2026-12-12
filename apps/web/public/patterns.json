@@ -1406,14 +1406,15 @@
     "effort": "days",
     "impact": "high",
     "signals": [
-      "Multi-step agent work",
-      "Clear success or failure signal",
-      "Need auditable learning history"
+      "Multi-step agent work with a clear success or failure signal",
+      "The outcome arrives after the action, from a merge, a reply, a test run, or an incident metric",
+      "The model writes memory notes that it has not confirmed",
+      "Need for an auditable learning history"
     ],
     "anti_signals": [
-      "One-shot answers",
-      "No observable outcome",
-      "Highly sensitive data without retention policy"
+      "One-shot answers or work with no observable outcome",
+      "A task with a check right after each answer, where a current Claude model marks a note as confirmed after the check",
+      "Highly sensitive data without a retention policy"
     ],
     "prerequisites": [
       "Persistent ledger",
@@ -1435,7 +1436,9 @@
       "research",
       "operations"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-12",
+    "last_reviewed": "2026-12-12",
+    "review_verdict": "scoped",
     "excerpt": "\n## Problem\nAgents often write memories or update heuristics immediately after generating an answer. That creates weak learning signals:\n\n- A plausible answer can be recorded as if it worked.\n- Retrieved memories get credited even when the final action later fails.\n- Human review, tests, production incidents, and real replies are disconnected from the memory records that influenced the action.\n- Future agents cannot audit which past commitments were predictions, which were settled facts, and which were never verified.\n\nThe result is memory that compounds confidence faster than it compounds truth."
   },
   {
@@ -5407,7 +5410,9 @@
       "web",
       "mobile"
     ],
-    "updated_at": "2026-08-16",
+    "updated_at": "2026-12-12",
+    "last_reviewed": "2026-12-12",
+    "review_verdict": "contested",
     "excerpt": "\n## Problem\nAn agent that executes end-to-end tests without durable memory starts each run from\nscratch. It repeatedly rediscovers navigation paths, semantic landmarks, and known\nfailure causes. When an interface changes, brittle replay can fail even though the\nuser intent is unchanged.\n\nSaving every trace is not enough. Raw traces contain transient state, sensitive\nvalues, and accidental successes. Replaying them uncritically turns old evidence\ninto a new source of test flakiness."
   },
   {

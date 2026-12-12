@@ -40,7 +40,9 @@ domains:
   - software-testing
   - web
   - mobile
-updated_at: '2026-08-16'
+updated_at: '2026-12-12'
+last_reviewed: '2026-12-12'
+review_verdict: 'contested'
 ---
 
 ## Problem
@@ -85,6 +87,8 @@ by contradictory evidence.
 
 ## How to use it
 
+**Currency (December 2026):** Sources of 2026 support two sides of this loop. In a benchmark of Anthropic, Claude Opus 5.5 and Claude Sonnet 5.5 wrote validated rules to memory, but a fixed rule on what to write reduced the gain for Claude Opus 5 and Opus 4.7. The same report of Anthropic says that a wrong or drifted note can be read and trusted in a later session, and a preprint of 2026 finds that errors in stored lessons propagate through reuse. The README of the reference implementation gives its benchmark results with memory and self-improvement off, so it shows no measured gain for this loop. The loop still earns its cost on a repeated flow against an interface that changes, when the oracle stays independent and a failed run retires the record that it used. Sources: [The components of agent memory](https://www.anthropic.com/research/components-of-agent-memory) (2026-11-06); [More Memory, Worse Agents: Error Reproduction and Anti-Persistence in LLM Agents](https://arxiv.org/abs/2610.27406) (2026-10-19); [GitHub - vostride/agent-qa: Open-source self-improving QA agent for software teams.](https://github.com/vostride/agent-qa) (date not shown).
+
 - Start with one repeated, non-destructive user flow and define its scope key.
 - Store artifacts separately from compact memories; keep links from each memory to
   the evidence that justified it.
@@ -121,6 +125,13 @@ itself must be tested without touching a live system.
 - Retrieval and write gating increase latency and storage cost.
 - Adaptation can hide product regressions unless the assertion oracle remains
   independent from the learned navigation path.
+- Counter-evidence of 2026: Anthropic reports that a memory note that is wrong or that
+  drifts can be read and trusted by Claude in a later session. The same report says that
+  a rule fixed in advance on what to write to memory reduced the gain from memory for
+  Claude Opus 5 and Claude Opus 4.7. A preprint of 2026 reports in its abstract that
+  errors in stored lessons can propagate to later runs. The same preprint reports a
+  higher success rate for an agent that rebuilt its guidance from stored outcomes and
+  discarded the guidance after each run.
 
 ## References
 
