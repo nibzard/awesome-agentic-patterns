@@ -10,7 +10,7 @@ summary: "A search subagent finds the few relevant files for a task and injects 
 signals: ["Coding agent works in a large repository", "Search output and large files add noise to the main context"]
 anti_signals: ["Small codebase that fits in context", "A frequently changing code index cannot be kept fresh"]
 related: ["sub-agent-spawning", "agentic-search-over-vector-embeddings", "precomputed-code-graph-lookup", "context-window-auto-compaction", "agent-powered-codebase-qa-onboarding"]
-updated_at: "2026-12-10"
+updated_at: "2026-12-12"
 last_reviewed: "2026-12-10"
 review_verdict: "changed"
 ---
@@ -65,13 +65,12 @@ sequenceDiagram
 ## Trade-offs
 
 - **Pros:**
-  - **Noise Reduction:** Keeps the context focused on pertinent code, improving reasoning clarity.
+  - **Noise Reduction:** Keeps the context focused on pertinent code, and keeps large search output out of the main conversation.
   - **Token Efficiency:** Dramatically reduces tokens consumed per step, boosting RL throughput.
-  - **Less noise:** keeps large search output out of the main conversation.
   - **Cleaner Deployment:** Agentic search using standard tools avoids vector embedding infrastructure and always reflects current code state.
 - **Cons/Considerations:**
-  - **Index Freshness:** If code changes frequently, the index must be updated to avoid stale results.
-  - **Complexity:** Adds an extra component (SearchSubagent + index) to the training and inference pipeline.
+  - **Index freshness, only with an index:** If the search helper uses an index and the code changes frequently, the index must be updated to avoid stale results. A search of the live tree has no such cost.
+  - **Complexity:** Adds an extra component (`SearchSubagent`, with an index only when the harness needs one) to the pipeline.
   - **Model Adaptation Required:** Different models may have varying tolerance for curated vs. full context approaches.
 
 ## References
@@ -80,7 +79,7 @@ sequenceDiagram
 - Will Brown's commentary on "avoiding blowing up your context length" for long-horizon tasks.
 - [Thorsten Ball's "Raising An Agent - Episode 3"](https://www.youtube.com/watch?v=5A7MkiWeOjk) - Amp's video series documenting a production coding agent built around a dedicated search agent.
 - Sourcegraph (Amp) "Raising An Agent" series, the first-hand account of building enterprise coding agents: https://www.youtube.com/playlist?list=PL6zLuuRVa1_iUNbel-8MxxpqKIyesaubA (secondary summary: ["What Sourcegraph learned building AI coding agents"](https://www.nibzard.com/ampcode), May 2025).
-- [Anthropic: Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) (September 2025) - canonical current statement of just-in-time context retrieval and subagents that keep the main context clean.
+- [Anthropic: Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) (September 2025) - statement of just-in-time context retrieval and of subagents that keep the main context clean.
 - [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) - the page now lists "Use subagents to protect your context window" under "What you can stop doing". Current models rarely run out of context.
 - Lance Martin (Anthropic), [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (December 8, 2026) - required delegation of fact-finding to a specialist raised cost per ticket about 55% over a harness that offered the same specialist
 

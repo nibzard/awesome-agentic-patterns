@@ -66,7 +66,6 @@ The tables below are auto‑generated from the `patterns/` folder.
 - [Agent-Powered Codebase Q&A / Onboarding](patterns/agent-powered-codebase-qa-onboarding.md)
 - [Anchored Structured Context Compaction](patterns/anchored-structured-context-compaction.md)
 - [Context Budget as a Governed Resource](patterns/context-budget-as-a-governed-resource.md)
-- [Context Window Anxiety Management](patterns/context-window-anxiety-management.md)
 - [Context Window Auto-Compaction](patterns/context-window-auto-compaction.md)
 - [Context-Minimization Pattern](patterns/context-minimization-pattern.md)
 - [Cross-Agent Lesson Sharing via Git](patterns/cross-agent-lesson-sharing.md)

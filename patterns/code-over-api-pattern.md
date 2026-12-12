@@ -23,16 +23,16 @@ summary: "Agent writes code that calls tools and processes data inside a sandbox
 signals: ["Data-heavy workflows over spreadsheets, databases, or logs", "A workflow has a clear sequence of tool calls you can map out upfront", "Fan-out over many items would overflow context with direct tool calls", "Token cost or latency matters"]
 anti_signals: ["No secure sandboxed code execution environment is available", "Open-ended research where each next step depends on the last result", "LLM reasoning is needed between tool calls, such as per-item personalization", "Single one-off tool calls or small results that fit easily in context"]
 related: ["code-then-execute-pattern", "dual-use-tool-design", "virtual-machine-operator-agent", "llm-friendly-api-design", "session-scoped-context-runtime-for-agent-tools"]
-updated_at: "2026-12-11"
+updated_at: "2026-12-12"
 last_reviewed: "2026-12-11"
 review_verdict: "changed"
 ---
 
 ## Problem
 
-When agents make direct API or tool calls, all intermediate data must flow through the model's context window. For data-heavy workflows (processing spreadsheets, filtering logs, transforming datasets), this creates massive token consumption and increased latency. A workflow that fetches 10,000 spreadsheet rows and filters them can easily consume 150,000+ tokens just moving data through the context.
+When agents make direct application programming interface (API) or tool calls, all intermediate data must flow through the model's context window. For data-heavy workflows (processing spreadsheets, filtering logs, transforming datasets), this creates massive token consumption and increased latency. A workflow that fetches 10,000 spreadsheet rows and filters them moves each row through the context. An estimate of this catalogue puts the cost at 150,000 tokens or more.
 
-Classic MCP forces this inefficient pattern:
+The classic use of the Model Context Protocol (MCP) forces this inefficient pattern:
 
 ```text
 LLM → tool #1 → large JSON response → LLM context
@@ -47,12 +47,12 @@ Every intermediate result rides back through the model's context, burning tokens
 
 Instead of making direct tool calls, the agent writes and executes code that interacts with tools. Data processing, filtering, and transformation happens in the execution environment, with only results flowing back to the model context.
 
-**Core insight**: LLMs are better at writing code to call APIs than at calling APIs directly, because their training data aligns with millions of open-source code repositories rather than with tool-call syntax.
+**Core insight**: LLMs are better at writing code to call APIs than at calling APIs directly. The documentation of Anthropic gives the cause for Claude: it "is trained on large amounts of code, so presenting tools as callable Python functions lets it use that strength" ([Programmatic tool calling](https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling)).
 
 ```python
 # Direct API approach (high token cost):
 rows = api_call("spreadsheet.getRows", sheet_id="abc123")
-# All 10,000 rows flow through context → 150K tokens
+# All 10,000 rows flow through context → an estimated 150K tokens
 filtered = [row for row in rows if row.status == "active"]
 
 # Code-Over-API approach (low token cost): the agent writes code
@@ -65,26 +65,25 @@ def process_spreadsheet():
     return filtered
 
 result = process_spreadsheet()
-# Only the summary and sample flow to context → ~2K tokens
+# Only the summary and sample flow to context → an estimated 2K tokens
 ```
 
 The agent sees the log output and return value, but the full dataset never enters its context window.
 
-**Division of responsibilities (Cloudflare Code Mode):** Code Mode complements MCP servers rather than replacing them. The persistent layer keeps the operational complexity; the ephemeral layer does the orchestration.
+**Division of responsibilities (the view of this catalogue):** Code Mode complements MCP servers rather than replacing them. The servers keep the operational complexity; the generated code does the orchestration.
 
-**MCP servers handle (persistent layer):**
+**MCP servers handle:**
 
 - Credential management and authentication
 - Rate limiting and quota enforcement
 - Webhook subscriptions and real-time events
 - Connection pooling and persistent state
 
-**Code Mode handles (ephemeral layer):**
+**Code Mode handles:**
 
 - Multi-step tool orchestration in a single execution
 - Complex data transformations and business logic
 - Keeping intermediate JSON out of LLM context
-- "Write once, vaporize immediately" execution with no persistent state
 
 **Architecture:**
 
@@ -175,6 +174,7 @@ sequenceDiagram
 **Cons:**
 
 - Requires secure code execution infrastructure
+- The execution of code adds attack surface: one paper of 2026 writes that it "introduces a vastly expanded attack surface"
 - Code quality depends on the model; runtime errors in generated code need handling
 - Poor fit for dynamic exploration or LLM reasoning between calls
 - Typed API design is upfront engineering overhead
@@ -185,10 +185,12 @@ sequenceDiagram
 
 - Anthropic Engineering: [Code Execution with MCP](https://www.anthropic.com/engineering/code-execution-with-mcp) (November 4, 2025) - 150K → 2K tokens (98.7%) applies to tool definitions loaded on demand; the spreadsheet example returns 5 of 10,000 rows
 - Cloudflare: [Code Mode](https://blog.cloudflare.com/code-mode/) (September 26, 2025) - typed APIs generated from MCP schemas, ephemeral V8 isolates, controlled bindings; qualitative benefits, no numeric claims
+- Cloudflare: [Code Mode: give agents an entire API in 1,000 tokens](https://blog.cloudflare.com/code-mode-mcp) (February 20, 2026) - an MCP server that applies Code Mode server-side: two tools, `search()` and `execute()`, give access to the entire Cloudflare API in around 1,000 tokens, and Code Mode reduces input tokens by 99.9% for a large API
 - Bifrost: [Code Mode benchmarks](https://docs.getbifrost.ai/mcp/code-mode) - third-party implementation measuring 58.2–92.8% input-token reductions for code-mode tool calling
 - Simon Willison: [Code execution with MCP](https://simonwillison.net/2025/Nov/4/code-execution-with-mcp/) (November 4, 2025) - independent commentary on the announcement
 - Rafal Wilinski: [Code Mode analysis](https://x.com/rafalwilinski/status/1972362720579035146) - real-world insights on Code Mode strengths and limitations
 - Beurer-Kellner et al.: [Design Patterns for Securing LLM Agents against Prompt Injections](https://arxiv.org/abs/2506.08837) (2025) - names the Code-Then-Execute pattern (§3.1, pattern 5)
 - Debenedetti et al.: [CaMeL: Defeating Prompt Injections by Design](https://arxiv.org/abs/2503.18813) (Google DeepMind, 2025) - taint tracking and verification for code-first tool use
+- Felendler et al.: [From Tool Orchestration to Code Execution: A Study of MCP Design Choices](https://arxiv.org/abs/2602.15945) (February 17, 2026) - the abstract says that Code Execution MCP (CE-MCP) "significantly reduces token usage and execution latency" but "introduces a vastly expanded attack surface", and identifies sixteen attack classes across five execution phases
 - [Model Context Protocol](https://modelcontextprotocol.io/) - background on traditional tool calling
 - Related: [Code-Then-Execute Pattern](code-then-execute-pattern.md) - the security-focused sibling that adds static taint checking to code-first tool use; this pattern focuses on token optimization

@@ -9,7 +9,7 @@ tags: [context-filtering, token-optimization, semantic-extraction, noise-reducti
 summary: "Extracts only the semantic or interactive parts of raw data, such as accessibility trees or relevant fields, before sending it to the LLM"
 signals: ["Raw HTML, API responses, or documents exceed context or cost budgets", "Boilerplate and noise confuse the model's reasoning", "Agent acts on elements that must map back to the original source"]
 anti_signals: ["Source data is already compact and relevant", "Hidden or dynamic content that filters can remove is essential to the task"]
-updated_at: "2026-10-13"
+updated_at: "2026-12-12"
 ---
 
 ## Problem
@@ -188,5 +188,5 @@ await llm.generate({ prompt: `Analyze this page: ${JSON.stringify(filtered)}` })
 - Kohlschütter et al., ["Boilerplate Detection using Shallow Text Features"](https://doi.org/10.1145/1718487.1718542), WSDM 2010 - foundational research showing shallow text features detect boilerplate that carries no page-specific signal
 - Beurer-Kellner et al., ["Design Patterns for Securing LLM Agents"](https://arxiv.org/abs/2506.08837), arXiv 2025 - Context-Minimization Pattern (security framework)
 - [WAI-ARIA Accessibility Tree](https://www.w3.org/TR/core-aam-1.1/) - Browser accessibility API
-- Related patterns: [Context Window Anxiety Management](context-window-anxiety-management.md), [Curated Code Context Window](curated-code-context-window.md)
+- Related patterns: [Context Window Auto-Compaction](context-window-auto-compaction.md), [Curated Code Context Window](curated-code-context-window.md)
 - Distinct from [Context-Minimization Pattern](context-minimization-pattern.md): that pattern decides how much total context the agent keeps as a security and budget discipline, while this one transforms a specific raw input into its semantic elements before it reaches the context at all

@@ -6,11 +6,11 @@ based_on: ["Internal Practice"]
 category: "Orchestration & Control"
 source: "https://gist.github.com/nibzard/a97ef0a1919328bcbc6a224a5d2cfc78"
 tags: [autonomous-execution, task-loop, rate-limiting, git-automation, cli-driven, stream-processing]
-summary: "Runs a loop where subagents pick the next task from a todo file, execute it in fresh context, commit it, and back off on rate limits"
+summary: "Runs a loop that picks the next task from a todo file, executes it, commits it, and waits out rate limits"
 signals: ["A todo file holds discrete, well-defined tasks", "Manual task selection and Git commits slow down work", "Rate limits interrupt long agent sessions"]
 anti_signals: ["Tasks are complex or poorly defined", "Each task decision needs human oversight", "Elevated execution permissions are not allowed"]
 related: ["stop-hook-auto-continue-pattern", "filesystem-based-agent-state", "cross-cycle-consensus-relay", "tracker-as-desired-state-reconciliation", "deterministic-zero-llm-orchestration"]
-updated_at: "2026-12-10"
+updated_at: "2026-12-12"
 last_reviewed: "2026-12-10"
 review_verdict: "changed"
 ---
@@ -32,8 +32,8 @@ This manual orchestration reduces overall productivity and prevents developers f
 Implement a continuous autonomous loop that handles task selection, execution, and completion without human intervention. This pattern operationalizes the **ReAct paradigm** (Thought → Action → Observation) as a continuous execution cycle:
 
 1. **Fresh Context Per Iteration**: Each CLI call starts with an empty context. A focused context for each task still gives better answers and costs less. The model no longer needs the reset to stay on task: one harness of Anthropic dropped it for Claude Opus 4.5 (see the first paragraph of How to use it)
-2. **Autonomous Task Selection**: The agent that does the work picks the next task from the todo file. The original script used a separate subagent for this
-3. **Automated Git Management**: The same agent commits each finished task. The original script used a separate subagent for this
+2. **Autonomous Task Selection**: The agent that does the work picks the next task from the todo file. The source script uses a separate subagent for this
+3. **Automated Git Management**: The same agent commits each finished task. The source script uses a separate subagent for this
 4. **Rate Limit Handling**: Detect a rate limit and wait until the reset time that the error message names
 5. **Stream-Based Progress Tracking**: Real-time feedback through JSON streaming
 6. **Configurable Execution Limits**: Safety bounds to prevent runaway execution
@@ -45,29 +45,16 @@ The pattern operates in a continuous loop until stopped manually or reaching ite
 ```mermaid
 sequenceDiagram
     participant Script as Autonomous Script
-    participant TaskAgent as Task Master Subagent
-    participant MainAgent as Main Agent
-    participant GitAgent as Git Master Subagent
+    participant Agent as Agent (fresh context)
     participant System as File System
-
     loop Continuous Task Processing
-        Script->>TaskAgent: Select next task from TODO.md
-        TaskAgent-->>Script: "Implement user authentication"
-
-        Script->>MainAgent: Execute task autonomously
-        Note over MainAgent: --dangerously-skip-permissions<br/>Fresh context, focused execution
-        MainAgent->>System: Implement code changes
-        MainAgent-->>Script: Task completed successfully
-
-        Script->>GitAgent: Commit changes
-        GitAgent->>System: git add, commit with message
-        GitAgent-->>Script: Changes committed
-
+        Script->>Agent: Pick next task from TODO.md and execute it
+        Note over Agent: --dangerously-skip-permissions<br/>Fresh context, focused execution
+        Agent->>System: Implement code changes, then git add and commit
         alt Rate Limit Detected
-            Script->>Script: Exponential backoff wait
+            Script->>Script: Wait for the reset time of the rate limit
             Note over Script: Intelligent delay before retry
         end
-
         Script->>Script: Update progress counters
         Note over Script: Continue to next iteration
     end
@@ -97,8 +84,9 @@ sequenceDiagram
 # Example configuration
 MAX_ITERATIONS=50           # Safety limit
 CLAUDE_CLI="claude"         # CLI tool choice
-RATE_LIMIT_BACKOFF=300     # Seconds to wait on rate limit
-STREAM_JSON=true           # Real-time progress tracking
+wait_with_countdown $wait_seconds "$wait_reason"   # On a rate limit: wait until the reset time, up to 8 hours
+sleep 30                                          # After multiple consecutive quick failures: wait 30 seconds before the next attempt
+CLAUDE_CMD="$CLAUDE_CLI --dangerously-skip-permissions --verbose --output-format stream-json"   # stream-json: the output for real-time progress tracking
 ```
 
 ### Safety Considerations

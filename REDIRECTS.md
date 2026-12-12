@@ -84,3 +84,17 @@ Each retired `/patterns/<slug>` path redirects permanently to its file in `princ
 - `dev-tooling-assumptions-reset`
 - `no-token-limit-magic`
 - `shared-core-native-shells`
+
+---
+
+## Review Pass Redirect (December 2026)
+
+Configured as a permanent (301) redirect in `vercel.json`.
+
+### Pattern Retired After the Review Pass
+
+| Retired URL | Canonical Destination |
+|---|---|
+| `/patterns/context-window-anxiety-management` (+ `.md`) | `/patterns/context-window-auto-compaction` |
+
+The review pass of December 2026 gave the pattern the verdict `superseded`: Anthropic reported in March 2026 that Claude Opus 4.5 largely removed the early wrap-up near the context limit. The paragraph `Show the real budget` moved to the pattern of the destination. The report of the pass is `research/pattern-review-pass-2026-12-report.md`.

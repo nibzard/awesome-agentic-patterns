@@ -24,7 +24,7 @@ Every pattern in this playbook trades something: latency, detail, infrastructure
 | Long sessions fail with `context_length_exceeded`                         | No recovery when the transcript hits the limit                            | [Context Window Auto-Compaction](/patterns/context-window-auto-compaction)                                                                                                                   |
 | The agent repeats or forgets work after a context switch or a restart     | Progress lives only in the transcript                                     | [Working Memory via Task Tracking](/patterns/working-memory-via-todos), or [Filesystem-Based Agent State](/patterns/filesystem-based-agent-state) when the work must survive an interruption |
 | Always-loaded files and unattended fan-out quietly drain the budget       | Nobody measures or caps context spend                                     | [Context Budget as a Governed Resource](/patterns/context-budget-as-a-governed-resource)                                                                                                     |
-| The model wraps up early while plenty of context remains                  | The model rations its remaining budget                                    | [Context Window Anxiety Management](/patterns/context-window-anxiety-management)                                                                                                             |
+| The agent stops early as its shown budget runs low                        | The budget is too small for the task                                      | [Context Window Auto-Compaction](/patterns/context-window-auto-compaction)                                                                                                                   |
 
 ## How the patterns interact and conflict
 
@@ -91,9 +91,8 @@ Add these in order. Each step makes the next one cheaper to evaluate.
 
 6. **Govern what is left.** Add [Context Budget as a Governed Resource](/patterns/context-budget-as-a-governed-resource) when files are auto-loaded into every session or agents run unattended
 
-Hold two patterns until you have evidence:
+Hold one pattern until you have evidence:
 
-- [Context Window Anxiety Management](/patterns/context-window-anxiety-management) pays off only when the model shows the behavior. Otherwise it adds tokens and model-specific tuning for nothing. Shrinking the load is the cheaper cure
 - Episodic memory, such as [Episodic Memory Retrieval and Injection](/patterns/episodic-memory-retrieval-injection), adds storage, retrieval cost, and a corpus you must review and prune. Do not add it before one session is stable
 
 ## Next steps

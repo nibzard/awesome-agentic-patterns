@@ -10,7 +10,7 @@ summary: "Removes untrusted user text and tool output from context after it beco
 signals: ["A later step must not depend on untrusted text, as when the agent turns a request into a database query", "Untrusted input may contain prompt injection, and the model does not resist it reliably", "Data-minimization rules such as HIPAA or GDPR apply"]
 anti_signals: ["Later turns refer back to earlier user wording", "Conversational nuance matters more than injection risk", "A current frontier model that resists indirect prompt injection is enough for the risk, and no rule limits the data that you keep"]
 related: ["lethal-trifecta-threat-model", "pii-tokenization", "dual-llm-pattern", "plan-then-execute-pattern", "context-window-auto-compaction"]
-updated_at: "2026-12-10"
+updated_at: "2026-12-12"
 last_reviewed: "2026-12-10"
 review_verdict: "scoped"
 ---
@@ -55,11 +55,11 @@ Customer-service chat, medical Q&A, database query generation, any multi-turn fl
 
 ## Trade-offs
 
-* **Pros:** Simple; no extra models needed; helps prevent [context window anxiety](context-window-anxiety-management.md) by reducing overall context usage; provides compliance benefits (HIPAA/GDPR data minimization).
+* **Pros:** Simple; no extra models needed; provides compliance benefits (HIPAA/GDPR data minimization).
 * **Cons:** Later turns lose conversational nuance; may hurt UX; overly aggressive minimization can remove useful context; risks broken referential coherence when earlier turns are referenced ("the function I mentioned before").
 
 ## References
 
 * Beurer-Kellner et al., §3.1 (6) Context-Minimization.
-* [Building Companies with Claude Code](https://claude.com/blog/building-companies-with-claude-code) - Emphasizes discrete phase separation and distilled handoffs to prevent context contamination.
+* [How three YC startups built their companies with Claude Code](https://claude.com/blog/building-companies-with-claude-code) - Emphasizes discrete phase separation and distilled handoffs to prevent context contamination.
 * OpenAI, [Unrolling the Codex Agent Loop](https://openai.com/index/unrolling-the-codex-agent-loop/) - Documents context auto-compaction in production.

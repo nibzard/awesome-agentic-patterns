@@ -11,8 +11,8 @@ signals: ["A run has a timeout, but the agent cannot see how long it has worked"
 anti_signals: ["The task takes one short turn", "No time limit exists and latency does not matter", "The harness cannot add a line to the messages that it sends to the model"]
 evidence_grade: low
 evidence_snapshot: "One vendor documents the mechanism and reports that small agent teams finish sooner with comparable answer quality; no figure is published and no independent replication is documented"
-related: ["context-window-anxiety-management", "sub-agent-spawning", "progressive-autonomy-with-model-evolution"]
-updated_at: "2026-12-10"
+related: ["context-window-auto-compaction", "sub-agent-spawning", "progressive-autonomy-with-model-evolution"]
+updated_at: "2026-12-12"
 ---
 
 ## Problem
@@ -21,7 +21,7 @@ An agent cannot see time pass. A tool call can take a second or an hour, and the
 
 Two failures follow. The agent starts work that it cannot finish before the timeout. Or it stops while it still has time to check its work. A lead agent also loses speed, because Anthropic uses the same signal to speed up a team through better parallelization.
 
-A prompt does not supply the missing fact. A sentence such as "take your time" states an attitude, not the seconds that remain. [Context Window Anxiety Management](context-window-anxiety-management.md) makes the same point for tokens: the budget that the agent sees must be the real one.
+A prompt does not supply the missing fact. A sentence such as "take your time" states an attitude, not the seconds that remain. [Context Window Auto-Compaction](context-window-auto-compaction.md) makes the same point for tokens: the budget that the agent sees must be the real one.
 
 ## Solution
 
@@ -92,4 +92,4 @@ sequenceDiagram
 - Lance Martin (Anthropic), [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (December 8, 2026) - the section "No sense of time", and the guidance to show the real time and token limits and to keep hard limits as backstops
 - Anthropic, `claude-api` skill, [harness audit guide](https://github.com/anthropics/skills/blob/main/skills/claude-api/shared/harness-audit.md) - show each agent, the lead and every sub-agent, the seconds from one start time
 - [Claude Code hooks reference](https://code.claude.com/docs/en/hooks) - `additionalContext` from `PostToolUse` and `SubagentStart` hooks, inserted next to the tool result or before the first prompt
-- Related patterns: [Context Window Anxiety Management](context-window-anxiety-management.md) shows the token budget, which the agent estimates badly. This pattern shows the time, which the agent cannot measure at all. [Sub-Agent Spawning](sub-agent-spawning.md) supplies the parallel work that a budget uses. [Progressive Autonomy with Model Evolution](progressive-autonomy-with-model-evolution.md) is the audit that re-tests the shown values after each model release.
+- Related patterns: [Context Window Auto-Compaction](context-window-auto-compaction.md) shows the token budget, which the agent estimates badly. This pattern shows the time, which the agent cannot measure at all. [Sub-Agent Spawning](sub-agent-spawning.md) supplies the parallel work that a budget uses. [Progressive Autonomy with Model Evolution](progressive-autonomy-with-model-evolution.md) is the audit that re-tests the shown values after each model release.

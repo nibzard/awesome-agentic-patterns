@@ -10,7 +10,7 @@ summary: "Classifies each tool by private-data access, untrusted-content exposur
 signals: ["Agent reads private data and also processes untrusted content", "Agent can send data out through network or messaging tools", "Tools can be tagged with capability metadata"]
 anti_signals: ["Agent has no access to private data", "Agent has no way to communicate externally"]
 related: ["egress-lockdown-no-exfiltration-channel", "dual-llm-pattern", "context-minimization-pattern", "tool-capability-compartmentalization", "sandboxed-tool-authorization"]
-updated_at: "2026-10-13"
+updated_at: "2026-12-12"
 last_reviewed: "2026-12-10"
 review_verdict: "confirmed"
 ---
@@ -60,5 +60,3 @@ if tool.can_externally_communicate and
 
 - Primary source: Simon Willison, [The lethal trifecta for AI agents: private data, untrusted content, and external communication](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/) (June 16, 2025; the previously cited `/lethal-trifecta` slug was a dead 404 URL)
 - Academic source: Beurer-Kellner et al., *Design Patterns for Securing LLM Agents against Prompt Injections* ([arXiv:2506.08837](https://arxiv.org/abs/2506.08837), June 2025; [doi:10.48550/arXiv.2506.08837](https://doi.org/10.48550/arXiv.2506.08837))
-
-> **Note on terminology**: This pattern describes Simon Willison's prompt injection threat model (private data + untrusted content + external communication), distinct from the AI safety literature's "lethal trifecta" (advanced capabilities + agentic behavior + situational awareness).

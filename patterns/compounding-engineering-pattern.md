@@ -19,10 +19,10 @@ tags:
   - knowledge-sharing
 slug: compounding-engineering-pattern
 id: compounding-engineering-pattern
-summary: "After each feature, codifies agent mistakes and learnings into CLAUDE.md, slash commands, subagents, and hooks so the next feature is easier to build"
+summary: "After each feature, codifies agent mistakes and learnings into rules with their reasons, skills, hooks, tests, and auto memory, so the next feature is easier to build"
 signals: ["The agent repeats the same mistakes across features", "Onboarding people or agents to the codebase is slow", "Your agent system supports skills, hooks, memory, or subagents"]
 anti_signals: ["The team cannot spend time documenting after each feature", "System prompts are already bloated with too many rules"]
-updated_at: '2026-12-10'
+updated_at: '2026-12-12'
 last_reviewed: '2026-12-10'
 review_verdict: 'changed'
 ---
@@ -107,6 +107,8 @@ This allows non-experts to be productive immediately:
 - **Requires tooling**: Needs extensible agent system (slash commands, hooks, etc.)
 - **Prompt bloat**: System prompts can grow large over time
 
+**Where each lesson goes (December 2026):** The originator and the vendors name different destinations. The guide of Every says: "Update the system. Add new patterns into CLAUDE.md, the file the agent reads at the start of every session". Will Larson expects that "many of the practices in compound engineering will get absorbed into the Claude Code and Cursor harnesses". The steps above follow the vendors: `CLAUDE.md` holds a rule with its reason, and a skill, a hook, a test, or auto memory holds the rest.
+
 **When compounding stops and reverses:**
 
 - Rules accumulate faster than they are pruned, and context-window cost per session grows with the instruction file; Anthropic's guidance reports that bloated instruction files cause agents to ignore the instructions that matter.
@@ -125,3 +127,5 @@ This allows non-experts to be productive immediately:
 * [Equipping agents for the real world with Agent Skills](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills) - the skills mechanism this pattern accumulates into
 * [AGENTS.md](https://agents.md) - the cross-tool open format for the project-level instruction file
 * Lance Martin (Anthropic), [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (December 8, 2026) - emphasis words add cost without a target, so control effort with the `effort` parameter, and state when a rule applies and why
+* [Compound Engineering](https://every.to/guides/compound-engineering) - the guide of the originator; it still adds each new pattern to CLAUDE.md (date not shown)
+* Will Larson, [Learning from Every's Compound Engineering](https://lethain.com/everyinc-compound-engineering/) (January 19, 2026) - expects that the harnesses of the coding agents absorb many of the practices

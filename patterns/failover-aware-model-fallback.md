@@ -6,11 +6,11 @@ based_on: ["OpenClaw, formerly Clawdbot (https://github.com/openclaw/openclaw)"]
 category: "Reliability & Eval"
 source: "https://github.com/openclaw/openclaw/blob/main/src/agents/model-fallback-runner.ts"
 tags: [fallback, reliability, error-classification, multi-model, failover, resilience]
-summary: "Classifies each model failure by reason and falls back along a model chain only for retryable errors, failing fast on auth, billing, and user aborts"
-signals: ["The agent calls models from multiple providers or models", "Timeouts and rate limits interrupt requests", "Blind retries waste calls on auth or billing errors"]
+summary: "Classifies each model failure by reason, falls back along a model chain for retryable errors, changes the credential for auth and billing errors, and stops on user aborts"
+signals: ["The agent calls models from multiple providers or models", "Timeouts and rate limits interrupt requests", "Retries on the same credential waste calls on auth or billing errors"]
 anti_signals: ["A single model with no alternative provider", "Downstream parsing cannot handle output differences between models", "Extra latency and API charges from failed attempts are not acceptable"]
 related: ["agent-circuit-breaker", "budget-aware-model-routing-with-hard-cost-caps", "agent-sdk-for-programmatic-control", "extended-coherence-work-sessions"]
-updated_at: "2026-12-11"
+updated_at: "2026-12-12"
 last_reviewed: "2026-12-11"
 review_verdict: "changed"
 ---
@@ -35,7 +35,9 @@ Semantic error classification with intelligent fallback chains. Each failure is 
 - **Reason-aware fallback**: Different reasons trigger different fallback behaviors:
   - `timeout`, `rate_limit`: Move to the next model in the chain. OpenClaw first retries a rate limit on the same model within a bounded budget, then rotates the credential
   - `auth`, `billing`: Disable or rotate the credential, then move to the next model. A retry on the same credential does not help
+  - One exception: the documentation of OpenClaw never skips the primary candidates, "so an explicit user model selection still surfaces the real auth error"
   - `format`, `context_overflow`: May retry with adjusted request
+  - Unclassified errors: the two sources disagree. The post of OpenAI on failover across providers of its models says that "Unclassified errors should not trigger failover". The documentation of OpenClaw continues on "other unrecognized errors when there are still remaining candidates"
 - **User abort detection**: Distinguishes user-initiated aborts from timeout-induced aborts. User aborts rethrow immediately; timeouts trigger fallback.
 - **Multi-model chains**: Ordered list of `{provider, model}` candidates. OpenClaw retries the same model within a bounded budget first, then rotates the credential, and then moves to the next candidate.
 - **Model allowlists**: OpenClaw does not filter the fallbacks that you configure with its model allowlist. List only models that support your request.

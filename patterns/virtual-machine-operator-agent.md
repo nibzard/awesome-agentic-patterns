@@ -10,7 +10,7 @@ summary: "Gives the agent a dedicated virtual machine where it can run code, ins
 signals: ["Tasks need code execution, package installs, or system tools", "Agent must work as a general-purpose computer operator", "Isolation from the host system is required"]
 anti_signals: ["Tasks are only text or code generation with no execution", "Cold-start latency of VMs or containers is not acceptable"]
 related: ["code-over-api-pattern", "intelligent-bash-tool-execution", "egress-lockdown-no-exfiltration-channel", "one-os-user-per-agent", "custom-sandboxed-background-agent"]
-updated_at: "2026-12-11"
+updated_at: "2026-12-12"
 last_reviewed: "2026-12-11"
 review_verdict: "changed"
 ---
@@ -21,7 +21,7 @@ AI agents need to perform complex tasks beyond simple code generation or text ma
 
 ## Solution
 
-Equip the AI agent with access to a dedicated virtual machine (VM) environment. The agent is trained or designed to understand how to operate within this VM, treating it as its direct workspace. This allows the agent to:
+Equip the AI agent with access to a dedicated virtual machine (VM) environment. The agent is designed to understand how to operate within this VM, treating it as its direct workspace. This allows the agent to:
 
 - Execute arbitrary code and scripts.
 - Install and manage software packages.
@@ -33,8 +33,8 @@ This pattern transforms the agent from a specialized tool into a more general-pu
 Common implementation approaches include:
 
 - **Full virtual machines** (EC2, GCP) - Maximum isolation, higher overhead
-- **MicroVMs** (Firecracker, Modal, E2B) - Balanced isolation with fast startup
-- **Container isolation** (Docker, Kubernetes) - Faster startup, shared kernel risk
+- **MicroVMs** (Firecracker, E2B) - Balanced isolation with fast startup
+- **Container isolation** (Docker, Kubernetes, Modal) - Faster startup, shared kernel risk
 - **Tool-mediated execution** - Minimal overhead, capability-scoped
 
 ## Example (flow)
@@ -81,6 +81,6 @@ sequenceDiagram
 
 - Modal - sandboxed cloud containers for agent code execution: https://modal.com
 
-- Beurer-Kellner et al. (2025). "Design Patterns for Securing LLM Agents." arXiv:2506.08837 - Comprehensive framework for secure LLM agent execution including Action Selector and Code-Then-Execute patterns.
+- Beurer-Kellner et al. (2025). "Design Patterns for Securing LLM Agents against Prompt Injections." arXiv:2506.08837 - Comprehensive framework for secure LLM agent execution including Action Selector and Code-Then-Execute patterns.
 
 - Yao et al. (2022). "ReAct: Synergizing Reasoning and Acting in Language Models." arXiv:2210.03629 - Foundational reasoning-acting paradigm (Thought → Action → Observation).

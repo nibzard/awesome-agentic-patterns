@@ -25,7 +25,7 @@ summary: >-
 signals: ["Several engineers use the same agent on one repository", "Team members get the same permission prompts again and again", "Team needs standard rules for files the agent must not touch"]
 anti_signals: ["Solo developer with no shared repository", "Config would need secrets that cannot be committed"]
 related: ["layered-configuration-context", "sandboxed-tool-authorization", "versioned-constitution-governance", "compounding-engineering-pattern", "agent-friendly-workflow-design"]
-updated_at: '2026-12-11'
+updated_at: '2026-12-12'
 last_reviewed: '2026-12-11'
 review_verdict: 'changed'
 ---
@@ -177,5 +177,5 @@ Most platforms merge layered configs with local overrides taking precedence.
 * [AI & I Podcast: How to Use Claude Code Like the People Who Built It](https://every.to/podcast/transcript-how-to-use-claude-code-like-the-people-who-built-it)
 * [Claude Code permissions](https://code.claude.com/docs/en/permissions) — the documented allow/ask/deny rule schema and evaluation order
 * [Claude Code settings reference](https://code.claude.com/docs/en/settings-reference) — the documented settings file schema, including hooks events such as `PreToolUse`
-* [AGENTS.md](https://agents.md) — the cross-agent instruction standard (Codex, Cursor, Gemini CLI, Claude Code, and more)
-* Alazawi et al. (2021). "Infrastructure as Code: A Systematic Mapping Study". IEEE Access. — Academic foundation for treating configuration as version-controlled code with emphasis on repeatability and collaborative review.
+* [AGENTS.md](https://agents.md) — the cross-agent instruction standard (Codex, Cursor, Gemini CLI, Claude Code, and more; by default, Claude Code reads AGENTS.md only when you have no CLAUDE.md in your working directory or above it)
+* Rahman et al. (2018). "Where Are The Gaps? A Systematic Mapping Study of Infrastructure as Code Research". [arXiv:1807.04872](https://arxiv.org/abs/1807.04872) — a systematic mapping study of 31 publications on infrastructure as code, the practice to automatically configure system dependencies and to provision instances

@@ -10,7 +10,7 @@ summary: "Loads context files from enterprise, user, project, and local levels a
 signals: ["Agent needs instructions in every session that it cannot read in the repository or work out by itself", "Organization, user, and project need different baseline context", "The same facts or rules apply in each session of a project"]
 anti_signals: ["One-off tasks that need no persistent context", "The instructions describe the architecture or the file layout, which a current Claude model reads in the repository itself", "A small model has a context window that is too small to hold several layers"]
 related: ["dynamic-context-injection", "context-budget-as-a-governed-resource", "prompt-caching-via-exact-prefix-preservation", "surface-scoped-system-prompt", "versioned-constitution-governance"]
-updated_at: "2026-12-11"
+updated_at: "2026-12-12"
 last_reviewed: "2026-12-11"
 review_verdict: "scoped"
 ---
@@ -23,7 +23,7 @@ AI agents require relevant context to perform effectively. Providing this contex
 
 Implement a system of layered configuration files (e.g., named `CLAUDE.md` or a similar convention) that the agent automatically discovers and loads based on their location in the file system hierarchy. This allows for:
 
--   **Enterprise/Organizational Context:** A root-level file (`/<enterprise_root>/CLAUDE.md`) for policies or information shared across all projects in an organization.
+-   **Enterprise/Organizational Context:** A file at a managed location that the documentation gives for each system (`/Library/Application Support/ClaudeCode/CLAUDE.md` on macOS, `/etc/claude-code/CLAUDE.md` on Linux and WSL, `C:\Program Files\ClaudeCode\CLAUDE.md` on Windows) for policies or information shared across all projects in an organization.
 -   **User-Specific Global Context:** A file in the user's home directory (`~/.claude/CLAUDE.md`) for personal preferences, common tools, or notes shared across all their projects.
 -   **Project-Specific Context:** A file within the project's root directory (`<project_root>/CLAUDE.md`), typically version-controlled, for project-specific instructions that the agent cannot work out from the code itself, such as the commands to confirm work and the decisions of the team.
 -   **Project-Local Context:** A local, non-version-controlled file (`<project_root>/CLAUDE.local.md`) for individual overrides, temporary notes, or secrets relevant to the project for that user.
@@ -41,7 +41,7 @@ Current Claude Code documentation extends the same layering with four mechanisms
 
 ```mermaid
 flowchart TD
-    A[Enterprise Root<br/>/enterprise/CLAUDE.md] --> E[Merged Context]
+    A[Managed location<br/>/etc/claude-code/CLAUDE.md] --> E[Merged Context]
     B[User Global<br/>~/.claude/CLAUDE.md] --> E
     C[Project Root<br/>project/CLAUDE.md] --> E
     D[Project Local<br/>project/CLAUDE.local.md] --> E
@@ -66,7 +66,7 @@ flowchart TD
 
 - Use this when model quality depends on selecting or retaining the right context.
 - Start with strict context budgets and explicit memory retention rules.
-- Measure relevance and retrieval hit-rate before increasing memory breadth.
+- Check the files with `/doctor prompt-audit` before you add a layer.
 - Version-control project context (`CLAUDE.md`); exclude local overrides (`CLAUDE.local.md`) from VCS.
 
 ## Trade-offs
@@ -77,7 +77,7 @@ flowchart TD
 ## References
 
 - Claude Code memory documentation (CLAUDE.md hierarchy, AGENTS.md interop, `.claude/rules/`, imports, auto memory): https://code.claude.com/docs/en/memory
-- Boris Cherny on the CLAUDE.md system: [How to Use Claude Code Like the People Who Built It](https://every.to/podcast/transcript-how-to-use-claude-code-like-the-people-who-built-it) (secondary summary: [Mastering Claude Code](https://www.nibzard.com/claude-code))
+- Boris Cherny on "Claude MD" (spoken in the interview): [How to Use Claude Code Like the People Who Built It](https://every.to/podcast/transcript-how-to-use-claude-code-like-the-people-who-built-it) (secondary summary: [Mastering Claude Code](https://www.nibzard.com/claude-code))
 - AGENTS.md open format (adoption list and stewardship): https://agents.md
 - Claude Code: https://github.com/anthropics/claude-code
 - Continue.dev: https://github.com/continuedev/continue

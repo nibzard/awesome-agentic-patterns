@@ -4,9 +4,9 @@ status: production
 authors:
   - Nikola Balic (@nibzard)
 based_on:
-  - Shinn et al. (2023)
+  - Madaan et al. (2023)
 category: Feedback Loops
-source: 'https://arxiv.org/abs/2303.11366'
+source: 'https://arxiv.org/abs/2303.17651'
 tags:
   - self-feedback
   - iterative-improvement
@@ -17,7 +17,7 @@ summary: "Scores each draft against a fixed rubric, feeds the critique into a re
 signals: ["A signal from outside the model can score the draft: a test, a validator, or a separate grader with a rubric", "The model is small or open-weight, and it does not check its own work", "Output must meet explicit quality criteria"]
 anti_signals: ["A current frontier reasoning model writes the draft, and the critique comes only from its own prompt", "No well-defined metric to score drafts", "Extra compute per answer is not acceptable"]
 related: ["deterministic-grader-in-the-loop", "inference-time-scaling", "self-critique-evaluator-loop", "rlaif-reinforcement-learning-from-ai-feedback", "output-verification-loop"]
-updated_at: '2026-12-10'
+updated_at: '2026-12-12'
 last_reviewed: '2026-12-10'
 review_verdict: 'scoped'
 ---

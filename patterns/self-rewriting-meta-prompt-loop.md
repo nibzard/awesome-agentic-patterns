@@ -9,7 +9,7 @@ tags: [meta-prompting, self-improvement, system-prompt, reflection]
 summary: "Has the agent reflect after each episode, draft edits to its own system prompt, validate them through guardrails, and save the new version"
 signals: ["Low-risk, high-volume, well-defined workflows such as formatting or style", "Static system prompts go stale as new edge cases appear", "Version control and rollback for prompts are in place"]
 anti_signals: ["Safety-critical or regulated domain without human approval gates", "No guardrails to stop drift, prompt bloat, or jailbreaks"]
-updated_at: "2026-10-13"
+updated_at: "2026-12-12"
 ---
 
 ## Problem
@@ -59,6 +59,6 @@ if passes_guardrails(delta):
 
 * Goodman, *Meta-Prompt: A Simple Self-Improving Language Agent*. ([noahgoodman.substack.com](https://noahgoodman.substack.com/p/meta-prompt-a-simple-self-improving))
 * Shinn et al., *Reflexion: Language Agents with Verbal Reinforcement Learning*. arXiv:2303.11366 (2023)
-* Madaan et al., *Self-Refine: Large Language Models Can Self-Correct*. arXiv:2303.05125 (2023)
+* Madaan et al., *Self-Refine: Iterative Refinement with Self-Feedback*. arXiv:2303.17651 (2023)
 * Khattab et al., *DSPy: Declarative Self-Improving Language Programs*. ([github.com/stanfordnlp/dspy](https://github.com/stanfordnlp/dspy))
 * GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning (2025). [arXiv:2507.19457](https://arxiv.org/abs/2507.19457) / [gepa-ai/gepa](https://github.com/gepa-ai/gepa) — evolutionary prompt and agent optimization, active through 2026

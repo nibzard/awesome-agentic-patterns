@@ -18,10 +18,10 @@ tags:
 slug: progressive-tool-discovery
 id: progressive-tool-discovery
 summary: "Load only core tools upfront and let the agent discover the rest on demand, either by searching the catalog or by browsing a hierarchy, so tool definitions stop consuming the context window"
-signals: ["Agent has 20 or more tools or integrations", "Tool definitions take a large part of the context window", "MCP servers or plugin architectures expose many capabilities", "Multiple MCP servers are enabled simultaneously"]
+signals: ["Agent has 10 or more tools or integrations", "Tool definitions take a large part of the context window", "MCP servers or plugin architectures expose many capabilities", "Multiple MCP servers are enabled simultaneously"]
 anti_signals: ["Agent needs most of its tools in every workflow", "Fewer than 10 tools with definitions under 100 tokens", "Extra discovery calls before execution are not acceptable"]
 related: ["context-minimization-pattern", "dynamic-context-injection"]
-updated_at: "2026-12-10"
+updated_at: "2026-12-12"
 last_reviewed: "2026-12-10"
 review_verdict: "changed"
 ---
@@ -164,7 +164,7 @@ servers/
 - Anthropic Engineering: [Code Execution with MCP](https://www.anthropic.com/engineering/code-execution-with-mcp) (November 4, 2025) - hierarchical tool files; 150K → 2K tokens (98.7%) for definitions loaded on demand
 - Anthropic Engineering: [Advanced Tool Use](https://www.anthropic.com/engineering/advanced-tool-use) (November 24, 2025) - Tool Search Tool and `defer_loading`; 85% token reduction
 - Claude API: [Tool search tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/tool-search-tool) - `tool_search_tool_regex` / `tool_search_tool_bm25`, `defer_loading`, `tool_reference` expansion, 10,000 deferred tools, >85% reduction, enablement guidance
-- Claude API: [Managing tool context](https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-tool-context) - positions tool search as the standard answer for 20+ tool sets
+- Claude API: [Manage tool context](https://platform.claude.com/docs/en/agents-and-tools/tool-use/manage-tool-context) - tells you to add tool search once you have 10 or more tools
 - Claude Code: [MCP documentation](https://code.claude.com/docs/en/mcp) - tool search on by default, `ENABLE_TOOL_SEARCH`, `WaitForMcpServers` fallback
 - Claude Code: [Tool search in the Agent SDK](https://code.claude.com/docs/en/agent-sdk/tool-search)
 - [Original announcement tweet](https://x.com/trq212/status/2011523109871108570) by Thariq (@trq212), January 14, 2026 - reported 67k+ token setups and a 10% context threshold at launch; the current MCP docs state no activation threshold

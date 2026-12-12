@@ -10,7 +10,7 @@ summary: "Designs logs and tool output for agent consumption with one unified lo
 signals: ["Agent parses human-oriented CLI or log output", "Logs are split across client, server, and database streams", "Agent wastes tokens interpreting ambiguous tool output"]
 anti_signals: ["Humans are the main consumers of the tool output", "Team cannot maintain separate human and agent interfaces"]
 related: ["dual-use-tool-design", "codebase-optimization-for-agents", "llm-friendly-api-design", "code-over-api-pattern", "llm-observability"]
-updated_at: "2026-12-10"
+updated_at: "2026-12-12"
 last_reviewed: "2026-12-10"
 review_verdict: "changed"
 ---
@@ -27,7 +27,7 @@ Consciously design and adapt tooling and logging to be "agent-first," prioritizi
 
 - **Unified Logging:** Instead of multiple log streams (client, server, database), consolidate them into a single, unified log. This gives the agent a single source of truth to monitor.
 - **Structured, Compact Output:** Prefer structured formats like JSON lines when the agent is the only reader. An agent can parse structured data far more effectively and is not constrained by screen space. But keep each response short and high in signal: the harness of GPT-5.6 caps the output of a tool at 10,000 tokens by default. Use schemas like Pydantic (Python) or Zod (TypeScript) for type-safe structured outputs.
-- **Agent-Aware CLIs:** Design new tools or add flags to existing tools (`--for-agent`, `--json`) that modify their output to be more explicit and less ambiguous for an AI. Assume the agent, not a human, is the primary consumer.
+- **Agent-Aware CLIs:** Design new tools or add flags to existing tools (`--for-agent`, `--json`) that modify their output to be more explicit and less ambiguous for an AI. Assume the agent, not a human, is the primary consumer. A post of Microsoft ([Don't rewrite your CLI for agents](https://developer.microsoft.com/blog/dont-rewrite-your-cli-for-agents), July 7, 2026) compared flat args with a JSON payload for the input: the three strongest models matched args with 5/5 correctness, but Claude Haiku 4.5 managed 2 out of 5 correct deployments in JSON mode and MAI-Code-1-Flash managed 3 out of 5.
 - **Standardized Tool Protocol:** Use the Model Context Protocol (MCP) as the standard interface for agent-tool communication. Introduced in 2024 and donated to the Linux Foundation's Agentic AI Foundation in December 2025, MCP provides a universal "USB interface for agents."
 - **Code-First Tool Interface:** For complex workflows, LLMs generate code that calls tools rather than invoking them directly. Measured input-token reductions for code-mode tool calling range from 58.2% to 92.8% in Bifrost's benchmarks, because intermediate results stay in the execution environment instead of model context. See [Code-Over-API Pattern](code-over-api-pattern.md) for the full treatment.
 
@@ -84,7 +84,7 @@ sequenceDiagram
 
 - From Kenton Varda, [Cloudflare Code Mode](https://blog.cloudflare.com/code-mode/) (September 26, 2025): "LLMs are better at writing code to call MCP, than at calling MCP directly."
 
-- Model Context Protocol: https://modelcontextprotocol.io (de facto standard for agent-tool interface, 2024-2025)
+- Model Context Protocol: https://modelcontextprotocol.io (de facto standard for agent-tool interface)
 
 - [Linux Foundation announces the Agentic AI Foundation](https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation) (December 9, 2025) - MCP stewardship moved to the Agentic AI Foundation, anchored by MCP, goose, and AGENTS.md contributions
 

@@ -6,7 +6,7 @@ based_on: ["Zheng et al. (MT-Bench / Chatbot Arena, NeurIPS 2023)", "Anthropic E
 category: "Reliability & Eval"
 source: "https://arxiv.org/abs/2306.05685"
 tags: [llm-as-a-judge, position-bias, verbosity-bias, self-enhancement-bias, rubric-based-eval, judge-calibration, human-alignment, evaluation]
-summary: "Removes the systematic distortions of a model judge before its scores gate a release: swaps the order of each pairwise comparison, grades narrow pass/fail rubric items that cite evidence, supplies a reference answer and a judge from another model family, and measures the agreement with human labels first"
+summary: "Reduces the systematic distortions of a model judge before its scores gate a release: swaps the order of each pairwise comparison, grades narrow pass/fail rubric items that cite evidence, supplies a reference answer and a judge from another model family, and measures the agreement with human labels first"
 signals:
   - "A model compares two outputs or scores one output against a criterion"
   - "Judge scores gate a release, mark a regression, or train a reward model"
@@ -19,7 +19,7 @@ anti_signals:
 evidence_grade: high
 related: ["deterministic-grader-in-the-loop", "anti-reward-hacking-grader-design", "workflow-evals-with-mocked-tools", "rlaif-reinforcement-learning-from-ai-feedback"]
 domains: ["evaluation", "research", "coding"]
-updated_at: "2026-12-11"
+updated_at: "2026-12-12"
 last_reviewed: "2026-12-11"
 review_verdict: "contested"
 ---

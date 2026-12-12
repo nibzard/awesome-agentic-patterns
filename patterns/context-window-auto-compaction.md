@@ -6,11 +6,11 @@ based_on: ["OpenClaw, formerly Clawdbot (https://github.com/openclaw/openclaw)",
 category: "Context & Memory"
 source: "https://github.com/openclaw/openclaw/blob/main/src/agents/embedded-agent-runner/compact.ts"
 tags: [context-management, compaction, overflow-recovery, token-estimation, transcript-validation, api-compaction]
-summary: "Catches context overflow errors, compacts and validates the transcript with capped reserve headroom, and retries the request automatically"
+summary: "Compacts a session when the tokens cross a threshold, with capped reserve headroom and validation of the transcript, and retries once after an overflow"
 signals: ["Long sessions fail with context_length_exceeded errors", "Operators truncate transcripts by hand", "Agent supports multiple model providers with different transcript rules"]
 anti_signals: ["Short sessions that never approach the context limit", "Summary detail loss is not acceptable and manual curation is required"]
-related: ["prompt-caching-via-exact-prefix-preservation", "context-budget-as-a-governed-resource", "extended-coherence-work-sessions", "filesystem-based-agent-state", "curated-code-context-window"]
-updated_at: "2026-12-10"
+related: ["prompt-caching-via-exact-prefix-preservation", "context-budget-as-a-governed-resource", "extended-coherence-work-sessions", "filesystem-based-agent-state", "curated-code-context-window", "elapsed-time-signals"]
+updated_at: "2026-12-12"
 last_reviewed: "2026-12-10"
 review_verdict: "changed"
 ---
@@ -168,7 +168,7 @@ async function compactEmbeddedPiSession(params: CompactParams): Promise<CompactR
 
 - **Evidence Grade:** `high` (documented production implementations)
 - **Key Findings:**
-  - OpenAI documents server-side compaction for Codex through the `/responses/compact` design (September 2026): a `compaction` item with `encrypted_content` preserves the model's compressed representation of the conversation, and `auto_compact_limit` triggers compaction automatically
+  - OpenAI documents server-side compaction for Codex through the `/responses/compact` design (January 2026): a `compaction` item with `encrypted_content` preserves the model's compressed representation of the conversation, and `auto_compact_limit` triggers compaction automatically
   - OpenClaw implements client-side compaction at a token trigger, with a reserve cap of 25% of the context budget; after an overflow, it compacts once and retries once (source of 2026-12-10)
   - The Pi coding agent (earendil-works/pi) supplies the embedded session compaction core that OpenClaw's runner builds on
   - Beurer-Kellner et al. (2025) catalog context minimization as a complementary defense that removes untrusted content from context; they report no quantitative token-reduction figure
@@ -185,6 +185,11 @@ async function compactEmbeddedPiSession(params: CompactParams): Promise<CompactR
 5. **Estimate post-compaction tokens**: Verify that compaction actually reduced token count before retrying.
 6. **Decide what must survive**: Name it in the instructions or the prompt for the summary, where the product accepts them (Claude Code, the Anthropic API, and Codex). The default summary keeps the facts that are central to the task and loses obscure specifics. Keep the goal, the constraints, and the exact identifiers outside the transcript, in a file that the harness loads after the compaction. In Claude Code, that file is `CLAUDE.md`. For a typed block, see [Anchored Structured Context Compaction](anchored-structured-context-compaction.md).
 7. **Use lane queuing**: Run compaction through hierarchical lanes to avoid deadlocks with concurrent operations.
+
+**Show the real budget.** Anthropic gave an agent a 6,000-token budget for a shift of 12 tickets and showed it a countdown. Nothing enforced the limit, but as the countdown ran low, the agent stopped and wrote hand-off notes that nothing picked up. It resolved 37 of 90 late-shift tickets (41%). With a 40,000-token budget and the same countdown, it resolved 90 of 90. The article calls the benchmark "toy". The limit was real, and the harness showed it. Two rules follow:
+
+- Show the real limit, and make it large enough for the task. Keep a hard limit as a backstop, not as the number that the model plans around.
+- Show the real time limit as well. Opus 5.5 is "highly responsive to elapsed time" when a harness shows it. [Elapsed Time Signals](elapsed-time-signals.md) describes that signal.
 
 **Pitfalls to avoid:**
 
@@ -212,10 +217,11 @@ async function compactEmbeddedPiSession(params: CompactParams): Promise<CompactR
 ## References
 
 - [OpenClaw compact.ts](https://github.com/openclaw/openclaw/blob/main/src/agents/embedded-agent-runner/compact.ts) - Compaction orchestration
-- [OpenClaw agent-compaction-constants.ts](https://github.com/openclaw/openclaw/blob/main/src/agents/agent-compaction-constants.ts) - Reserve ratio cap and overflow attempt limit
+- [OpenClaw agent-compaction-constants.ts](https://github.com/openclaw/openclaw/blob/main/src/agents/agent-compaction-constants.ts) - Reserve ratio cap
 - [OpenClaw context-window-guard.ts](https://github.com/openclaw/openclaw/blob/main/src/agents/context-window-guard.ts) - Context evaluation
 - [Pi coding agent](https://github.com/earendil-works/pi) - Embedded session compaction core; formerly `mariozechner/pi-coding-agent`, now the earendil-works/pi monorepo
 - [Unrolling the Codex agent loop | OpenAI Blog](https://openai.com/index/unrolling-the-codex-agent-loop/) - API-based `/responses/compact` endpoint approach
 - Beurer-Kellner et al. (2025). "Design Patterns for Securing LLM Agents against Prompt Injections." [arXiv:2506.08837](https://arxiv.org/abs/2506.08837) - Context minimization as a complementary defense
-- Related: [Context Window Anxiety Management](/patterns/context-window-anxiety-management) for proactive management
+- Lance Martin (Anthropic), [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (December 8, 2026) - a 6,000-token budget shown as a countdown left 37 of 90 late-shift tickets resolved (41%), against 90 of 90 with 40,000 tokens
+- Related: [Elapsed Time Signals](elapsed-time-signals.md) shows a budget of time to the agent. The paragraph "Show the real budget" came from Context Window Anxiety Management, a pattern that this pattern replaces since December 2026
 - Related: [Prompt Caching via Exact Prefix Preservation](/patterns/prompt-caching-via-exact-prefix-preservation)

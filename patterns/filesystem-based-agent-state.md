@@ -21,7 +21,7 @@ summary: >-
 signals: ["Multi-step workflows with expensive operations such as API calls or data processing", "Tasks may be interrupted, or a small model reaches its context limit in one session", "Several agents or sessions build on earlier work"]
 anti_signals: ["Short tasks with cheap steps that fit in one session of a model with a large context window", "The execution environment has no persistent storage", "Concurrent writers with no file locking or atomic writes"]
 related: ["episodic-memory-retrieval-injection", "cross-cycle-consensus-relay", "proactive-agent-state-externalization", "tracker-as-desired-state-reconciliation", "filesystem-mediated-host-delegation"]
-updated_at: '2026-12-11'
+updated_at: '2026-12-12'
 last_reviewed: '2026-12-11'
 review_verdict: 'scoped'
 ---
@@ -195,5 +195,5 @@ workspace/
 * Anthropic Engineering: Code Execution with MCP (published November 4, 2025): https://www.anthropic.com/engineering/code-execution-with-mcp
 * Cognition AI: Devin's proactive state externalization to `SUMMARY.md`/`CHANGELOG.md` (posted September 2025): https://cognition.com/blog/devin-sonnet-4-5-lessons-and-challenges
 * Claude Code memory (auto memory and CLAUDE.md as shipped file-backed memory): https://code.claude.com/docs/en/memory
-* LangChain: `FileStore` for persistent key-value state (now in the `langchain-classic` package): https://github.com/langchain-ai/langchain
+* LangChain: `LocalFileStore` for persistent key-value state (now in the `langchain-classic` package): https://github.com/langchain-ai/langchain
 * Related: [Proactive Agent State Externalization](proactive-agent-state-externalization.md) (the model-initiated counterpart) and Episodic Memory Retrieval & Injection (conversation-level persistence)

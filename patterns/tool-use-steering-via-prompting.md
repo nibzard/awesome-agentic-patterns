@@ -6,13 +6,13 @@ based_on: ["Boris Cherny (via Claude Code examples)", "Anthropic Claude Code bes
 category: Tool Use & Environment
 source: "https://every.to/podcast/transcript-how-to-use-claude-code-like-the-people-who-built-it"
 tags: [tool use, prompting, agent guidance, custom tools, cli, natural language control, tool-selection, patching, coding-agent, workflow]
-summary: "Tells the agent in the prompt which tool to use for each task type, which patch format to emit, how to learn a custom tool, and which shorthands map to tool sequences"
+summary: "Tells the agent in the prompt which tool to use for each task type, which patch format to emit, how to learn a custom tool, and which shorthands map to tool sequences, but keeps only the rules that give the model knowledge that it does not have"
 signals: ["Agent has custom or team-specific tools, patch formats, or a fallback order that the model does not know", "Smaller or older models pick the wrong tools, or tool choice varies between runs for the same task", "Forced tool choice is not available, and the prompt must name the tool"]
 anti_signals: ["The rule repeats what a current frontier model does alone, such as a check after each step", "Tool interfaces change too often to keep prompts current", "A step must happen without fail: use a hook or a deny rule, because a prompt instruction can be ignored"]
 evidence_grade: medium
 evidence_snapshot: "ReAct reports absolute success-rate gains of 34% (ALFWorld) and 10% (WebShop); aider reports 20% to 61% on its refactoring benchmark from an edit-format change; practitioner-reported technique, debated in community discussion"
 related: ["sub-agent-spawning", "discrete-phase-separation", "subject-hygiene"]
-updated_at: "2026-12-10"
+updated_at: "2026-12-12"
 last_reviewed: "2026-12-10"
 review_verdict: "scoped"
 ---
@@ -101,7 +101,7 @@ flowchart TD
 - **Evidence Grade:** `medium`
 - **ReAct (Yao et al., ICLR 2023)**: interleaving reasoning traces with actions beats imitation and reinforcement learning baselines by an absolute success rate of 34% on ALFWorld and 10% on WebShop
 - **Aider refactoring benchmark**: prompting GPT-4 Turbo to emit unified diffs instead of the previous search/replace block format raised the score from 20% to 61%, and lazy "rest of code unchanged" edits dropped from 12 of 89 tasks to 4
-- **Practitioner report:** Boris Cherny recommends teaching the agent your team's tools and steering tool choice in prompts (Claude Code interview, see References)
+- **Practitioner report:** Boris Cherny recommends teaching the agent your team's tools and steering tool choice in prompts (Claude Code interview; the page of the interview does not hold these passages now, and the secondary summary in References holds them)
 - **Community discussion:** the technique is reported to work, and is debated as a named pattern (see References)
 
 ## How to use it
@@ -141,8 +141,8 @@ flowchart TD
 
 ## References
 
-- Boris Cherny on steering Claude toward specific tools and teaching it team-specific CLIs: [How to Use Claude Code Like the People Who Built It](https://every.to/podcast/transcript-how-to-use-claude-code-like-the-people-who-built-it)
-- Secondary summary of the same material: [Mastering Claude Code: Boris Cherny's Guide & Cheatsheet](https://www.nibzard.com/claude-code)
+- Boris Cherny on steering Claude toward specific tools and teaching it team-specific CLIs: [How to Use Claude Code Like the People Who Built It](https://every.to/podcast/transcript-how-to-use-claude-code-like-the-people-who-built-it) - the interview of the source. The page shows "Updated Nov 22, 2026", and its text does not hold these passages now
+- Secondary summary of the same material: [Mastering Claude Code: Boris Cherny's Guide & Cheatsheet](https://www.nibzard.com/claude-code) - holds the passages on steering and on team-specific CLIs that this pattern cites
 - Anthropic: [Claude Code: Best Practices for Agentic Coding](https://www.anthropic.com/engineering/claude-code-best-practices) - published guidance that matches the routing rules: explore before editing, read files before changes, verify work with shell commands
 - Aider: [Unified diffs make GPT-4 Turbo 3X less lazy](https://aider.chat/docs/unified-diffs.html) - prompting GPT to produce unified diffs, with refactoring benchmark results (20% to 61%) and experiments over alternative edit formats
 - Yao, S., et al. (2022). [ReAct: Synergizing Reasoning and Acting in Language Models](https://arxiv.org/abs/2210.03629) (ICLR 2023) - reports absolute success-rate gains of 34% (ALFWorld) and 10% (WebShop) over imitation and reinforcement learning baselines

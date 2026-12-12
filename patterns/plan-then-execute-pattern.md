@@ -10,7 +10,7 @@ summary: "Has the LLM fix the full sequence of tool calls before it reads untrus
 signals: ["Tool outputs contain untrusted content that can carry prompt injections", "The set of actions is known up front but parameters vary", "The order or the completeness of the steps matters, or a person must approve the plan before the work starts"]
 anti_signals: ["The next action depends on what earlier tool results reveal", "Poisoned output content, such as a bad email body, is the main risk", "A capable model plans the task internally, and no step needs the approval of a person"]
 related: ["action-selector-pattern", "code-then-execute-pattern", "dual-llm-pattern", "context-minimization-pattern", "discrete-phase-separation"]
-updated_at: "2026-12-10"
+updated_at: "2026-12-12"
 last_reviewed: "2026-12-10"
 review_verdict: "scoped"
 ---
@@ -68,7 +68,7 @@ In the same interview, Cherny said that Claude Code will probably remove plan mo
 
 ### LangGraph Plan-and-Execute
 
-The archived `langchain.experimental.plan_and_execute` package has been superseded by LangGraph, which implements this pattern with separate planner and executor nodes over a shared state graph. See the [LangGraph plan-and-execute tutorial](https://langchain-ai.github.io/langgraph/tutorials/plan-and-execute/plan-and-execute/).
+The archived `langchain.experimental.plan_and_execute` package has been superseded by LangGraph, which implements this pattern with separate planner and executor nodes over a shared state graph. See the post of LangChain [Plan-and-Execute Agents](https://www.langchain.com/blog/plan-and-execute-agents) on a planner and an executor.
 
 ## Trade-offs
 
@@ -79,7 +79,7 @@ The archived `langchain.experimental.plan_and_execute` package has been supersed
 
 * Beurer-Kellner et al. (2025), §3.1 (2) Plan-Then-Execute.
 * He et al. (2025), "Plan-Then-Execute: An Empirical Study of User Trust and Team Performance When Using LLM Agents As A Daily Assistant" – https://arxiv.org/abs/2502.01390
-* LangGraph plan-and-execute tutorial: https://langchain-ai.github.io/langgraph/tutorials/plan-and-execute/plan-and-execute/
+* LangChain: Plan-and-Execute Agents (2023-05-10): https://www.langchain.com/blog/plan-and-execute-agents
 * Boris Cherny (Anthropic, October 2025): "And so you kind of have to understand the limits and you have to understand where you get in the loop. And so something like plan mode, it can like two, three X success rates pretty easily if you align on the plan first."
 * Boris Cherny (Anthropic, October 2025): "So the boundary of what you need plan mode for got pushed out a little bit. Like before you used to need to plan, now you don't."
 * [AI & I Podcast: How to Use Claude Code Like the People Who Built It](https://every.to/podcast/transcript-how-to-use-claude-code-like-the-people-who-built-it)

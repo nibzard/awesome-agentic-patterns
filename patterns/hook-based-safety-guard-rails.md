@@ -10,7 +10,7 @@ summary: "Runs small shell scripts on PreToolUse and PostToolUse hooks to block 
 signals: ["Code agents run unattended with shell and file write access", "A destructive command or a syntax error must stop the agent before the next step", "The agent framework supports pre- and post-tool-use hooks", "The rule is fixed, so a script can check it without a judgment of a model"]
 anti_signals: ["The framework has no hook events", "You need complete protection, because pattern matching misses creative commands: add the sandbox and deny rules", "You want only a context monitor: on current Claude models, running out of context is rare"]
 related: ["policy-gated-tool-proxy", "deterministic-threat-rule-scanning", "intelligent-bash-tool-execution", "sandboxed-tool-authorization", "egress-lockdown-no-exfiltration-channel"]
-updated_at: "2026-12-10"
+updated_at: "2026-12-12"
 last_reviewed: "2026-12-10"
 review_verdict: "scoped"
 ---
@@ -83,7 +83,7 @@ exit 0  # 0 = allow
 ## References
 
 - [Claude Code Hooks documentation](https://code.claude.com/docs/en/hooks) — Official hook system for Claude Code: five handler types (command, HTTP, MCP tool, prompt, agent) and 30+ hook events
-- [claude-code-ops-starter](https://github.com/yurukusa/claude-code-ops-starter) — Open-source implementation of these 4 hooks with a risk-score diagnostic
+- [claude-code-ops-starter](https://github.com/yurukusa/claude-code-ops-starter) — Open-source repository (MIT license) that holds the four hooks of this pattern among its 16 hooks, with a risk-score scan script. The readme also offers a paid "Ops Kit" with the same hooks pre-configured
 - [MI9: Runtime Governance Framework](https://arxiv.org/html/2508.03858v3) (2025) — Validating external governance layers for agentic AI
 - [OpenAgentSafety](https://arxiv.org/abs/2507.06134) (2025) — Measures unsafe behavior on 51.2% (Claude-Sonnet-3.7) to 72.7% (o3-mini) of safety-vulnerable tasks
 - [CaMeL: Defeating Prompt Injections by Design](https://arxiv.org/abs/2503.18813) (Debenedetti et al., 2025) — System-design defenses with formally analyzed information flow
