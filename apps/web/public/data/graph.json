@@ -186,7 +186,7 @@
         "grounding",
         "citations"
       ],
-      "summary": "Agent plans its own queries, fans out parallel search workers across sources, reflects on evidence gaps, and iterates until it can write a sourced report"
+      "summary": "Agent plans its own queries, runs searches that build on each other where the evidence has gaps, fans out parallel search workers for independent directions, and writes a report with sources"
     },
     {
       "id": "agent-first-tool-discovery",
@@ -309,7 +309,7 @@
         "context-drift",
         "agentic-memory"
       ],
-      "summary": "Maintains a typed state block (pinned goal and constraints, verified decisions, an artifact registry, open blockers) and merges only the newly evicted span into it at each compaction, so that long sessions keep exact details instead of drifting",
+      "summary": "Maintains a typed state block (pinned goal and constraints, verified decisions, an artifact registry, open blockers) and merges only the newly evicted span into it at each compaction, so that long sessions keep more facts, and keep exact details when the agent can look up the stored history",
       "domains": [
         "coding",
         "research",
@@ -626,7 +626,7 @@
         "onboarding",
         "knowledge-sharing"
       ],
-      "summary": "After each feature, codifies agent mistakes and learnings into CLAUDE.md, slash commands, subagents, and hooks so the next feature is easier to build"
+      "summary": "After each feature, codifies agent mistakes and learnings into rules with their reasons, skills, hooks, tests, and auto memory, so the next feature is easier to build"
     },
     {
       "id": "conditional-parallel-tool-execution",
@@ -683,20 +683,6 @@
       "summary": "Measures always-loaded context per source, alerts on trend growth, and puts hard spend caps and fan-out bounds on unattended agent runs"
     },
     {
-      "id": "context-window-anxiety-management",
-      "title": "Context Window Anxiety Management",
-      "category": "Context & Memory",
-      "status": "emerging",
-      "slug": "context-window-anxiety-management",
-      "tags": [
-        "context-anxiety",
-        "token-management",
-        "premature-completion",
-        "model-behavior"
-      ],
-      "summary": "Enables a large context window but caps usage lower, and adds prompts that state the token budget so the model does not rush to finish"
-    },
-    {
       "id": "context-window-auto-compaction",
       "title": "Context Window Auto-Compaction",
       "category": "Context & Memory",
@@ -710,7 +696,7 @@
         "transcript-validation",
         "api-compaction"
       ],
-      "summary": "Catches context overflow errors, compacts and validates the transcript with capped reserve headroom, and retries the request automatically"
+      "summary": "Compacts a session when the tokens cross a threshold, with capped reserve headroom and validation of the transcript, and retries once after an overflow"
     },
     {
       "id": "context-minimization-pattern",
@@ -739,7 +725,7 @@
         "cli-driven",
         "stream-processing"
       ],
-      "summary": "Runs a loop where subagents pick the next task from a todo file, execute it in fresh context, commit it, and back off on rate limits"
+      "summary": "Runs a loop that picks the next task from a todo file, executes it, commits it, and waits out rate limits"
     },
     {
       "id": "credential-free-outbox",
@@ -900,7 +886,7 @@
         "human-alignment",
         "evaluation"
       ],
-      "summary": "Removes the systematic distortions of a model judge before its scores gate a release: swaps the order of each pairwise comparison, grades narrow pass/fail rubric items that cite evidence, supplies a reference answer and a judge from another model family, and measures the agreement with human labels first",
+      "summary": "Reduces the systematic distortions of a model judge before its scores gate a release: swaps the order of each pairwise comparison, grades narrow pass/fail rubric items that cite evidence, supplies a reference answer and a judge from another model family, and measures the agreement with human labels first",
       "domains": [
         "evaluation",
         "research",
@@ -1214,7 +1200,7 @@
         "outbound-controls",
         "security"
       ],
-      "summary": "Puts the agent behind a default-deny egress firewall with allowlisted destinations so stolen data has no outbound channel"
+      "summary": "Starts from the sandbox of the harness and allowlists each outbound destination, so stolen data has no outbound channel on the paths that the control governs"
     },
     {
       "id": "elapsed-time-signals",
@@ -1393,7 +1379,7 @@
         "failover",
         "resilience"
       ],
-      "summary": "Classifies each model failure by reason and falls back along a model chain only for retryable errors, failing fast on auth, billing, and user aborts"
+      "summary": "Classifies each model failure by reason, falls back along a model chain for retryable errors, changes the credential for auth and billing errors, and stops on user aborts"
     },
     {
       "id": "fair-share-task-queues-with-heartbeat-leases",
@@ -1653,7 +1639,7 @@
         "project-bootstrap",
         "incremental-development"
       ],
-      "summary": "Uses a one-time initializer agent to create the feature list, progress files, and bootstrap script, then a coding agent that resumes from them one feature per session"
+      "summary": "Uses a one-time initializer agent to create the feature list, progress files, and bootstrap script, then a coding agent that builds the features from that plan, in one continuous session or in several sessions"
     },
     {
       "id": "intelligent-bash-tool-execution",
@@ -1670,7 +1656,7 @@
         "process-management",
         "sandboxing"
       ],
-      "summary": "Runs agent shell commands through a multi-mode executor that uses a PTY when needed, falls back to direct exec, and manages approvals, background jobs, and signals"
+      "summary": "Runs agent shell commands through a multi-mode executor that uses a PTY when the caller asks for it, falls back to direct exec, and manages approvals, background jobs, and signals"
     },
     {
       "id": "intent-level-cost-attribution",
@@ -3014,7 +3000,7 @@
         "scalability",
         "framework-migration"
       ],
-      "summary": "Main agent orchestrates 10+ parallel subagents working simultaneously on independent migration chunks for large-scale framework upgrades, lint rule rollouts, and API migrations."
+      "summary": "Main agent splits a large migration into independent chunks and orchestrates parallel subagents on them, with a count that depends on the harness, for framework upgrades, lint rule rollouts, and API migrations."
     },
     {
       "id": "team-shared-agent-configuration-as-code",
@@ -3108,7 +3094,7 @@
         "coding-agent",
         "workflow"
       ],
-      "summary": "Tells the agent in the prompt which tool to use for each task type, which patch format to emit, how to learn a custom tool, and which shorthands map to tool sequences"
+      "summary": "Tells the agent in the prompt which tool to use for each task type, which patch format to emit, how to learn a custom tool, and which shorthands map to tool sequences, but keeps only the rules that give the model knowledge that it does not have"
     },
     {
       "id": "tracker-as-desired-state-reconciliation",
@@ -3285,7 +3271,7 @@
         "visual-understanding",
         "agent-capabilities"
       ],
-      "summary": "Adds multimodal models to the agent so it can analyze images, video, and screenshots and combine them with text to reason and act"
+      "summary": "Builds the integration that a frontier model with vision still needs: input pipelines for images and video frames, a loop driven by screenshots, and control of the cost of image tokens"
     },
     {
       "id": "voice-agent-turn-taking-barge-in-handling",
@@ -3745,6 +3731,11 @@
       "type": "related"
     },
     {
+      "source": "context-window-auto-compaction",
+      "target": "elapsed-time-signals",
+      "type": "related"
+    },
+    {
       "source": "context-minimization-pattern",
       "target": "lethal-trifecta-threat-model",
       "type": "related"
@@ -4011,7 +4002,7 @@
     },
     {
       "source": "elapsed-time-signals",
-      "target": "context-window-anxiety-management",
+      "target": "context-window-auto-compaction",
       "type": "related"
     },
     {
