@@ -16,9 +16,11 @@ tags:
 slug: discrete-phase-separation
 id: discrete-phase-separation
 summary: "Splits work into separate research, planning, and implementation conversations, each with fresh context, passing only distilled outputs between phases"
-signals: ["Complex features need significant background research", "Refactors where understanding existing code is critical", "Mixing research and implementation in one conversation degrades quality"]
-anti_signals: ["Small tasks where phase handoffs add more overhead than value", "Latency or total token usage must stay low"]
-updated_at: '2026-10-13'
+signals: ["Complex features need significant background research", "Refactors where understanding existing code is critical", "Mixing research and implementation in one conversation causes a measured loss of quality on your model", "A written research document or plan is the handoff to a fresh session for the build"]
+anti_signals: ["Small tasks where phase handoffs add more overhead than value", "Latency or total token usage must stay low", "The task fits one conversation on a model with a large context window and automatic compaction"]
+updated_at: '2026-12-12'
+last_reviewed: '2026-12-12'
+review_verdict: 'scoped'
 ---
 
 ## Problem
@@ -62,6 +64,8 @@ graph LR
 ```
 
 ## How to use it
+
+**Currency (December 2026):** On current Claude models in Claude Code, the pattern holds for a feature that has a written spec. The best practices of Claude Code say to start a fresh session to build once the spec exists, so that the build starts with a clean context. Running out of context is rare on most current Claude models, which have a 1M-token window with automatic compaction, but a focused context still gets better answers and costs less. Anthropic gives a measurable loss of performance from context bloat as one condition for a fresh context, and one harness of Anthropic dropped its resets on Claude Opus 4.5. Split the phases when one conversation shows that loss on your model, and not by default. Sources: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-11); [Building agents: When to fold subagents into your main agent loop](https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop) (2026-10-22); [Harness design for long-running apps](https://www.anthropic.com/engineering/harness-design-long-running-apps) (2026-03-24).
 
 **When to apply:**
 
@@ -117,6 +121,6 @@ graph LR
 
 ## References
 
-- [Building Companies with Claude Code](https://claude.com/blog/building-companies-with-claude-code) - Jack Stettner (CTO, Ambral) emphasizes: "Don't make Claude do research while it's trying to plan, while it's trying to implement."
+- [Building Companies with Claude Code](https://claude.com/blog/building-companies-with-claude-code) - Jack Stettner (CTO, Ambral) emphasizes: "Don't make Claude do research while it's trying to plan, while it's trying to implement".
 - [Design Patterns for Securing LLM Agents against Prompt Injections](https://arxiv.org/abs/2506.08837) - Beurer-Kellner et al., 2025 (Section 3.1: Plan-Then-Execute)
 - Related patterns: [Sub-Agent Spawning](sub-agent-spawning.md), [Plan-Then-Execute Pattern](plan-then-execute-pattern.md)

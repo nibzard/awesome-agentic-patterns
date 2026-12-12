@@ -2494,13 +2494,17 @@
     "signals": [
       "Complex features need significant background research",
       "Refactors where understanding existing code is critical",
-      "Mixing research and implementation in one conversation degrades quality"
+      "Mixing research and implementation in one conversation causes a measured loss of quality on your model",
+      "A written research document or plan is the handoff to a fresh session for the build"
     ],
     "anti_signals": [
       "Small tasks where phase handoffs add more overhead than value",
-      "Latency or total token usage must stay low"
+      "Latency or total token usage must stay low",
+      "The task fits one conversation on a model with a large context window and automatic compaction"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-12",
+    "last_reviewed": "2026-12-12",
+    "review_verdict": "scoped",
     "excerpt": "\n## Problem\nWhen AI agents attempt to simultaneously research, plan, and implement solutions, context contamination occurs. Competing priorities within a single conversation degrade output quality as the agent struggles to balance exploration, strategic thinking, and execution. This results in incomplete research, unclear plans, and suboptimal implementations."
   },
   {
@@ -6952,16 +6956,18 @@
     "id": "stop-hook-auto-continue-pattern",
     "summary": "Runs a stop hook after each agent turn that checks success criteria and makes the agent continue until tests or checks pass",
     "signals": [
-      "Agent stops before tests, builds, or linters pass",
+      "A run that nobody watches stops before tests, builds, or linters pass",
       "Success criteria can be checked by a script",
       "Agent runs in a sandbox or container"
     ],
     "anti_signals": [
+      "You watch the session and can read the output yourself",
       "No reliable automated success check exists",
-      "Criteria may be impossible to meet, which causes endless loops",
-      "No timeout or token budget can be set"
+      "Criteria may be impossible to meet, or no timeout or token budget can be set"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-12",
+    "last_reviewed": "2026-12-12",
+    "review_verdict": "scoped",
     "excerpt": "\n## Problem\nAgents complete their turn and return control to the user even when the task isn't truly done. Common scenarios:\n\n- Code compiles but tests fail\n- Changes made but quality checks haven't passed\n- Feature implemented but integration tests broken\n- Migrations run but verification steps not completed\n\nWithout intervention, the user must manually check and re-prompt the agent, creating friction."
   },
   {
@@ -7277,15 +7283,18 @@
     "id": "three-stage-perception-architecture",
     "summary": "Splits the agent into separate perception, processing, and action stages so each stage can be built, tested, and scaled on its own",
     "signals": [
-      "Agent handles mixed input types such as text, images, and audio",
-      "Monolithic agent is hard to debug or extend",
-      "Different stages need different scaling or teams"
+      "The task has a fixed sequence of input, decision, and action, as in a document or data pipeline",
+      "Different stages need different scaling, failure handling, or owning teams, so that each one is tested on its own",
+      "The input mixes text, images, audio, and structured data that need one internal schema"
     ],
     "anti_signals": [
       "Simple task where extra stages add only complexity",
-      "Latency budget cannot absorb stage transitions"
+      "Latency budget cannot absorb stage transitions",
+      "The path to the solution is unknown at the start, so one loop that perceives, decides, and acts fits better"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-12",
+    "last_reviewed": "2026-12-12",
+    "review_verdict": "scoped",
     "excerpt": "\n## Problem\nComplex AI agents often struggle with unstructured inputs and need a systematic way to process information before taking action. Without a clear separation of concerns, agents can become monolithic and difficult to debug, extend, or optimize. Additionally, mixing perception, processing, and action logic makes it hard to swap out components or scale different parts of the system independently."
   },
   {
