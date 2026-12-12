@@ -4476,20 +4476,22 @@
     "effort": "days",
     "impact": "high",
     "signals": [
-      "Agents call multiple authenticated SaaS APIs in one run",
+      "Agents call multiple authenticated SaaS APIs in one run, and you can force their traffic through the proxy",
       "Long-running headless workloads need OAuth2 refresh without a human at the keyboard",
       "Conversation logs, agent traces, and crash dumps must not contain real tokens"
     ],
     "anti_signals": [
-      "Single static API key per agent, never rotated",
-      "Multi-tenant agent fleet that needs per-user attribution on the same host",
-      "Air-gapped environment with no network access at all"
+      "The tools can bypass the proxy, for example an SDK with a pinned certificate or a protocol other than HTTP",
+      "You need to limit what the agent may do with a credential: the broker hides the secret and does not narrow its scope",
+      "Multi-tenant agent fleet that needs per-user attribution on the same host"
     ],
     "prerequisites": [
       "Local OS keychain or filesystem with permission to store an encrypted vault",
       "Agent runtime that can route outbound HTTPS through a loopback proxy"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-12",
+    "last_reviewed": "2026-12-12",
+    "review_verdict": "scoped",
     "excerpt": "\n## Problem\nAI agents increasingly need to call authenticated third-party APIs: post a Slack message, create a Linear issue, charge a Stripe customer, write to a GitHub repo. The dominant pattern today is to hand the agent raw credentials through environment variables, `.env` files, or per-tool config blocks. That breaks in several ways:\n\n- **Token leakage through context.** Agents that read environment variables can echo them into logs, prompts, error traces, or shared conversation transcripts. One careless `os.environ` printout in a tool call is enough to leak a long-lived API key.\n- **No OAuth refresh.** Static API keys never expire and can be reused indefinitely if exposed; OAuth access tokens need refresh logic the agent shouldn't be writing per-provider.\n- **Per-tool drift.** Every CLI, every framework, every skill builds its own credential bootstrap. The result is the same secret in `~/.config/foo/`, `~/.bar/credentials`, `.env`, and shell history.\n- **Hosted credential services trade one problem for another.** Routing credentials through a SaaS broker fixes the leakage problem but requires sending OAuth refresh tokens to a third party, creates a new audit surface, and adds a network dependency at runtime.\n\nThe pattern below keeps credentials local to the user's machine while still keeping them out of the agent's process."
   },
   {
@@ -5052,6 +5054,8 @@
       "isolated-vm-per-rl-rollout"
     ],
     "updated_at": "2026-10-13",
+    "last_reviewed": "2026-12-12",
+    "review_verdict": "confirmed",
     "excerpt": "\n## Problem\nA fleet of *long-lived* agents is a different problem from a fleet of ephemeral task runners. The\nagents stay up for weeks, share one working tree, edit each other's files, and are expected to leave\nan audit trail a human can read months later.\n\nThe reflex is a container or a VM per agent. For this shape it fits badly:\n\n- **The shared working tree fights the boundary.** The whole point is that the agents collaborate on\n  one repo, so most of the isolation gets punched back out as bind mounts.\n- **You add a second supervisor.** The host already has one. Now there is an orchestrator on top of\n  it, with its own restart semantics and its own failure modes.\n- **Attribution needs deliberate identity mapping.** Containers can provide distinct identities,\n  but shared mounts still need consistent host uid mapping and audit records to identify writers.\n  A separate host uid per persistent agent is one direct way to organize process identity.\n- **Per-agent privilege has nowhere to live.** Giving one agent the ability to restart a service, and\n  denying it to the others, becomes bespoke policy rather than a line in `sudoers`.\n\nMeanwhile the host already ships an identity primitive that supports these requirements, and is older than every\nagent framework on it."
   },
   {

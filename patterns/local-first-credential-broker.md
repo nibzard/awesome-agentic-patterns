@@ -10,17 +10,19 @@ complexity: medium
 effort: days
 impact: high
 signals:
-  - "Agents call multiple authenticated SaaS APIs in one run"
+  - "Agents call multiple authenticated SaaS APIs in one run, and you can force their traffic through the proxy"
   - "Long-running headless workloads need OAuth2 refresh without a human at the keyboard"
   - "Conversation logs, agent traces, and crash dumps must not contain real tokens"
 anti_signals:
-  - "Single static API key per agent, never rotated"
+  - "The tools can bypass the proxy, for example an SDK with a pinned certificate or a protocol other than HTTP"
+  - "You need to limit what the agent may do with a credential: the broker hides the secret and does not narrow its scope"
   - "Multi-tenant agent fleet that needs per-user attribution on the same host"
-  - "Air-gapped environment with no network access at all"
 prerequisites:
   - "Local OS keychain or filesystem with permission to store an encrypted vault"
   - "Agent runtime that can route outbound HTTPS through a loopback proxy"
-updated_at: "2026-10-13"
+updated_at: "2026-12-12"
+last_reviewed: "2026-12-12"
+review_verdict: "scoped"
 ---
 
 ## Problem
@@ -92,6 +94,8 @@ The agent only needs to know that its `HTTPS_PROXY` (or equivalent client config
   - Operational data on whether refresh failures in long-running workloads cause real outage incidents
 
 ## How to use it
+
+**Currency (December 2026):** An egress proxy keeps the credential out of the model context and the logs, and three open-source brokers inject it on the wire. The proxy is "a containment control, not an authorization one", and a proxy that the tools can route around is a suggestion. The sandbox of Claude Code, one harness of one vendor, is off until the user turns it on, and when it is on it hides common credential locations from sandboxed commands by default. The pattern earns its cost when the traffic of the tools is forced through the broker and the goal is to keep the secret out of the agent. Sources: [AI agent credentials: Four architectures compared](https://workos.com/blog/agent-credential-architectures) (2026-09-21); [Bash sandboxing overview](https://code.claude.com/docs/en/sandboxing) (modified 2026-12-11); [Bash sandboxing reference](https://code.claude.com/docs/en/sandbox-reference) (modified 2026-12-11); [Enterprise network configuration](https://code.claude.com/docs/en/network-config) (modified 2026-12-11).
 
 1. **Pick a vault location.** Default to a per-user directory the OS already restricts (`~/.config/<broker>/` on Linux, `~/Library/Application Support/<broker>/` on macOS). Encrypt at rest with a key derived from OS keychain or user passphrase.
 2. **Define the provider registry.** Start with the providers the agent calls most. Each entry needs hostname match, auth header format, and token endpoint URL.
