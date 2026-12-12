@@ -5708,7 +5708,7 @@
       "llm-observability",
       "deterministic-grader-in-the-loop"
     ],
-    "updated_at": "2026-12-11",
+    "updated_at": "2026-12-12",
     "last_reviewed": "2026-12-11",
     "excerpt": "\n## Problem\nCoding agents operate with rich visibility into static source code, unit tests, and build logs, yet remain blind once a web application is deployed. Real-world regressions—such as duplicate analytics mounts inflating pageviews, `robots.txt` rules inadvertently blocking live AI search fetchers, renamed routes leaking organic search clicks into `404`s, or snippet changes triggering CTR drops—surface only in separate dashboards (analytics, Search Console, CDN edge logs, payment gateways).\n\nWhen engineers manually copy screenshots or ad-hoc excerpts from dashboards into an agent prompt, two failure modes arise:\n\n1. **Context fragmentation**: The agent sees isolated metrics without the corresponding route files, middleware, or `robots.txt` policies that caused them.\n2. **Unsafe tool exposure**: Naively granting an agent broad write credentials or passing raw visitor-controlled strings (URL paths, referrers, search queries, user agents) straight into context creates both accidental mutation risk and indirect prompt-injection surfaces."
   },

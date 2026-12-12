@@ -15429,7 +15429,7 @@ Distinct from [Rich Feedback Loops > Perfect Prompts](rich-feedback-loops.md) (i
 ## How to use it
 
 1. **Start with deterministic local checks**: Add zero-dependency read-only scripts that audit analytics mounts, PII keys, `robots.txt` policies, and `llms.txt` hygiene locally before touching production credentials.
-2. **Connect read-only telemetry with day-of-week baselines**: Prefer `compare: "dow"` (same day of week) over raw yesterday-vs-today checks to avoid false alarms from weekday seasonality.
+2. **Connect read-only telemetry with day-of-week baselines**: Compare against the same day of the previous week (e.g., `compare: "dow"`) rather than raw yesterday-vs-today checks to avoid false alarms from weekday seasonality.
 3. **Require confirmation at the patch boundary**: Present metric evidence (date range + baseline), affected repository paths, and minimal diffs before editing routes, redirects, or instrumentation.
 4. **Verify after changes**: Re-run static scanners and project builds locally, then track the specific target URLs or status codes over the next 7–14 days.
 
@@ -15452,7 +15452,7 @@ Distinct from [Rich Feedback Loops > Perfect Prompts](rich-feedback-loops.md) (i
 - **Seasonality false positives triggering churn**:
   - *Symptom*: The agent proposes aggressive copy or routing rewrites every Monday or weekend after comparing adjacent calendar days.
   - *Cause*: Comparing raw consecutive periods instead of same-day-of-week baselines.
-  - *Guard*: Default anomaly checks to same-day-of-week (`dow`) comparisons and require multi-day confirmation before structural edits.
+  - *Guard*: Default anomaly checks to same-day-of-week comparisons and require multi-day confirmation before structural edits.
 - **Passive telemetry distorting engagement metrics**:
   - *Symptom*: Bounce rate collapses artificially after a migration or instrumentation patch.
   - *Cause*: Mirroring passive viewport/impression or scroll events as interactive custom events.
@@ -15460,7 +15460,7 @@ Distinct from [Rich Feedback Loops > Perfect Prompts](rich-feedback-loops.md) (i
 
 ## References
 
-- [A7s Offline Telemetry & AI Crawler Auditors (MIT reference implementation)](https://github.com/A7s-AI/a7s) — Author-maintained open-source reference suite implementing zero-dependency offline code auditors (`telemetry-code-audit`, `ai-crawler-readiness`, `a7s-analytics` inventory) paired with scoped read-only MCP telemetry. Cited as a concrete reference implementation of this general pattern, not as a product endorsement; the same loop applies equally with GA4/BigQuery, Plausible, Umami, Cloudflare Analytics, or custom read-only telemetry bridges.
+- [A7s.ai (A7s Analytics) Offline Telemetry & AI Crawler Skills](https://github.com/A7s-AI/a7s) — Author-maintained reference repository combining zero-dependency offline code auditors (`telemetry-code-audit`, `ai-crawler-readiness`, `a7s-analytics` inventory) with scoped read-only MCP telemetry. In this repository, the agent skills and their scripts are licensed under MIT, the documentation is licensed under CC BY 4.0, and the underlying A7s.ai analytics platform is proprietary software whose hosted MCP server at `https://a7s.ai/mcp` supplies the production telemetry used by this implementation. Cited as a concrete reference implementation of this general pattern, not as a product endorsement; the same loop applies equally with GA4/BigQuery, Plausible, Umami, Cloudflare Analytics, or custom read-only telemetry bridges.
 - [Model Context Protocol Specification](https://modelcontextprotocol.io/specification) — Standard transport and capability negotiation for connecting external read-only telemetry servers to coding agents.
 - [RFC 9309: Robots Exclusion Protocol](https://www.rfc-editor.org/rfc/rfc9309) — Standard matching rules for evaluating crawler access policies against `robots.txt`.
 
