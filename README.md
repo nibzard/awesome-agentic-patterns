@@ -143,6 +143,7 @@ The tables below are auto‑generated from the `patterns/` folder.
 - [Durable Execution & Step Checkpointing](patterns/durable-execution-step-checkpointing.md)
 - [Elapsed-Time Signals](patterns/elapsed-time-signals.md)
 - [Explicit Posterior-Sampling Planner](patterns/explicit-posterior-sampling-planner.md)
+- [External Completion Arbiter](patterns/external-completion-arbiter.md)
 - [Factory over Assistant](patterns/factory-over-assistant.md)
 - [Fair-Share Task Queues with Heartbeat Leases](patterns/fair-share-task-queues-with-heartbeat-leases.md)
 - [Feature List as Immutable Contract](patterns/feature-list-as-immutable-contract.md)
