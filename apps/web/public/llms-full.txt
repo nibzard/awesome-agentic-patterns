@@ -13916,12 +13916,14 @@ graph TD
 
 ## How to use it
 
+**Currency (December 2026):** Claude Code now has the mechanism as a tool of the platform. Its experimental advisor tool lets the main model consult a stronger model at key moments, such as before it commits to an approach or before it declares a task complete. In Claude Code, the model decides when it calls the advisor, and no setting can cap or force the calls. Anthropic and OpenRouter run the advisor as a server tool, and the advisor of Anthropic accepts a cap on the calls of one request. The pattern earns its cost when the worker knows when to escalate: Cognition wrote in April 2026 that the split worked across frontier models and not with SWE-1.5 as the worker. Sources: [Escalate hard decisions with the advisor tool](https://code.claude.com/docs/en/advisor) (modified 2026-12-11); [Multi-Agents: What's Actually Working](https://cognition.com/blog/multi-agents-working) (2026-04-22); [Advisor server tool](https://openrouter.ai/tool/advisor) (date not shown); [Advisor Tool](https://docs.litellm.ai/docs/completion/anthropic_advisor_tool) (date not shown).
+
 Reach for this split when most requests are routine but some need frontier reasoning:
 
 1. Route all work to the worker model first.
-2. Give the worker an explicit escape hatch, such as a consult tool that forwards the stuck state to the oracle.
-3. Let the oracle review the approach and return course corrections, without joining the main context.
-4. Log oracle hit rates and tune the escalation trigger.
+2. Use the advisor tool of Claude Code when you can. Its advisor is the oracle of this pattern. Run `/advisor opus` or start Claude Code with `claude --advisor opus`. The tool is experimental. In a harness of your own, give the worker a consult tool.
+3. Let the oracle review the approach and return course corrections, without joining the main context. The main model decides when it consults the advisor. Write in your instructions when you want a consultation.
+4. Choose an advisor that ranks at or above the main model. Each call sends the full conversation to the advisor, so add that cost to your budget. In a harness of your own, log the hit rate and tune the trigger.
 
 Typical settings: development environments, complex coding tasks, architectural decisions, and debugging sessions where initial approaches fail. In the literature this idea appears as model cascading, weak-strong model routing, or hierarchical model systems.
 
@@ -14899,6 +14901,8 @@ graph TD
 
 ## How to use it
 
+**Currency (December 2026):** Sources of 2026 support two sides of this pattern on current frontier models. A system of three roles scored higher than one agent on large tasks with Fable 5, Kimi K3, and GPT-5.6 Sol (August 2026). For one task, it used 14 times the credits and 13 times the wall time. Anthropic also built a C compiler with 16 agents of Claude Opus 4.6 and no orchestration agent, and a guide of December 2026 says to avoid fixed sub-agent roles. The pattern earns its cost when the task is large, the work separates into tasks, and one agent alone does not finish it on your model. Sources: [What it Takes for Coding Agents to Complete Large Software Tasks](https://factory.com/news/what-it-takes-for-coding-agents-to-complete-large-software-tasks) (2026-08-27); [Building a C compiler with a team of parallel Claudes](https://www.anthropic.com/research/building-c-compiler) (2026-02-05); [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (2026-12-08).
+
 **Use cases for planner-worker separation:**
 
 1. **Massive codebases**: Projects that would take human teams months (1M+ lines of code, 1000+ files)
@@ -14909,7 +14913,7 @@ graph TD
 **Implementation considerations:**
 
 - **Model choice per role**: Different models excel at different roles. Use planning-focused models for planners even if coding-focused models exist for workers.
-- **Fresh starts**: Each cycle should start fresh to combat drift and tunnel vision from long-running contexts.
+- **Fresh starts**: Each cycle should start fresh to combat drift and tunnel vision from long-running contexts. Cursor still needed periodic fresh starts in January 2026. One harness of Anthropic dropped its context resets with Claude Opus 4.5, because that model largely removed the habit to wrap up early (March 2026). Test the need on your model.
 - **Parallel planning**: Planners can spawn sub-planners, making the planning process itself parallel and recursive.
 - **Worker isolation**: Workers should be task-focused and not worry about coordination with other workers.
 
@@ -14932,6 +14936,7 @@ graph TD
 - **Cost**: Running hundreds of concurrent agents for weeks is expensive
 - **Not perfectly efficient**: Significant token waste, but far more effective than expected
 - **Still evolving**: Planners should wake up when tasks complete; agents sometimes run too long
+- **Counter-evidence of 2026**: Anthropic built a C compiler with 16 agents of Claude Opus 4.6 and no orchestration agent (February 2026). Each agent claimed a task by writing a text file. A guide on claude.dev of December 2026 says to avoid fixed sub-agent roles: a single agent with skills often did better than a team of specialists. A study in Nature Machine Intelligence on nine models up to Claude Sonnet 4.5, GPT-5, and Gemini-2.5 Pro finds a capability threshold. Above that threshold, more agents are unlikely to improve the result.
 
 ## Key Insights
 
@@ -16398,6 +16403,8 @@ flowchart TD
 ```
 
 ## How to use it
+
+**Currency (December 2026):** No page that the review read tests the per-node best-of-N tree on a current model. A study of 2026 on up to 12 frontier models finds that repeated attempts broadly improve performance, but the value of parallel attempts varies by benchmark. The same study reports that newer models generally benefit less from parallel sampling, and that larger token budgets add little on software engineering benchmarks. A preprint of 2026 says in its abstract that each agent of a team can pass its own tests while the merged result is broken. The pattern earns its cost when the subtasks are independent, each candidate has a cheap objective check, and you measure the gain on your own tasks. Sources: [How Inference Compute Shapes Frontier LLM Evaluation](https://arxiv.org/abs/2606.17930) (2026-06-16); [Verifying Coordination in Parallel Coding Agents: NP-Bench and a Scheduling Planner](https://arxiv.org/abs/2610.07261) (2026-10-05).
 
 Best for tasks where:
 

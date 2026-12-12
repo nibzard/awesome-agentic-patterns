@@ -5141,7 +5141,9 @@
       "Tasks are routine and the worker model handles them alone",
       "Latency from model switching is not acceptable"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-12",
+    "last_reviewed": "2026-12-12",
+    "review_verdict": "changed",
     "excerpt": "\n## Problem\nRelying on a single AI model creates a trade-off between capability and cost. High-performance models are expensive for routine tasks, while cost-effective models may lack the reasoning power for complex problems."
   },
   {
@@ -5553,7 +5555,9 @@
       "No budget to run many concurrent agents",
       "No orchestration infrastructure for roles and task distribution"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-12",
+    "last_reviewed": "2026-12-12",
+    "review_verdict": "contested",
     "excerpt": "\n## Problem\nRunning multiple AI agents in parallel for complex, multi-week projects creates significant coordination challenges:\n\n- **Flat structures** lead to conflicts, duplicated work, and agents stepping on each other\n- **Dynamic coordination** through shared files with locking becomes a bottleneck - most agents spend time waiting rather than working\n- **Equal status** agents become risk-averse, avoiding difficult tasks and making only small, safe changes instead of tackling end-to-end implementation\n- **No agent takes ownership** of hard problems or overall project direction"
   },
   {
@@ -6024,13 +6028,17 @@
     "signals": [
       "Subtasks are shardable but each shard can be tricky",
       "Outputs can be scored cheaply with tests, type checks, or lint",
-      "One wrong subtask result is costly, as in migrations or large refactors"
+      "One wrong subtask result is costly, as in migrations or large refactors",
+      "A gain that you measured on your own tasks: on up to 12 frontier models of 2026, the value of parallel attempts varies by benchmark"
     ],
     "anti_signals": [
       "No objective checks exist and judge quality is weak",
-      "Cost or latency budget cannot cover multiple attempts per subtask"
+      "Cost or latency budget cannot cover multiple attempts per subtask",
+      "The subtasks depend on each other: one worker can pass its own tests and break the merged result"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-12",
+    "last_reviewed": "2026-12-12",
+    "review_verdict": "scoped",
     "excerpt": "\n## Problem\nRecursive delegation (parent agent → sub-agents → sub-sub-agents) decomposes big tasks, but has a failure mode:\n\n- A single weak sub-agent result can poison the parent's next steps (wrong assumption, missed file, bad patch)\n- Errors compound up the tree: \"one bad leaf\" can derail the whole rollout\n- Pure recursion underuses parallelism when a node is uncertain: you want multiple shots *right where the ambiguity is*\n\nMeanwhile, \"best-of-N\" parallel attempts help reliability, but without structure they waste compute by repeatedly solving the *same* problem instead of decomposing it. The pattern applies parallelism only where uncertainty exists—at the subtask level—while maintaining structured decomposition."
   },
   {
