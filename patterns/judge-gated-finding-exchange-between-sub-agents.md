@@ -14,7 +14,9 @@ complexity: medium
 effort: days
 impact: medium
 related: ["board-mediated-inter-agent-coordination", "non-generative-judgment-routing", "sub-agent-spawning"]
-updated_at: "2026-10-07"
+updated_at: "2026-12-12"
+last_reviewed: "2026-12-12"
+review_verdict: "changed"
 ---
 
 ## Problem
@@ -33,7 +35,7 @@ Keep an append-only board between the sub-agents and put three small questions a
 
 The first question comes once per message, when a sub-agent finishes saying something or a tool returns: would this help the others, who have not seen it? With it goes a second one: is this a finding, a dead end, a decision, a blocker, or routine progress? Only a confident yes that is not routine progress goes on the board.
 
-The second question comes once per new note and per sibling: does this note matter for what that sibling is working on? The note enters the sibling's context only on a confident yes, labelled as a finding from a peer rather than an instruction. Decisions skip the question and go to everyone, since they bind the whole team.
+The second question comes once per new note and per sibling: does this note matter for what that sibling is working on? Unless the judge is sure that the note does not matter, the note enters the sibling's context, labelled as a finding from a peer rather than an instruction. Decisions skip the question and go to everyone, since they bind the whole team.
 
 The third question compares a new note with earlier notes it shares words with, and asks what the new one does to the old one:
 
@@ -43,7 +45,7 @@ The third question compares a new note with earlier notes it shares words with, 
 
 A sub-agent contradicting its own earlier note has just changed its mind, so treat that as supersedes. One sub-agent retiring another's note is a different matter. A wrong retirement misinforms everyone who had the note, so it should take much more confidence.
 
-When the judge is slow, down or unsure, the note stays private. A failed gate can miss a delivery, but it never floods anyone's context.
+When the judge is slow, down or unsure at the publish question, the note stays private. At the delivery question, an unsure answer or a missing judge delivers the note, up to a delivery cap. Only a sure no holds a note back.
 
 ```pseudo
 on_message(agent, text):
@@ -59,7 +61,7 @@ on_message(agent, text):
         if rel == "contradicts": board.mark_dispute(earlier, note); verify_if_unsettled()
 
     for other in agents - {agent}:
-        if note.kind == "decision" or judge.deliver(other.focus, note) == "yes":
+        if note.kind == "decision" or judge.deliver(other.focus, note) != "no":
             other.context.append(note, label="finding from a peer, not an instruction")
 ```
 
@@ -72,23 +74,27 @@ graph TD
     R -->|supersedes| C[Retire the old note, correct its receivers]
     R -->|contradicts| D[Mark a dispute, check if unsettled]
     B --> G{Matters to this sibling?}
-    G -->|yes| I[Sibling's context]
-    G -->|no| S[Not delivered]
+    G -->|not a sure no| I[Sibling's context]
+    G -->|sure no| S[Not delivered]
 ```
 
 ## Evidence
 
 - **Evidence Grade:** `low`
-- **Most Valuable Findings:** In the implementation listed below, most of what sub-agents say is judged routine and never leaves them, and the notes that do go on the board are delivered selectively, not broadcast. Labelling note pairs from real runs showed that the judge's "supersedes" between different sub-agents was rarely right at an ordinary confidence bar, while a sub-agent revising its own note was right far more often. That is where the higher bar for cross-agent retirement comes from.
+- **Most Valuable Findings:** In the implementation listed below, most of what sub-agents say is judged routine and never leaves them. The judge delivered 51 of 58 notes when it was asked at the delivery question. Labelling note pairs from real runs showed that the judge's "supersedes" between different sub-agents was rarely right at an ordinary confidence bar, while a sub-agent revising its own note was right far more often. That is where the higher bar for cross-agent retirement comes from.
 - **Unverified / Unclear:** One implementation, measured by its author on their own runs. There is no head-to-head comparison with broadcasting everything or reporting to the parent on the same tasks, so the effect on task success is not known.
 
 ## How to use it
+
+**Currency (December 2026):** The sources of 2026 that this review read report no measurement of the effect of a judge-gated board on task success. A study of 2026 on Claude Opus 4.6 and Claude Opus 4.8 reports that four agents that pass messages resolve 62.1% of tasks, against 32.3% for one agent; its abstract names no judge. Anthropic says to choose shared state when findings should flow between agents in real time, and to give it a first-class termination condition. The only implementation changed its delivery gate on 2026-10-30: a note goes to a sibling unless the judge is sure that it does not matter. The pattern earns its cost when several sub-agents with distinct focuses work on one problem and you can read the logs of the judge. Sources: [Multi-agent coordination patterns: Five approaches and when to use them](https://claude.com/resources/articles/multi-agent-coordination-patterns) (2026-04-10); [AgentRadio: Passive Awareness for Long-Horizon Multi-Agent Collaboration](https://arxiv.org/abs/2607.28430) (2026-07-30); [GitHub - qybaihe/mu: mu (μ): most of what a coding agent decides isn't code. mu hands 40 kinds of yes/no calls to a small model: fewer wasted tokens, fewer approvals on autopilot, fewer runs that stop halfway. Built on pi. · GitHub](https://github.com/qybaihe/mu) (date not shown); [History for packages/kyrn-judge/src/decisions/hive.ts - qybaihe/mu · GitHub](https://github.com/qybaihe/mu/commits/main/packages/kyrn-judge/src/decisions/hive.ts) (2026-10-30).
 
 Give every sub-agent a written focus. Both the publish and the delivery question read it, and a vague one starves the delivery gate: if every focus says "look into the bug", everything looks relevant to everyone.
 
 Keep what the judge sees small. Publishing needs the goal, the sender's focus and the message (or the start of a tool result); delivery needs the note and the receiver's focus. Do not send transcripts.
 
 Run the gates in the background, so the sub-agent that spoke never waits on them.
+
+Do not expect the delivery gate to filter much. The code of the implementation reports that the judge delivered 51 of 58 notes when it was asked. The implementation has a delivery cap that bounds what a sub-agent hears, so set that cap with care.
 
 Never delete from the board. Retiring a note is a mark, so you can replay a run later and see why someone believed what they believed.
 
@@ -102,7 +108,7 @@ Log every answer with its probability and read the logs from real runs before tr
 
 ## Trade-offs
 
-**Pros:** Sub-agents hear what matters to them while they are still working, without reading each other's transcripts. When a conclusion is overturned, the correction reaches the agents that acted on it. Each message costs a few small judge calls instead of a main-model turn, and a judge outage never grows anyone's context.
+**Pros:** Sub-agents hear what matters to them while they are still working, without reading each other's transcripts. When a conclusion is overturned, the correction reaches the agents that acted on it. Each message costs a few small judge calls instead of a main-model turn. A judge outage at the publish question keeps a note private, and a judge outage at the delivery question delivers every note, up to the delivery cap.
 
 **Cons:** You now maintain a judge, a board and three question definitions. The gates are only as good as the judge and the focus descriptions. Misses are silent: a finding the publish gate drops is never seen, and you only notice by reading the logs. The relation check grows with the number of overlapping notes, so a chatty run needs a cap. Disputes need a rule for who settles them, or they pile up.
 

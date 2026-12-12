@@ -19,9 +19,11 @@ tags:
 slug: opponent-processor-multi-agent-debate
 id: opponent-processor-multi-agent-debate-pattern
 summary: "Spawns agents with opposing roles on the same context, lets them critique each other, then synthesizes their positions to expose bias and blind spots"
-signals: ["High-stakes decision where confirmation bias is a risk", "Competing interests or perspectives must be weighed", "A synthesizer agent or human can resolve the debate"]
-anti_signals: ["Simple decisions that need no debate", "Budget cannot cover 2x or more token cost"]
-updated_at: '2026-10-13'
+signals: ["A high-stakes decision has explicit criteria and competing interests, so an independent opposing view in a fresh context adds information", "A person or a third agent resolves the positions, and the debate has a maximum number of rounds", "The opposing roles start from different viewpoints or incentives"]
+anti_signals: ["You want a better answer to the same task or a check of routine work: on current Claude models, the model checks its own work and a subagent does not make the answer better", "The agents are copies of one small model without structured roles: on models of 7B and 8B parameters, that debate costs 2.1 to 3.4 times the tokens of self-correction for equal or lower accuracy", "A simple decision, or a budget that cannot cover two or more times the token cost"]
+updated_at: '2026-12-12'
+last_reviewed: '2026-12-12'
+review_verdict: 'scoped'
 ---
 
 ## Problem
@@ -59,6 +61,8 @@ graph TD
 
 ## How to use it
 
+**Currency (December 2026):** On the current Claude models, the pattern earns its cost only as an independent opposing view on a decision with explicit criteria and competing interests. Claude Opus 5 checks its own work, and Anthropic says not to use subagents to verify or double-check it, but a fresh reviewer helps because it has not seen the reasoning. The documentation of Claude Code gives the example of a team where one teammate plays devil's advocate and Claude synthesizes the findings. This review found no source of 2026 that measures this form on a named frontier model. On models of 7B and 8B parameters, debate without structured roles costs 2.1 to 3.4 times the tokens of self-correction for equal or lower accuracy. Sources: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-11); [Prompting Claude Opus 5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5) (date not shown); [Orchestrate teams of Claude Code sessions](https://code.claude.com/docs/en/agent-teams) (modified 2026-12-03); [The Cost of Consensus: Isolated Self-Correction Prevails Over Unguided Homogeneous Multi-Agent Debate](https://arxiv.org/abs/2605.00914) (2026-04-29).
+
 **Implementation pattern:**
 
 1. Define opposing roles with clear incentives
@@ -87,7 +91,7 @@ graph TD
 
 **Historical inspiration (from transcript):**
 
-Early Reddit thread showed subagents as: Frontend dev, Backend dev, Designer, Testing dev, PM—all debating implementation.
+An early Reddit thread showed subagents as a front end dev, a back end dev, a designer, a testing dev, and a PM subagent. The transcript does not say that they debated. Boris Cherny says that the value is the uncorrelated context windows.
 
 ## Trade-offs
 
@@ -110,8 +114,8 @@ Early Reddit thread showed subagents as: Frontend dev, Backend dev, Designer, Te
 
 ## References
 
-* Dan Shipper: "One of my non-technical Claude Code use cases is expense filing... I have two subagents, one that represents me and one that represents the company. And they do battle to figure out what's the proper actual set of expenses."
-* Boris Cherny: "There's a Reddit thread where someone made subagents for front end dev, back end dev, designer, testing dev, PM... I think the value is actually the uncorrelated context windows where you have these two context windows that don't know about each other. You tend to get better results this way."
+* Dan Shipper: "one of my non-technical Claude Code use cases is expense filing... I have two subagents, one that represents me and one that represents the company. And they do battle to figure out what’s the proper actual set of expenses."
+* Boris Cherny: "there’s a Reddit thread a while back where someone made subagents for—there was a front end dev and a back end dev, and like a—I think it was like a designer, testing dev— ... There was a PM subagent. ... I think the value is actually the uncorrelated context windows where you have these two context windows that don’t know about each other. And this is kind of interesting. And you tend to get better results this way."
 * [AI & I Podcast: How to Use Claude Code Like the People Who Built It](https://every.to/podcast/transcript-how-to-use-claude-code-like-the-people-who-built-it)
 
 **Academic foundations:**

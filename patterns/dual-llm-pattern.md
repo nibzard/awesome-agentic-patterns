@@ -7,9 +7,11 @@ category: Orchestration & Control
 source: "https://arxiv.org/abs/2506.08837"
 tags: [privilege-separation, quarantined-llm, symbolic-variables]
 summary: "Splits work between a privileged LLM that calls tools but never sees untrusted data and a quarantined LLM that reads untrusted data but has no tools"
-signals: ["One agent reads untrusted input and also calls high-privilege tools", "Prompt injection could trigger writes, sends, or external API calls", "Untrusted content can be reduced to typed values or opaque handles"]
-anti_signals: ["The agent has no privileged tools or side effects", "All input comes from trusted sources", "The task needs the tool-calling model to reason over raw untrusted text"]
-updated_at: "2026-11-25"
+signals: ["One agent reads untrusted input and also calls high-privilege tools", "Prompt injection could trigger writes, sends, or external API calls", "Untrusted content can be reduced to typed values or opaque handles", "The trusted request fixes the destination and the limit of each action, because the pattern protects the control flow only"]
+anti_signals: ["The agent has no privileged tools or side effects", "All input comes from trusted sources", "The task needs the tool-calling model to reason over raw untrusted text, or a value from the quarantined model must choose the destination or the content of an action"]
+updated_at: "2026-12-12"
+last_reviewed: "2026-12-12"
+review_verdict: "scoped"
 ---
 
 ## Problem
@@ -53,6 +55,8 @@ flowchart LR
 ```
 
 ## How to use it
+
+**Currency (December 2026):** The mechanism holds: guides of 2026 name the split of a privileged model from a quarantined model as a useful pattern, and they name the isolation of untrusted content in quarantined inference environments. The sources of 2026 that this review read report no measured result of this pattern on a current frontier model. The pattern protects the control flow only, and the data flow stays open to manipulation, so the trusted request must fix the destination and the limit of each action. OpenAI reports that smarter models are less vulnerable to simple injections, and it designs its agents so that the impact of an attack that succeeds is constrained. Sources: [How to Build a Strong Prompt Injection Defense in 2026](https://mlflow.org/articles/prompt-injection-defense) (2026-08-24); [Defend against indirect prompt injection attacks](https://learn.microsoft.com/en-us/security/zero-trust/sfi/defend-indirect-prompt-injection) (modified 2026-11-04); [Designing AI agents to resist prompt injection](https://openai.com/index/designing-agents-to-resist-prompt-injection/) (2026-03-11); [Defeating Prompt Injections by Design](https://arxiv.org/html/2503.18813) (2025-06-24).
 
 Use it for email/calendar assistants, booking agents, API-powered chatbots, or any system handling untrusted user input with privileged actions (e.g., database writes, external API calls, file system operations).
 
