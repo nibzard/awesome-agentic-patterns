@@ -3543,14 +3543,17 @@
     "signals": [
       "Problems need several solution approaches merged into one",
       "Early decisions may need revision based on later insights",
-      "Reasoning steps have interdependencies that do not fit a chain or tree"
+      "Reasoning steps have interdependencies that do not fit a chain or tree",
+      "A small, open-source, or older model does the reasoning, and a program can score and merge the partial solutions"
     ],
     "anti_signals": [
-      "Straightforward problems with a single viable solution path",
-      "Compute is limited, since cost is much higher than linear reasoning",
-      "Reasoning branches never need to recombine"
+      "Straightforward problems with a single viable solution path, or branches that never need to recombine",
+      "Compute is limited, since cost is much higher than linear reasoning and the gains can be unstable",
+      "The model thinks by default, as current Claude models do: raise the effort before you add scripted reasoning"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-12",
+    "last_reviewed": "2026-12-12",
+    "review_verdict": "scoped",
     "excerpt": "\n## Problem\nLinear reasoning approaches like Chain-of-Thought (CoT) and even tree-based methods like Tree-of-Thoughts (ToT) have limitations when dealing with problems that require complex interdependencies between reasoning steps. Many real-world problems involve reasoning paths that merge, split, and recombine in ways that don't fit neatly into linear or tree structures. These problems need a more flexible approach that can represent arbitrary relationships between thoughts."
   },
   {
@@ -4150,13 +4153,17 @@
     "signals": [
       "Agent workflows run in production for many internal users",
       "Prompts and skills fail in ways no single review catches",
-      "Workflow runs, errors, and tool usage can be logged"
+      "Workflow runs, errors, and tool usage can be logged",
+      "Each prompt line and skill has a measured context cost and use, so the team can remove what the current model no longer needs"
     ],
     "anti_signals": [
       "Workflow is well understood and can be deterministic code",
-      "No one has time to monitor feedback and dashboards"
+      "No one has time to monitor feedback and dashboards",
+      "Instructions and skills only accumulate: no one measures the context cost of each one"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-12",
+    "last_reviewed": "2026-12-12",
+    "review_verdict": "scoped",
     "excerpt": "\n## Problem\nAgent usage reveals gaps in prompts, skills, and tools—but how do you systematically improve them? When a workflow fails or behaves sub-optimally, you need multiple mechanisms to capture feedback and iterate. Single approaches aren't enough; you need a **multi-pronged refinement strategy**."
   },
   {

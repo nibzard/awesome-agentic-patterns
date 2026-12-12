@@ -7,9 +7,11 @@ category: "Feedback Loops"
 source: "https://lethain.com/agents-iterative-refinement/"
 tags: [refinement, iteration, prompts, skills, feedback, multi-mechanism, continuous-improvement, dashboards]
 summary: "Combines a feedback channel, editable prompt documents, log-driven skill fixes, and usage dashboards to improve agent prompts and skills continuously"
-signals: ["Agent workflows run in production for many internal users", "Prompts and skills fail in ways no single review catches", "Workflow runs, errors, and tool usage can be logged"]
-anti_signals: ["Workflow is well understood and can be deterministic code", "No one has time to monitor feedback and dashboards"]
-updated_at: "2026-10-13"
+signals: ["Agent workflows run in production for many internal users", "Prompts and skills fail in ways no single review catches", "Workflow runs, errors, and tool usage can be logged", "Each prompt line and skill has a measured context cost and use, so the team can remove what the current model no longer needs"]
+anti_signals: ["Workflow is well understood and can be deterministic code", "No one has time to monitor feedback and dashboards", "Instructions and skills only accumulate: no one measures the context cost of each one"]
+updated_at: "2026-12-12"
+last_reviewed: "2026-12-12"
+review_verdict: "scoped"
 ---
 
 ## Problem
@@ -63,6 +65,8 @@ graph TD
 ```
 
 ## How to use it
+
+**Currency (December 2026):** Every line of a CLAUDE.md file takes a little of Claude's attention on every task, and every skill in a listing adds to the context on every turn, used or not. Most advice in the table 'What you can stop doing' of Claude Code is a workaround that the current models no longer need. So the loop still earns its cost on current Claude models when it removes rules that the current model no longer needs and measures each change with evals. Count the cost of each prompt line and skill: in Claude Code, `/skill-doctor` shows what each skill costs and how often it gets used. Sources: [Extend Claude with skills](https://code.claude.com/docs/en/skills) (modified 2026-12-11); [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-11); [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (2026-12-08).
 
 **Implementation checklist:**
 

@@ -9510,9 +9510,9 @@ graph TD
 
 ## How to use it
 
-Use for complex problems where multiple solution approaches need to be merged or where early decisions may need revision based on later insights.
+**Currency (December 2026):** The GoT of the paper, which used GPT-3.5, has no result on a current frontier model in the pages that the review opened. In 2026, two preprints report gains from two variants of GoT, GoT-CD and CaRGo-T, on GPT-4o-mini, GPT-4o, and MiniCPM. One preprint of 2026 finds the gains of GoT-style methods unstable and their overhead in tokens and latency substantial. On current Claude models, thinking is on by default or always on, and Anthropic says to avoid scripted reasoning and to raise effort first. So GoT earns its cost on a small, open-source, or older model and on a task that code can score and merge. Sources: [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (2026-12-08); [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) (date not shown); [Graph of Thoughts: Solving Elaborate Problems with Large Language Models](https://ar5iv.labs.arxiv.org/html/2308.09687) (date not shown); [Graph-of-Thoughts for LLM Causal Discovery with a Fairness-Pathway Case Study](https://arxiv.org/abs/2608.02877) (2026-08-03); [CaRGo-T: Causal Reasoning Graph-of-Thought improves Multimodal Humor Comprehension](https://arxiv.org/html/2608.23172v2) (2026-08-28); [RouteGoT: Node-Adaptive Routing for Cost-Efficient Graph of Thoughts Reasoning](https://arxiv.org/abs/2603.05818) (2026-03-06).
 
-Currency note (2026): native reasoning models now internalize much of the single-model test-time structuring that GoT was designed to prompt for by hand, so hand-rolled GoT prompting pays off mainly on open or smaller models. The pattern's live relevance is at the agent level: graph-based orchestration with cycles and backtracking, as in [LangGraph](https://docs.langchain.com/oss/python/langgraph/overview).
+Use for complex problems where multiple solution approaches need to be merged or where early decisions may need revision based on later insights.
 
 Use simpler approaches (CoT, ToT) for:
 
@@ -11249,6 +11249,8 @@ graph TD
 ```
 
 ## How to use it
+
+**Currency (December 2026):** Every line of a CLAUDE.md file takes a little of Claude's attention on every task, and every skill in a listing adds to the context on every turn, used or not. Most advice in the table 'What you can stop doing' of Claude Code is a workaround that the current models no longer need. So the loop still earns its cost on current Claude models when it removes rules that the current model no longer needs and measures each change with evals. Count the cost of each prompt line and skill: in Claude Code, `/skill-doctor` shows what each skill costs and how often it gets used. Sources: [Extend Claude with skills](https://code.claude.com/docs/en/skills) (modified 2026-12-11); [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-11); [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (2026-12-08).
 
 **Implementation checklist:**
 
