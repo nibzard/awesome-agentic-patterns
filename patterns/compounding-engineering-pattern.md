@@ -20,9 +20,11 @@ tags:
 slug: compounding-engineering-pattern
 id: compounding-engineering-pattern
 summary: "After each feature, codifies agent mistakes and learnings into CLAUDE.md, slash commands, subagents, and hooks so the next feature is easier to build"
-signals: ["The agent repeats the same mistakes across features", "Onboarding people or agents to the codebase is slow", "Your agent system supports slash commands, subagents, or hooks"]
+signals: ["The agent repeats the same mistakes across features", "Onboarding people or agents to the codebase is slow", "Your agent system supports skills, hooks, memory, or subagents"]
 anti_signals: ["The team cannot spend time documenting after each feature", "System prompts are already bloated with too many rules"]
 updated_at: '2026-12-10'
+last_reviewed: '2026-12-10'
+review_verdict: 'changed'
 ---
 
 ## Problem
@@ -60,6 +62,8 @@ graph LR
 
 ## How to use it
 
+**Currency (December 2026):** The habit holds, and the targets moved. In Claude Code, auto memory holds the learnings from your corrections by default in local sessions, and `CLAUDE.md` holds the instructions and rules. Put a procedure into a skill, and a rule that cannot bend into a hook, a deny rule, or a test. Keep the instruction file short: Anthropic removed over 80% of the system prompt of Claude Code for Claude Opus 5 and Claude Fable 5, with no measurable loss on its coding evaluations. OpenAI gives the same advice for Codex: give the agent a map, not a 1,000-page instruction manual. Sources: [How Claude remembers your project](https://code.claude.com/docs/en/memory) (modified 2026-12-08); [The new rules of context engineering for Claude 5 generation models](https://claude.dev/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models) (2026-07-24); [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-10); [Harness engineering: leveraging Codex in an agent-first world](https://openai.com/index/harness-engineering) (2026-02-11).
+
 **During feature development:**
 
 1. Track what the agent got wrong initially
@@ -69,17 +73,17 @@ graph LR
 
 **After completion:**
 
-1. Update `CLAUDE.md` with new coding standards or patterns
-2. Create slash commands for workflows you'll repeat
-3. Build subagents for specialized validation tasks
-4. Add hooks to prevent common mistakes automatically
-5. Write tests that encode requirements
+1. Add a rule to `CLAUDE.md` only when the model cannot derive the rule from the code. Say when the rule applies and why.
+2. Put a procedure that you repeat into a skill, and refer to the skill from `CLAUDE.md`. The skill loads only when the task needs it.
+3. Let auto memory hold your corrections and preferences, when the harness has auto memory. In Claude Code, auto memory is on by default in local sessions, and its directory is outside the repository. Put a correction that you had to make twice already into `CLAUDE.md`.
+4. Turn a rule that cannot bend into a hook, a deny rule, a test, or a lint rule. Prose is the last choice.
+5. Ask for a fresh reviewer when the work needs an independent view. Do not spawn a sub-agent only to verify work that the agent already verified.
 
 **Related patterns**: This approach works synergistically with Memory Synthesis from Execution Logs (identifies patterns across features), Coding Agent CI Feedback Loop (provides structured testing feedback), and Skill Library Evolution (codifies working solutions).
 
 **Example from Every:**
 
-> "We have this engineering paradigm called compounding engineering where your goal is to make the next feature easier to build... We codify all the learnings from everything we've done. When we started testing, what issues did we find? What things did we miss? And we codify them back into all the prompts and subagents and slash commands."
+> "And we have this engineering paradigm that we call compounding engineering where in normal engineering, every feature you add, it makes it harder to add the next feature. And in compounding engineering, your goal is to make the next feature easier to build from the feature that you just added. ... we try to codify all the learnings from everything that we've done to build the feature. ... And then we codify them back into all the prompts and all the subagents and all the slash commands so that the next time when someone does something like this, it catches it."
 
 This allows non-experts to be productive immediately:
 
@@ -114,8 +118,8 @@ This allows non-experts to be productive immediately:
 
 ## References
 
-* Dan Shipper: "In normal engineering, every feature you add, it makes it harder to add the next feature. In compounding engineering, your goal is to make the next feature easier to build from the feature that you just added."
-* Dan Shipper: "We codify all the learnings... how did we make the plan, what parts needed to be changed, when we started testing it what issues did we find, what are the things that we missed, and then we codify them back into all the prompts and all the subagents and all the slash commands."
+* Dan Shipper: "in normal engineering, every feature you add, it makes it harder to add the next feature. And in compounding engineering, your goal is to make the next feature easier to build from the feature that you just added."
+* Dan Shipper: "we try to codify all the learnings from everything that we've done to build the feature ... And then we codify them back into all the prompts and all the subagents and all the slash commands so that the next time when someone does something like this, it catches it."
 * [AI & I Podcast: How to Use Claude Code Like the People Who Built It](https://every.to/podcast/transcript-how-to-use-claude-code-like-the-people-who-built-it) (October 2025)
 * [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) - independent guidance on iterating and pruning CLAUDE.md, and moving one-off knowledge into skills
 * [Equipping agents for the real world with Agent Skills](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills) - the skills mechanism this pattern accumulates into

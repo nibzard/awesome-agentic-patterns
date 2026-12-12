@@ -14,10 +14,12 @@ tags:
 slug: reflection
 id: reflection-loop
 summary: "Scores each draft against a fixed rubric, feeds the critique into a revision, and repeats until the draft passes a threshold or the retry budget ends"
-signals: ["Output must meet explicit quality criteria", "Single-pass answers miss edge cases or constraints", "Writing, reasoning, or code tasks with a clear scoring metric"]
-anti_signals: ["No well-defined metric to score drafts", "Extra compute per answer is not acceptable"]
+signals: ["A signal from outside the model can score the draft: a test, a validator, or a separate grader with a rubric", "The model is small or open-weight, and it does not check its own work", "Output must meet explicit quality criteria"]
+anti_signals: ["A current frontier reasoning model writes the draft, and the critique comes only from its own prompt", "No well-defined metric to score drafts", "Extra compute per answer is not acceptable"]
 related: ["deterministic-grader-in-the-loop", "inference-time-scaling", "self-critique-evaluator-loop", "rlaif-reinforcement-learning-from-ai-feedback", "output-verification-loop"]
-updated_at: '2026-11-25'
+updated_at: '2026-12-10'
+last_reviewed: '2026-12-10'
+review_verdict: 'scoped'
 ---
 
 ## Problem
@@ -54,7 +56,9 @@ return best.draft
 
 ## How to use it
 
-Use this when quality must meet explicit criteria in writing, reasoning, or code generation. Keep loop budgets small; there is no universally established optimum, so log score deltas per iteration and stop when the deltas flatten rather than assuming a fixed iteration count. Note that 2025-2026 reasoning models already internalize a form of self-checking in their thinking, so hand-rolled reflection scaffolds pay off mostly with non-reasoning models or when the rubric is domain-specific.
+**Currency (December 2026):** On Claude Opus 5 and later, the model checks its own work, and a prompt that asks for a re-check adds cost and does not improve the result. The loop still earns its cost when a signal from outside the model drives the revision: a test or a validator. A separate grader in its own context window that scores the draft against a rubric improved task success by up to 10 points in internal testing of Anthropic (November 2026). A study of 2026 reports gains on math benchmarks from a method with iterative self-critique and self-correction, across multiple open-weight models (result from the abstract). Stop after three rounds with the same failure. Sources: [Prompting Claude Opus 5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5) (date not shown); [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (2026-12-08); [How the Claude Code team thinks about verification](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification) (2026-11-16); [Outcomes: agents that verify their own work](https://platform.claude.com/cookbook/managed-agents-cma-verify-with-outcome-grader) (2026-05-03); [Refining Over Resampling: Test-Time Self-Correction for LLM Reasoning](https://arxiv.org/abs/2608.05643) (2026-08-06).
+
+Use this when quality must meet explicit criteria in writing, reasoning, or code generation. Keep loop budgets small; there is no universally established optimum, so log score deltas per iteration and stop when the deltas flatten rather than assuming a fixed iteration count.
 
 - Anchor at least one rubric criterion in something outside the model: a test, a validator, a retrieved source.
 - Score criterion by criterion, and require the critic to point at the part of the draft that fails.
@@ -72,7 +76,7 @@ Related patterns: [CriticGPT-Style Code Review](criticgpt-style-evaluation.md) a
 
 ## Trade-offs
 
-* **Pros:** Improves outputs with little supervision.
+* **Pros:** Improves outputs with little supervision when a signal from outside the model scores each draft.
 * **Cons:** Extra compute; may stall if the metric is poorly defined.
 
 ## References
