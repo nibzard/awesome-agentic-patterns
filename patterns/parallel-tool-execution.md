@@ -10,7 +10,7 @@ summary: "Runs a batch of tool calls in parallel when all are read-only and in s
 signals: ["Agent often requests several tools in one step", "Most tool calls only read files or state", "Each tool can declare whether it is read-only"]
 anti_signals: ["Most batches include state-modifying tools", "Tools cannot be classified reliably"]
 related: ["parallel-tool-call-learning", "tool-capability-compartmentalization", "code-over-api-pattern", "sub-agent-spawning", "sandboxed-tool-authorization"]
-updated_at: "2026-12-11"
+updated_at: "2026-12-12"
 last_reviewed: "2026-12-11"
 review_verdict: "changed"
 ---
@@ -64,17 +64,17 @@ flowchart TD
     -   Significantly improves performance for sequences of read-only tool calls; the source chapter reports that combining parallel reads "can turn minutes of waiting into seconds of processing" in large codebases.
     -   Maintains safety and prevents race conditions by serializing operations that modify state.
     -   Simpler to implement than full dependency graph analysis for tool execution, while still offering substantial benefits.
-    -   **Model Behavior Alignment:** Some models (e.g., Claude Sonnet 4.5) naturally exhibit parallel tool execution behavior, making this pattern feel more natural and efficient.
+    -   **Model Behavior Alignment:** Some models naturally exhibit parallel tool execution behavior (Claude Sonnet 4.5 did so in 2025), making this pattern feel more natural and efficient.
 -   **Cons/Considerations:**
     -   If a batch of tools contains mostly read-only operations but includes a single state-modifying operation early in the sequence, the entire batch might still be executed sequentially, limiting potential parallelism.
     -   The effectiveness relies on the accurate classification of tools as read-only or state-modifying. An incorrectly classified tool could lead to safety issues or missed optimization opportunities.
-    -   **Context Consumption:** Parallel execution uses the context faster, because several results return in one turn. Most current Claude models have a 1M-token window and compaction happens on its own, so running out is rare. Claude Opus 4.5 largely removed the [context anxiety](context-window-anxiety-management.md) that Claude Sonnet 4.5 showed.
+    -   **Context Consumption:** Parallel execution uses the context faster, because several results return in one turn. Most current Claude models have a 1M-token window and [compaction happens on its own](context-window-auto-compaction.md), so running out is rare. Claude Opus 4.5 largely removed the context anxiety that Claude Sonnet 4.5 showed.
 
 ## References
 
--   Anthropic Claude and OpenAI both support native parallel tool/function calling in their APIs with similar conditional execution patterns.
+-   The APIs of Anthropic and OpenAI accept several tool calls in one turn. The API of Anthropic "doesn't prescribe an execution order", so the harness applies the conditional pattern.
 -   This pattern is detailed in the book ["Building an Agentic System"](https://gerred.github.io/building-an-agentic-system/) by Gerred Dillon, particularly in the "Parallel Tool Execution" section and the "Tool Execution Strategy" part of the "Core Architecture" section.
 -   The book describes this pattern in the context of the `anon-kode` / `Claude Code` agentic system: *"The system solves this by classifying operations as read-only or stateful, applying different execution strategies to each."* (from `src/parallel-tool-execution.md`) and *"Read vs. Write Classification... Smart Concurrency Control: Parallel for read operations... Sequential for write operations"* (from `src/core-architecture.md`).
 -   The concept is based on the idea that read operations are generally idempotent and free of side-effects when run concurrently, while write operations require careful sequencing.
--   The Model Context Protocol (MCP) provides standardized tool schemas that can carry this read-only/write classification across community tool servers.
+-   The Tools page of the Model Context Protocol (MCP) of 2026-07-28 keeps tool annotations as optional properties, names no read-only hint, and tells clients to consider annotations untrusted unless they come from trusted servers. So classify each tool in the harness.
 -   [Cognition AI: Devin & Claude Sonnet 4.5](https://cognition.ai/blog/devin-sonnet-4-5-lessons-and-challenges) observes that Sonnet 4.5 naturally maximizes actions per context window through parallel tool execution.
