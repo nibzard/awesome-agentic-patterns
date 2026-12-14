@@ -34,6 +34,20 @@
             <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
         </item>
         <item>
+            <title><![CDATA[Agent Reinforcement Fine-Tuning (Agent RFT)]]></title>
+            <description><![CDATA[Trains model weights with reinforcement learning on real tool calls and custom graders to improve domain-specific tool use and multi-step reasoning]]></description>
+            <link>https://agentic-patterns.com/patterns/agent-reinforcement-fine-tuning</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/agent-reinforcement-fine-tuning</guid>
+            <category><![CDATA[Learning & Adaptation]]></category>
+            <category><![CDATA[reinforcement-learning]]></category>
+            <category><![CDATA[fine-tuning]]></category>
+            <category><![CDATA[tool-use]]></category>
+            <category><![CDATA[multi-step-rl]]></category>
+            <category><![CDATA[agent-training]]></category>
+            <category><![CDATA[exploration]]></category>
+            <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
             <title><![CDATA[Anti-Reward-Hacking Grader Design]]></title>
             <description><![CDATA[Design reward functions with multi-criteria evaluation and iterative hardening to prevent models from gaming graders, ensuring training rewards align with actual task quality.]]></description>
             <link>https://agentic-patterns.com/patterns/anti-reward-hacking-grader-design</link>
@@ -254,31 +268,17 @@
             <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
         </item>
         <item>
-            <title><![CDATA[402-First Machine Payments (Price-Before-Work Tool Purchases)]]></title>
-            <description><![CDATA[Server returns an HTTP 402 price quote before doing work, and the agent pays the exact amount only if it fits its budget cap]]></description>
-            <link>https://agentic-patterns.com/patterns/402-first-machine-payments</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/402-first-machine-payments</guid>
-            <category><![CDATA[Orchestration & Control]]></category>
-            <category><![CDATA[payments]]></category>
-            <category><![CDATA[micropayments]]></category>
-            <category><![CDATA[x402]]></category>
-            <category><![CDATA[http-402]]></category>
-            <category><![CDATA[agent-commerce]]></category>
-            <category><![CDATA[tool-use]]></category>
-            <category><![CDATA[budget-guards]]></category>
-            <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Action-Selector Pattern]]></title>
-            <description><![CDATA[LLM maps user intent to a pre-approved action ID with schema-validated parameters, and tool outputs never return to the selector]]></description>
-            <link>https://agentic-patterns.com/patterns/action-selector-pattern</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/action-selector-pattern</guid>
-            <category><![CDATA[Orchestration & Control]]></category>
-            <category><![CDATA[prompt-injection]]></category>
-            <category><![CDATA[control-flow]]></category>
-            <category><![CDATA[safety]]></category>
-            <category><![CDATA[tool-use]]></category>
-            <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+            <title><![CDATA[Variance-Based RL Sample Selection]]></title>
+            <description><![CDATA[Runs the base model several times per sample and trains RL only on samples with score variance, skipping ones that are always right or always wrong]]></description>
+            <link>https://agentic-patterns.com/patterns/variance-based-rl-sample-selection</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/variance-based-rl-sample-selection</guid>
+            <category><![CDATA[Learning & Adaptation]]></category>
+            <category><![CDATA[reinforcement-learning]]></category>
+            <category><![CDATA[sample-efficiency]]></category>
+            <category><![CDATA[variance]]></category>
+            <category><![CDATA[data-quality]]></category>
+            <category><![CDATA[agent-rft]]></category>
+            <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
         </item>
     </channel>
 </rss>

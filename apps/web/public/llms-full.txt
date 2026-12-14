@@ -896,7 +896,7 @@ Traditional fine-tuning approaches don't work well because they can't train the 
 3. **Learn multi-step reasoning**: The agent learns to reason across tool outputs in the context window
 4. **Optimize for your metrics**: Reduce tool calls, improve accuracy, or balance both based on your reward function
 
-> Provider status (October 2026): OpenAI is winding down its fine-tuning platform; it is "no longer accessible to new users," and current RFT docs support o-series reasoning models only (o4-mini), with graders scoring tool-call contents in the training data rather than calling live endpoints during rollouts. Treat the OpenAI flow below as the demoed path from the Build Hour, now deprecated/limited, and use provider-agnostic frameworks such as [TRL](https://github.com/huggingface/trl) (GRPO/DPO trainers) or [verl](https://github.com/volcengine/verl) (PPO/GRPO/DAPO with tool rollout support) for new work.
+> Provider status (December 2026): OpenAI is winding down its fine-tuning platform. Its guide says: "Eligible existing customers can create new training jobs until December 15, 2026, provided the base model is still available." Its table of methods lists supervised fine-tuning and DPO (direct preference optimization) for gpt-4.1-2025-04-14 and gpt-4.1-mini-2025-04-14, and vision fine-tuning for gpt-4o-2024-08-06. The API reference still lists the `reinforcement` method, but it does not describe tool calls in a rollout. Treat the OpenAI flow below as the demoed path from the Build Hour; the platform stops new training jobs on December 15, 2026. For new work, use a framework that works with any provider. [TRL](https://github.com/huggingface/trl) is a library with trainers for group relative policy optimization (GRPO) and for DPO. [verl](https://github.com/volcengine/verl) is a framework with proximal policy optimization (PPO), GRPO, and other algorithms, with multi-turn tool calling. A trainer such as [Agent Lightning](https://github.com/microsoft/agent-lightning) uses your real harness.
 
 This is the umbrella pattern for the loop; see the distinct-from note under References for how the four sibling patterns mined from the same video split it.
 
@@ -959,6 +959,8 @@ graph TD
 
 ## How to use it
 
+**Currency (December 2026):** The hosted path of the pattern is at its end: the guide of OpenAI says that eligible existing customers can create new training jobs until December 15, 2026. The method lives on in open frameworks on models that you host: Agent Lightning v1.0 trained Qwen3.5-9B through its real harness and raised SWE-bench Verified from 41.8% to 56.4%, and verl supports multi-turn tool calling. The Gemini page for reinforcement fine-tuning scores each model response and describes no tool call in a rollout. So the review found no hosted path for a closed frontier model on the pages of OpenAI and Gemini. The pattern earns its cost when you train an open or small model, the task is well specified with a non-zero baseline, and you host tool and grader endpoints. Sources: [Model optimization](https://developers.openai.com/api/docs/guides/fine-tuning) (date not shown); [Agent Lightning v1.0: A 3,500-Line Lightweight Agentic RL Framework for Training Agents with Real Harnesses](https://www.microsoft.com/en-us/research/blog/agent-lightning-v1-0-a-3500-line-lightweight-agentic-rl-framework-for-training-agents-with-real-harnesses) (2026-10-07); [verl/HybridFlow: A Flexible and Efficient RL Post-Training Framework](https://github.com/verl-project/verl) (date not shown); [Reward functions for reinforcement learning fine-tuning](https://docs.cloud.google.com/gemini/platform/models/capabilities/tuning/reinforcement-tuning/reinforcement-tuning-job/reward-functions) (modified 2026-12-11).
+
 **Prerequisites:**
 
 - Well-specified, constrained task with consensus on correct answers
@@ -1014,7 +1016,7 @@ graph TD
 ## References
 
 - [OpenAI Build Hour: Agent RFT (November 2025)](https://youtu.be/1s_7RMG4O4U) - presented by Theophile Sautory and William Hang
-- [OpenAI fine-tuning guide](https://developers.openai.com/api/docs/guides/fine-tuning) - documents the platform wind-down ("no longer accessible to new users")
+- [Model optimization | OpenAI API](https://developers.openai.com/api/docs/guides/fine-tuning) - the fine-tuning guide of OpenAI; documents the platform wind-down ("Eligible existing customers can create new training jobs until December 15, 2026, provided the base model is still available.")
 - [OpenAI reinforcement fine-tuning docs](https://developers.openai.com/api/docs/guides/reinforcement-fine-tuning) - grader design, o4-mini-only support, tool-call grading in data
 - [TRL (Transformers Reinforcement Learning)](https://github.com/huggingface/trl) - open-source SFT/GRPO/DPO trainers
 - [verl](https://github.com/volcengine/verl) - open-source RL post-training framework with multi-turn tool rollout support
@@ -21366,6 +21368,8 @@ For the variance plot, draw the mean score per sample with an error bar of one s
 
 ## How to use it
 
+**Currency (December 2026):** On one side, Magistral filters "all groups with zero advantage" when it forms its training batches, and TRL (Transformers Reinforcement Learning) logs the share of prompts without variance. On the other side, RL-ZVP (reinforcement learning with zero-variance prompts), a paper of 2026, trains on zero-variance prompts and does better than the baselines that filter them. A second paper of 2026 finds that a selection by variance alone transfers less well; both papers report math reasoning tasks, not agent tasks. The guidance on the compute multiplier belongs to the reinforcement fine-tuning platform of OpenAI, which stops new training jobs on 2026-12-15. Use the variance plot as a diagnostic of your dataset before you train, and treat the step that discards the samples without variance as an option, not a rule. Sources: [How frontier models train on outcomes in 2026](https://huggingface.co/blog/sergiopaniego/agentic-rl-2026) (2026-08-10); [No Prompt Left Behind: Exploiting Zero-Variance Prompts in LLM Reinforcement Learning via Entropy-Guided Advantage Shaping](https://arxiv.org/abs/2509.21880) (modified 2026-02-09); [Beyond Variance: Prompt-Efficient RLVR via Rare-Event Amplification and Bidirectional Pairing](https://arxiv.org/abs/2602.03452) (2026-02-03); [Model optimization](https://developers.openai.com/api/docs/guides/fine-tuning) (date not shown).
+
 **Step 1: Baseline Evaluation (Before Training)**
 
 Run your base model 3-5 times on each sample in your training and validation sets.
@@ -21466,11 +21470,12 @@ Note: the production results above validated agent RFT broadly. The variance-sel
 - **Noisy variance on a small dataset:** a few runs on few samples produce variance by chance. Treat the thresholds as approximate below about 50 samples.
 - **Always-wrong samples mistaken for learnable:** zero-variance failures are excluded together with zero-variance successes, because RL on them wastes budget. They need a different approach.
 - **Stale selection:** the high-variance set from the baseline shrinks as the model learns. Re-run the variance analysis when training plateaus.
+- **Counter-evidence (2026):** zero-variance prompts are not useless in every case. RL-ZVP (reinforcement learning with zero-variance prompts) trains on them and reports "significant improvements of up to 8.61 points in accuracy and 7.77 points in pass rate over GRPO" (group relative policy optimization) on six math benchmarks. A second study, on Qwen2.5-Math-7B, finds that a prompt selection "based only on training-accuracy variance" leads to "unstable optimization directions and weaker transfer". The abstracts report math reasoning tasks, not agent tasks.
 
 ## References
 
 - [OpenAI Build Hour: Agent RFT - Variance Analysis Demo (November 2025)](https://youtu.be/1s_7RMG4O4U)
-- [Prior RFT Build Hour with Prashant](https://www.youtube.com/openai-build-hours)
+- [Build Hour: Reinforcement Fine-Tuning](https://www.youtube.com/watch?v=YWLOo_fc5oA) - the prior RFT Build Hour with Prashant (OpenAI, 2025-09-03), in the playlist [OpenAI Build Hours](https://www.youtube.com/playlist?list=PLOXw6I10VTv9zUbhqqaT62O9AFjlndmjn)
 - [Prioritized Experience Replay (Schaul et al., ICLR 2016)](https://arxiv.org/abs/1511.05952) - Foundation paper introducing TD-error-based sample prioritization
 - [DAPO: An Open-Source LLM Reinforcement Learning System at Scale](https://arxiv.org/abs/2503.14476) - names dynamic sampling (resampling to skip prompts whose rollouts all succeed or all fail) among its four key techniques; the research grounding for discarding zero-advantage samples
 - Related patterns: Agent Reinforcement Fine-Tuning, Inference-Time Scaling

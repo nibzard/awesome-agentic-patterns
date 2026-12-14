@@ -9,7 +9,9 @@ tags: [reinforcement-learning, sample-efficiency, variance, data-quality, agent-
 summary: "Runs the base model several times per sample and trains RL only on samples with score variance, skipping ones that are always right or always wrong"
 signals: ["Planning reinforcement fine-tuning on a limited budget", "Dataset may contain many samples with no learning signal", "Need to estimate RL improvement potential before training"]
 anti_signals: ["Very small dataset (under about 50 samples) with noisy variance estimates", "No budget for 3-5 baseline runs per sample"]
-updated_at: "2026-10-13"
+updated_at: "2026-12-14"
+last_reviewed: "2026-12-14"
+review_verdict: "contested"
 ---
 
 ## Problem
@@ -82,6 +84,8 @@ def select_high_variance(metrics, dataset, variance_threshold=0.01):
 For the variance plot, draw the mean score per sample with an error bar of one standard deviation (the thick blue bar), and overlay the best score per sample (the red cross). The improvement potential is the mean best-of-N score minus the mean score: it estimates how much RL could gain if the model always reached its best-of-N result.
 
 ## How to use it
+
+**Currency (December 2026):** On one side, Magistral filters "all groups with zero advantage" when it forms its training batches, and TRL (Transformers Reinforcement Learning) logs the share of prompts without variance. On the other side, RL-ZVP (reinforcement learning with zero-variance prompts), a paper of 2026, trains on zero-variance prompts and does better than the baselines that filter them. A second paper of 2026 finds that a selection by variance alone transfers less well; both papers report math reasoning tasks, not agent tasks. The guidance on the compute multiplier belongs to the reinforcement fine-tuning platform of OpenAI, which stops new training jobs on 2026-12-15. Use the variance plot as a diagnostic of your dataset before you train, and treat the step that discards the samples without variance as an option, not a rule. Sources: [How frontier models train on outcomes in 2026](https://huggingface.co/blog/sergiopaniego/agentic-rl-2026) (2026-08-10); [No Prompt Left Behind: Exploiting Zero-Variance Prompts in LLM Reinforcement Learning via Entropy-Guided Advantage Shaping](https://arxiv.org/abs/2509.21880) (modified 2026-02-09); [Beyond Variance: Prompt-Efficient RLVR via Rare-Event Amplification and Bidirectional Pairing](https://arxiv.org/abs/2602.03452) (2026-02-03); [Model optimization](https://developers.openai.com/api/docs/guides/fine-tuning) (date not shown).
 
 **Step 1: Baseline Evaluation (Before Training)**
 
@@ -183,11 +187,12 @@ Note: the production results above validated agent RFT broadly. The variance-sel
 - **Noisy variance on a small dataset:** a few runs on few samples produce variance by chance. Treat the thresholds as approximate below about 50 samples.
 - **Always-wrong samples mistaken for learnable:** zero-variance failures are excluded together with zero-variance successes, because RL on them wastes budget. They need a different approach.
 - **Stale selection:** the high-variance set from the baseline shrinks as the model learns. Re-run the variance analysis when training plateaus.
+- **Counter-evidence (2026):** zero-variance prompts are not useless in every case. RL-ZVP (reinforcement learning with zero-variance prompts) trains on them and reports "significant improvements of up to 8.61 points in accuracy and 7.77 points in pass rate over GRPO" (group relative policy optimization) on six math benchmarks. A second study, on Qwen2.5-Math-7B, finds that a prompt selection "based only on training-accuracy variance" leads to "unstable optimization directions and weaker transfer". The abstracts report math reasoning tasks, not agent tasks.
 
 ## References
 
 - [OpenAI Build Hour: Agent RFT - Variance Analysis Demo (November 2025)](https://youtu.be/1s_7RMG4O4U)
-- [Prior RFT Build Hour with Prashant](https://www.youtube.com/openai-build-hours)
+- [Build Hour: Reinforcement Fine-Tuning](https://www.youtube.com/watch?v=YWLOo_fc5oA) - the prior RFT Build Hour with Prashant (OpenAI, 2025-09-03), in the playlist [OpenAI Build Hours](https://www.youtube.com/playlist?list=PLOXw6I10VTv9zUbhqqaT62O9AFjlndmjn)
 - [Prioritized Experience Replay (Schaul et al., ICLR 2016)](https://arxiv.org/abs/1511.05952) - Foundation paper introducing TD-error-based sample prioritization
 - [DAPO: An Open-Source LLM Reinforcement Learning System at Scale](https://arxiv.org/abs/2503.14476) - names dynamic sampling (resampling to skip prompts whose rollouts all succeed or all fail) among its four key techniques; the research grounding for discarding zero-advantage samples
 - Related patterns: Agent Reinforcement Fine-Tuning, Inference-Time Scaling

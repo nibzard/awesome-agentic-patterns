@@ -24,6 +24,8 @@ summary: >-
 signals: ["RL training runs many parallel rollouts of an agent with shell or other stateful tools", "One rollout's side effects could corrupt another rollout's reward", "Infrastructure can handle bursts of hundreds of VMs or containers"]
 anti_signals: ["Tools are read-only or stateless, so shared infrastructure is safe", "Budget or provider quotas cannot support one VM per concurrent rollout", "State can live in a database keyed by rollout ID with no filesystem tools"]
 updated_at: '2026-11-23'
+last_reviewed: '2026-12-14'
+review_verdict: 'confirmed'
 ---
 
 ## Problem

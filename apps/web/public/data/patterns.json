@@ -306,14 +306,17 @@
     "signals": [
       "Agent still underperforms on domain tasks after prompt optimization",
       "Agent makes too many or wrong tool calls",
-      "Task has agreed correct answers and non-zero baseline performance"
+      "Task has agreed correct answers and non-zero baseline performance",
+      "You train an open or small model that you host, with a framework such as verl, TRL, or Agent Lightning"
     ],
     "anti_signals": [
-      "Base model never solves the task",
+      "Base model never solves the task, or no consensus on what a correct answer is",
       "Team cannot host tool and grader endpoints that mirror production",
-      "No consensus on what a correct answer is"
+      "You use a closed frontier model through an API that offers no reinforcement learning with tool calls"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-14",
+    "last_reviewed": "2026-12-14",
+    "review_verdict": "scoped",
     "excerpt": "\n## Problem\nAfter optimizing prompts and task design, agents may still underperform on your specific business tasks because:\n\n- **Domain shift**: Your tools and business context differ from what the base model was trained on\n- **Inefficient tool use**: Agents make too many tool calls or use wrong tools, leading to high latency\n- **Suboptimal reasoning**: The model doesn't reason well across your specific tool outputs\n- **Sample scarcity**: Some domains (e.g., new GPU hardware, specialized finance) lack training data\n\nTraditional fine-tuning approaches don't work well because they can't train the agent end-to-end on multi-step tool interactions with your environment."
   },
   {
@@ -4127,6 +4130,8 @@
       "State can live in a database keyed by rollout ID with no filesystem tools"
     ],
     "updated_at": "2026-11-23",
+    "last_reviewed": "2026-12-14",
+    "review_verdict": "confirmed",
     "excerpt": "\n## Problem\nDuring reinforcement learning training with tool-using agents, multiple rollouts execute simultaneously and may call destructive or stateful tools. This challenge is well-established in distributed RL research—A3C (Mnih et al., 2016) and PPO (Schulman et al., 2017) both rely on parallel isolated environment instances for stable gradient estimation.\n\n- **Cross-contamination**: One rollout's actions affect another rollout's environment\n- **Destructive commands**: Agent might run `rm -rf`, corrupting shared state\n- **State leakage**: File system changes persist across rollouts, creating inconsistent training data\n- **Reward corruption**: If rollout B sees rollout A's side effects, reward signals become meaningless\n- **Debugging nightmares**: Non-deterministic failures due to race conditions\n\nCognition faced this when training Devon's file planning agent: the agent had access to a `shell` tool that could run arbitrary commands like `grep`, `find`, or even `rm`. Running 32 parallel rollouts on shared infrastructure would cause chaos."
   },
   {
@@ -7791,7 +7796,9 @@
       "Very small dataset (under about 50 samples) with noisy variance estimates",
       "No budget for 3-5 baseline runs per sample"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-14",
+    "last_reviewed": "2026-12-14",
+    "review_verdict": "contested",
     "excerpt": "\n## Problem\nNot all training samples are equally valuable for reinforcement learning. This pattern builds on **Prioritized Experience Replay** (Schaul et al., 2016), which introduced TD-error-based sample prioritization for value learning.\n\n- **Zero-variance samples**: the model gets the same score every time (always correct or always wrong), so there is no learning signal\n- **Wasted compute**: training on samples where the model has no uncertainty wastes expensive RL exploration\n- **Poor data utilization**: with limited training budgets, you want to maximize learning from each sample\n- **Unclear training potential**: it is hard to know if your dataset will support effective RL training\n\nBaseline evaluations that Theo ran on the FinQA benchmark found that about 85% of samples had zero variance (the model always got them right or always wrong), so only about 15% of the samples could actually contribute to learning."
   },
   {
