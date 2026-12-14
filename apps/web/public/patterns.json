@@ -913,6 +913,8 @@
       "coding"
     ],
     "updated_at": "2026-08-08",
+    "last_reviewed": "2026-12-14",
+    "review_verdict": "confirmed",
     "excerpt": "\n## Problem\nTool-using agents often place operator instructions, standing policy, retrieved documents, webpages, messages, tool output, summaries, and delegated reports in the same model context. Untrusted content can then contain imperative language that resembles a legitimate command. If the runtime does not preserve where each instruction-like statement came from, source content can be mistaken for authorization, persisted as policy, or used to redirect a consequential action.\n\nThis is broader than deciding whether a passage is malicious. A benign document can describe a real procedure without authorizing the agent to perform it. The missing distinction is between information that may influence reasoning and input that may grant authority."
   },
   {
@@ -3134,6 +3136,8 @@
       "operations"
     ],
     "updated_at": "2026-11-23",
+    "last_reviewed": "2026-12-14",
+    "review_verdict": "confirmed",
     "excerpt": "\n## Problem\nApproval systems ask a person or policy service to approve a proposed tool call, then execute it later. Between those steps, the request can be reconstructed, transformed, retried, delegated, or resumed from stored state. Three things go wrong in practice:\n\n- **The approval drifts from what runs.** The agent revises the plan after approval, a second plan reuses the first one's approval, or the action is rebuilt with another recipient, target, operation, payload, actor, acting surface, or policy version. The person approved something, just not this.\n- **The target changes underneath.** Another process edits the row while the approval sits in a queue. The correction was right for the state the person saw and is wrong for the state it now applies to.\n- **Retries double-apply.** The run times out, a durable workflow resumes, or the person clicks approve twice. The write runs again. Because the duplicate *succeeds*, nothing in the error path notices.\n\nOrdinary audit logs show what was approved and what was executed, but comparison after the fact does not prevent the mismatch. Tool-level allowlists and human approval gates decide whether an action *may* proceed; unless the acting boundary verifies the exact approved action, they do not close this time-of-check/time-of-use (TOCTOU) gap. A separate \"already done?\" marker helps with replay, but if the marker and the write commit separately there is still a window where one lands and the other does not."
   },
   {
@@ -5665,18 +5669,20 @@
     "id": "policy-gated-tool-proxy",
     "summary": "Insert a transparent proxy between agents and tool servers that evaluates every tool call against a policy engine before forwarding, producing an immutable audit trail of all decisions.",
     "signals": [
-      "Different agents need different tool permissions",
+      "Several agents or clients need one policy and one audit trail for the same tool servers",
       "Regulated environment needs an audit trail of tool calls",
       "Some tool calls need human sign-off before they run",
-      "Tool calls go through an interceptable protocol such as MCP, REST, or gRPC"
+      "Every tool call passes through an interceptable protocol such as MCP and the agent has no other path to the tool"
     ],
     "anti_signals": [
       "Governance rules cannot be defined in advance",
       "Violations only show up across sequences of tool calls",
-      "Added latency on every tool call is not acceptable"
+      "One user of one harness that already enforces tool rules and approvals needs no shared audit trail"
     ],
-    "updated_at": "2026-10-13",
-    "excerpt": "\n## Problem\nAI agents call external tools (databases, APIs, file systems) through protocols like MCP. Once an agent has access to a tool server, it can invoke any tool with any arguments. There is no enforcement layer between \"the agent decided to call this tool\" and \"the tool executed.\" This creates three gaps:\n\n1. **No access control** -- agents can call tools they shouldn't (e.g., production DB delete when only reads are authorized).\n2. **No audit trail** -- when something goes wrong, there's no record of what tool calls were made, by which agent, with what arguments.\n3. **No policy enforcement** -- compliance rules (data residency, PII handling, rate limits) can't be enforced at the tool-call boundary."
+    "updated_at": "2026-12-14",
+    "last_reviewed": "2026-12-14",
+    "review_verdict": "scoped",
+    "excerpt": "\n## Problem\nAI agents call external tools (databases, APIs, file systems) through protocols like MCP. Without rules on the client or on the server, the agent can invoke any tool of a tool server with any arguments. One harness can enforce rules for one user. A shared policy needs an enforcement layer between \"the agent decided to call this tool\" and \"the tool executed.\" This creates three gaps:\n\n1. **No access control** -- agents can call tools they shouldn't (e.g., production DB delete when only reads are authorized).\n2. **No audit trail** -- when something goes wrong, there's no record of what tool calls were made, by which agent, with what arguments.\n3. **No policy enforcement** -- compliance rules (data residency, PII handling, rate limits) can't be enforced at the tool-call boundary."
   },
   {
     "title": "Precomputed Code Graph Lookup",

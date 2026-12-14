@@ -25,6 +25,8 @@ prerequisites:
 related: ["action-selector-pattern", "policy-gated-tool-proxy", "context-minimization-pattern", "sandboxed-tool-authorization", "lethal-trifecta-threat-model"]
 domains: ["ops", "research", "coding"]
 updated_at: "2026-08-08"
+last_reviewed: "2026-12-14"
+review_verdict: "confirmed"
 ---
 
 ## Problem
