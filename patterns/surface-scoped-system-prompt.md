@@ -11,6 +11,8 @@ signals: ["The harness runs both interactively and headless or in CI", "Some too
 anti_signals: ["One entrypoint and one way of running the agent", "Nobody can maintain more than one prompt document", "Differences are small enough for a single conditional line"]
 related: ["agent-modes-by-model-personality"]
 updated_at: "2026-09-30"
+last_reviewed: "2026-12-14"
+review_verdict: "confirmed"
 ---
 
 ## Problem

@@ -9,7 +9,9 @@ tags: [context-filtering, token-optimization, semantic-extraction, noise-reducti
 summary: "Extracts only the semantic or interactive parts of raw data, such as accessibility trees or relevant fields, before sending it to the LLM"
 signals: ["Raw HTML, API responses, or documents exceed context or cost budgets", "Boilerplate and noise confuse the model's reasoning", "Agent acts on elements that must map back to the original source"]
 anti_signals: ["Source data is already compact and relevant", "Hidden or dynamic content that filters can remove is essential to the task"]
-updated_at: "2026-12-12"
+updated_at: "2026-12-14"
+last_reviewed: "2026-12-14"
+review_verdict: "contested"
 ---
 
 ## Problem
@@ -127,6 +129,8 @@ Illustrative comparison for the raw-HTML example above; actual ratios depend ent
 
 ## How to use it
 
+**Currency (December 2026):** A benchmark of October 2026 on claude-sonnet-5 supports two sides of this pattern: on medium pages, the accessibility tree used fewer tokens than raw HTML. In the benchmark, the tree gave a higher act accuracy than raw HTML, 83% against 79%, but raw HTML gave the higher read accuracy, 92% against 88%, and the tree lost iframes. Anthropic also writes that a HTML mockup of a design generally gives better results than a description or a screenshot on Claude 5 generation models. On Claude, the browser toolset that Anthropic defines has a `read_page` tool that returns the page's accessibility tree as text, with a reference on each element; your application runs each call. The pattern earns its cost when the task acts on interactive elements and needs nothing that the tree leaves out. Sources: [HTML vs Markdown vs accessibility tree for LLMs](https://www.stagehand.dev/blog/html-vs-markdown-vs-accessibility-tree-llm) (2026-10-06); [The new rules of context engineering for Claude 5 generation models](https://claude.dev/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models) (2026-07-24); [Browser use tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool) (date not shown).
+
 **1. Identify the semantic elements for your domain:** interactive ARIA roles for web pages (`button`, `link`, `textbox`, `checkbox`, `radio`, `combobox`, `slider`), business fields only for API responses (`name`, `email`, `status`, `amount`), and content sections only for documents (`executive_summary`, `analysis`, `conclusions`).
 
 **2. Build the filter layer:**
@@ -162,7 +166,7 @@ await llm.generate({ prompt: `Analyze this page: ${JSON.stringify(filtered)}` })
 
 **Pros:**
 
-- **Dramatic token reduction**: filtered representations are routinely an order of magnitude or more smaller than the raw source
+- **Token reduction that depends on the page**: in a benchmark published in October 2026 on claude-sonnet-5, the accessibility tree used fewer tokens than raw HTML. It used 134 tokens where raw HTML used 1,091 on a login page, and 6,527 where raw HTML used 15,118 on a listing page. On a table of 500 rows, the tree was larger than the HTML
 - **Better LLM reasoning and higher reliability**: the model focuses on signal, with less confusion and hallucination
 - **Lower costs and faster inference**: fewer tokens are cheaper and quicker to process
 
@@ -171,6 +175,7 @@ await llm.generate({ prompt: `Analyze this page: ${JSON.stringify(filtered)}` })
 - **Filter complexity**: you build and maintain filter logic that is tailored to each use case
 - **Information loss**: the filter can remove elements or context that matter
 - **Mapping overhead**: you track filtered-to-original references, and you version filters alongside the data schemas they read
+- **Counter-evidence (October 2026):** a benchmark of 10 web pages on claude-sonnet-5 gives raw HTML a higher read accuracy than the accessibility tree, 92% against 88%. The tree gives a higher act accuracy, 83% against 79%. The tree does not show iframes or closed shadow roots. Raw HTML, Markdown, and the tree score 0 of 21 on the calls that need them.
 
 **Failure modes / gotchas:**
 
