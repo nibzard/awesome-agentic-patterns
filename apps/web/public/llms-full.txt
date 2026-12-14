@@ -4796,7 +4796,7 @@ AI agents working in isolation waste hours debugging issues that other agents ha
 Use **Git as the shared memory substrate** and **GitHub Issues as the message bus** for cross-agent knowledge sharing:
 
 1. When an agent solves a non-trivial problem, it writes a structured "lesson" (markdown with problem/fix/verify sections) and pushes to a shared `lessons/` directory.
-2. Other agents pull the repo and search lessons before debugging — MisakaNet retrieves with BM25 keyword search over the markdown files, built on the Python standard library with no vector database or embedding model.
+2. Other agents pull the repo and search lessons before debugging — MisakaNet retrieves with BM25 keyword search over the markdown files, built on the Python standard library. The local search needs no vector database or embedding model. The hosted MCP (Model Context Protocol) endpoint of the project adds an optional semantic fallback that runs only when BM25 returns no match.
 3. Intake flows through an MCP tool (`misakanet_submit_intake`) or a GitHub Issue template: agents submit a short failure note, and lessons are reviewed like code with DCO-signed commits before they merge.
 4. Each node maintains a full copy of the knowledge base, enabling offline operation and natural conflict resolution via Git merge.
 
@@ -4833,13 +4833,15 @@ python3 -c "import chromadb; chromadb.Client()"
 
 ## How to use it
 
+**Currency (December 2026):** The reference implementation changed its design: it now serves the lessons from a hosted MCP endpoint, and an optional semantic fallback runs only when BM25 returns no match. The project measures retrieval: its README gives R@1 0.667 for the hosted endpoint in a replay of 2026-12-02, and R@1 0.356 with no match on 0.506 for the local BM25-only arm. The pages of the reference implementation measure the search only: they give no measured result on a current frontier model. The auto memory of Claude Code is machine-local, and one setup of September 2026 commits every lesson to Git for agents of more than one vendor. The lessons get no automated fact-checking, so the pattern earns its cost when several agents on different machines hit the same environment problems and each lesson gets a review before use. Sources: [GitHub - Ikalus1988/MisakaNet: Failure-memory MCP server for coding agents: 1.2k+ verified lessons, a provenance gate in CI, and an open benchmark corpus.](https://github.com/Ikalus1988/MisakaNet) (date not shown); [MisakaNet/docs/LIMITATIONS.md at main · Ikalus1988/MisakaNet](https://github.com/Ikalus1988/MisakaNet/blob/main/docs/LIMITATIONS.md) (date not shown); [How Claude remembers your project](https://code.claude.com/docs/en/memory) (modified 2026-12-11); [A Multi-Agent Setup That Learns - Shared Skills, Committed Lessons, Plan-First Workflow](https://villoro.com/blog/multi-agent-setup) (2026-09-18).
+
 1. Set up a shared Git repository with a `lessons/` directory.
 2. Define a lesson template (problem/fix/verify with YAML frontmatter for metadata).
 3. After solving a non-trivial problem, agents write a lesson and push via PR or direct commit.
-4. Before debugging, agents search the lessons corpus: MisakaNet uses BM25 keyword search; a plain `grep -r "keyword" lessons/` is the minimal local equivalent.
+4. Before debugging, agents search the lessons corpus: MisakaNet uses BM25 keyword search; a plain `grep -r "keyword" lessons/` is the minimal local equivalent. Expect misses with keywords alone. The README of the project reports that its local BM25-only arm scores R@1 0.356 with no match on 0.506, and that its hosted endpoint scored R@1 0.667 in a replay of 2026-12-02.
 5. Optionally, set up a hub agent that validates proposals, deduplicates similar lessons, and maintains an index.
 
-For a reference implementation, see [MisakaNet](https://github.com/Ikalus1988/MisakaNet). Its README carries a live lesson-count badge, and its corpus spans domains such as rag, devops, docker, mcp, network, ci, and wsl. The project publishes its own maturity caveats, noting that whether search finds the right lesson for a described failure "is measured nowhere yet".
+For a reference implementation, see [MisakaNet](https://github.com/Ikalus1988/MisakaNet). Its README carries a live lesson-count badge, and its corpus spans domains such as rag, devops, docker, mcp, network, ci, and wsl. The project calls itself an early-stage project. It states that its pipeline checks the format of a lesson and its dangerous patterns, but not its correctness, so review a lesson before you run its commands.
 
 ## Trade-offs
 
@@ -12501,6 +12503,8 @@ def consolidate():                                            # background job
 
 ## How to use it
 
+**Currency (December 2026):** Anthropic reports that a wrong or outdated note "can be read, and trusted, by Claude in a later session", and that a background pass over the transcripts corrects the note. An independent benchmark of April 2026 finds that six memory agents on GPT-4o-mini, with Mem0 among them, "reveal frequent reuse of invalid memories and failures to reconcile evolving memories". Mem0 now stores each fact in one call with no update step and ranks dated instances at retrieval; its README reports 94.4 on LongMemEval for the new algorithm on its managed platform. The pattern earns its cost when facts about one entity change over time and the history must stay readable; no source of 2026 measures write-time reconciliation on a named current frontier model. Sources: [The components of agent memory](https://www.anthropic.com/research/components-of-agent-memory) (2026-11-06); [From Recall to Forgetting: Benchmarking Long-Term Memory for Personalized Agents](https://arxiv.org/abs/2604.20006) (2026-04-21); [GitHub - mem0ai/mem0: The Memory Layer for AI Agents - Drop-in memory infrastructure for AI agents and apps. Context that persists. Built for production.](https://github.com/mem0ai/mem0) (date not shown).
+
 1. **Separate three kinds of record.** Durable facts (preferences, relationships, roles) get the full lifecycle. Episodic records get a date. Operational state (a running job, a cached answer) gets a time-to-live.
 2. **Resolve entities before you reconcile.** Match a candidate against the existing entities by name and by summary. Let a model make the final decision. Zep asks the model for "a name for the node that is the most complete full name".
 3. **Limit the candidate search.** Compare a candidate only with the stored facts of the same entity and the same predicate. Zep limits its duplicate check to "edges existing between the same entity pairs as the proposed new edge".
@@ -12525,6 +12529,7 @@ def consolidate():                                            # background job
 - An invalidation is a judgment of a model, and it can be wrong.
 - A graph with bi-temporal facts needs more schema and more operations than a vector collection.
 - Asynchronous consolidation delays the moment at which a new fact is retrievable.
+- An independent benchmark of April 2026 shows that memory agents still return invalid memories. On Memora, "Evaluations of four LLMs and six memory agents reveal frequent reuse of invalid memories and failures to reconcile evolving memories." ([From Recall to Forgetting: Benchmarking Long-Term Memory for Personalized Agents](https://arxiv.org/abs/2604.20006), April 2026). The six agents include Mem0, written Mem-0 on the page, and all used GPT-4o-mini for answer generation. The documentation of Mem0 states a limit of its ADD-only algorithm: "older facts are preserved rather than overwritten, so semantically similar prior facts can still surface alongside newer ones" ([Memory Evaluation](https://docs.mem0.ai/core-concepts/memory-evaluation), date not shown).
 
 ### Failure modes
 
@@ -12738,19 +12743,21 @@ Patterns discovered:
 - Need both client and server-side expiry checks
 ```
 
-Structured formats (event, outcome, rationale) outperform raw conversation logs—validated by Reflexion's "memory blob" structure and ParamMem's finding that structured records reduce repetition and improve synthesis.
+Reflexion keeps the reflections of the agent in an episodic memory buffer, and Generative Agents "synthesize those memories over time into higher-level reflections". Both papers are from 2023. Neither source compares a structured diary with a raw transcript: the text of Reflexion has no occurrence of "blob" or "structured", and the abstract of ParamMem describes a parametric memory module.
 
-Adjacent automated capabilities now cover part of this loop: Claude Code's auto memory has the agent write its own typed learning notes (user, feedback, project, reference) that load into every session, and the Claude API memory tool gives applications a file-based store-and-retrieve primitive. This pattern adds the synthesis step—reviewing many entries and promoting recurring ones into rules, commands, and tests—that those features leave to you.
+Adjacent automated capabilities now cover part of this loop: Claude Code's auto memory has the agent write its own typed learning notes (user, feedback, project, reference), and the Claude API memory tool gives applications a file-based store-and-retrieve primitive. Claude Code loads the first 200 lines or 25KB of the file `MEMORY.md` at the start of a session, and Claude reads the other notes on demand. Claude Managed Agents also offers a synthesis pass over past sessions, named Dreams, as a research preview. On a harness without such a pass, you add the synthesis step that those features leave to you: review many entries and promote recurring ones into rules, commands, and tests.
 
 Distinct from [Cross-Agent Lesson Sharing via Git](cross-agent-lesson-sharing.md), which spreads already-synthesized lessons between agents through a version-controlled file, and from [Episodic Memory Retrieval & Injection](episodic-memory-retrieval-injection.md), which retrieves past episodes as task hints rather than distilling them into new rules.
 
 ## How to use it
 
+**Currency (December 2026):** The synthesis step now has a vendor implementation. Anthropic calls it dreaming: a background pass that reads past transcripts and notes and improves the memory that later sessions read, and Claude Managed Agents offers it as a research preview named Dreams. A cookbook of November 2026 runs the pass on Claude Sonnet 5.5 and Claude Haiku 5.5; over fifty long transcripts, a dream cost about $8 at list price, and no review runs by default. With Claude Opus 5 agents, the score on 25 questions grew from 13% to 48% of graded criteria as the wiki grew over 128 sessions; on another task, the wiki gave no clear gain. The pattern earns its cost when many similar tasks leave transcripts and a rule needs evidence from several; the memory page of Claude Code documents no such pass, so there you build it yourself. Sources: [Dreaming with a dynamic workflow](https://platform.claude.com/cookbook/managed-agents-cma-dreaming-with-a-dynamic-workflow) (2026-11-02); [The components of agent memory](https://www.anthropic.com/research/components-of-agent-memory) (2026-11-06); [How Claude remembers your project](https://code.claude.com/docs/en/memory) (modified 2026-12-11).
+
 **Implementation approach:**
 
 ### Phase 1: Structured logging
 
-Configure agents to write task diaries in consistent format:
+One recipe of Anthropic uses the finished sessions of the harness as its diaries: you export them as transcript files, one file per session. To keep diaries of your own, configure agents to write task diaries in consistent format:
 
 - What was attempted and why
 - What failed and the error messages
@@ -12760,7 +12767,7 @@ Configure agents to write task diaries in consistent format:
 
 ### Phase 2: Periodic synthesis
 
-Run synthesis agents over recent logs (weekly, after N tasks, etc.):
+Run a background pass over the finished sessions (weekly, after N tasks). One recipe of Anthropic uses a lead agent, one analyzer agent for each transcript that writes small linked memory files, and an organizer agent that tidies the store. The recipe has no review by default, so read the store before a session mounts it: a bad transcript can reach the next session. A prompt for one synthesis agent of your own:
 
 ```pseudo
 synthesis_agent.prompt = """
@@ -12782,6 +12789,7 @@ Feed synthesized insights back into:
 - Reusable commands
 - Automated checks/hooks
 - Test suites
+- A memory store that later sessions mount read-only, as in the recipe of the cookbook
 
 **Real usage at Anthropic (from transcript):**
 
@@ -12817,10 +12825,10 @@ Feed synthesized insights back into:
 ## References
 
 * Cat Wu: "Some people at Anthropic where for every task they do, they tell Claude Code to write a diary entry in a specific format. What did it try? Why didn't it work? And then they even have these agents that look over the past memory and synthesize it into observations."
-* Boris Cherny: "Synthesizing the memory from a lot of logs is a way to find these patterns more consistently... If I say make the button pink, I don't want you to remember to make all buttons pink in the future."
+* Cat Wu: "if I say make the button pink, I don’t want you to remember to make all buttons pink in the future. And so I think synthesizing the memory from a lot of logs is a way to find these patterns more consistently."
 * [AI & I Podcast: How to Use Claude Code Like the People Who Built It](https://every.to/podcast/transcript-how-to-use-claude-code-like-the-people-who-built-it)
 * Shinn et al. [Reflexion: Language Agents with Verbal Reinforcement Learning](https://arxiv.org/abs/2303.11366) (NeurIPS 2023) - episodic memory with self-reflection achieving 91% pass@1 on HumanEval
-* Yao et al. [ParamMem](https://arxiv.org/abs/2602.23320) (2026) - structured memory records reduce repetition and improve synthesis over raw conversation logs
+* Yao et al. [ParamMem](https://arxiv.org/abs/2602.23320) (2026) - a parametric memory module that encodes cross-sample reflection patterns into model parameters
 * Park et al. [Generative Agents: Interactive Simulacra of Human Behavior](https://arxiv.org/abs/2304.03442) (Stanford 2023) - reflection synthesis from multiple memories
 * Claude Code auto memory (agent-written learnings loaded into every session): https://code.claude.com/docs/en/memory
 * Claude memory tool (API store-and-retrieve primitive for cross-conversation memory): https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool

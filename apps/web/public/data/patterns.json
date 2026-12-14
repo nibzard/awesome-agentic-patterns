@@ -1861,7 +1861,9 @@
       "A single agent with no fleet to share lessons with",
       "No one maintains lessons, so stale entries would mislead agents"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-14",
+    "last_reviewed": "2026-12-14",
+    "review_verdict": "changed",
     "excerpt": "\n## Problem\nAI agents working in isolation waste hours debugging issues that other agents have already solved. ChromaDB crashes on NTFS, pip install fails on WSL encoding, Feishu webhook URLs get committed to git — each agent discovers these independently. There is no mechanism for one agent's debugging session to benefit the entire fleet."
   },
   {
@@ -4686,7 +4688,9 @@
       "enterprise",
       "research"
     ],
-    "updated_at": "2026-11-25",
+    "updated_at": "2026-12-14",
+    "last_reviewed": "2026-12-14",
+    "review_verdict": "contested",
     "excerpt": "\n## Problem\nMost agent memory is append-only. Each turn is embedded and appended, and nothing revises what is already stored. The store then collects three kinds of waste:\n\n- **Superseded facts.** The user lived in Berlin last year and lives in London now. Both statements stay, and the query \"Where does the user live?\" matches both.\n- **Near-copies.** Each new phrasing of one preference is stored again, so the top-k window fills with copies of one fact.\n- **Spent episodes.** \"The import ran on Tuesday\" matters for one day and is noise afterwards.\n\nSimilarity ranks by relevance to the query and not by truth. Retrieval returns the old fact together with the new fact, and the agent cannot tell which one is current. [Zep](https://arxiv.org/abs/2501.13956) names the cause: retrieval methods for agents \"are limited to static document retrieval\", while conversations and business data change without stop. The [Mem0 paper](https://arxiv.org/abs/2504.19413) shows the symptom in one baseline: the OpenAI baseline, with memories that ChatGPT extracted, scored below 15% on temporal questions, \"primarily due to missing timestamps in most generated memories\".\n\n[Episodic Memory Retrieval & Injection](episodic-memory-retrieval-injection.md) names this failure and suggests a `supersedes` link. This entry specifies the mechanism behind that link."
   },
   {
@@ -4757,7 +4761,9 @@
       "Too few task logs to find recurring patterns",
       "Logs contain sensitive data that cannot be kept"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-14",
+    "last_reviewed": "2026-12-14",
+    "review_verdict": "changed",
     "excerpt": "\n## Problem\nIndividual task execution transcripts contain valuable learnings, but:\n\n- **Too specific**: \"Make this button pink\" isn't useful as general guidance\n- **Unknown relevance**: Hard to predict which learnings apply to future tasks\n- **Scattered knowledge**: Insights buried across hundreds of conversation logs\n- **Abstraction challenge**: Difficult to know the right level of generality\n\nSimply memorizing everything creates noise; ignoring everything loses valuable patterns."
   },
   {

@@ -7,6 +7,50 @@
         <lastBuildDate>Mon, 14 Dec 2026 00:00:00 GMT</lastBuildDate>
         <atom:link href="https://agentic-patterns.com/rss.xml" rel="self" type="application/rss+xml"/>
         <item>
+            <title><![CDATA[Cross-Agent Lesson Sharing via Git]]></title>
+            <description><![CDATA[Agents write solved problems as markdown lessons in a shared Git repo and search them before debugging, with GitHub Issues as the coordination layer]]></description>
+            <link>https://agentic-patterns.com/patterns/cross-agent-lesson-sharing</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/cross-agent-lesson-sharing</guid>
+            <category><![CDATA[Context & Memory]]></category>
+            <category><![CDATA[distributed-memory]]></category>
+            <category><![CDATA[knowledge-sharing]]></category>
+            <category><![CDATA[git-based]]></category>
+            <category><![CDATA[swarm-memory]]></category>
+            <category><![CDATA[lessons-learned]]></category>
+            <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Memory Consolidation, Decay & Contradiction Resolution]]></title>
+            <description><![CDATA[Gives each stored fact a lifecycle: reconciles each new fact against the related stored facts when it arrives, stamps facts with event time and ingestion time so that a superseded fact is invalidated and not deleted, and runs a background job that merges duplicates and expires spent state]]></description>
+            <link>https://agentic-patterns.com/patterns/memory-consolidation-decay-contradiction</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/memory-consolidation-decay-contradiction</guid>
+            <category><![CDATA[Context & Memory]]></category>
+            <category><![CDATA[agent-memory]]></category>
+            <category><![CDATA[memory-consolidation]]></category>
+            <category><![CDATA[contradiction-resolution]]></category>
+            <category><![CDATA[temporal-knowledge-graph]]></category>
+            <category><![CDATA[bi-temporal]]></category>
+            <category><![CDATA[memory-decay]]></category>
+            <category><![CDATA[entity-resolution]]></category>
+            <category><![CDATA[stale-facts]]></category>
+            <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Memory Synthesis from Execution Logs]]></title>
+            <description><![CDATA[Has the agent write a structured diary per task, then runs synthesis agents over many diaries to turn recurring patterns into rules, commands, and tests]]></description>
+            <link>https://agentic-patterns.com/patterns/memory-synthesis-from-execution-logs</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/memory-synthesis-from-execution-logs</guid>
+            <category><![CDATA[Context & Memory]]></category>
+            <category><![CDATA[memory]]></category>
+            <category><![CDATA[logs]]></category>
+            <category><![CDATA[diary]]></category>
+            <category><![CDATA[synthesis]]></category>
+            <category><![CDATA[pattern-detection]]></category>
+            <category><![CDATA[knowledge-extraction]]></category>
+            <category><![CDATA[learning]]></category>
+            <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
             <title><![CDATA[Progressive Disclosure for Large Files]]></title>
             <description><![CDATA[Puts only file metadata in the prompt and gives the agent load, peek, and extract tools to pull file content into context on demand]]></description>
             <link>https://agentic-patterns.com/patterns/progressive-disclosure-large-files</link>
@@ -257,51 +301,6 @@
             <category><![CDATA[agent-memory]]></category>
             <category><![CDATA[credit-assignment]]></category>
             <category><![CDATA[reality-gating]]></category>
-            <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Compounding Engineering Pattern]]></title>
-            <description><![CDATA[After each feature, codifies agent mistakes and learnings into rules with their reasons, skills, hooks, tests, and auto memory, so the next feature is easier to build]]></description>
-            <link>https://agentic-patterns.com/patterns/compounding-engineering-pattern</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/compounding-engineering-pattern</guid>
-            <category><![CDATA[Learning & Adaptation]]></category>
-            <category><![CDATA[learning]]></category>
-            <category><![CDATA[feedback-loops]]></category>
-            <category><![CDATA[codification]]></category>
-            <category><![CDATA[prompts]]></category>
-            <category><![CDATA[slash-commands]]></category>
-            <category><![CDATA[onboarding]]></category>
-            <category><![CDATA[knowledge-sharing]]></category>
-            <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Conditional Parallel Tool Execution]]></title>
-            <description><![CDATA[Runs a batch of tool calls in parallel when all are read-only and in sequence when any modifies state, then returns results in request order]]></description>
-            <link>https://agentic-patterns.com/patterns/parallel-tool-execution</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/parallel-tool-execution</guid>
-            <category><![CDATA[Orchestration & Control]]></category>
-            <category><![CDATA[parallel execution]]></category>
-            <category><![CDATA[tool orchestration]]></category>
-            <category><![CDATA[read-only tools]]></category>
-            <category><![CDATA[stateful tools]]></category>
-            <category><![CDATA[agent efficiency]]></category>
-            <category><![CDATA[agent safety]]></category>
-            <category><![CDATA[concurrency control]]></category>
-            <category><![CDATA[task scheduling]]></category>
-            <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Context Window Auto-Compaction]]></title>
-            <description><![CDATA[Compacts a session when the tokens cross a threshold, with capped reserve headroom and validation of the transcript, and retries once after an overflow]]></description>
-            <link>https://agentic-patterns.com/patterns/context-window-auto-compaction</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/context-window-auto-compaction</guid>
-            <category><![CDATA[Context & Memory]]></category>
-            <category><![CDATA[context-management]]></category>
-            <category><![CDATA[compaction]]></category>
-            <category><![CDATA[overflow-recovery]]></category>
-            <category><![CDATA[token-estimation]]></category>
-            <category><![CDATA[transcript-validation]]></category>
-            <category><![CDATA[api-compaction]]></category>
             <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
         </item>
     </channel>
