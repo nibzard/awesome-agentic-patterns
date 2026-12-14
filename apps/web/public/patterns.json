@@ -2305,12 +2305,13 @@
     "effort": "hours",
     "impact": "medium",
     "signals": [
-      "Several headless agents work one repository from a shared checkout",
-      "Per-agent worktrees or clones are too expensive in disk or build cache",
-      "Collisions show up as clobbered files, duplicate fixes, or broken generated artifacts"
+      "Several workers must share one checkout, because a worktree for each worker costs too much disk or build cache",
+      "Each task can name the files or functions that it touches before it starts, so overlapping tasks get an explicit blocking dependency",
+      "The queue hands each task to one worker in a single transaction"
     ],
     "anti_signals": [
-      "One agent at a time, or agents on unrelated repositories",
+      "A worktree, container, or sandbox for each agent is affordable: Claude Code advises a checkout for parallel work, and the orchestrators of one review use worktrees",
+      "One agent at a time, or a build-heavy repository where the fleet can stay at one worker per repository",
       "Tasks cannot be scoped to a predictable set of paths before they start"
     ],
     "prerequisites": [
@@ -2327,7 +2328,9 @@
       "coding",
       "ops"
     ],
-    "updated_at": "2026-09-26",
+    "updated_at": "2026-12-12",
+    "last_reviewed": "2026-12-12",
+    "review_verdict": "scoped",
     "excerpt": "\n## Problem\nSeveral headless coding agents working the same repository collide on files. The usual fixes are a per-agent worktree (disk and build-cache duplication, merge-back debt) or a runtime coordination channel between agents (more moving parts, and agents negotiating while tokens burn). Neither addresses the actual failure: two tasks that were never safe to run concurrently were both marked ready."
   },
   {
@@ -2459,15 +2462,18 @@
     "id": "deterministic-zero-llm-orchestration",
     "summary": "A deterministic code orchestrator splits goals, runs parallel coding agents, verifies with tests, and commits, spending LLM tokens only on the one-time goal decomposition",
     "signals": [
-      "Multi-agent coding system spends tokens on routing and coordination",
-      "Project structure is well defined enough for rule-based planning",
-      "You want the same goal to produce the same task breakdown"
+      "The workflow has a known structure, and rules can assign and order each task",
+      "Each task has clear acceptance criteria and a check that verifies it, such as tests",
+      "The tasks are independent, and parallel agents earn their cost"
     ],
     "anti_signals": [
-      "Ambiguous goals need LLM judgment to split",
-      "Novel task types need adaptive routing"
+      "One agent loop can finish the work in a handful of tool calls",
+      "The goal is ambiguous or exploratory, and the plan must change during the run",
+      "Routing needs a semantic judgment that rules cannot write"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-12",
+    "last_reviewed": "2026-12-12",
+    "review_verdict": "scoped",
     "excerpt": "\n## Problem\nMulti-agent coding systems typically spend LLM tokens on coordination — deciding which agent works on what, routing tasks, merging results. This coordination overhead adds cost, latency, and non-determinism where none is needed."
   },
   {
@@ -3367,7 +3373,9 @@
       "Small, single-session tasks",
       "Requirements change rapidly during implementation"
     ],
-    "updated_at": "2026-12-10",
+    "updated_at": "2026-12-12",
+    "last_reviewed": "2026-12-12",
+    "review_verdict": "contested",
     "excerpt": "\n## Problem\nLong-running agents exhibit several failure modes when tasked with building complete applications:\n\n- **Premature victory declaration**: Agent declares \"done\" after implementing a fraction of requirements\n- **Scope creep via test deletion**: Agent \"passes\" tests by deleting or weakening them rather than fixing code\n- **Hallucinated completeness**: Agent loses track of what was actually implemented versus planned\n- **Feature drift**: Without a fixed specification, agents may substitute easier features for harder ones\n- **Progress amnesia**: Across sessions, agents forget what's done vs. pending"
   },
   {

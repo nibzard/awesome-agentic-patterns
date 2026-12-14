@@ -12,18 +12,21 @@ complexity: low
 effort: hours
 impact: medium
 signals:
-  - "Several headless agents work one repository from a shared checkout"
-  - "Per-agent worktrees or clones are too expensive in disk or build cache"
-  - "Collisions show up as clobbered files, duplicate fixes, or broken generated artifacts"
+  - "Several workers must share one checkout, because a worktree for each worker costs too much disk or build cache"
+  - "Each task can name the files or functions that it touches before it starts, so overlapping tasks get an explicit blocking dependency"
+  - "The queue hands each task to one worker in a single transaction"
 anti_signals:
-  - "One agent at a time, or agents on unrelated repositories"
+  - "A worktree, container, or sandbox for each agent is affordable: Claude Code advises a checkout for parallel work, and the orchestrators of one review use worktrees"
+  - "One agent at a time, or a build-heavy repository where the fleet can stay at one worker per repository"
   - "Tasks cannot be scoped to a predictable set of paths before they start"
 prerequisites:
   - "A task queue that supports blocking dependencies and atomic claims"
   - "A decomposition step that produces tasks with explicit path ownership"
 related: ["lane-based-execution-queueing", "workspace-native-multi-agent-orchestration", "board-mediated-inter-agent-coordination", "deterministic-zero-llm-orchestration"]
 domains: ["coding", "ops"]
-updated_at: "2026-09-26"
+updated_at: "2026-12-12"
+last_reviewed: "2026-12-12"
+review_verdict: "scoped"
 ---
 
 ## Problem
@@ -63,7 +66,9 @@ File partitioning does not partition `.git/`. Serialize index and commit transac
 
 ## How to use it
 
-- **When:** three or more agents on one repository, especially where a per-agent worktree or clone is expensive (large Rust/Go/JS build caches) or where merge-back of worktrees has already become a chore.
+**Currency (December 2026):** The design record of 2026-08-15, with status "Accepted", keeps one checkout per repository and requires "explicit blocking dependencies" for tasks that touch the same file; a note says that it preserves retired commands. It defaults to "one worker per repository for build-heavy workspaces", gives several workers to light repositories only, and reports no file-contention incident from concurrent git operations. It also states that nothing serializes the git operations of two agents in the shared tree, so the pattern depends on discipline that the record does not enforce in code. Claude Code advises to "give each its own checkout" (modified 2026-12-11); a review of orchestrators and two articles of Anthropic give each agent its own worktree, container, or sandbox. The pattern earns its cost when that isolation costs too much and each task can name its files before it starts; no page that this review opened reports a measurement on a named model. Sources: [NEEDLE/docs/adr/015-concurrent-same-repo-worker-isolation.md at main · jedarden/NEEDLE · GitHub](https://github.com/jedarden/NEEDLE/blob/main/docs/adr/015-concurrent-same-repo-worker-isolation.md) (2026-08-15); [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-11); [9 Open-Source Agent Orchestrators for AI Coding (2026)](https://www.augmentcode.com/tools/open-source-agent-orchestrators) (modified 2026-08-12); [Building a C compiler with parallel Claudes](https://www.anthropic.com/research/building-c-compiler) (2026-02-05); [Safely scaling multi-agent teams with Claude Fable 5.2](https://claude.dev/blog/safely-scaling-multi-agent-teams-with-fable-5-2) (2026-11-09).
+
+- **When:** several workers must share one checkout, because a worktree for each worker costs too much disk or build cache, and each task can name its files before it starts. The design record defaults to one worker per repository for build-heavy workspaces (Rust, Go) and gives several workers to light repositories only, such as documentation or configuration.
 - **Decompose with ownership as a first-class field.** During planning, each task gets an `Owns:` line listing paths or components. If you cannot write that line, the task is not yet decomposed enough to run unattended; split it.
 - **Enumerate the write set, not the edit set.** For each task ask: what does the build, formatter, codegen, or tracker rewrite when these files change? Add those paths. Two tasks that both trigger a lockfile update overlap even if their source edits do not.
 - **Derive edges mechanically.** Compute the pairwise overlap and add a blocking dependency for every overlapping pair. Do not rely on workers to notice overlap at runtime.

@@ -6002,7 +6002,9 @@ File partitioning does not partition `.git/`. Serialize index and commit transac
 
 ## How to use it
 
-- **When:** three or more agents on one repository, especially where a per-agent worktree or clone is expensive (large Rust/Go/JS build caches) or where merge-back of worktrees has already become a chore.
+**Currency (December 2026):** The design record of 2026-08-15, with status "Accepted", keeps one checkout per repository and requires "explicit blocking dependencies" for tasks that touch the same file; a note says that it preserves retired commands. It defaults to "one worker per repository for build-heavy workspaces", gives several workers to light repositories only, and reports no file-contention incident from concurrent git operations. It also states that nothing serializes the git operations of two agents in the shared tree, so the pattern depends on discipline that the record does not enforce in code. Claude Code advises to "give each its own checkout" (modified 2026-12-11); a review of orchestrators and two articles of Anthropic give each agent its own worktree, container, or sandbox. The pattern earns its cost when that isolation costs too much and each task can name its files before it starts; no page that this review opened reports a measurement on a named model. Sources: [NEEDLE/docs/adr/015-concurrent-same-repo-worker-isolation.md at main · jedarden/NEEDLE · GitHub](https://github.com/jedarden/NEEDLE/blob/main/docs/adr/015-concurrent-same-repo-worker-isolation.md) (2026-08-15); [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-11); [9 Open-Source Agent Orchestrators for AI Coding (2026)](https://www.augmentcode.com/tools/open-source-agent-orchestrators) (modified 2026-08-12); [Building a C compiler with parallel Claudes](https://www.anthropic.com/research/building-c-compiler) (2026-02-05); [Safely scaling multi-agent teams with Claude Fable 5.2](https://claude.dev/blog/safely-scaling-multi-agent-teams-with-fable-5-2) (2026-11-09).
+
+- **When:** several workers must share one checkout, because a worktree for each worker costs too much disk or build cache, and each task can name its files before it starts. The design record defaults to one worker per repository for build-heavy workspaces (Rust, Go) and gives several workers to light repositories only, such as documentation or configuration.
 - **Decompose with ownership as a first-class field.** During planning, each task gets an `Owns:` line listing paths or components. If you cannot write that line, the task is not yet decomposed enough to run unattended; split it.
 - **Enumerate the write set, not the edit set.** For each task ask: what does the build, formatter, codegen, or tracker rewrite when these files change? Add those paths. Two tasks that both trigger a lockfile update overlap even if their source edits do not.
 - **Derive edges mechanically.** Compute the pairwise overlap and add a blocking dependency for every overlapping pair. Do not rely on workers to notice overlap at runtime.
@@ -6401,6 +6403,8 @@ Agents handle:
 - Implementation decisions
 
 ## How to use it
+
+**Currency (December 2026):** Bernstein still documents a scheduler with "no LLM calls", one model call for the decomposition, a model review of a stalled queue, a janitor that checks tests, and a worktree for each coding task. Microsoft reaches the same design in Conductor: the routing "consumes zero tokens" for "workflows with known structure" (2026-05-14). Anthropic recommends code "Where deterministic rules are enough" (2026-12-07). On current Claude models, Anthropic advises to let Claude divide the work and to avoid fixed roles (2026-12-08). The pattern earns its cost when rules can assign and verify each task and parallel agents are necessary; no page that this review opened reports a run on a current frontier model. Sources: [Why Deterministic Orchestration](https://github.com/sipyourdrink-ltd/bernstein/blob/main/docs/architecture/WHY_DETERMINISTIC.md) (date not shown); [Conductor: Deterministic orchestration for multi-agent AI workflows](https://opensource.microsoft.com/blog/2026/05/14/conductor-deterministic-orchestration-for-multi-agent-ai-workflows) (2026-05-14); [How Anthropic's engineers turn ideas into AI agents](https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents) (2026-12-07); [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (2026-12-08).
 
 ```bash
 # Single goal → parallel agents → verified commits
@@ -8802,6 +8806,8 @@ graph TD
 
 ## How to use it
 
+**Currency (December 2026):** The source reports the pattern on Claude Opus 4.5 (2025-11-26), and the documentation of Claude Code still says that Claude "said it was done and it wasn’t quite" (modified 2026-12-11). It adds that a check to pass is "still worth doing", and an engineering essay of 2026 says that completion needs "an external anchor" (2026-05-18). Anthropic also writes that models since Claude Opus 5 "began to check their own work without being asked", and it advises to avoid "intermediate quality review steps" (2026-12-08). So completion criteria with a pass-or-fail check still earn their cost on current Claude models. Verification instructions and fixed rules in the prompt often add cost without a gain. Sources: [Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) (2025-11-26); [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-11); [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (2026-12-08); [Engineering Reliable Coding Agents](https://prov1dence.top/posts/ai-agents/engineering-reliable-coding-agents) (2026-05-18).
+
 **Creating effective feature lists:**
 
 - Include 100-200+ features for complex applications
@@ -8847,6 +8853,7 @@ The list is the acceptance contract for the project, so its content stays as wri
 - Rigid format doesn't accommodate changing requirements
 - Large feature lists can overwhelm agent context
 - A prompt alone does not make the file immutable; an enforced check needs a harness that has hooks
+- **Counter-evidence of 2026:** Anthropic writes that models since Claude Opus 5 check their own work without being asked (2026-12-08). Claude Code removed over 80% of its system prompt for Claude Opus 5 and Claude Fable 5, with no measurable loss on coding evaluations. Verification rituals and intermediate review steps now often add cost without a gain. One harness at Anthropic moved its evaluator to "a single pass at the end of the run" on Claude Opus 4.6 (2026-03-24). On current Claude models, keep the completion criteria and the check. Drop instructions that only ask the agent to verify its work again.
 
 **When to use:**
 

@@ -7,9 +7,11 @@ category: Orchestration & Control
 source: "https://github.com/sipyourdrink-ltd/bernstein"
 tags: [orchestration, multi-agent, parallel-execution, deterministic, test-driven, zero-llm-overhead]
 summary: "A deterministic code orchestrator splits goals, runs parallel coding agents, verifies with tests, and commits, spending LLM tokens only on the one-time goal decomposition"
-signals: ["Multi-agent coding system spends tokens on routing and coordination", "Project structure is well defined enough for rule-based planning", "You want the same goal to produce the same task breakdown"]
-anti_signals: ["Ambiguous goals need LLM judgment to split", "Novel task types need adaptive routing"]
-updated_at: "2026-10-13"
+signals: ["The workflow has a known structure, and rules can assign and order each task", "Each task has clear acceptance criteria and a check that verifies it, such as tests", "The tasks are independent, and parallel agents earn their cost"]
+anti_signals: ["One agent loop can finish the work in a handful of tool calls", "The goal is ambiguous or exploratory, and the plan must change during the run", "Routing needs a semantic judgment that rules cannot write"]
+updated_at: "2026-12-12"
+last_reviewed: "2026-12-12"
+review_verdict: "scoped"
 ---
 
 ## Problem
@@ -38,6 +40,8 @@ Agents handle:
 - Implementation decisions
 
 ## How to use it
+
+**Currency (December 2026):** Bernstein still documents a scheduler with "no LLM calls", one model call for the decomposition, a model review of a stalled queue, a janitor that checks tests, and a worktree for each coding task. Microsoft reaches the same design in Conductor: the routing "consumes zero tokens" for "workflows with known structure" (2026-05-14). Anthropic recommends code "Where deterministic rules are enough" (2026-12-07). On current Claude models, Anthropic advises to let Claude divide the work and to avoid fixed roles (2026-12-08). The pattern earns its cost when rules can assign and verify each task and parallel agents are necessary; no page that this review opened reports a run on a current frontier model. Sources: [Why Deterministic Orchestration](https://github.com/sipyourdrink-ltd/bernstein/blob/main/docs/architecture/WHY_DETERMINISTIC.md) (date not shown); [Conductor: Deterministic orchestration for multi-agent AI workflows](https://opensource.microsoft.com/blog/2026/05/14/conductor-deterministic-orchestration-for-multi-agent-ai-workflows) (2026-05-14); [How Anthropic's engineers turn ideas into AI agents](https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents) (2026-12-07); [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (2026-12-08).
 
 ```bash
 # Single goal → parallel agents → verified commits
