@@ -19,9 +19,11 @@ tags:
 slug: memory-reinforcement-learning-memrl
 id: memory-reinforcement-learning-memrl
 summary: "Stores memories with learned utility scores, retrieves by similarity then re-ranks by utility, and updates scores from outcomes while the LLM stays frozen"
-signals: ["Multi-step tasks with clear success or failure signals", "Similar past solutions retrieved by RAG often fail", "Fine-tuning is too expensive"]
-anti_signals: ["Single-turn queries", "No clear reward signal", "Tasks are highly diverse with no repeating patterns"]
-updated_at: '2026-10-13'
+signals: ["Multi-step tasks with clear success or failure signals", "Similar past solutions retrieved by RAG often fail", "The same task distribution repeats over many episodes, so that the memory bank can learn from rewards", "Fine-tuning is too expensive"]
+anti_signals: ["Single-turn queries, or a task that occurs only once", "No clear reward signal", "Tasks are highly diverse with no repeating patterns"]
+updated_at: '2026-12-14'
+last_reviewed: '2026-12-14'
+review_verdict: 'scoped'
 ---
 
 ## Problem
@@ -74,6 +76,8 @@ graph LR
 - **Unclear:** Production deployment data and long-term utility convergence
 
 ## How to use it
+
+**Currency (December 2026):** The only source of results is the preprint of the authors of the method, in version 2 of 2026-02-12. After 10 epochs of runtime learning, it reports gains over the strongest memory baseline on GPT-4o, GPT-4o-mini, GPT-5-mini, and Gemini-3-pro. A memory bank trained by Gemini-3-pro raised the success rate of GPT-5.2(High) on HLE from 0.354 to 0.571; the paper attributes the gain on HLE to memorization of specific solutions. The listing of arXiv for "episodic memory" and "reinforcement learning" (47 results) and the web searches of the review show no report of a deployment in production. The pattern earns its cost when one task distribution repeats with a reward signal; the paper says that an industrial deployment may need a high task density. Sources: [MemRL: Self-Evolving Agents via Runtime Reinforcement Learning on Episodic Memory](https://arxiv.org/html/2601.03192v2) (2026-02-12).
 
 **Basic implementation:**
 

@@ -4735,14 +4735,17 @@
     "signals": [
       "Multi-step tasks with clear success or failure signals",
       "Similar past solutions retrieved by RAG often fail",
+      "The same task distribution repeats over many episodes, so that the memory bank can learn from rewards",
       "Fine-tuning is too expensive"
     ],
     "anti_signals": [
-      "Single-turn queries",
+      "Single-turn queries, or a task that occurs only once",
       "No clear reward signal",
       "Tasks are highly diverse with no repeating patterns"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-14",
+    "last_reviewed": "2026-12-14",
+    "review_verdict": "scoped",
     "excerpt": "\n## Problem\nLLMs struggle with **runtime self-evolution** due to the stability-plasticity dilemma:\n\n- **Fine-tuning**: Computationally expensive and prone to catastrophic forgetting\n- **RAG/memory systems**: Rely on semantic similarity that retrieves noise\n- **No utility learning**: Can't distinguish high-value strategies from semantically similar but ineffective ones\n\nStandard retrieval assumes \"similar implies useful,\" but that's often wrong. A semantically relevant past solution might actually be a bad approach for the current task."
   },
   {
@@ -4805,14 +4808,18 @@
     "summary": "Fine-tunes separate language and code specialists from the same base model, then merges their weights into one model instead of one large joint training run",
     "signals": [
       "Need one model strong at both natural language and code",
-      "Compute for one large joint training run is not available",
+      "A team fine-tunes its own open-source base model for the two tasks, and one joint training run costs too much",
+      "The base model has about 7B parameters; a preprint of 2026 finds that models of about 2B do better with a data mix",
       "Teams train specialists on the same base architecture"
     ],
     "anti_signals": [
       "Specialists use different architectures or tokenizers",
-      "No benchmark suite to detect interference after merging"
+      "No benchmark suite to detect interference after merging",
+      "The weights of the model are not available, as for a model that comes only through an API"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-14",
+    "last_reviewed": "2026-12-14",
+    "review_verdict": "scoped",
     "excerpt": "\n## Problem\nBuilding a **unified model** that excels both at **natural language tasks** (e.g., summarization, documentation generation) and **code generation/reasoning** typically requires a massive centralized training run. This is:\n\n- **Compute-Intensive:** Training from scratch on both code and language corpora demands enormous resources.\n- **Susceptible to Interference:** When mixing code and NL tasks in one pipeline, the model may forget earlier skills."
   },
   {
@@ -6509,7 +6516,9 @@
       "Simple problems that single-pass Chain-of-Thought handles well",
       "Budget cannot cover about 2-3x the cost of Chain-of-Thought"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-14",
+    "last_reviewed": "2026-12-14",
+    "review_verdict": "unverified",
     "excerpt": "\n## Problem\nDifferent reasoning tasks require different thinking strategies. While techniques like Chain-of-Thought (CoT) work well for some problems, they may be suboptimal for others. Current approaches typically use fixed reasoning patterns regardless of the specific problem at hand, leading to inefficient problem-solving and suboptimal performance on diverse tasks."
   },
   {

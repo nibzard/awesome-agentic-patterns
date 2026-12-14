@@ -104,6 +104,20 @@
             <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
         </item>
         <item>
+            <title><![CDATA[Memory Reinforcement Learning (MemRL)]]></title>
+            <description><![CDATA[Stores memories with learned utility scores, retrieves by similarity then re-ranks by utility, and updates scores from outcomes while the LLM stays frozen]]></description>
+            <link>https://agentic-patterns.com/patterns/memory-reinforcement-learning-memrl</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/memory-reinforcement-learning-memrl</guid>
+            <category><![CDATA[Learning & Adaptation]]></category>
+            <category><![CDATA[reinforcement-learning]]></category>
+            <category><![CDATA[episodic-memory]]></category>
+            <category><![CDATA[self-evolution]]></category>
+            <category><![CDATA[value-aware-retrieval]]></category>
+            <category><![CDATA[runtime-learning]]></category>
+            <category><![CDATA[stability-plasticity]]></category>
+            <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
             <title><![CDATA[Memory Synthesis from Execution Logs]]></title>
             <description><![CDATA[Has the agent write a structured diary per task, then runs synthesis agents over many diaries to turn recurring patterns into rules, commands, and tests]]></description>
             <link>https://agentic-patterns.com/patterns/memory-synthesis-from-execution-logs</link>
@@ -116,6 +130,18 @@
             <category><![CDATA[pattern-detection]]></category>
             <category><![CDATA[knowledge-extraction]]></category>
             <category><![CDATA[learning]]></category>
+            <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Merged Code + Language Skill Model]]></title>
+            <description><![CDATA[Fine-tunes separate language and code specialists from the same base model, then merges their weights into one model instead of one large joint training run]]></description>
+            <link>https://agentic-patterns.com/patterns/merged-code-language-skill-model</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/merged-code-language-skill-model</guid>
+            <category><![CDATA[Learning & Adaptation]]></category>
+            <category><![CDATA[model-merging]]></category>
+            <category><![CDATA[transfer-learning]]></category>
+            <category><![CDATA[coding-agent]]></category>
+            <category><![CDATA[multilingual]]></category>
             <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
         </item>
         <item>
@@ -190,6 +216,20 @@
             <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
         </item>
         <item>
+            <title><![CDATA[Self-Discover: LLM Self-Composed Reasoning Structures]]></title>
+            <description><![CDATA[Has the LLM select, adapt, and compose reasoning modules into a task-specific reasoning structure, then solve the task by following that structure]]></description>
+            <link>https://agentic-patterns.com/patterns/self-discover-reasoning-structures</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/self-discover-reasoning-structures</guid>
+            <category><![CDATA[Learning & Adaptation]]></category>
+            <category><![CDATA[reasoning]]></category>
+            <category><![CDATA[self-improvement]]></category>
+            <category><![CDATA[meta-learning]]></category>
+            <category><![CDATA[problem-solving]]></category>
+            <category><![CDATA[task-specific]]></category>
+            <category><![CDATA[optimization]]></category>
+            <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
             <title><![CDATA[Semantic Context Filtering Pattern]]></title>
             <description><![CDATA[Extracts only the semantic or interactive parts of raw data, such as accessibility trees or relevant fields, before sending it to the LLM]]></description>
             <link>https://agentic-patterns.com/patterns/semantic-context-filtering</link>
@@ -238,53 +278,6 @@
             <category><![CDATA[control-flow]]></category>
             <category><![CDATA[safety]]></category>
             <category><![CDATA[tool-use]]></category>
-            <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Adaptive Sandbox Fan-Out Controller]]></title>
-            <description><![CDATA[Starts a small batch of parallel sandboxes, then scales up, stops early, or refines the prompt based on early success, variance, and error signals]]></description>
-            <link>https://agentic-patterns.com/patterns/adaptive-sandbox-fanout-controller</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/adaptive-sandbox-fanout-controller</guid>
-            <category><![CDATA[Reliability & Eval]]></category>
-            <category><![CDATA[fan-out]]></category>
-            <category><![CDATA[adaptive]]></category>
-            <category><![CDATA[parallel-sandboxes]]></category>
-            <category><![CDATA[early-stopping]]></category>
-            <category><![CDATA[controller]]></category>
-            <category><![CDATA[variance]]></category>
-            <category><![CDATA[prompt-refinement]]></category>
-            <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Agent SDK for Programmatic Control]]></title>
-            <description><![CDATA[Exposes agent functions through an SDK and CLI so code can run the agent headless with set tools, permissions, and resource limits]]></description>
-            <link>https://agentic-patterns.com/patterns/agent-sdk-for-programmatic-control</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/agent-sdk-for-programmatic-control</guid>
-            <category><![CDATA[Tool Use & Environment]]></category>
-            <category><![CDATA[sdk]]></category>
-            <category><![CDATA[automation]]></category>
-            <category><![CDATA[ci/cd]]></category>
-            <category><![CDATA[programmatic access]]></category>
-            <category><![CDATA[scripting]]></category>
-            <category><![CDATA[api]]></category>
-            <category><![CDATA[headless agent]]></category>
-            <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Agent-Driven Research]]></title>
-            <description><![CDATA[Agent plans its own queries, runs searches that build on each other where the evidence has gaps, fans out parallel search workers for independent directions, and writes a report with sources]]></description>
-            <link>https://agentic-patterns.com/patterns/agent-driven-research</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/agent-driven-research</guid>
-            <category><![CDATA[Orchestration & Control]]></category>
-            <category><![CDATA[research]]></category>
-            <category><![CDATA[information retrieval]]></category>
-            <category><![CDATA[iterative process]]></category>
-            <category><![CDATA[autonomous search]]></category>
-            <category><![CDATA[web-search]]></category>
-            <category><![CDATA[parallel-agents]]></category>
-            <category><![CDATA[query-translation]]></category>
-            <category><![CDATA[grounding]]></category>
-            <category><![CDATA[citations]]></category>
             <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
         </item>
     </channel>

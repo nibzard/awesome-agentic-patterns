@@ -7,9 +7,11 @@ category: "Learning & Adaptation"
 source: "https://www.youtube.com/watch?v=Xkwok_XXQgw"
 tags: [model-merging, transfer-learning, coding-agent, multilingual]
 summary: "Fine-tunes separate language and code specialists from the same base model, then merges their weights into one model instead of one large joint training run"
-signals: ["Need one model strong at both natural language and code", "Compute for one large joint training run is not available", "Teams train specialists on the same base architecture"]
-anti_signals: ["Specialists use different architectures or tokenizers", "No benchmark suite to detect interference after merging"]
-updated_at: "2026-10-13"
+signals: ["Need one model strong at both natural language and code", "A team fine-tunes its own open-source base model for the two tasks, and one joint training run costs too much", "The base model has about 7B parameters; a preprint of 2026 finds that models of about 2B do better with a data mix", "Teams train specialists on the same base architecture"]
+anti_signals: ["Specialists use different architectures or tokenizers", "No benchmark suite to detect interference after merging", "The weights of the model are not available, as for a model that comes only through an API"]
+updated_at: "2026-12-14"
+last_reviewed: "2026-12-14"
+review_verdict: "scoped"
 ---
 
 ## Problem
@@ -52,6 +54,8 @@ python merge_models.py \
 ```
 
 ## How to use it
+
+**Currency (December 2026):** A preprint of 2026 supports the pattern on open-source code models with 7B parameters, and finds that models of about 2B do better with a data mix. Merged specialists of Qwen Coder and DeepSeek Coder kept 96% of the performance of the specialist in code generation and kept the skill in summarization. Command A is a production example: its technical report says that its abilities come from a decentralized training approach that includes model merging. The listing of arXiv for "model merging", "code", and "specialized models" (10 results) shows no result on a frontier model of December 2026. The pattern earns its cost when a team fine-tunes its own open-source base model of about 7B parameters for two tasks. Sources: [Multi-task Code LLMs: Data Mix or Model Merge?](https://arxiv.org/abs/2601.21115) (2026-01-28); [Command A: An Enterprise-Ready Large Language Model](https://arxiv.org/abs/2504.00698) (2025-04-01).
 
 - **Architectural Consistency:** Ensure all specialist models share identical architecture (e.g., 1.8 B parameters, same number of layers).
 - **Merging Tools:** Use MergeKit (Arcee AI) for production-ready merging with Task Arithmetic, TIES, DARE, and SLERP support. Hugging Face Transformers provides built-in averaging utilities.
