@@ -7,11 +7,13 @@ category: "Context & Memory"
 source: "https://github.com/ryanvii/AnchorDoc"
 tags: [document-navigation, progressive-disclosure, verification, tables, citations]
 summary: "Read a document in bounded steps, bind each claimed value to its source cell, and use the verification result to accept the claim or request more evidence."
-signals: ["A claim names a metric, period and unit from a table", "A calculation depends on figures split across a statement and its notes"]
-anti_signals: ["The task only needs a document summary", "The source has lost the headers or layout needed to identify a cell reliably"]
+signals: ["A claim names a metric, period and unit from a table", "A calculation depends on figures split across a statement and its notes", "The caller must see the source cell of a value before it accepts the claim"]
+anti_signals: ["The task only needs a document summary", "The source has lost the headers or layout needed to identify a cell reliably", "You need a measured gain on a current frontier model: the results of the README are on DeepSeek-V4-Flash and DeepSeek-V4.1-Flash only"]
 evidence_grade: low
 evidence_snapshot: "One contributor-owned implementation has a reproducible wrong-year example on a synthetic filing. Independent replication of the full loop is still needed."
-updated_at: "2026-12-09"
+updated_at: "2026-12-14"
+last_reviewed: "2026-12-14"
+review_verdict: "scoped"
 ---
 
 ## Problem
@@ -32,6 +34,8 @@ An agent cites the correct page for FY2025 revenue. The cited row reads `Total r
 - FinQA provides annotated reasoning programs, and TAT-QA studies selecting table cells and text spans for arithmetic. Both inform the design of individual checks. Independent replication of the complete navigation and verification loop remains open.
 
 ## How to use it
+
+**Currency (December 2026):** No page that this review opened tests the full loop on a current frontier model: the only measurement comes from the contributor, and it names DeepSeek-V4.1-Flash. On that model, the same agent scores 86.7% with the navigation tools and 60.0% with the full PDF in the prompt, and the repository and its Zenodo record name no independent replication. The verifier needs no model: on the synthetic filing, its recorded result marks 1,421 as a value of FY2024 and accepts 1,420 for FY2025. A test of April 2026 on Claude Opus 4.6, GPT-5.2, and three other models found table extraction up to 23 percentage points below the parsing pipeline of the company that ran the test. The pattern earns its cost when a claim must bind to one cell of a table and the caller needs that cell to accept or reject the claim. Sources: [AnchorDoc](https://github.com/ryanvii/AnchorDoc) (date not shown); [AnchorDoc: Zero-Index-Cost Long-Document Context Engineering with Falsifiable Evidence Chains](https://zenodo.org/records/24453581) (2026-11-23); [Frontier Models Are Strong But Document Parsing Is Harder](https://unstructured.io/blog/frontier-models-are-strong-but-document-parsing-is-harder) (2026-04-30).
 
 Pass the checker a structured claim and a reference to the source document. For the example above, the input includes `row=Total revenue`, `period=FY2025`, `unit=USD millions` and `value=1421`. Return the claimed value, the observed value and the anchor together so the caller can explain the discrepancy. For a formula, check each data-bearing literal as well as each named operand. Record quote matching, input binding and arithmetic separately so the caller can tell which checks passed.
 

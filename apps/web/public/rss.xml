@@ -4,8 +4,52 @@
         <description><![CDATA[New and updated AI agent design patterns.]]></description>
         <link>https://agentic-patterns.com</link>
         <generator>RSS for Node</generator>
-        <lastBuildDate>Sat, 12 Dec 2026 00:00:00 GMT</lastBuildDate>
+        <lastBuildDate>Mon, 14 Dec 2026 00:00:00 GMT</lastBuildDate>
         <atom:link href="https://agentic-patterns.com/rss.xml" rel="self" type="application/rss+xml"/>
+        <item>
+            <title><![CDATA[Progressive Disclosure for Large Files]]></title>
+            <description><![CDATA[Puts only file metadata in the prompt and gives the agent load, peek, and extract tools to pull file content into context on demand]]></description>
+            <link>https://agentic-patterns.com/patterns/progressive-disclosure-large-files</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/progressive-disclosure-large-files</guid>
+            <category><![CDATA[Context & Memory]]></category>
+            <category><![CDATA[progressive-disclosure]]></category>
+            <category><![CDATA[large-files]]></category>
+            <category><![CDATA[context-optimization]]></category>
+            <category><![CDATA[file-management]]></category>
+            <category><![CDATA[lazy-loading]]></category>
+            <category><![CDATA[file-handling]]></category>
+            <category><![CDATA[metadata]]></category>
+            <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Progressive Document Navigation and Deterministic Verification]]></title>
+            <description><![CDATA[Read a document in bounded steps, bind each claimed value to its source cell, and use the verification result to accept the claim or request more evidence.]]></description>
+            <link>https://agentic-patterns.com/patterns/progressive-document-navigation-and-verification</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/progressive-document-navigation-and-verification</guid>
+            <category><![CDATA[Context & Memory]]></category>
+            <category><![CDATA[document-navigation]]></category>
+            <category><![CDATA[progressive-disclosure]]></category>
+            <category><![CDATA[verification]]></category>
+            <category><![CDATA[tables]]></category>
+            <category><![CDATA[citations]]></category>
+            <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Schema-Guided Graph Retrieval for Multi-Hop Reasoning]]></title>
+            <description><![CDATA[Use one shared domain schema to align graph construction, schema evolution, query decomposition, and typed retrieval so multi-hop reasoning over private knowledge stays precise as domains change.]]></description>
+            <link>https://agentic-patterns.com/patterns/schema-guided-graph-retrieval</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/schema-guided-graph-retrieval</guid>
+            <category><![CDATA[Context & Memory]]></category>
+            <category><![CDATA[graphrag]]></category>
+            <category><![CDATA[schema-guided]]></category>
+            <category><![CDATA[multi-hop-reasoning]]></category>
+            <category><![CDATA[query-decomposition]]></category>
+            <category><![CDATA[type-filtered-retrieval]]></category>
+            <category><![CDATA[knowledge-graph]]></category>
+            <category><![CDATA[schema-evolution]]></category>
+            <category><![CDATA[community-detection]]></category>
+            <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
         <item>
             <title><![CDATA[402-First Machine Payments (Price-Before-Work Tool Purchases)]]></title>
             <description><![CDATA[Server returns an HTTP 402 price quote before doing work, and the agent pays the exact amount only if it fits its budget cap]]></description>
@@ -258,45 +302,6 @@
             <category><![CDATA[token-estimation]]></category>
             <category><![CDATA[transcript-validation]]></category>
             <category><![CDATA[api-compaction]]></category>
-            <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Context-Minimization Pattern]]></title>
-            <description><![CDATA[Removes untrusted user text and tool output from context after it becomes a safe structured artifact, so later steps see only trusted data]]></description>
-            <link>https://agentic-patterns.com/patterns/context-minimization-pattern</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/context-minimization-pattern</guid>
-            <category><![CDATA[Context & Memory]]></category>
-            <category><![CDATA[context-hygiene]]></category>
-            <category><![CDATA[taint-removal]]></category>
-            <category><![CDATA[prompt-injection]]></category>
-            <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Continuous Autonomous Task Loop Pattern]]></title>
-            <description><![CDATA[Runs a loop that picks the next task from a todo file, executes it, commits it, and waits out rate limits]]></description>
-            <link>https://agentic-patterns.com/patterns/continuous-autonomous-task-loop-pattern</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/continuous-autonomous-task-loop-pattern</guid>
-            <category><![CDATA[Orchestration & Control]]></category>
-            <category><![CDATA[autonomous-execution]]></category>
-            <category><![CDATA[task-loop]]></category>
-            <category><![CDATA[rate-limiting]]></category>
-            <category><![CDATA[git-automation]]></category>
-            <category><![CDATA[cli-driven]]></category>
-            <category><![CDATA[stream-processing]]></category>
-            <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[CriticGPT-Style Code Review]]></title>
-            <description><![CDATA[Runs a specialized critic model over generated code to find bugs, security flaws, and quality issues, and feeds critical findings back for regeneration]]></description>
-            <link>https://agentic-patterns.com/patterns/criticgpt-style-evaluation</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/criticgpt-style-evaluation</guid>
-            <category><![CDATA[Reliability & Eval]]></category>
-            <category><![CDATA[evaluation]]></category>
-            <category><![CDATA[code-review]]></category>
-            <category><![CDATA[critique]]></category>
-            <category><![CDATA[quality-assurance]]></category>
-            <category><![CDATA[bug-detection]]></category>
-            <category><![CDATA[gpt-4]]></category>
             <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
         </item>
     </channel>

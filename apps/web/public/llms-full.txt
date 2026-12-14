@@ -15863,6 +15863,8 @@ Apply **progressive disclosure**: load file metadata first, then provide tools t
 
 ## How to use it
 
+**Currency (December 2026):** In Claude Code, the harness does the core of the pattern itself: one read returns at most 25,000 tokens, and Claude reads a larger file in pages with `offset` and `limit`. On the Claude API (application programming interface), a PDF within the limits of a request needs no extraction tool of your own, and the Files API gives a `file_id` for a large file. A study of 2026 on three model families, read as an abstract only, found the gain of progressive disclosure over raw-document navigation near zero on one book when the agent harness is strong. The same study found progressive disclosure decisive once the corpus grows too large to navigate by reading. The custom metadata and tools earn their cost in a harness without these defaults, for a format that the platform refuses, and for a task that spans many files. Sources: [Tools reference](https://code.claude.com/docs/en/tools) (modified 2026-12-11); [PDF support](https://platform.claude.com/docs/en/build-with-claude/pdf-support) (date not shown); [Is Progressive Disclosure All You Need for Long-Context Agents?](https://arxiv.org/abs/2607.17598) (2026-07-20).
+
 **Best for:**
 
 - Document comparison workflows (multiple PDFs)
@@ -15872,9 +15874,9 @@ Apply **progressive disclosure**: load file metadata first, then provide tools t
 
 **Implementation considerations:**
 
-- File `id` should be a stable reference for tool calls
-- `extract_file` should return simplified text (tables, text content)
-- Consider making `extract_file` return a virtual `file_id` for very large extractions
+- Use the file reference and the range reads of the platform before you build your own tools. Claude Code reads a text file in pages with `offset` and `limit`, and it reads a PDF longer than 10 pages in page ranges.
+- With the API of a model vendor, give the model a `file_id` and let it read the PDF. The Claude API and the OpenAI API read a PDF for you. The Claude API takes no `.docx` or `.xlsx` file in a document block, so convert that file to text or PDF first.
+- Keep your own `id` and your own `extract_file` for a file above the limits of the platform or in a format that it does not read. The tool should return simplified text (tables, text content), or a virtual `file_id` for a very large extraction.
 - Preloading first N KB is optional - can give agent initial context without full load
 - Cache extracted content to avoid re-processing; pick TTLs to match how often the underlying files change
 
@@ -15948,6 +15950,8 @@ An agent cites the correct page for FY2025 revenue. The cited row reads `Total r
 - FinQA provides annotated reasoning programs, and TAT-QA studies selecting table cells and text spans for arithmetic. Both inform the design of individual checks. Independent replication of the complete navigation and verification loop remains open.
 
 ## How to use it
+
+**Currency (December 2026):** No page that this review opened tests the full loop on a current frontier model: the only measurement comes from the contributor, and it names DeepSeek-V4.1-Flash. On that model, the same agent scores 86.7% with the navigation tools and 60.0% with the full PDF in the prompt, and the repository and its Zenodo record name no independent replication. The verifier needs no model: on the synthetic filing, its recorded result marks 1,421 as a value of FY2024 and accepts 1,420 for FY2025. A test of April 2026 on Claude Opus 4.6, GPT-5.2, and three other models found table extraction up to 23 percentage points below the parsing pipeline of the company that ran the test. The pattern earns its cost when a claim must bind to one cell of a table and the caller needs that cell to accept or reject the claim. Sources: [AnchorDoc](https://github.com/ryanvii/AnchorDoc) (date not shown); [AnchorDoc: Zero-Index-Cost Long-Document Context Engineering with Falsifiable Evidence Chains](https://zenodo.org/records/24453581) (2026-11-23); [Frontier Models Are Strong But Document Parsing Is Harder](https://unstructured.io/blog/frontier-models-are-strong-but-document-parsing-is-harder) (2026-04-30).
 
 Pass the checker a structured claim and a reference to the source document. For the example above, the input includes `row=Total revenue`, `period=FY2025`, `unit=USD millions` and `value=1421`. Return the claimed value, the observed value and the anchor together so the caller can explain the discrepancy. For a formula, check each data-bearing literal as well as each named operand. Record quote matching, input binding and arithmetic separately so the caller can tell which checks passed.
 
@@ -17238,6 +17242,8 @@ The distinctive move is not "use a graph" by itself. It is **reusing one schema 
 
 ## How to use it
 
+**Currency (December 2026):** No page that this review opened tests the schema-guided pipeline on a current frontier model: the paper of 2025 measures it on DeepSeek-V3-0324 and Qwen3-32B. A preprint of May 2026 evaluates five frontier models with a 1M-token window, and finds single-fact retrieval at 1M tokens essentially solved on the three strongest, among them Claude Opus 4.7 and GPT-5.5. Multi-hop accuracy decays between 512K and 1M on some of the five models, and a study of June 2026 on Claude 3.7 Sonnet finds that simpler RAG variants give competitive performance at lower cost. That study also finds that an agent with a few tools scores higher than GraphRAG, and that more retrieval does not improve answer quality in proportion. The pattern earns its cost for multi-hop questions over a private corpus too large for the context window, when the schema is stable and a test on your base model confirms the gain. Sources: [Youtu-GraphRAG: Vertically Unified Agents for Graph Retrieval-Augmented Complex Reasoning](https://arxiv.org/html/2508.19855v3) (2025-09-03); [Retrieval and Multi-Hop Reasoning in 1M-Token Context Windows: Evaluating LLMs on Classical Chinese Text](https://arxiv.org/abs/2605.02173) (2026-05-04); [Is GraphRAG Needed? From Basic RAG to Graph-/Agentic Solutions with Context Optimization](https://arxiv.org/abs/2606.25656) (2026-06-24).
+
 Use this pattern when:
 
 - you need multi-hop reasoning over private or domain-specific knowledge;
@@ -17276,6 +17282,7 @@ Implementation guidance:
 - Schema evolution can introduce noisy or overlapping types if left unchecked.
 - More moving parts than simple vector search: extraction, graph maintenance, decomposition, typed retrieval, and aggregation.
 - Parallel sub-question retrieval improves coverage but increases orchestration complexity and latency variance.
+- Sources of 2026 do not settle the value of a graph for a current model. On Claude 3.7 Sonnet, one study finds that simpler RAG variants give competitive performance at lower cost, and that an agent with a few tools scores higher than GraphRAG. The same study finds that more retrieval does not improve answer quality in proportion. On five frontier models with a 1M-token window, multi-hop accuracy decays between 512K and 1M tokens for some models.
 
 ## References
 
