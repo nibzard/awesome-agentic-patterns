@@ -9,7 +9,9 @@ tags: [caching, replay, regression-testing, cost-reduction, deterministic, xpath
 summary: "Records each agent action with XPath and frame metadata so later runs replay it without LLM calls, with LLM fallback when replay fails"
 signals: ["Same browser workflow runs many times", "LLM cost or latency per run is too high", "Agent workflows need deterministic regression tests in CI"]
 anti_signals: ["Workflow is not deterministic and changes each run", "Target UI goes through frequent major redesigns"]
-updated_at: "2026-10-13"
+updated_at: "2026-12-14"
+last_reviewed: "2026-12-14"
+review_verdict: "changed"
 ---
 
 ## Problem
@@ -45,8 +47,10 @@ interface ActionCacheEntry {
 }
 
 interface ActionCacheOutput {
-  actions: ActionCacheEntry[];
-  finalState: { success: boolean; error?: string; duration: number };  // outcome of the whole run
+  taskId: string;
+  createdAt: string;
+  status?: TaskStatus;
+  steps: ActionCacheEntry[];  // the recorded actions, in the order of the run
 }
 ```
 
@@ -71,8 +75,8 @@ const entry: ActionCacheEntry = {
 
 ```typescript
 const replay = await page.runFromActionCache(cache, {
-  maxXPathRetries: 3,   // Retry XPath resolution up to 3 times
-  fallbackToLLM: true,  // Use LLM if XPath resolution fails
+  maxXPathRetries: 3,  // Retry XPath resolution up to 3 times before the LLM fallback
+  debug: true,         // Log execution details
 });
 
 // 1. Try cached XPath directly
@@ -84,7 +88,7 @@ const replay = await page.runFromActionCache(cache, {
 **Generate standalone scripts** from a cache for manual debugging or CI:
 
 ```typescript
-const script = generateScriptFromCache(cache);  // e.g. page.click('div[data-testid="login-button"]')
+const script = agent.createScriptFromActionCache(cache.steps);  // typed helpers such as performClick() and performType()
 ```
 
 ### Architecture
@@ -118,41 +122,44 @@ graph TB
 
 ## How to use it
 
+**Currency (December 2026):** Replay of a recorded run still pays off in 2026: a paper on computer-using agents, with Claude Sonnet 4.6 and Gemini 3 Flash, reports a replay 8.5-13x faster, with no per-step language-model calls. No page that this review opened names a current frontier model for this pattern, which earns its cost for a workflow that repeats on a page that changes little. The same paper checks the screen at each step and hands control back to the agent when the screen differs. In HyperAgent, the recording is automatic in each `page.ai()` call, the replay options are `maxXPathRetries` and `debug`, and the script comes from `agent.createScriptFromActionCache()`. Other platforms record and replay too: Cagent of Docker returns the recorded responses from a cassette when it runs in replay mode. Sources: [PreAct: Computer-Using Agents that Get Faster on Repeated Tasks](https://arxiv.org/abs/2606.17929) (2026-06-16); [Action Caching](https://docs.hyperbrowser.ai/hyperagent/action-cache) (modified 2026-12-10); [Docker’s Cagent Brings Deterministic Testing to AI Agents](https://www.infoq.com/news/2026/01/cagent-testing) (2026-01-19).
+
 ### 1. Enable action caching
 
-Most agent frameworks have caching options. Enable them during execution:
+Action caching is on by default: HyperAgent records each action of a `page.ai()` call. Run the workflow to get its cache:
 
 ```typescript
-const agent = new HyperAgent(browser);
-const cache = await agent.executeTask("Login and navigate to dashboard", {
-  enableActionCache: true,
-});
+const agent = new HyperAgent();
+const page = await agent.newPage();
+
+// Each page.ai() call returns an actionCache
+const { output, actionCache } = await page.ai("Login and navigate to dashboard");
 ```
 
 ### 2. Persist and replay the cache
 
-Save the cache as JSON, then load it for later runs with the same fallback options:
+Save the cache as JSON, then load it for later runs. The replay tries the cached XPath first, retries up to `maxXPathRetries` times, and falls back to the LLM with the cached instruction when the XPath fails. It stops at the first failure by default.
 
 ```typescript
-fs.writeFileSync('workflows/login-cache.json', JSON.stringify(cache, null, 2));
+fs.writeFileSync('workflows/login-cache.json', JSON.stringify(actionCache, null, 2));
 
 const savedCache = JSON.parse(fs.readFileSync('workflows/login-cache.json', 'utf-8'));
 const result = await page.runFromActionCache(savedCache, {
-  maxXPathRetries: 3,
-  fallbackToLLM: true,
+  maxXPathRetries: 3,  // Retry XPath resolution up to 3 times before the LLM fallback
+  debug: true,         // Log execution details
 });
 ```
 
 ### 3. Run the replay in CI
 
-Cached workflows double as deterministic regression tests. To debug one outside the agent, export a standalone TypeScript script with `npx hyperagent script workflows/login-cache.json > login.test.ts`.
+Cached workflows double as deterministic regression tests. To debug one outside the agent, generate a standalone TypeScript script with `agent.createScriptFromActionCache(actionCache.steps)` and save it as a test file.
 
 ```typescript
 it('should login successfully', async () => {
   const cache = JSON.parse(readFileSync('workflows/login-cache.json'));
   const result = await page.runFromActionCache(cache);
 
-  expect(result.finalState.success).toBe(true);
+  expect(result.status).toBe('completed');
 });
 ```
 
@@ -160,7 +167,7 @@ it('should login successfully', async () => {
 
 **Pros:**
 
-- **Dramatic cost reduction**: Replay costs near-zero LLM spend when cached XPaths still resolve; the closest measured analogue, plan caching for agent serving, reports 50.31% average cost reduction (arXiv:2506.14852)
+- **Dramatic cost reduction**: Replay costs near-zero LLM spend when cached XPaths still resolve. A paper of 2026 on computer-using agents reports that a replayed run is 8.5-13x faster, with no per-step language-model calls (arXiv:2606.17929). Plan caching for agent serving reports 50.31% average cost reduction (arXiv:2506.14852).
 - **Deterministic regression testing**: Verify fixes don't break existing workflows
 - **Performance**: Replays skip LLM inference entirely, so they run at browser-automation speed rather than model latency
 - **Debugging**: Cache provides complete execution history

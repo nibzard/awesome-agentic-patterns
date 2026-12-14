@@ -238,8 +238,10 @@ interface ActionCacheEntry {
 }
 
 interface ActionCacheOutput {
-  actions: ActionCacheEntry[];
-  finalState: { success: boolean; error?: string; duration: number };  // outcome of the whole run
+  taskId: string;
+  createdAt: string;
+  status?: TaskStatus;
+  steps: ActionCacheEntry[];  // the recorded actions, in the order of the run
 }
 ```
 
@@ -264,8 +266,8 @@ const entry: ActionCacheEntry = {
 
 ```typescript
 const replay = await page.runFromActionCache(cache, {
-  maxXPathRetries: 3,   // Retry XPath resolution up to 3 times
-  fallbackToLLM: true,  // Use LLM if XPath resolution fails
+  maxXPathRetries: 3,  // Retry XPath resolution up to 3 times before the LLM fallback
+  debug: true,         // Log execution details
 });
 
 // 1. Try cached XPath directly
@@ -277,7 +279,7 @@ const replay = await page.runFromActionCache(cache, {
 **Generate standalone scripts** from a cache for manual debugging or CI:
 
 ```typescript
-const script = generateScriptFromCache(cache);  // e.g. page.click('div[data-testid="login-button"]')
+const script = agent.createScriptFromActionCache(cache.steps);  // typed helpers such as performClick() and performType()
 ```
 
 ### Architecture
@@ -311,41 +313,44 @@ graph TB
 
 ## How to use it
 
+**Currency (December 2026):** Replay of a recorded run still pays off in 2026: a paper on computer-using agents, with Claude Sonnet 4.6 and Gemini 3 Flash, reports a replay 8.5-13x faster, with no per-step language-model calls. No page that this review opened names a current frontier model for this pattern, which earns its cost for a workflow that repeats on a page that changes little. The same paper checks the screen at each step and hands control back to the agent when the screen differs. In HyperAgent, the recording is automatic in each `page.ai()` call, the replay options are `maxXPathRetries` and `debug`, and the script comes from `agent.createScriptFromActionCache()`. Other platforms record and replay too: Cagent of Docker returns the recorded responses from a cassette when it runs in replay mode. Sources: [PreAct: Computer-Using Agents that Get Faster on Repeated Tasks](https://arxiv.org/abs/2606.17929) (2026-06-16); [Action Caching](https://docs.hyperbrowser.ai/hyperagent/action-cache) (modified 2026-12-10); [Docker’s Cagent Brings Deterministic Testing to AI Agents](https://www.infoq.com/news/2026/01/cagent-testing) (2026-01-19).
+
 ### 1. Enable action caching
 
-Most agent frameworks have caching options. Enable them during execution:
+Action caching is on by default: HyperAgent records each action of a `page.ai()` call. Run the workflow to get its cache:
 
 ```typescript
-const agent = new HyperAgent(browser);
-const cache = await agent.executeTask("Login and navigate to dashboard", {
-  enableActionCache: true,
-});
+const agent = new HyperAgent();
+const page = await agent.newPage();
+
+// Each page.ai() call returns an actionCache
+const { output, actionCache } = await page.ai("Login and navigate to dashboard");
 ```
 
 ### 2. Persist and replay the cache
 
-Save the cache as JSON, then load it for later runs with the same fallback options:
+Save the cache as JSON, then load it for later runs. The replay tries the cached XPath first, retries up to `maxXPathRetries` times, and falls back to the LLM with the cached instruction when the XPath fails. It stops at the first failure by default.
 
 ```typescript
-fs.writeFileSync('workflows/login-cache.json', JSON.stringify(cache, null, 2));
+fs.writeFileSync('workflows/login-cache.json', JSON.stringify(actionCache, null, 2));
 
 const savedCache = JSON.parse(fs.readFileSync('workflows/login-cache.json', 'utf-8'));
 const result = await page.runFromActionCache(savedCache, {
-  maxXPathRetries: 3,
-  fallbackToLLM: true,
+  maxXPathRetries: 3,  // Retry XPath resolution up to 3 times before the LLM fallback
+  debug: true,         // Log execution details
 });
 ```
 
 ### 3. Run the replay in CI
 
-Cached workflows double as deterministic regression tests. To debug one outside the agent, export a standalone TypeScript script with `npx hyperagent script workflows/login-cache.json > login.test.ts`.
+Cached workflows double as deterministic regression tests. To debug one outside the agent, generate a standalone TypeScript script with `agent.createScriptFromActionCache(actionCache.steps)` and save it as a test file.
 
 ```typescript
 it('should login successfully', async () => {
   const cache = JSON.parse(readFileSync('workflows/login-cache.json'));
   const result = await page.runFromActionCache(cache);
 
-  expect(result.finalState.success).toBe(true);
+  expect(result.status).toBe('completed');
 });
 ```
 
@@ -353,7 +358,7 @@ it('should login successfully', async () => {
 
 **Pros:**
 
-- **Dramatic cost reduction**: Replay costs near-zero LLM spend when cached XPaths still resolve; the closest measured analogue, plan caching for agent serving, reports 50.31% average cost reduction (arXiv:2506.14852)
+- **Dramatic cost reduction**: Replay costs near-zero LLM spend when cached XPaths still resolve. A paper of 2026 on computer-using agents reports that a replayed run is 8.5-13x faster, with no per-step language-model calls (arXiv:2606.17929). Plan caching for agent serving reports 50.31% average cost reduction (arXiv:2506.14852).
 - **Deterministic regression testing**: Verify fixes don't break existing workflows
 - **Performance**: Replays skip LLM inference entirely, so they run at browser-automation speed rather than model latency
 - **Debugging**: Cache provides complete execution history
@@ -641,6 +646,8 @@ class AgentCircuitBreaker:
 - **Unverified / Unclear:** Optimal threshold and cooldown values for agent workloads vary significantly by tool type and latency profile. No published measurements of token savings from circuit breakers in agent systems were found; the token-waste benefit is currently qualitative
 
 ## How to use it
+
+**Currency (December 2026):** The pattern acts in the tool layer, so a current frontier model does not change its mechanism. A vendor of tool routing says that each retry on a tool that is down wastes tokens, and it advises a breaker for a tool with more than 100 calls per minute. OpenAI advises a circuit breaker for a route to a model provider when failures persist, and the Claude API has a server-side fallback in beta that its page describes for classifier declines. No page that this review opened measures the tokens that a tool-level breaker saves or names a current model. The pattern earns its cost when a dead external tool gets enough calls to waste tokens and time. Sources: [How AI Agents Handle Tool Failures: Reliability Patterns for Production](https://www.toolroute.ai/blog/how-ai-agents-handle-tool-failures) (2026-04-15); [Designing failover across OpenAI model providers](https://developers.openai.com/blog/designing-failover-across-openai-model-providers) (2026-10-14); [Prompting Claude Opus 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5) (date not shown).
 
 **When to apply:**
 
@@ -2781,7 +2788,7 @@ Core components:
 - A policy version registry with immutable identifiers.
 - Real-time monitors for quality, latency, failure rate, safety flags, spend, goal achievement rate, and infinite loop detection.
 - Rollback automation that restores the previous stable policy without manual intervention.
-- Optional shadow mode: validate technical stability before user exposure.
+- Shadow (observe) mode: hold a shadow phase where the new policy runs in parallel on production inputs with its tool calls suppressed. Start a new gate in observe mode, which logs what it would have blocked.
 
 Illustrative stages — no cited source prescribes these percentages for agent policies, so tune them to your traffic and risk:
 1. `1%` traffic canary for fast anomaly detection.
@@ -2802,6 +2809,8 @@ if monitors.breach(policy.version):
 ```
 
 ## How to use it
+
+**Currency (December 2026):** The sources of 2026 still support a staged release with a rollback for agent policies, and none of them names a current frontier model. Anthropic runs a canary release for the Claude Code CLI and reads each canary that did not reach stable as a data point. The same team starts each new gate in observe mode, which logs what it would have blocked, before enforce mode blocks the commit. Langfuse has immutable versions and labels, a rollback by a move of the production label, and a guide for a gate in CI; it does not split traffic for you. The pattern earns its cost when each version has its own telemetry and an immutable identifier, and your code can split the traffic. Sources: [Our PRs doubled every 45 days. Here's how code review kept up.](https://claude.dev/blog/our-prs-doubled-every-45-days/) (2026-12-08); [How the Claude Code team thinks about verification](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification) (2026-11-16); [Prompt CI/CD: version, gate, and roll out prompts like code](https://langfuse.com/resources/engineering/prompt-cicd) (date not shown); [Prompt Version Control](https://langfuse.com/docs/prompt-management/features/prompt-version-control) (date not shown).
 
 - Use this for any change that can alter external behavior: prompts, tools, evaluator logic, memory policies, and routing.
 - Define rollback triggers before rollout starts. Set observation windows (e.g., 2+ minutes) to avoid false positives.

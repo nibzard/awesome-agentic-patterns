@@ -104,7 +104,9 @@
       "Workflow is not deterministic and changes each run",
       "Target UI goes through frequent major redesigns"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-14",
+    "last_reviewed": "2026-12-14",
+    "review_verdict": "changed",
     "excerpt": "\n## Problem\nLLM-based agent execution is expensive (both in costs and latency) and non-deterministic. Running the same workflow multiple times yields different results and incurs repeated LLM costs.\n\n- **Cost explosion**: Every workflow run burns LLM tokens even for identical tasks\n- **Non-determinism**: Same input produces different outputs across runs\n- **No regression testing**: Impossible to verify fixes don't break existing workflows\n- **Slow iteration**: Can't quickly test changes without paying LLM costs\n- **No CI/CD integration**: Automated testing of agent workflows is impractical"
   },
   {
@@ -208,13 +210,15 @@
     "effort": "hours",
     "impact": "high",
     "signals": [
-      "Agent calls external APIs or tools that can fail",
-      "Retries burn tokens without progress",
-      "Multiple tool providers available for fallback"
+      "The agent calls external tools that can stay down longer than a retry sequence, such as a search API, a web scraper, or a code executor",
+      "A tool that is down costs tokens and time, because the harness retries or the agent calls the tool again",
+      "One tool gets enough calls for a breaker to pay off: one vendor of tool routing recommends a breaker for a tool with more than 100 calls per minute",
+      "You control the layer that calls the tool, such as an orchestrator or a gateway, so the breaker stops the call before the model sees another failure"
     ],
     "anti_signals": [
       "All tools are local and deterministic",
-      "Single-shot agent with no retry logic"
+      "The agent has one or two tools that are highly reliable, or a single-shot agent with no retry logic",
+      "The failure is on the route to the model provider: that route needs a failover or a breaker in the gateway, and not a breaker for each tool"
     ],
     "prerequisites": [
       "Tool abstraction layer",
@@ -236,7 +240,9 @@
       "ops",
       "research"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-14",
+    "last_reviewed": "2026-12-14",
+    "review_verdict": "scoped",
     "excerpt": "\n## Problem\nAgents that use external tools — APIs, databases, web scrapers, code executors — face a common failure mode: a tool endpoint becomes degraded or unavailable, and the agent **keeps calling it**, burning tokens on retries that will never succeed.\n\nThis creates three cascading problems:\n\n- **Token waste**: Each failed tool call costs input/output tokens, and the agent often generates lengthy retry reasoning\n- **Latency amplification**: Sequential retries on a dead endpoint add seconds or minutes with no progress\n- **Cascading failure**: If one tool is down (e.g., a search API), the agent may stall entirely instead of using alternative approaches\n\nUnlike model-level failover (switching between GPT-4 and Claude when one provider is down), tool-level failures require a different strategy — the agent needs to learn, mid-session, that a specific tool is broken and **stop using it**."
   },
   {
@@ -1118,14 +1124,19 @@
     "id": "canary-rollout-and-automatic-rollback-for-agent-policy-changes",
     "summary": "Ships agent policy changes to a small traffic slice first, monitors guardrail metrics, and rolls back to the last stable version automatically",
     "signals": [
-      "Prompts, tool policies, or routing rules change often",
-      "Small policy edits can cause regressions in cost, latency, safety, or quality"
+      "Prompts, tool policies, evaluator logic, or routing rules change often in an agent that serves live traffic",
+      "Small policy edits can cause regressions in cost, latency, safety, or quality",
+      "You have telemetry for each policy version, so a monitor can see a change in quality, latency, failure rate, or spend",
+      "Each policy version has an immutable identifier, so a rollback restores a known-good state"
     ],
     "anti_signals": [
       "No real-time telemetry to detect regressions",
-      "Policies are not versioned, so rollback cannot restore a known-good state"
+      "Policies are not versioned, so rollback cannot restore a known-good state",
+      "Your team cannot put the traffic split in its code: a prompt platform such as Langfuse does not route or split traffic for you"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-14",
+    "last_reviewed": "2026-12-14",
+    "review_verdict": "scoped",
     "excerpt": "\n## Problem\nAgent behavior changes frequently through prompt updates, tool policies, routing rules, and evaluator thresholds. Even small policy edits can produce broad regressions in cost, latency, safety, or task quality. Full rollouts without staged exposure make rollback slow and user impact large."
   },
   {
