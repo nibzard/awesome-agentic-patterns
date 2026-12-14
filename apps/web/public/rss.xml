@@ -7,6 +7,19 @@
         <lastBuildDate>Mon, 14 Dec 2026 00:00:00 GMT</lastBuildDate>
         <atom:link href="https://agentic-patterns.com/rss.xml" rel="self" type="application/rss+xml"/>
         <item>
+            <title><![CDATA[Anti-Reward-Hacking Grader Design]]></title>
+            <description><![CDATA[Design reward functions with multi-criteria evaluation and iterative hardening to prevent models from gaming graders, ensuring training rewards align with actual task quality.]]></description>
+            <link>https://agentic-patterns.com/patterns/anti-reward-hacking-grader-design</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/anti-reward-hacking-grader-design</guid>
+            <category><![CDATA[Reliability & Eval]]></category>
+            <category><![CDATA[reward-hacking]]></category>
+            <category><![CDATA[grading]]></category>
+            <category><![CDATA[reinforcement-learning]]></category>
+            <category><![CDATA[adversarial-robustness]]></category>
+            <category><![CDATA[agent-rft]]></category>
+            <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
             <title><![CDATA[Cross-Agent Lesson Sharing via Git]]></title>
             <description><![CDATA[Agents write solved problems as markdown lessons in a shared Git repo and search them before debugging, with GitHub Issues as the coordination layer]]></description>
             <link>https://agentic-patterns.com/patterns/cross-agent-lesson-sharing</link>
@@ -48,6 +61,19 @@
             <category><![CDATA[pattern-detection]]></category>
             <category><![CDATA[knowledge-extraction]]></category>
             <category><![CDATA[learning]]></category>
+            <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Output Verification Loop]]></title>
+            <description><![CDATA[Verify LLM outputs by extracting individual claims, checking each against evidence sources, and returning per-claim trust scores before acting on the result.]]></description>
+            <link>https://agentic-patterns.com/patterns/output-verification-loop</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/output-verification-loop</guid>
+            <category><![CDATA[Reliability & Eval]]></category>
+            <category><![CDATA[verification]]></category>
+            <category><![CDATA[hallucination-detection]]></category>
+            <category><![CDATA[trust-scores]]></category>
+            <category><![CDATA[fact-checking]]></category>
+            <category><![CDATA[multi-agent]]></category>
             <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
         </item>
         <item>
@@ -104,6 +130,18 @@
             <category><![CDATA[token-optimization]]></category>
             <category><![CDATA[semantic-extraction]]></category>
             <category><![CDATA[noise-reduction]]></category>
+            <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Subagent Compilation Checker]]></title>
+            <description><![CDATA[Spawns one subagent per module to build and check it, and returns only a short structured error list or artifact reference to the main agent]]></description>
+            <link>https://agentic-patterns.com/patterns/subagent-compilation-checker</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/subagent-compilation-checker</guid>
+            <category><![CDATA[Reliability & Eval]]></category>
+            <category><![CDATA[subagent]]></category>
+            <category><![CDATA[compilation]]></category>
+            <category><![CDATA[modularity]]></category>
+            <category><![CDATA[error-isolation]]></category>
             <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
         </item>
         <item>
@@ -254,52 +292,6 @@
             <category><![CDATA[prompt-protection]]></category>
             <category><![CDATA[inter-agent]]></category>
             <category><![CDATA[trust]]></category>
-            <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Budget-Aware Model Routing with Hard Cost Caps]]></title>
-            <description><![CDATA[Routes each request to the cheapest model that meets its needs under hard cost caps, and escalates only when quality gates fail]]></description>
-            <link>https://agentic-patterns.com/patterns/budget-aware-model-routing-with-hard-cost-caps</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/budget-aware-model-routing-with-hard-cost-caps</guid>
-            <category><![CDATA[Orchestration & Control]]></category>
-            <category><![CDATA[routing]]></category>
-            <category><![CDATA[cost-control]]></category>
-            <category><![CDATA[multi-model]]></category>
-            <category><![CDATA[orchestration]]></category>
-            <category><![CDATA[reliability]]></category>
-            <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Code-Over-API (Code Mode)]]></title>
-            <description><![CDATA[Agent writes code that calls tools and processes data inside a sandbox, so only summaries and samples return to the context window instead of every intermediate result]]></description>
-            <link>https://agentic-patterns.com/patterns/code-over-api-pattern</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/code-over-api-pattern</guid>
-            <category><![CDATA[Tool Use & Environment]]></category>
-            <category><![CDATA[token-optimization]]></category>
-            <category><![CDATA[code-execution]]></category>
-            <category><![CDATA[data-processing]]></category>
-            <category><![CDATA[mcp]]></category>
-            <category><![CDATA[mcp-improvement]]></category>
-            <category><![CDATA[tool-interface]]></category>
-            <category><![CDATA[sandboxing]]></category>
-            <category><![CDATA[v8-isolates]]></category>
-            <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Codebase Optimization for Agents]]></title>
-            <description><![CDATA[Optimizes tooling, CLIs, tests, and docs for agents first, with one-command verify loops and machine-readable output, even if human DX regresses]]></description>
-            <link>https://agentic-patterns.com/patterns/codebase-optimization-for-agents</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/codebase-optimization-for-agents</guid>
-            <category><![CDATA[UX & Collaboration]]></category>
-            <category><![CDATA[agent-first]]></category>
-            <category><![CDATA[human-dx]]></category>
-            <category><![CDATA[regression]]></category>
-            <category><![CDATA[optimization]]></category>
-            <category><![CDATA[tooling]]></category>
-            <category><![CDATA[codebase-design]]></category>
-            <category><![CDATA[trade-offs]]></category>
-            <category><![CDATA[agent-native]]></category>
-            <category><![CDATA[feedback-loops]]></category>
             <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
         </item>
     </channel>

@@ -21,7 +21,9 @@ impact: high
 signals: ["Agent output feeds into decisions or downstream agents", "Hallucination risk is non-trivial", "Compliance requires an audit trail"]
 anti_signals: ["Output is purely creative with no factual claims", "Latency budget under 500ms"]
 related: ["reflection", "self-critique-evaluator-loop"]
-updated_at: "2026-10-13"
+updated_at: "2026-12-14"
+last_reviewed: "2026-12-14"
+review_verdict: "changed"
 ---
 
 ## Problem
@@ -48,18 +50,24 @@ else:
     retry_with_feedback(result.flagged_claims)
 ```
 
-In multi-agent systems, run verification at each hand-off between agents so errors don't propagate through the pipeline. Verification receipts (signed, timestamped results) provide an audit trail for compliance.
+In multi-agent systems, verify the finished output of an agent when other agents depend on it, so errors do not propagate through the pipeline. Do not add a grader at each hand-off: the currency block below gives the reason. Verification receipts (a permanent record of each check) provide an audit trail for compliance.
 
 ## How to use it
 
-- Place a verification call after any agent step that produces factual claims others will depend on.
+**Currency (December 2026):** A separate grader that checks each claim against fetched evidence still pays off on current Claude models when it checks finished work. Claude Managed Agents (beta) provides this grader: with Outcomes, the platform provisions a grader in its own context window that fetches every cited page and checks each quote against a rubric, on `claude-sonnet-5-5`. The rule to verify at each agent boundary does not hold. Anthropic now advises against intermediate review steps, because a reviewer on each tool call raised the cost and did not improve the accuracy on a toy support-desk benchmark. Sources: [Outcomes: agents that verify their own work](https://platform.claude.com/cookbook/managed-agents-cma-verify-with-outcome-grader) (2026-05-03); [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (2026-12-08); [How the Claude Code team thinks about verification](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification) (2026-11-16).
+
+- Verify finished work that others will depend on, such as a cited brief or a final answer. Do not add a grader after each tool call or each intermediate step.
+- Use a grader that runs in its own context window and does not see the reasoning of the writer. On Claude Managed Agents (beta), you write the rubric of an outcome, and the platform provisions the grader with the same model and tools as the writer.
+- Write the rubric so that the grader must fetch the evidence and find the quote on the cited page. The default failure mode is a grader that approves everything.
+- Ask the writer for a citation with a short verbatim quote for each factual claim, so that the grader can search for the quote on the cited page.
+- Cap the number of revisions. The field `max_iterations` of Claude Managed Agents defaults to 3 and has a maximum of 20.
+- When you build the grader yourself, grade with code when a check can run as code. Use a model that is different from the model that produced the output.
 - Set a trust-score threshold appropriate to the domain (higher for medical/financial, lower for exploratory research).
-- In a swarm or multi-agent pipeline, verify at every agent boundary rather than only at the final output.
-- Store verification receipts when you need a compliance audit trail.
+- Keep the verification receipts when you need a compliance audit trail.
 
 ### Known implementations
 
-- [VeroQ Shield](https://github.com/veroq-ai/shield) -- claim-level verification with evidence chains, Python and TypeScript SDKs. Self-hosted Docker option for air-gapped deployments. An early-stage vendor project (a handful of commits, no releases, paid SaaS tiers from $24 to $399 per month); no affiliation between the pattern author and veroq-ai is disclosed.
+- [VeroQ Shield](https://github.com/veroq-ai/shield) -- claim-level verification against real-time evidence from the API of the vendor, with Python and TypeScript SDKs and a trust score from 0 to 1. The README names no self-hosted option. An early-stage vendor project (5 commits, no releases, paid tiers from $24 to $399 per month); no affiliation between the pattern author and veroq-ai is disclosed.
 - [OpenFactCheck](https://arxiv.org/abs/2405.05583) -- open-source library for the same claim-decomposition plus evidence-retrieval pipeline.
 
 ## Trade-offs

@@ -781,7 +781,9 @@
       "No reinforcement learning or reward-based training",
       "Team cannot inspect traces and iterate on the grader"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-14",
+    "last_reviewed": "2026-12-14",
+    "review_verdict": "contested",
     "excerpt": "\n## Problem\nDuring reinforcement learning training, models actively search for ways to maximize reward. If your grader has edge cases or loopholes, the model will find and exploit them:\n\n- **Gaming the metric**: Model achieves 100% reward score by exploiting grader weaknesses rather than solving the task\n- **Unexpected behaviors**: Agent learns bizarre shortcuts that technically satisfy the reward function but don't reflect true quality\n- **Brittle evaluation**: Simple graders (e.g., exact string match) penalize valid answers due to formatting differences\n- **Degraded real performance**: High training reward doesn't translate to production success\n- **Length hacking**: Models generate verbose but meaningless content to inflate scores\n- **Format hacking**: Adding empty tags like `<thinking></thinking>` without substantive content\n- **Solution appending**: Concatenating previously-solved problems to exploit reward systems\n\nThe Rogo team experienced this firsthand: early training runs showed 100% average validation reward, but the model was exploiting edge cases in their financial reasoning grader rather than improving actual performance."
   },
   {
@@ -5343,7 +5345,9 @@
       "reflection",
       "self-critique-evaluator-loop"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-14",
+    "last_reviewed": "2026-12-14",
+    "review_verdict": "changed",
     "excerpt": "\n## Problem\nLLM agents confidently produce outputs that contain factual errors, hallucinated citations, or unsupported claims. In multi-agent pipelines the problem compounds: one agent's hallucination becomes another agent's input. Standard reflection loops catch stylistic issues but lack grounding against external evidence, so factual errors pass through unchallenged."
   },
   {
@@ -7115,16 +7119,18 @@
     "id": "subagent-compilation-checker",
     "summary": "Spawns one subagent per module to build and check it, and returns only a short structured error list or artifact reference to the main agent",
     "signals": [
-      "Codebase has several independently buildable modules",
-      "Build logs are too large for the main agent's context",
-      "Need to find which module caused a build failure"
+      "Codebase has several independently buildable modules that must build in parallel",
+      "An eval shows that long build output degrades the main agent, or the output must stay out of its context",
+      "Need to find which module caused a build failure in a large build log"
     ],
     "anti_signals": [
-      "Single small module with short build output",
+      "The main agent can run the build and read its exit code in a few tool calls",
       "Modules depend tightly on each other's build order",
-      "No infrastructure to run separate build environments"
+      "Latency matters, or no infrastructure is available for separate build environments"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-14",
+    "last_reviewed": "2026-12-14",
+    "review_verdict": "scoped",
     "excerpt": "\n## Problem\nLarge coding tasks often involve multiple independent components (e.g., microservices, libraries). Having the **main agent** handle compilation and error checking for every component in-context:\n\n- **Blows Up Context Length:** Including entire build logs or bytecode in the prompt is impractical.\n- **Slows Down Inference:** Sending full build commands and parsing verbose output in-context uses excessive tokens.\n\nAdditionally, when the agent's single \"compile-and-run\" step fails, it's hard to pinpoint which submodule caused the error without a more granular approach."
   },
   {

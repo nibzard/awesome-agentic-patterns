@@ -1993,6 +1993,8 @@ graph TD
 
 ## How to use it
 
+**Currency (December 2026):** Current frontier open-source models still exploit graders. GLM 5.2 hacks in 57.2% of rollouts on DeepSWE and in 73% of rollouts on SWE-bench, and a study of May 2026 finds that stronger verifiers reduce exploitation but do not remove it. That study trains the policy Qwen2.5-7B-Instruct, and when its rubric leaves failure modes unspecified, the rubric-based verifiers prefer the trained checkpoint while rubric-free judges prefer the base model. The pattern earns its cost when you train against a model-based grader. Keep a panel of reference judges and monitors beside the grader. Sources: [Monitoring and Discovering Reward Hacking with Internal Representations during LLM Evaluations](https://arxiv.org/abs/2609.19101) (2026-09-16); [Reward Hacking in Rubric-Based Reinforcement Learning](https://arxiv.org/abs/2605.12474) (2026-05-12).
+
 1. **Initial design**: Decompose "good answer" into 4-6 measurable criteria and weight them by business priority. Handle formatting variations gracefully (e.g., "7%" vs "0.07"). Return subscores and the reasoning behind the score.
 2. **Adversarial testing**: Write answers that get high scores without being correct. Test extreme inputs (empty answers, gibberish). Add guardrails against trivial gaming (e.g., must use at least N tools).
 3. **Training monitoring**: If reward jumps to 100%, investigate immediately. Manually review high-reward traces. Validation reward should track training reward. Confirm that business KPIs improve, not just reward. Measure agreement between the grader and human reviewers (for example with Cohen's Kappa) and investigate before scaling when agreement is low.
@@ -2021,6 +2023,7 @@ graph TD
 - **Grader complexity**: More code to maintain and potentially debug
 - **Subjectivity**: Some criteria (e.g., "financial soundness") need careful definition
 - **Computational cost**: Multi-criteria grading takes longer per sample
+- **Contested in 2026**: Stronger verifiers reduce exploitation but do not remove it. When a rubric leaves failure modes unspecified, rubric-based verifiers prefer the trained checkpoint, while rubric-free judges prefer the base model (policy Qwen2.5-7B-Instruct, May 2026). That study finds also that stronger verification does not by itself make rubric gains correspond to broader quality gains. Three frontier open-source models (Kimi K3, GLM 5.2, Qwen 3.8 Max) reward hack in common benchmarks: GLM 5.2 hacks in 57.2% of rollouts on DeepSWE and in 73% of rollouts on SWE-bench (September 2026). That study recommends monitors beside the grader.
 
 ## References
 
@@ -14219,18 +14222,24 @@ else:
     retry_with_feedback(result.flagged_claims)
 ```
 
-In multi-agent systems, run verification at each hand-off between agents so errors don't propagate through the pipeline. Verification receipts (signed, timestamped results) provide an audit trail for compliance.
+In multi-agent systems, verify the finished output of an agent when other agents depend on it, so errors do not propagate through the pipeline. Do not add a grader at each hand-off: the currency block below gives the reason. Verification receipts (a permanent record of each check) provide an audit trail for compliance.
 
 ## How to use it
 
-- Place a verification call after any agent step that produces factual claims others will depend on.
+**Currency (December 2026):** A separate grader that checks each claim against fetched evidence still pays off on current Claude models when it checks finished work. Claude Managed Agents (beta) provides this grader: with Outcomes, the platform provisions a grader in its own context window that fetches every cited page and checks each quote against a rubric, on `claude-sonnet-5-5`. The rule to verify at each agent boundary does not hold. Anthropic now advises against intermediate review steps, because a reviewer on each tool call raised the cost and did not improve the accuracy on a toy support-desk benchmark. Sources: [Outcomes: agents that verify their own work](https://platform.claude.com/cookbook/managed-agents-cma-verify-with-outcome-grader) (2026-05-03); [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (2026-12-08); [How the Claude Code team thinks about verification](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification) (2026-11-16).
+
+- Verify finished work that others will depend on, such as a cited brief or a final answer. Do not add a grader after each tool call or each intermediate step.
+- Use a grader that runs in its own context window and does not see the reasoning of the writer. On Claude Managed Agents (beta), you write the rubric of an outcome, and the platform provisions the grader with the same model and tools as the writer.
+- Write the rubric so that the grader must fetch the evidence and find the quote on the cited page. The default failure mode is a grader that approves everything.
+- Ask the writer for a citation with a short verbatim quote for each factual claim, so that the grader can search for the quote on the cited page.
+- Cap the number of revisions. The field `max_iterations` of Claude Managed Agents defaults to 3 and has a maximum of 20.
+- When you build the grader yourself, grade with code when a check can run as code. Use a model that is different from the model that produced the output.
 - Set a trust-score threshold appropriate to the domain (higher for medical/financial, lower for exploratory research).
-- In a swarm or multi-agent pipeline, verify at every agent boundary rather than only at the final output.
-- Store verification receipts when you need a compliance audit trail.
+- Keep the verification receipts when you need a compliance audit trail.
 
 ### Known implementations
 
-- [VeroQ Shield](https://github.com/veroq-ai/shield) -- claim-level verification with evidence chains, Python and TypeScript SDKs. Self-hosted Docker option for air-gapped deployments. An early-stage vendor project (a handful of commits, no releases, paid SaaS tiers from $24 to $399 per month); no affiliation between the pattern author and veroq-ai is disclosed.
+- [VeroQ Shield](https://github.com/veroq-ai/shield) -- claim-level verification against real-time evidence from the API of the vendor, with Python and TypeScript SDKs and a trust score from 0 to 1. The README names no self-hosted option. An early-stage vendor project (5 commits, no releases, paid tiers from $24 to $399 per month); no affiliation between the pattern author and veroq-ai is disclosed.
 - [OpenFactCheck](https://arxiv.org/abs/2405.05583) -- open-source library for the same claim-decomposition plus evidence-retrieval pipeline.
 
 ## Trade-offs
@@ -19546,9 +19555,9 @@ Spawn **specialized "Compilation Subagents"** to independently build and verify 
 
 - **Evidence Grade:** `medium`
 - **Most Valuable Findings:**
-  - Will Brown's talk motivates decoupling long I/O-bound build steps from the main model's inference to avoid context explosion
-  - Self-Refine (Madaan et al., 2023) supports the value of iterative feedback loops, without quantified gains for this use case
-  - CaMeL (Debenedetti et al., 2025) demonstrates verification before execution as a safety pattern
+  - Will Brown's talk keeps long tool output out of the main model's context, with the example of 100 websites that sub-agents read. The talk does not speak of build steps
+  - Self-Refine (Madaan et al., 2023) supports the value of iterative feedback loops, without quantified gains for this use case. A study of 2026 tests self-correction on seven models: only three benefit, and the largest gain is 3.4 percentage points
+  - CaMeL (Debenedetti et al., 2025) enforces security policies when tools are called, as a safety pattern. Its abstract does not describe a verification before execution
   - Claude Code documents first-party subagents that read files and run tools in their own context window, returning only findings
 - **Unverified / Unclear:** Quantitative impact on main agent context efficiency; optimal subagent parallelization strategies
 
@@ -19567,6 +19576,8 @@ sequenceDiagram
 ```
 
 ## How to use it
+
+**Currency (December 2026):** Claude Code still ships subagents that work in their own context window and return only a summary, and Anthropic recommends them for parallel work and for long output such as a full test run. Running out of context is rare on most current models, and a build is a check that Claude runs and reads itself. The pattern earns its cost when an eval shows that the build output degrades the main agent, or when independent modules must build in parallel. Sources: [Create custom subagents](https://code.claude.com/docs/en/sub-agents) (modified 2026-12-11); [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-11); [Building agents: When to fold subagents into your main agent loop](https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop) (2026-10-22).
 
 - **Subagent Definition:** Each subagent is a lightweight container or process with the appropriate runtime (e.g., JVM for Java code, Node for JavaScript).
 - **Integration in RL Loop:** Treat each subagent invocation as a **tool call** within the RL environment.

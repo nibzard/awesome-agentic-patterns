@@ -7,11 +7,13 @@ category: "Reliability & Eval"
 source: "https://www.youtube.com/watch?v=Xkwok_XXQgw"
 tags: [subagent, compilation, modularity, error-isolation]
 summary: "Spawns one subagent per module to build and check it, and returns only a short structured error list or artifact reference to the main agent"
-signals: ["Codebase has several independently buildable modules", "Build logs are too large for the main agent's context", "Need to find which module caused a build failure"]
-anti_signals: ["Single small module with short build output", "Modules depend tightly on each other's build order", "No infrastructure to run separate build environments"]
+signals: ["Codebase has several independently buildable modules that must build in parallel", "An eval shows that long build output degrades the main agent, or the output must stay out of its context", "Need to find which module caused a build failure in a large build log"]
+anti_signals: ["The main agent can run the build and read its exit code in a few tool calls", "Modules depend tightly on each other's build order", "Latency matters, or no infrastructure is available for separate build environments"]
 evidence_grade: medium
 evidence_snapshot: "Core mechanism comes from Will Brown's agentic-RL talk (subagent spawning for code subtasks). Related ideas appear in Self-Refine (Madaan et al., iterative refinement) and CaMeL (Debenedetti et al., verification before execution). Claude Code ships first-party subagents for this delegation; controlled studies are absent."
-updated_at: "2026-10-13"
+updated_at: "2026-12-14"
+last_reviewed: "2026-12-14"
+review_verdict: "scoped"
 ---
 
 ## Problem
@@ -41,9 +43,9 @@ Spawn **specialized "Compilation Subagents"** to independently build and verify 
 
 - **Evidence Grade:** `medium`
 - **Most Valuable Findings:**
-  - Will Brown's talk motivates decoupling long I/O-bound build steps from the main model's inference to avoid context explosion
-  - Self-Refine (Madaan et al., 2023) supports the value of iterative feedback loops, without quantified gains for this use case
-  - CaMeL (Debenedetti et al., 2025) demonstrates verification before execution as a safety pattern
+  - Will Brown's talk keeps long tool output out of the main model's context, with the example of 100 websites that sub-agents read. The talk does not speak of build steps
+  - Self-Refine (Madaan et al., 2023) supports the value of iterative feedback loops, without quantified gains for this use case. A study of 2026 tests self-correction on seven models: only three benefit, and the largest gain is 3.4 percentage points
+  - CaMeL (Debenedetti et al., 2025) enforces security policies when tools are called, as a safety pattern. Its abstract does not describe a verification before execution
   - Claude Code documents first-party subagents that read files and run tools in their own context window, returning only findings
 - **Unverified / Unclear:** Quantitative impact on main agent context efficiency; optimal subagent parallelization strategies
 
@@ -62,6 +64,8 @@ sequenceDiagram
 ```
 
 ## How to use it
+
+**Currency (December 2026):** Claude Code still ships subagents that work in their own context window and return only a summary, and Anthropic recommends them for parallel work and for long output such as a full test run. Running out of context is rare on most current models, and a build is a check that Claude runs and reads itself. The pattern earns its cost when an eval shows that the build output degrades the main agent, or when independent modules must build in parallel. Sources: [Create custom subagents](https://code.claude.com/docs/en/sub-agents) (modified 2026-12-11); [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-11); [Building agents: When to fold subagents into your main agent loop](https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop) (2026-10-22).
 
 - **Subagent Definition:** Each subagent is a lightweight container or process with the appropriate runtime (e.g., JVM for Java code, Node for JavaScript).
 - **Integration in RL Loop:** Treat each subagent invocation as a **tool call** within the RL environment.
