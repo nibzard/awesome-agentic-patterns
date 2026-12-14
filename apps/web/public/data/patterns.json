@@ -3545,7 +3545,9 @@
       "schema-validation-retry-cross-step-learning",
       "deterministic-grader-in-the-loop"
     ],
-    "updated_at": "2026-12-08",
+    "updated_at": "2026-12-14",
+    "last_reviewed": "2026-12-14",
+    "review_verdict": "unverified",
     "excerpt": "\n## Problem\nWhen agents both find and cite their own evidence, citations become one more thing the model can invent. In multi-agent report pipelines three failures tend to appear together:\n\n1. **Fabricated sources.** A finding cites a paper, patent or URL that was never retrieved. The title and DOI look plausible, so neither a reviewer agent nor a reader notices.\n2. **One source under several IDs.** The same paper reached through two search engines gets two IDs, and \"supported by three sources\" really means one.\n3. **Checks that trust the previous stage.** A reviewer or scorer agent checks the draft against the draft's own source list, so a fake that got into the draft passes every later stage.\n\nChecking each citation after the fact needs network access and judgement at the point where the pipeline has neither."
   },
   {
@@ -6065,8 +6067,10 @@
       "verbose-reasoning-transparency",
       "structured-output-specification"
     ],
-    "updated_at": "2026-10-13",
-    "excerpt": "\n## Problem\nReasoning models emit two kinds of tokens in one response: private chain-of-thought and the final answer. When a harness builds its \"result\" from the whole stream and then tries to remove the reasoning afterward with string heuristics, it eventually leaks. Reasoning has no stable delimiter, the shape differs per model and per version, and a single missed case commits raw chain-of-thought into a file, a memory store, a notification, or the context of the next agent in the chain.\n\nThat leak is not just cosmetic. Chain-of-thought routinely contains half-formed conclusions, discarded plans, and sensitive scratch data. Once it lands in a durable artifact it is indistinguishable from the intended answer, it inflates memory and context, and it can surface content the model never meant to publish."
+    "updated_at": "2026-12-14",
+    "last_reviewed": "2026-12-14",
+    "review_verdict": "changed",
+    "excerpt": "\n## Problem\nReasoning models emit two kinds of tokens in one response: reasoning and the final answer. At DeepSeek the reasoning is the raw chain of thought; at OpenAI, xAI, and Anthropic the API returns a summary or no readable text. When a harness builds its \"result\" from the whole stream and then tries to remove the reasoning afterward with string heuristics, it eventually leaks. Reasoning has no stable delimiter, the shape differs per model and per version, and a single missed case commits raw chain-of-thought into a file, a memory store, a notification, or the context of the next agent in the chain.\n\nThat leak is not just cosmetic. Chain-of-thought routinely contains half-formed conclusions, discarded plans, and sensitive scratch data. Once it lands in a durable artifact it is indistinguishable from the intended answer, it inflates memory and context, and it can surface content the model never meant to publish."
   },
   {
     "title": "Recursive Best-of-N Delegation",
@@ -7857,6 +7861,8 @@
       "Team needs fast policy iteration without review gates"
     ],
     "updated_at": "2026-11-25",
+    "last_reviewed": "2026-12-14",
+    "review_verdict": "confirmed",
     "excerpt": "\n## Problem\nWhen agents can modify policy/constitution text, safety regressions can be introduced gradually and go unnoticed. Without versioning, signatures, and policy review gates, teams cannot prove who changed what, why it changed, or whether critical safeguards were weakened."
   },
   {
