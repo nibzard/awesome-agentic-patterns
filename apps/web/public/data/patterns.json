@@ -3368,6 +3368,8 @@
       "Tasks require affinity to a specific worker's local state that cannot be externalized"
     ],
     "updated_at": "2026-10-14",
+    "last_reviewed": "2026-12-15",
+    "review_verdict": "confirmed",
     "excerpt": "\n## Problem\nWhen a fleet of autonomous agents pulls work from a shared task queue, three failure modes show up in combination:\n\n1. **Unfair distribution.** Plain round-robin assigns tasks evenly by count, not by cost. A worker that drew two long tasks falls behind while an idle worker receives the next one anyway.\n2. **Lost leases.** A worker that crashes mid-task leaves its task claimed forever. Without a timeout-and-recovery mechanism the task is never retried and the queue silently stalls.\n3. **Poison tasks.** A task that fails repeatedly gets retried forever, consuming fleet capacity and masking the underlying bug.\n\nTraditional job systems (Celery, Sidekiq, SQS) solve these for processes, but agent fleets have an additional wrinkle: tasks are long-running, non-idempotent by default, and the \"worker\" may be an LLM-driven agent whose failure mode is a hang rather than a clean exception."
   },
   {
@@ -4295,10 +4297,12 @@
       "Output from concurrent commands must not interleave"
     ],
     "anti_signals": [
-      "Work needs priorities, deadlines, or work stealing",
+      "Work needs deadlines, work stealing, or priorities without a bound on overtaking",
       "A single serial queue already gives enough throughput"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-15",
+    "last_reviewed": "2026-12-15",
+    "review_verdict": "changed",
     "excerpt": "\n## Problem\nTraditional agent systems serialize all operations through a single execution queue, creating bottlenecks that limit throughput. Concurrent execution is desirable but risky:\n\n- **Interleaving hazards**: Multiple commands writing to stdin/stdout simultaneously corrupt user-facing output\n- **Race conditions**: Shared state access without proper synchronization causes data corruption\n- **Deadlock risks**: Naive concurrent queuing can create circular dependencies between operations\n\nAgentic systems need parallelism to remain responsive (e.g., background tasks shouldn't block user interactions), but must preserve isolation guarantees."
   },
   {
@@ -7586,6 +7590,8 @@
       "ops"
     ],
     "updated_at": "2026-08-11",
+    "last_reviewed": "2026-12-15",
+    "review_verdict": "confirmed",
     "excerpt": "\n## Problem\nAn orchestrator that dispatches long-running agents needs to answer two questions continuously: *what work exists*, and *is it still wanted*. Two common answers both fail in production.\n\n**Edge-triggered dispatch.** A webhook or event fires and an agent starts. If the delivery is lost — receiver redeploy, outage, rate limit, a paused queue — the work silently never happens. Nothing is wrong anywhere; there is simply no record that anything should have occurred. Replaying the event stream is not a fix, because a second `issue.assigned` delivery starts a second agent.\n\n**A private queue inside the orchestrator.** Now there are two systems of record. The board says `In Review`; the orchestrator's table says `running`. They drift, and the drift is invisible until someone asks why an agent is still burning tokens on a ticket that was closed yesterday. Worse, the human's natural control gesture — dragging a card — does nothing, so cancellation needs a second control surface that the team does not have open.\n\nBoth failures share a root cause: dispatch is derived from *events about* the work rather than from *the state of* the work. That also leaves crash recovery as bespoke resume logic, and leaves the audit trail in agent logs no one reads instead of on the ticket everyone reads."
   },
   {

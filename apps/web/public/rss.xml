@@ -21,6 +21,20 @@
             <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
         </item>
         <item>
+            <title><![CDATA[Lane-Based Execution Queueing]]></title>
+            <description><![CDATA[Routes work into named lanes, each with its own queue and concurrency limit, so sessions never interleave and background jobs never block users]]></description>
+            <link>https://agentic-patterns.com/patterns/lane-based-execution-queueing</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/lane-based-execution-queueing</guid>
+            <category><![CDATA[Orchestration & Control]]></category>
+            <category><![CDATA[queueing]]></category>
+            <category><![CDATA[concurrency]]></category>
+            <category><![CDATA[lanes]]></category>
+            <category><![CDATA[isolation]]></category>
+            <category><![CDATA[parallelism]]></category>
+            <category><![CDATA[deadlock-prevention]]></category>
+            <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
             <title><![CDATA[402-First Machine Payments (Price-Before-Work Tool Purchases)]]></title>
             <description><![CDATA[Server returns an HTTP 402 price quote before doing work, and the agent pays the exact amount only if it fits its budget cap]]></description>
             <link>https://agentic-patterns.com/patterns/402-first-machine-payments</link>
@@ -265,26 +279,6 @@
             <category><![CDATA[worktrees]]></category>
             <category><![CDATA[scalability]]></category>
             <category><![CDATA[team-coordination]]></category>
-            <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Exact-Action Authorization Binding]]></title>
-            <description><![CDATA[Bind a short-lived approval to the complete action presented to the reviewer, rederive and compare that identity at the acting boundary before execution, and commit the write with its postcondition check and idempotency receipt in one transaction.]]></description>
-            <link>https://agentic-patterns.com/patterns/exact-action-authorization-binding</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/exact-action-authorization-binding</guid>
-            <category><![CDATA[Security & Safety]]></category>
-            <category><![CDATA[authorization]]></category>
-            <category><![CDATA[approval]]></category>
-            <category><![CDATA[tool-use]]></category>
-            <category><![CDATA[action-binding]]></category>
-            <category><![CDATA[TOCTOU]]></category>
-            <category><![CDATA[receipts]]></category>
-            <category><![CDATA[idempotency]]></category>
-            <category><![CDATA[transactions]]></category>
-            <category><![CDATA[postconditions]]></category>
-            <category><![CDATA[drift-detection]]></category>
-            <category><![CDATA[agent-writes]]></category>
-            <category><![CDATA[retries]]></category>
             <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
         </item>
     </channel>

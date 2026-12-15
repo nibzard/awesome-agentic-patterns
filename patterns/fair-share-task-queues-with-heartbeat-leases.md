@@ -15,6 +15,8 @@ anti_signals:
   - "A single agent processes tasks sequentially and the queue is short-lived"
   - "Tasks require affinity to a specific worker's local state that cannot be externalized"
 updated_at: "2026-10-14"
+last_reviewed: "2026-12-15"
+review_verdict: "confirmed"
 ---
 
 ## Problem

@@ -29,6 +29,8 @@ related:
   - filesystem-based-agent-state
 domains: ["coding", "ops"]
 updated_at: "2026-08-11"
+last_reviewed: "2026-12-15"
+review_verdict: "confirmed"
 ---
 
 ## Problem
