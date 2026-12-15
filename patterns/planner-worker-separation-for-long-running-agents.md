@@ -9,7 +9,9 @@ tags: [multi-agent, coordination, long-running, hierarchical, parallelism]
 summary: "Splits agents into planners that create tasks, workers that complete them in isolation, and a judge that decides each cycle whether to continue"
 signals: ["Many agents work in parallel on one large codebase for days or weeks", "Flat peer agents conflict, duplicate work, or wait on locks", "No agent owns hard problems or overall project direction"]
 anti_signals: ["Small task that one agent can finish in a single session", "No budget to run many concurrent agents", "No orchestration infrastructure for roles and task distribution"]
-updated_at: "2026-10-13"
+updated_at: "2026-12-14"
+last_reviewed: "2026-12-12"
+review_verdict: "contested"
 ---
 
 ## Problem
@@ -68,6 +70,8 @@ graph TD
 
 ## How to use it
 
+**Currency (December 2026):** Sources of 2026 support two sides of this pattern on current frontier models. A system of three roles scored higher than one agent on large tasks with Fable 5, Kimi K3, and GPT-5.6 Sol (August 2026). For one task, it used 14 times the credits and 13 times the wall time. Anthropic also built a C compiler with 16 agents of Claude Opus 4.6 and no orchestration agent, and a guide of December 2026 says to avoid fixed sub-agent roles. The pattern earns its cost when the task is large, the work separates into tasks, and one agent alone does not finish it on your model. Sources: [What it Takes for Coding Agents to Complete Large Software Tasks](https://factory.com/news/what-it-takes-for-coding-agents-to-complete-large-software-tasks) (2026-08-27); [Building a C compiler with a team of parallel Claudes](https://www.anthropic.com/research/building-c-compiler) (2026-02-05); [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (2026-12-08).
+
 **Use cases for planner-worker separation:**
 
 1. **Massive codebases**: Projects that would take human teams months (1M+ lines of code, 1000+ files)
@@ -78,7 +82,7 @@ graph TD
 **Implementation considerations:**
 
 - **Model choice per role**: Different models excel at different roles. Use planning-focused models for planners even if coding-focused models exist for workers.
-- **Fresh starts**: Each cycle should start fresh to combat drift and tunnel vision from long-running contexts.
+- **Fresh starts**: Each cycle should start fresh to combat drift and tunnel vision from long-running contexts. Cursor still needed periodic fresh starts in January 2026. One harness of Anthropic dropped its context resets with Claude Opus 4.5, because that model largely removed the habit to wrap up early (March 2026). Test the need on your model.
 - **Parallel planning**: Planners can spawn sub-planners, making the planning process itself parallel and recursive.
 - **Worker isolation**: Workers should be task-focused and not worry about coordination with other workers.
 
@@ -101,10 +105,11 @@ graph TD
 - **Cost**: Running hundreds of concurrent agents for weeks is expensive
 - **Not perfectly efficient**: Significant token waste, but far more effective than expected
 - **Still evolving**: Planners should wake up when tasks complete; agents sometimes run too long
+- **Counter-evidence of 2026**: Anthropic built a C compiler with 16 agents of Claude Opus 4.6 and no orchestration agent (February 2026). Each agent claimed a task by writing a text file. A guide on claude.dev of December 2026 says to avoid fixed sub-agent roles: a single agent with skills often did better than a team of specialists. A study in Nature Machine Intelligence on nine models up to Claude Sonnet 4.5, GPT-5, and Gemini-2.5 Pro finds a capability threshold. Above that threshold, more agents are unlikely to improve the result.
 
 ## Key Insights
 
-1. **Model choice matters**: GPT-5.2 models are better at extended autonomous work than Opus 4.5, which tends to stop early and take shortcuts. Different models excel at different roles - GPT-5.2 is a better planner than GPT-5.1-codex, even though the latter is coding-specific.
+1. **Model choice matters** (Cursor, January 2026): GPT-5.2 models were better at extended autonomous work than Opus 4.5, which tended to stop early and take shortcuts. Different models excel at different roles - GPT-5.2 was a better planner than GPT-5.1-codex, even though the latter is coding-specific. Compare the current models before you assign the roles.
 
 2. **Remove complexity**: Many improvements came from removing complexity rather than adding it. An initial "integrator" role for quality control created more bottlenecks than it solved - workers were already capable of handling conflicts.
 

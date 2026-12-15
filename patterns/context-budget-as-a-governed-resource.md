@@ -11,6 +11,8 @@ signals: ["Files are auto-loaded into every agent session", "Agents run unattend
 anti_signals: ["No always-loaded context and no unattended runs", "Cap sizing would abort legitimately heavy runs you cannot bound"]
 last_updated: "2026-06-11"
 updated_at: "2026-07-23"
+last_reviewed: "2026-12-14"
+review_verdict: "confirmed"
 ---
 
 ## Problem

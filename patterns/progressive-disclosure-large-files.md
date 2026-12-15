@@ -17,10 +17,12 @@ tags:
   - metadata
 slug: progressive-disclosure-large-files
 id: progressive-disclosure-for-large-files
-summary: "Puts only file metadata in the prompt and gives the agent load, peek, and extract tools to pull file content into context on demand"
+summary: "Uses the file reference and the range reads of the platform, or custom load, peek, and extract tools, to pull file content into context on demand"
 signals: ["Agent works with large PDFs, DOCX files, or images", "Files are much bigger than the relevant text they contain", "Workflows compare documents or read ticket attachments"]
-anti_signals: ["Files are small enough to load in full", "Extra tool round-trips are not acceptable"]
-updated_at: '2026-10-13'
+anti_signals: ["Files are small enough to load in full", "Extra tool round-trips are not acceptable", "The harness already reads files in pages, and the file is within the limits of the platform"]
+updated_at: '2026-12-14'
+last_reviewed: '2026-12-14'
+review_verdict: 'changed'
 ---
 
 ## Problem
@@ -75,6 +77,8 @@ Apply **progressive disclosure**: load file metadata first, then provide tools t
 
 ## How to use it
 
+**Currency (December 2026):** In Claude Code, the harness does the core of the pattern itself: one read returns at most 25,000 tokens, and Claude reads a larger file in pages with `offset` and `limit`. On the Claude API (application programming interface), a PDF within the limits of a request needs no extraction tool of your own, and the Files API gives a `file_id` for a large file. A study of 2026 on three model families, read as an abstract only, found the gain of progressive disclosure over raw-document navigation near zero on one book when the agent harness is strong. The same study found progressive disclosure decisive once the corpus grows too large to navigate by reading. The custom metadata and tools earn their cost in a harness without these defaults, for a format that the platform refuses, and for a task that spans many files. Sources: [Tools reference](https://code.claude.com/docs/en/tools) (modified 2026-12-11); [PDF support](https://platform.claude.com/docs/en/build-with-claude/pdf-support) (date not shown); [Is Progressive Disclosure All You Need for Long-Context Agents?](https://arxiv.org/abs/2607.17598) (2026-07-20).
+
 **Best for:**
 
 - Document comparison workflows (multiple PDFs)
@@ -84,9 +88,9 @@ Apply **progressive disclosure**: load file metadata first, then provide tools t
 
 **Implementation considerations:**
 
-- File `id` should be a stable reference for tool calls
-- `extract_file` should return simplified text (tables, text content)
-- Consider making `extract_file` return a virtual `file_id` for very large extractions
+- Use the file reference and the range reads of the platform before you build your own tools. Claude Code reads a text file in pages with `offset` and `limit`, and it reads a PDF longer than 10 pages in page ranges.
+- With the API of a model vendor, give the model a `file_id` and let it read the PDF. The Claude API and the OpenAI API read a PDF for you. The Claude API takes no `.docx` or `.xlsx` file in a document block, so convert that file to text or PDF first.
+- Keep your own `id` and your own `extract_file` for a file above the limits of the platform or in a format that it does not read. The tool should return simplified text (tables, text content), or a virtual `file_id` for a very large extraction.
 - Preloading first N KB is optional - can give agent initial context without full load
 - Cache extracted content to avoid re-processing; pick TTLs to match how often the underlying files change
 
@@ -131,4 +135,3 @@ def extract_file(file_id: str, extraction: str = "text") -> str:
 * Agent Skills use the same progressive-disclosure model for instructions: a `SKILL.md` with metadata loads up front and full instructions are read only on demand - https://code.claude.com/docs/en/skills
 * Related: [Progressive Tool Discovery](progressive-tool-discovery.md) - the same lazy-loading idea applied to tool definitions rather than file contents
 * Related: [Context-Minimization Pattern](context-minimization-pattern.md) - Complementary pattern for reducing context bloat
-* LangChain - Document loaders with metadata-first approach ([github.com/langchain-ai/langchain](https://github.com/langchain-ai/langchain))

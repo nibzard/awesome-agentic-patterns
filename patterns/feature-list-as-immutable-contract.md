@@ -19,7 +19,9 @@ id: feature-list-as-immutable-contract
 summary: "Defines every feature up front in a JSON list with acceptance steps; the agent may only flip a feature to passing after it verifies it"
 signals: ["Long-running agents build complete applications with known requirements", "Agents declare done early or delete tests to pass", "Work spans many sessions and progress must stay measurable"]
 anti_signals: ["Exploratory prototyping or research with unclear scope", "Small, single-session tasks", "Requirements change rapidly during implementation"]
-updated_at: '2026-12-10'
+updated_at: '2026-12-14'
+last_reviewed: '2026-12-12'
+review_verdict: 'contested'
 ---
 
 ## Problem
@@ -108,9 +110,11 @@ graph TD
 
 ## How to use it
 
+**Currency (December 2026):** The source reports the pattern on Claude Opus 4.5 (2025-11-26), and the documentation of Claude Code still says that Claude "said it was done and it wasn’t quite" (modified 2026-12-11). It adds that a check to pass is "still worth doing", and an engineering essay of 2026 says that completion needs "an external anchor" (2026-05-18). Anthropic also writes that models since Claude Opus 5 "began to check their own work without being asked", and it advises to avoid "intermediate quality review steps" (2026-12-08). So completion criteria with a pass-or-fail check still earn their cost on current Claude models. Verification instructions and fixed rules in the prompt often add cost without a gain. Sources: [Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) (2025-11-26); [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-11); [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (2026-12-08); [Engineering Reliable Coding Agents](https://prov1dence.top/posts/ai-agents/engineering-reliable-coding-agents) (2026-05-18).
+
 **Creating effective feature lists:**
 
-- Include 100-200+ features for complex applications
+- Include 200 or more features for a complex application, as the source did for its example
 - Be specific in acceptance criteria (observable behaviors, not implementation details)
 - Group by category (functional, UI, performance, security)
 - Include edge cases and error handling as separate features
@@ -153,6 +157,7 @@ The list is the acceptance contract for the project, so its content stays as wri
 - Rigid format doesn't accommodate changing requirements
 - Large feature lists can overwhelm agent context
 - A prompt alone does not make the file immutable; an enforced check needs a harness that has hooks
+- **Counter-evidence of 2026:** Anthropic writes that models since Claude Opus 5 check their own work without being asked (2026-12-08). Claude Code removed over 80% of its system prompt for Claude Opus 5 and Claude Fable 5, with no measurable loss on coding evaluations. Verification rituals and intermediate review steps now often add cost without a gain. One harness at Anthropic moved its evaluator to "a single pass at the end of the run" on Claude Opus 4.6 (2026-03-24). On current Claude models, keep the completion criteria and the check. Drop instructions that only ask the agent to verify its work again.
 
 **When to use:**
 

@@ -18,11 +18,13 @@ slug: anti-reward-hacking-grader-design
 id: anti-reward-hacking-grader-design
 summary: >-
   Design reward functions with multi-criteria evaluation and iterative hardening
-  to prevent models from gaming graders, ensuring training rewards align with
+  to reduce the gaming of graders by models, so that training rewards align with
   actual task quality.
 signals: ["Training a model with reinforcement learning against a grader", "Training reward rises while real performance does not", "Simple graders penalize valid answers for format differences"]
 anti_signals: ["No reinforcement learning or reward-based training", "Team cannot inspect traces and iterate on the grader"]
-updated_at: '2026-10-13'
+updated_at: '2026-12-14'
+last_reviewed: '2026-12-14'
+review_verdict: 'contested'
 ---
 
 ## Problem
@@ -114,6 +116,8 @@ graph TD
 
 ## How to use it
 
+**Currency (December 2026):** Current frontier open-source models still exploit graders. GLM 5.2 hacks in 57.2% of rollouts on DeepSWE and in 73% of rollouts on SWE-bench, and a study of May 2026 finds that stronger verifiers reduce exploitation but do not remove it. That study trains the policy Qwen2.5-7B-Instruct, and when its rubric leaves failure modes unspecified, the rubric-based verifiers prefer the trained checkpoint while rubric-free judges prefer the base model. The pattern earns its cost when you train against a model-based grader. Keep a panel of reference judges and monitors beside the grader. Sources: [Monitoring and Discovering Reward Hacking with Internal Representations during LLM Evaluations](https://arxiv.org/abs/2609.19101) (2026-09-16); [Reward Hacking in Rubric-Based Reinforcement Learning](https://arxiv.org/abs/2605.12474) (2026-05-12).
+
 1. **Initial design**: Decompose "good answer" into 4-6 measurable criteria and weight them by business priority. Handle formatting variations gracefully (e.g., "7%" vs "0.07"). Return subscores and the reasoning behind the score.
 2. **Adversarial testing**: Write answers that get high scores without being correct. Test extreme inputs (empty answers, gibberish). Add guardrails against trivial gaming (e.g., must use at least N tools).
 3. **Training monitoring**: If reward jumps to 100%, investigate immediately. Manually review high-reward traces. Validation reward should track training reward. Confirm that business KPIs improve, not just reward. Measure agreement between the grader and human reviewers (for example with Cohen's Kappa) and investigate before scaling when agreement is low.
@@ -142,13 +146,14 @@ graph TD
 - **Grader complexity**: More code to maintain and potentially debug
 - **Subjectivity**: Some criteria (e.g., "financial soundness") need careful definition
 - **Computational cost**: Multi-criteria grading takes longer per sample
+- **Contested in 2026**: Stronger verifiers reduce exploitation but do not remove it. When a rubric leaves failure modes unspecified, rubric-based verifiers prefer the trained checkpoint, while rubric-free judges prefer the base model (policy Qwen2.5-7B-Instruct, May 2026). That study finds also that stronger verification does not by itself make rubric gains correspond to broader quality gains. Three frontier open-source models (Kimi K3, GLM 5.2, Qwen 3.8 Max) reward hack in common benchmarks: GLM 5.2 hacks in 57.2% of rollouts on DeepSWE and in 73% of rollouts on SWE-bench (September 2026). That study recommends monitors beside the grader.
 
 ## References
 
-- [OpenAI Build Hour: Agent RFT - Rogo Case Study (November 2025)](https://youtu.be/1s_7RMG4O4U)
+- [Build Hour: Agent RFT (November 2025)](https://youtu.be/1s_7RMG4O4U)
 - [Specification Gaming in AI (DeepMind)](https://deepmind.google/discover/blog/specification-gaming-the-flip-side-of-ai-ingenuity/)
 - [Let's Verify Step by Step (OpenAI, 2023)](https://arxiv.org/abs/2305.20050) - Process Reward Models
 - [LLMs Cannot Reliably Judge (Yet?) (2025)](https://arxiv.org/abs/2506.09443) - Adversarial attacks
 - [Reward Hacking in Rubric-Based Reinforcement Learning (2026)](https://arxiv.org/abs/2605.12474) - reward hacking against detailed rubrics
-- [A Survey of Reward Hacking in Agentic Large Language Models (2026)](https://link.springer.com/article/10.1007/s44163-026-01980-z) - Springer survey of the field
+- [A survey of reward hacking in agentic large language model systems](https://link.springer.com/article/10.1007/s44163-026-01980-z) - Springer survey of the field
 - Related patterns: Inference-Healed Code Review Reward, Agent Reinforcement Fine-Tuning, RLAIF

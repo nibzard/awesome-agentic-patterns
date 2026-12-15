@@ -23,6 +23,8 @@ prerequisites:
   - "Root on the host to create users and install units"
 related: ["local-first-credential-broker", "custom-sandboxed-background-agent", "isolated-vm-per-rl-rollout"]
 updated_at: "2026-10-13"
+last_reviewed: "2026-12-12"
+review_verdict: "confirmed"
 ---
 
 ## Problem

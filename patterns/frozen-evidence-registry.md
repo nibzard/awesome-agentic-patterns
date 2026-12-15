@@ -15,7 +15,9 @@ anti_signals:
   - "The agent must discover new sources mid-reasoning, as in open-ended research"
   - "Evidence changes faster than a run lasts, so a frozen snapshot goes stale"
 related: ["agent-driven-research", "output-verification-loop", "structured-output-specification", "schema-validation-retry-cross-step-learning", "deterministic-grader-in-the-loop"]
-updated_at: "2026-12-08"
+updated_at: "2026-12-14"
+last_reviewed: "2026-12-14"
+review_verdict: "unverified"
 ---
 
 ## Problem
@@ -63,6 +65,8 @@ score  = weighted_total(scorer.subscores)   # code, not the model
 - **Unverified / Unclear:** no head-to-head comparison with agent-led retrieval has been run, so the reduction in fabricated citations has not been measured.
 
 ## How to use it
+
+**Currency (December 2026):** The only measured evidence of the mechanism comes from the reference implementation, and the README does not name the model of its frozen baseline. Two held-out cohorts of 30 runs each ran on `qwen3.7-plus` and `qwen3.8-max` in October 2026; the later runs on `deepseek-v4-pro` and `claude-opus-5-5` are spot checks or one run. Studies of 2026 still find hallucinated citation URLs and citation mistakes in deep research agents, on GPT-5, Claude Sonnet 4.5, Gemini 2.5, and older models. The README and the two studies above report no comparison of a frozen registry with agent-led retrieval. The pattern still earns its cost where code retrieves and validates the sources before the run and a fabricated citation costs more than a missing one. Sources: [GitHub - shuxiachai/academic-commercialization-agent: AI multi-agent tool that turns research papers into cited commercialization and tech-transfer assessments: TRL, patent landscape, market and risks. CrewAI + FastAPI, with a reproducible benchmark.](https://github.com/shuxiachai/academic-commercialization-agent) (date not shown); [Detecting and Correcting Reference Hallucinations in Commercial LLMs and Deep Research Agents](https://arxiv.org/html/2604.03173v1) (2026-04-03); [Who is the Agent to Blame? Localizing Faithfulness and Citation Mistakes in Agentic Deep Research](https://aclanthology.org/2026.emnlp-main.1681.pdf) (2026-10-24).
 
 - **Separate the two phases in code.** Retrieval, validation and deduplication run as plain functions before the agent framework starts. Save the registry with the run so a report can be audited later.
 - **Encode the domain in the ID.** Typed prefixes let a check reject a patent finding that cites a paper, and let each analyst see only its own slice.

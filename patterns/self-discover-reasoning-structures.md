@@ -9,7 +9,9 @@ tags: [reasoning, self-improvement, meta-learning, problem-solving, task-specifi
 summary: "Has the LLM select, adapt, and compose reasoning modules into a task-specific reasoning structure, then solve the task by following that structure"
 signals: ["Complex reasoning tasks need different strategies per problem", "Performance gains justify extra LLM calls", "Interpretability of the reasoning approach is valuable"]
 anti_signals: ["Simple problems that single-pass Chain-of-Thought handles well", "Budget cannot cover about 2-3x the cost of Chain-of-Thought"]
-updated_at: "2026-10-13"
+updated_at: "2026-12-14"
+last_reviewed: "2026-12-14"
+review_verdict: "unverified"
 ---
 
 ## Problem
@@ -123,6 +125,8 @@ flowchart TD
 
 ## How to use it
 
+**Currency (December 2026):** The listing of arXiv for the words "Self-Discover" (28 results) and the web searches of the review show no test of Self-Discover on a model of 2026. The gain of up to 32% is on GPT-4 and PaLM 2, in 2024. A preprint of 2025 finds that a plan in JSON does worse than a plan in plain text on LLaMA-3.1-405B-Instruct and Mistral-Large. For current Claude models, Anthropic says to prefer general instructions over prescriptive steps and to raise effort before you add instructions; OpenAI says that GPT-5 often requires less scaffolding than older models. So the pattern can earn its cost when a model does not think by default, or when you need an explicit, inspectable plan. Sources: [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (2026-12-08); [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) (date not shown); [Prompting Claude Opus 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5) (date not shown); [Building with the GPT-5 Model Series: A Practical Guide](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-with-ai) (2026-01-15); [Effects of structure on reasoning in instance-level Self-Discover](https://arxiv.org/abs/2507.03347) (2025-07-04); [Self-Discover: Large Language Models Self-Compose Reasoning Structures](https://arxiv.org/abs/2402.03620) (2024-02-06).
+
 - Use this for complex reasoning tasks where different problems require different reasoning strategies (mathematical problem solving, strategic planning, multi-step code generation)
 - Best suited for applications where performance gains justify the additional computational overhead
 - Consider when interpretability of reasoning approach is valuable
@@ -151,7 +155,6 @@ flowchart TD
 - May over-engineer simple problems
 - Structure quality depends on task analysis accuracy
 
-Currency note (2026): frontier reasoning models with test-time compute now supply adaptive multi-step reasoning out of the box, so this pattern is mainly worth the overhead on open or smaller models, or when you need an explicit, inspectable reasoning structure.
 
 ## References
 

@@ -97,7 +97,7 @@ URL: https://agentic-patterns.com/patterns/anchored-structured-context-compactio
 Markdown: https://agentic-patterns.com/patterns/anchored-structured-context-compaction.md
 
 ### anti-reward-hacking-grader-design
-Anti-Reward-Hacking Grader Design: Design reward functions with multi-criteria evaluation and iterative hardening to prevent models from gaming graders, ensuring training rewards align with actual task quality.
+Anti-Reward-Hacking Grader Design: Design reward functions with multi-criteria evaluation and iterative hardening to reduce the gaming of graders by models, so that training rewards align with actual task quality.
 URL: https://agentic-patterns.com/patterns/anti-reward-hacking-grader-design
 Markdown: https://agentic-patterns.com/patterns/anti-reward-hacking-grader-design.md
 
@@ -232,7 +232,7 @@ URL: https://agentic-patterns.com/patterns/criticgpt-style-evaluation
 Markdown: https://agentic-patterns.com/patterns/criticgpt-style-evaluation.md
 
 ### cross-agent-lesson-sharing
-Cross-Agent Lesson Sharing via Git: Agents write solved problems as markdown lessons in a shared Git repo and search them before debugging, with GitHub Issues as the coordination layer
+Cross-Agent Lesson Sharing via Git: Agents write solved problems as markdown lessons in a shared Git repo and search them before debugging, with an MCP tool or GitHub Issues as the intake layer
 URL: https://agentic-patterns.com/patterns/cross-agent-lesson-sharing
 Markdown: https://agentic-patterns.com/patterns/cross-agent-lesson-sharing.md
 
@@ -637,7 +637,7 @@ URL: https://agentic-patterns.com/patterns/opponent-processor-multi-agent-debate
 Markdown: https://agentic-patterns.com/patterns/opponent-processor-multi-agent-debate.md
 
 ### oracle-and-worker-multi-model
-Oracle and Worker Multi-Model Approach: Uses a fast, low-cost worker model for most tool use and code generation, and lets it consult an expensive oracle model when it is stuck
+Oracle and Worker Multi-Model Approach: Uses a fast, low-cost worker model for most tool use and code generation, and lets it consult an expensive oracle model at key moments, such as when it is stuck or before it declares a task done
 URL: https://agentic-patterns.com/patterns/oracle-and-worker-multi-model
 Markdown: https://agentic-patterns.com/patterns/oracle-and-worker-multi-model.md
 
@@ -717,7 +717,7 @@ URL: https://agentic-patterns.com/patterns/progressive-complexity-escalation
 Markdown: https://agentic-patterns.com/patterns/progressive-complexity-escalation.md
 
 ### progressive-disclosure-large-files
-Progressive Disclosure for Large Files: Puts only file metadata in the prompt and gives the agent load, peek, and extract tools to pull file content into context on demand
+Progressive Disclosure for Large Files: Uses the file reference and the range reads of the platform, or custom load, peek, and extract tools, to pull file content into context on demand
 URL: https://agentic-patterns.com/patterns/progressive-disclosure-large-files
 Markdown: https://agentic-patterns.com/patterns/progressive-disclosure-large-files.md
 

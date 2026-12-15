@@ -19,7 +19,9 @@ anti_signals:
 evidence_grade: high
 related: ["episodic-memory-retrieval-injection", "memory-synthesis-from-execution-logs", "schema-guided-graph-retrieval", "memory-reinforcement-learning-memrl"]
 domains: ["customer-support", "enterprise", "research"]
-updated_at: "2026-11-25"
+updated_at: "2026-12-14"
+last_reviewed: "2026-12-14"
+review_verdict: "contested"
 ---
 
 ## Problem
@@ -118,6 +120,8 @@ def consolidate():                                            # background job
 
 ## How to use it
 
+**Currency (December 2026):** Anthropic reports that a wrong or outdated note "can be read, and trusted, by Claude in a later session", and that a background pass over the transcripts corrects the note. An independent benchmark of April 2026 finds that six memory agents on GPT-4o-mini, with Mem0 among them, "reveal frequent reuse of invalid memories and failures to reconcile evolving memories". Mem0 now stores each fact in one call with no update step and ranks dated instances at retrieval; its README reports 94.4 on LongMemEval for the new algorithm on its managed platform. The pattern earns its cost when facts about one entity change over time and the history must stay readable; no source of 2026 measures write-time reconciliation on a named current frontier model. Sources: [The components of agent memory](https://www.anthropic.com/research/components-of-agent-memory) (2026-11-06); [From Recall to Forgetting: Benchmarking Long-Term Memory for Personalized Agents](https://arxiv.org/abs/2604.20006) (2026-04-21); [GitHub - mem0ai/mem0: The Memory Layer for AI Agents - Drop-in memory infrastructure for AI agents and apps. Context that persists. Built for production.](https://github.com/mem0ai/mem0) (date not shown).
+
 1. **Separate three kinds of record.** Durable facts (preferences, relationships, roles) get the full lifecycle. Episodic records get a date. Operational state (a running job, a cached answer) gets a time-to-live.
 2. **Resolve entities before you reconcile.** Match a candidate against the existing entities by name and by summary. Let a model make the final decision. Zep asks the model for "a name for the node that is the most complete full name".
 3. **Limit the candidate search.** Compare a candidate only with the stored facts of the same entity and the same predicate. Zep limits its duplicate check to "edges existing between the same entity pairs as the proposed new edge".
@@ -142,6 +146,7 @@ def consolidate():                                            # background job
 - An invalidation is a judgment of a model, and it can be wrong.
 - A graph with bi-temporal facts needs more schema and more operations than a vector collection.
 - Asynchronous consolidation delays the moment at which a new fact is retrievable.
+- An independent benchmark of April 2026 shows that memory agents still return invalid memories. On Memora, "Evaluations of four LLMs and six memory agents reveal frequent reuse of invalid memories and failures to reconcile evolving memories." ([From Recall to Forgetting: Benchmarking Long-Term Memory for Personalized Agents](https://arxiv.org/abs/2604.20006), April 2026). The six agents include Mem0, written Mem-0 on the page, and all used GPT-4o-mini for answer generation. The documentation of Mem0 states a limit of its ADD-only algorithm: "older facts are preserved rather than overwritten, so semantically similar prior facts can still surface alongside newer ones" ([Memory Evaluation](https://docs.mem0.ai/core-concepts/memory-evaluation), date not shown).
 
 ### Failure modes
 

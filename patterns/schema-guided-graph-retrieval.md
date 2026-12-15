@@ -23,7 +23,9 @@ summary: >-
   knowledge stays precise as domains change.
 signals: ["Multi-hop questions over private or domain-specific knowledge", "Flat chunk retrieval returns too much irrelevant context", "Domain ontology is stable enough to define types up front"]
 anti_signals: ["Simple vector search already gives enough precision", "No capacity for upfront schema design and ongoing governance"]
-updated_at: '2026-10-13'
+updated_at: '2026-12-14'
+last_reviewed: '2026-12-14'
+review_verdict: 'contested'
 ---
 
 ## Problem
@@ -107,6 +109,8 @@ The distinctive move is not "use a graph" by itself. It is **reusing one schema 
 
 ## How to use it
 
+**Currency (December 2026):** No page that this review opened tests the schema-guided pipeline on a current frontier model: the paper of 2025 measures it on DeepSeek-V3-0324 and Qwen3-32B. A preprint of May 2026 evaluates five frontier models with a 1M-token window, and finds single-fact retrieval at 1M tokens essentially solved on the three strongest, among them Claude Opus 4.7 and GPT-5.5. Multi-hop accuracy decays between 512K and 1M on some of the five models, and a study of June 2026 on Claude 3.7 Sonnet finds that simpler RAG variants give competitive performance at lower cost. That study also finds that an agent with a few tools scores higher than GraphRAG, and that more retrieval does not improve answer quality in proportion. The pattern earns its cost for multi-hop questions over a private corpus too large for the context window, when the schema is stable and a test on your base model confirms the gain. Sources: [Youtu-GraphRAG: Vertically Unified Agents for Graph Retrieval-Augmented Complex Reasoning](https://arxiv.org/html/2508.19855v3) (2025-09-03); [Retrieval and Multi-Hop Reasoning in 1M-Token Context Windows: Evaluating LLMs on Classical Chinese Text](https://arxiv.org/abs/2605.02173) (2026-05-04); [Is GraphRAG Needed? From Basic RAG to Graph-/Agentic Solutions with Context Optimization](https://arxiv.org/abs/2606.25656) (2026-06-24).
+
 Use this pattern when:
 
 - you need multi-hop reasoning over private or domain-specific knowledge;
@@ -119,7 +123,7 @@ Implementation guidance:
 1. Start with a **small seed schema**. Define only the entity, relation, and attribute types that materially improve retrieval quality.
 2. Store `schema_type` on extracted nodes and relations so the retriever can use it later.
 3. Have the decomposer return both **sub-questions** and **involved schema types**. Without the second output, decomposition does not help retrieval much.
-4. Apply typed filtering or typed ranking before global semantic search. This is where most of the precision gain comes from.
+4. Apply typed filtering or typed ranking before global semantic search.
 5. Add keyword/community layers only after the base graph works. They help large graphs, but they are not a substitute for good schema design.
 6. Put strict thresholds around schema evolution. Otherwise the graph will drift into ontology sprawl.
 7. Evaluate separately for:
@@ -145,6 +149,7 @@ Implementation guidance:
 - Schema evolution can introduce noisy or overlapping types if left unchecked.
 - More moving parts than simple vector search: extraction, graph maintenance, decomposition, typed retrieval, and aggregation.
 - Parallel sub-question retrieval improves coverage but increases orchestration complexity and latency variance.
+- Sources of 2026 do not settle the value of a graph for a current model. On Claude 3.7 Sonnet, one study finds that simpler RAG variants give competitive performance at lower cost, and that an agent with a few tools scores higher than GraphRAG. The same study finds that more retrieval does not improve answer quality in proportion. On five frontier models with a 1M-token window, multi-hop accuracy decays between 512K and 1M tokens for some models.
 
 ## References
 

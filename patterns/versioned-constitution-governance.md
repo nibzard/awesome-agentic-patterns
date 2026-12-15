@@ -10,6 +10,8 @@ summary: "Stores the agent constitution in a signed Git repository where the age
 signals: ["Agents can propose changes to their own policy or constitution", "Team must prove who changed a safety rule and why", "Need rollback of bad policy changes"]
 anti_signals: ["Policy is fixed and never changes", "Team needs fast policy iteration without review gates"]
 updated_at: "2026-11-25"
+last_reviewed: "2026-12-14"
+review_verdict: "confirmed"
 ---
 
 ## Problem
