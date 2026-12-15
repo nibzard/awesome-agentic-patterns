@@ -1526,7 +1526,7 @@ Consciously design and adapt workflows, task structures, and human-agent interac
 - **Structured Input/Output:** Define clear interfaces for how the agent receives information and delivers results.
 - **Iterative Feedback Loops:** Establish mechanisms for the agent to present intermediate work and for humans to provide corrective feedback without stifling the agent.
 - **Tool Provisioning:** Ensure the agent has access to the necessary tools and understanding of how to use them for the given workflow.
-- **Planning-Execution Separation:** Separate planning from execution—never implement before reviewing and approving the plan. This dramatically reduces waste and enables early course correction.
+- **Planning-Execution Separation:** For costly or unfamiliar work, separate planning from execution: review and approve the plan before the implementation, because that reduces waste and enables early course correction. For small and well-understood tasks, the approval before each task adds process that the problem does not require.
 - **Clear Handoff Protocols:** For multi-agent systems, define explicit handoff criteria, message formats, and context preservation to prevent infinite loops and responsibility confusion.
 
 This approach aims to create a collaborative environment where the agent's capabilities are maximized by a thoughtfully designed process.
@@ -1553,6 +1553,8 @@ flowchart TD
 
 ## How to use it
 
+**Currency (December 2026):** The guidance of Anthropic for Claude Opus 5 and Claude Fable 5 supports the goals and the autonomy: give the goal, the reasons, and the completion criteria, and avoid prescribed steps. The same vendor reports that Claude Code removed over 80% of its system prompt for these models with no measurable loss on coding evaluations. The guide for GPT-5 says that shorter, clearer instructions can perform better. The plan review before each task has two sides: Kiro keeps it for unfamiliar work and added a quick plan mode for well-understood features, and one practitioner finds plan mode less useful as models improve. The pattern earns its cost when the work is costly or unfamiliar, so a wrong implementation costs more than a plan review. Sources: [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (2026-12-08); [The new rules of context engineering for Claude 5 generation models](https://claude.dev/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models) (2026-07-24); [Building with the GPT-5 Model Series: A Practical Guide](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-with-ai) (2026-01-15); [Specs just got faster (and smarter)](https://kiro.dev/blog/faster-smarter-specs) (2026-05-12); [Plan mode is dead](https://www.aymannadeem.com/artificial/intelligence,/developer/tools/2026/09/24/plan-mode-is-dead.html) (2026-09-24).
+
 - Use this when humans and agents share ownership of work across handoffs.
 - Start with clear interaction contracts for approvals, overrides, and escalation.
 - Capture user feedback in structured form so prompts and workflows can improve.
@@ -1564,6 +1566,7 @@ flowchart TD
 
 * **Pros:** Creates clearer human-agent handoffs, better operational trust, and enables rapid iteration based on real-world feedback.
 * **Cons:** Needs explicit process design and coordination across teams. Multi-agent systems can become exponentially complex—fewer, well-designed agents often outperform complex architectures.
+* **Counter-evidence (2026):** The guidance of Anthropic for Claude Opus 5 and Claude Fable 5 says to avoid prescribing steps unless their order or completeness matters, and Kiro added a quick plan mode because its step-by-step approval flow can be more process than the problem requires. Review the plan before costly or unfamiliar work, and let small well-understood tasks run without a plan approval.
 
 ## References
 
@@ -18874,6 +18877,8 @@ The source article describes TASK DELTA as a human-driven loop: a person re-deri
 
 ## How to use it
 
+**Currency (December 2026):** A controlled benchmark of 2026 ran 50 Python tickets with `claude-sonnet-5` in each of its five arms. A spec paid for itself on feature and data-pipeline tickets and did not pay for itself on bug-fix, refactor, or test-writing tickets, and the gains showed on tickets that touch three or more files. The merged code did not match its own spec in 7.9% of the merged tickets with a spec, and the spec phase used 35.1% of the tokens. A preprint of 2026 reports more reliable agent behavior with specs and greater planning and review costs, and it finds that practitioners describe spec-code checks mainly when a change is complete rather than over time. The pattern earns its cost on feature work that touches three or more files, with a spec that a person reviews before the build. Sources: [Spec-Driven Development Benchmark 2026: Spec Kit vs Kiro vs BMAD vs OpenSpec vs No Spec on 50 Production Python Tickets](https://uvik.net/blog/spec-driven-development-benchmark) (modified 2026-12-13); [Spec-Driven Development as Prescribed and as Practiced](https://arxiv.org/abs/2608.25202) (2026-08-25).
+
 Write specifications first (Markdown files in git), then let agents scaffold from them. Documentation IS the spec: write it before code.
 
 Use tiered review: AI for patterns, humans for logic. Parallelize via git worktrees or multiple agents coordinating through shared spec files.
@@ -19780,7 +19785,9 @@ flowchart LR
 
 ## How to use it
 
-**Before invoking Task tool**, verify the subject meets all criteria:
+**Currency (December 2026):** The harness of Claude Code does the baseline: its documentation says that the transcript shows each delegation as a tool call row with the subagent name and a short task description. Claude uses the description of each subagent to decide when to delegate, and with agent teams enabled the model can pass a name on its own, which makes the subagent addressable. No page that the review read measures the effect of the subject on the result, and the guidance names no model. The best practices page says that handing the same task to a subagent does not make the answer any better, so the convention earns its cost only for parallel delegations that a person reviews later. Sources: [Create custom subagents](https://code.claude.com/docs/en/sub-agents) (modified 2026-12-11); [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-11).
+
+In Claude Code, the model writes the subject when it calls the Agent tool. The transcript shows each delegation as a tool call row with the subagent name and a short task description. With agent teams enabled, the model can also pass a `name` parameter on its own, which makes the subagent addressable after it finishes. Your part is the convention. Write a clear and brief description for each subagent definition, because Claude uses it to decide when to delegate. State the convention for subjects in the instructions when a person must review parallel delegations later. Check each subject in the transcript after the call, with these criteria:
 
 1. **Length check**: Minimum 3-4 words
 2. **Action check**: Starts with verb (Explore, Analyze, Search, Find)
@@ -19811,7 +19818,7 @@ From the author's nibzard-web session with 4 parallel subagents (self-reported; 
 - agent-a03b9c9: "Search implementation research"
 - agent-b84c3d1: "Log page analysis"
 
-Clear subjects let the main agent synthesize findings from each subagent. The general practice matches Anthropic's subagent guidance, which tells agents to write specific, task-scoped descriptions when delegating. No independent cross-tool validation exists: treat this as practical guidance, not a measured result.
+Clear subjects let the main agent synthesize findings from each subagent. The guidance of Claude Code tells you to write a clear description for each subagent definition, because Claude uses it to decide when to delegate, and the transcript shows each delegation as the subagent name followed by a short task description. No independent cross-tool validation exists: treat this as practical guidance, not a measured result.
 
 ## Trade-offs
 

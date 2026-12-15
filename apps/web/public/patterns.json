@@ -587,7 +587,9 @@
       "Task needs exact prescribed steps with no agent choice",
       "Team cannot invest in explicit process design"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-15",
+    "last_reviewed": "2026-12-15",
+    "review_verdict": "contested",
     "excerpt": "\n## Problem\nSimply providing an AI agent with a task is often not enough for optimal performance. If workflows are too rigid, or if humans micromanage the agent's technical decisions, the agent may struggle or produce suboptimal results. Agents perform best when given some degree of freedom and when the tasks are structured in a way that aligns with their strengths."
   },
   {
@@ -7040,16 +7042,18 @@
     "summary": "Makes a version-controlled spec the agent's main input, scaffolds code from it, and regenerates executable tests from it on every commit to catch drift",
     "signals": [
       "Loose prompts cause agents to drift from stakeholder intent",
-      "Requirements can be written as Markdown, OpenAPI, or JSON Schema",
+      "The change is a feature or a data pipeline that touches three or more files, where a spec paid off in a benchmark of 2026",
       "Team needs audit trails from code back to requirements",
       "Spec and code change often and drift apart"
     ],
     "anti_signals": [
       "Requirements are too coarse or unknown to specify",
-      "Quick exploratory work where writing a spec costs more than it saves",
+      "Bug fixes, refactors, test-writing tasks, and tickets of one or two files, where a spec did not pay for itself or showed little advantage in a benchmark of 2026",
       "CI capacity cannot run generated tests on each commit"
     ],
-    "updated_at": "2026-11-23",
+    "updated_at": "2026-12-15",
+    "last_reviewed": "2026-12-15",
+    "review_verdict": "scoped",
     "excerpt": "\n## Problem\nHand-crafted prompts or loose user stories leave room for ambiguity; agents can wander, over-interpret, or produce code that conflicts with stakeholder intent.\n\nA spec fixes that at the start, but it introduces a second problem. Even in spec-first projects, implementations drift as code evolves and the spec changes (or vice-versa). Silent divergence erodes the trust the spec was meant to provide."
   },
   {
@@ -7333,7 +7337,9 @@
       "No subagent delegation in the workflow",
       "Single short delegation that nobody will reference again"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-15",
+    "last_reviewed": "2026-12-15",
+    "review_verdict": "changed",
     "excerpt": "\n## Problem\nWhen delegating work to subagents via the Task tool, empty or generic task subjects make conversations:\n\n- **Untraceable**: Cannot identify what a subagent was working on\n- **Unreferencable**: Cannot discuss specific subagent work later\n- **Confusing**: Multiple subagents with empty subjects are indistinguishable\n\nFrom 48 Task invocations across 88 sessions, empty task subjects were identified as a major pain point (the author's own session analysis; the repository that hosted it is no longer online, so treat the counts as anecdotal). This pattern has strong academic foundations in multi-agent communication standards (FIPA ACL, KQML) and distributed systems naming principles (REST, MapReduce)."
   },
   {
