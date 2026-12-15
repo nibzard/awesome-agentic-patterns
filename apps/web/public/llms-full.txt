@@ -788,16 +788,17 @@ The team explicitly avoids a "model selector" dropdown and instead presents thes
 
 - **Evidence Grade:** `medium`
 - **Most Valuable Findings:**
-  - Industry platforms implement personality modes via system prompts and temperature parameters (Anthropic: Normal/Concise/Explanatory/Formal; OpenAI: Default/Cynic/Robot/Listener/Nerd)
+  - Two vendors expose the depth of work as a parameter of one model: `reasoning_effort` on GPT-5 and the effort parameter on Claude Opus 5.5
   - Multi-agent frameworks (AutoGen, CrewAI) support role-based personality configuration through `system_message` and backstory parameters
 - **Unverified:** Long-term stability of personality-based modes as models evolve
-- **Currency (October 2026):** The episode evidence is from early 2026. Amp's second season (premiered September 2026) pivoted the product toward remote-controllable parallel agents, so the specific mode lineup above may no longer match the product. Treat the mode-to-model mapping as version-specific: re-run your own personality tests whenever you upgrade a model, and expect to retune modes when models change.
 
 ## How to use it
 
+**Currency (December 2026):** The source product still has no model selector, but its agent modes are now the depth levels `low`, `medium`, `high`, and `ultra`, and each mode combines several models, prompts, and tools. A mode that serves one model only no longer holds: the harness stays tuned to a specific model, and two vendors expose the fast-versus-deep axis as a parameter of one model. GPT-5 has `reasoning_effort` and Claude Opus 5.5 has an effort parameter; a playbook on claude.dev says to try a higher effort before you add instructions. The episode named Opus 4.5, GPT-5.2 Codex, and Haiku, and the page of Amp now lists Opus 5.5 as the model that runs long tasks. The pattern earns its cost when a product offers modes by depth of work, each with its own prompts, tools, and expectations, and tests each mapping again when a model changes. Sources: [Model Selector](https://ampcode.com/model-selector) (date not shown); [Models](https://learn.chatgpt.com/docs/models) (date not shown); [Building with the GPT-5 Model Series: A Practical Guide](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-with-ai) (2026-01-15); [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (2026-12-08).
+
 **Implementation checklist:**
 
-- [ ] **Identify model personalities** in your stack through internal testing
+- [ ] **Test each model at each effort level** in your stack through internal testing, and note its working style
 - [ ] **Create mode names** that describe the working style, not the model
 - [ ] **Differentiate UX** - make each mode feel distinct
 - [ ] **Configure tools per mode** - optimize for the model's strength
@@ -805,13 +806,13 @@ The team explicitly avoids a "model selector" dropdown and instead presents thes
 
 **When to use each mode:**
 
-**Smart Mode (Opus-like):**
+**Smart mode (low effort):**
 - Quick configuration tasks
 - Debugging with rapid iteration
 - Tasks requiring frequent human feedback
 - "Set up my .zshrc and reload it" style tasks
 
-**Deep Mode (GPT-5.2-like):**
+**Deep mode (high effort):**
 - Well-scoped problems
 - Big tasks with clear requirements
 - Research and information gathering
@@ -7041,13 +7042,15 @@ async def reasoner(utterance, turn, cancel):
 
 ## How to use it
 
+**Currency (December 2026):** The split now ships in the platform of one vendor: OpenAI writes that GPT-Live consults frontier models such as GPT-5.5 on a separate asynchronous path, which decouples talking from deeper thinking. Pipecat still marks `LLMWithBackend` as alpha; by default, a frontend service that sets a reasoning default runs at its lowest reasoning effort, and a backend at the default effort of the provider. The paper of 2024 reports a qualitative study on Gemini 1.5 Flash, and no page that the review read gives a number of latency or a result of accuracy on a current model. A text frontend pays one whole inference before it delegates, and a voice model cannot hide an arbitrarily slow response. The pattern earns its cost when a live user needs a reply at once while tool work runs; a batch task needs no split. Sources: [How we built a realtime system for responsive voice AI in six months](https://openai.com/index/continuous-voice-interaction-with-gpt-live) (2026-08-03); [LLM with a Backend](https://docs.pipecat.ai/pipecat/learn/llm-with-backend) (modified 2026-10-29); [Dissecting GPT-Live](https://desh2608.github.io/2026-09-11-dissecting-gpt-live) (2026-09-11).
+
 1. **Write the belief schema first.** Give each field a name and a type: goal, facts, plan, phase, open questions. If the schema is not clear, the split is not ready.
 2. **Assign one writer to each record.** The Reasoner writes the belief. The Talker writes the dialogue history. A late write must never overwrite a field that the other role owns.
 3. **Keep the Talker off the tool path.** Make one generation per turn. If the reply needs a tool, the Talker says that it will check, and the Reasoner runs the tool.
 4. **Derive the wait switch from the belief.** Do not wait on each turn "to be safe". Count the share of turns that wait, and watch the latency of the reply.
 5. **Tag each Reasoner run with its turn.** Commit a result only when its turn is the current turn. Cancel the tools of a superseded run, or let a new request join the run in flight.
 6. **Bound the Talker.** Instruct it to state facts and to make commitments only from the belief. When the user asks for a plan and the belief holds no plan, the Talker waits or asks a question.
-7. **Select a model for each role.** [Budget-Aware Model Routing with Hard Cost Caps](budget-aware-model-routing-with-hard-cost-caps.md) sets the spend limit of each role.
+7. **Select a model for each role, or one model at two effort levels.** By default, Pipecat runs a frontend service that sets a reasoning default at the lowest reasoning effort of the model, and a backend at the default effort of the provider. The frontend can also be a speech-to-speech model that delegates by design, such as GPT-Live of OpenAI. [Budget-Aware Model Routing with Hard Cost Caps](budget-aware-model-routing-with-hard-cost-caps.md) sets the spend limit of each role.
 8. **Test the races.** Cover an interruption during a run, a request that supersedes the run, and a result that arrives after the user changed the topic. The example of Pipecat includes behavioral evals for these cases, such as cancel and replace, partial cancel, and a result during an interruption.
 9. **Compose with the voice and handoff patterns.** [Voice Agent Turn-Taking & Barge-In Handling](voice-agent-turn-taking-barge-in.md) supplies the filler for a slow tool call and the barge-in that a Reasoner run must respect. When the background work needs a person, [Seamless Background-to-Foreground Handoff](seamless-background-to-foreground-handoff.md) carries the context to the foreground.
 

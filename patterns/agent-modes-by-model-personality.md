@@ -9,7 +9,9 @@ tags: [model-personality, interaction-modes, multi-model, ux-design, agent-behav
 summary: "Offers separate working modes, each with its own prompts, tools, UI, and expectations, tuned to one model's working style"
 signals: ["Product uses several models with different working styles", "Some tasks need fast interaction and others need long autonomous research"]
 anti_signals: ["Product uses one model for all tasks", "Users only want to pick the best model", "Team cannot test and maintain several modes"]
-updated_at: "2026-10-13"
+updated_at: "2026-12-15"
+last_reviewed: "2026-12-15"
+review_verdict: "changed"
 ---
 
 ## Problem
@@ -78,16 +80,17 @@ The team explicitly avoids a "model selector" dropdown and instead presents thes
 
 - **Evidence Grade:** `medium`
 - **Most Valuable Findings:**
-  - Industry platforms implement personality modes via system prompts and temperature parameters (Anthropic: Normal/Concise/Explanatory/Formal; OpenAI: Default/Cynic/Robot/Listener/Nerd)
+  - Two vendors expose the depth of work as a parameter of one model: `reasoning_effort` on GPT-5 and the effort parameter on Claude Opus 5.5
   - Multi-agent frameworks (AutoGen, CrewAI) support role-based personality configuration through `system_message` and backstory parameters
 - **Unverified:** Long-term stability of personality-based modes as models evolve
-- **Currency (October 2026):** The episode evidence is from early 2026. Amp's second season (premiered September 2026) pivoted the product toward remote-controllable parallel agents, so the specific mode lineup above may no longer match the product. Treat the mode-to-model mapping as version-specific: re-run your own personality tests whenever you upgrade a model, and expect to retune modes when models change.
 
 ## How to use it
 
+**Currency (December 2026):** The source product still has no model selector, but its agent modes are now the depth levels `low`, `medium`, `high`, and `ultra`, and each mode combines several models, prompts, and tools. A mode that serves one model only no longer holds: the harness stays tuned to a specific model, and two vendors expose the fast-versus-deep axis as a parameter of one model. GPT-5 has `reasoning_effort` and Claude Opus 5.5 has an effort parameter; a playbook on claude.dev says to try a higher effort before you add instructions. The episode named Opus 4.5, GPT-5.2 Codex, and Haiku, and the page of Amp now lists Opus 5.5 as the model that runs long tasks. The pattern earns its cost when a product offers modes by depth of work, each with its own prompts, tools, and expectations, and tests each mapping again when a model changes. Sources: [Model Selector](https://ampcode.com/model-selector) (date not shown); [Models](https://learn.chatgpt.com/docs/models) (date not shown); [Building with the GPT-5 Model Series: A Practical Guide](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-with-ai) (2026-01-15); [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (2026-12-08).
+
 **Implementation checklist:**
 
-- [ ] **Identify model personalities** in your stack through internal testing
+- [ ] **Test each model at each effort level** in your stack through internal testing, and note its working style
 - [ ] **Create mode names** that describe the working style, not the model
 - [ ] **Differentiate UX** - make each mode feel distinct
 - [ ] **Configure tools per mode** - optimize for the model's strength
@@ -95,13 +98,13 @@ The team explicitly avoids a "model selector" dropdown and instead presents thes
 
 **When to use each mode:**
 
-**Smart Mode (Opus-like):**
+**Smart mode (low effort):**
 - Quick configuration tasks
 - Debugging with rapid iteration
 - Tasks requiring frequent human feedback
 - "Set up my .zshrc and reload it" style tasks
 
-**Deep Mode (GPT-5.2-like):**
+**Deep mode (high effort):**
 - Well-scoped problems
 - Big tasks with clear requirements
 - Research and information gathering
