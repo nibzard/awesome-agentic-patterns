@@ -7,9 +7,11 @@ category: "Tool Use & Environment"
 source: "https://github.com/openclaw/openclaw/blob/main/src/agents/auth-profiles/external-cli-sync.ts"
 tags: [credentials, oauth, token-sync, keychain, cli-integration, auth-reuse]
 summary: "Reads AI credentials from other tools' keychains and config files and syncs them into the agent's store, with TTL-cached reads, refresh fences, and persisted ownership"
-signals: ["Users already sign in to the same providers through other CLIs or tools", "Stale or expired tokens cause auth failures during sessions", "Credentials drift between tools"]
-anti_signals: ["Headless environments with no OS keychain access", "The agent is the only tool that holds credentials for the provider", "Policy forbids reading credentials owned by other tools"]
-updated_at: "2026-11-23"
+signals: ["Users already sign in to the same providers through other CLIs or tools", "Stale or expired tokens cause auth failures during sessions", "Credentials drift between tools", "The agent runs on the machine of the user in a session that reads no untrusted input, and the user agrees to the copy"]
+anti_signals: ["Headless environments with no OS keychain access", "The agent reads untrusted input: an injected instruction can leak the synced credentials, so keep the credential outside the agent process with a credential broker or an outbox", "Policy forbids reading credentials owned by other tools"]
+updated_at: "2026-12-15"
+last_reviewed: "2026-12-15"
+review_verdict: "scoped"
 ---
 
 ## Problem
@@ -86,6 +88,8 @@ function isPersistedExternalCliAuthProfile(params: {
 **Historical revision:** Earlier Clawdbot releases synced Claude Code, Codex CLI, and Qwen Portal credentials directly, with near-expiry triggers (~10 minutes), token-to-OAuth upgrades, and duplicate detection inside one sync pass. That logic now lives in per-provider plugins; only the MiniMax owner keeps the direct path shown above.
 
 ## How to use it
+
+**Currency (December 2026):** The OpenClaw file keeps the MiniMax owner, the refresh fence, and the cache of 15 minutes on 2026-12-15. A commit of 2026-12-13 removed the source comments that the code blocks above hold. Malware now collects the authentication files of AI tools, and on macOS a process of the user can read the credential of the Claude Code CLI from the keychain with no prompt. The pattern earns its cost when the agent runs on the machine of the user, reads no untrusted input, and the user agrees to the copy. For an agent that reads untrusted input, keep the credential outside the agent process with a credential broker or an outbox. Sources: [openclaw/src/agents/auth-profiles/external-cli-sync.ts at main · openclaw/openclaw · GitHub](https://github.com/openclaw/openclaw/blob/main/src/agents/auth-profiles/external-cli-sync.ts) (date not shown); [Infostealers Are Targeting AI: What Aokigahara Infostealer Reveals About the New Developer Attack Surface](https://blog.checkpoint.com/ai-security/infostealers-are-targeting-ai-what-aokigahara-infostealer-reveals-about-the-new-developer-attack-surface) (2026-10-23); [Skipping the lock: A Claude Code CLI weakness lets any macOS process read stored credentials](https://www.silverfort.com/blog/skipping-the-lock-a-claude-code-cli-weakness-lets-any-macos-process-read-stored-credentials) (2026-07-28); [Breaking Claude Code Opus 5 Auto Mode](https://simonwillison.net/2026/Aug/27/breaking-claude-code-opus-5-auto-mode/) (2026-08-27).
 
 1. **Identify credential sources**: Map external tools that store credentials for the same providers (Anthropic, OpenAI, etc.).
 2. **Implement credential readers**: For each source, write a function that reads credentials from its secure store (keychain, config file).

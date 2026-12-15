@@ -107,6 +107,21 @@
             <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
         </item>
         <item>
+            <title><![CDATA[Credential-Free Outbox]]></title>
+            <description><![CDATA[The agent writes finished work as a file to an outbox and a separate short-lived job with its own token delivers it, so the agent never holds a credential that can publish anything]]></description>
+            <link>https://agentic-patterns.com/patterns/credential-free-outbox</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/credential-free-outbox</guid>
+            <category><![CDATA[Security & Safety]]></category>
+            <category><![CDATA[credentials]]></category>
+            <category><![CDATA[prompt-injection]]></category>
+            <category><![CDATA[least-privilege]]></category>
+            <category><![CDATA[git]]></category>
+            <category><![CDATA[ci]]></category>
+            <category><![CDATA[containment]]></category>
+            <category><![CDATA[outbox]]></category>
+            <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
             <title><![CDATA[Cross-Cycle Consensus Relay]]></title>
             <description><![CDATA[Each loop cycle reads a structured relay document, does its work, and atomically writes back decisions, open questions, and the single next action]]></description>
             <link>https://agentic-patterns.com/patterns/cross-cycle-consensus-relay</link>
@@ -283,18 +298,6 @@
             <category><![CDATA[confidence]]></category>
             <category><![CDATA[guard-rails]]></category>
             <category><![CDATA[determinism]]></category>
-            <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Inference-Healed Code Review Reward]]></title>
-            <description><![CDATA[Replaces a binary tests-passed reward with a critic that scores correctness, style, performance, and security, explains low scores, and combines them]]></description>
-            <link>https://agentic-patterns.com/patterns/inference-healed-code-review-reward</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/inference-healed-code-review-reward</guid>
-            <category><![CDATA[Feedback Loops]]></category>
-            <category><![CDATA[reward-modeling]]></category>
-            <category><![CDATA[code-review]]></category>
-            <category><![CDATA[inference-healing]]></category>
-            <category><![CDATA[quality-assessment]]></category>
             <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
         </item>
     </channel>

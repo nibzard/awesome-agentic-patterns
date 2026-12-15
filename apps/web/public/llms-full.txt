@@ -4658,6 +4658,9 @@ courier (scheduled or event-driven, outside the agent sandbox):
 
 ## How to use it
 
+**Currency (December 2026):** GitHub now ships this shape for an agent that runs in a GitHub Actions job. In GitHub Agentic Workflows, the agent job runs with read-only permissions, and separate jobs create the issue, the comment, or the pull request. For an agent that runs outside a job, the courier still earns its cost. The `GITHUB_TOKEN` expires when the job finishes, its pushes start no new workflow run, and a push that changes a workflow file needs a credential that the job token lacks. In August 2026, one author claims an attack that makes a Claude Code agent on Opus 5 run planted code in auto mode 80% of the time. Sources: [The outbox: agents that hold no credentials at all](https://tinysystems.io/blog/the-outbox/) (2026-08-29); [Security Architecture | GitHub Agentic Workflows](https://github.github.com/gh-aw/introduction/architecture) (date not shown); [GITHUB_TOKEN - GitHub Docs](https://docs.github.com/en/actions/concepts/security/github_token) (date not shown); [Safe Outputs (Pull Requests) | GitHub Agentic Workflows](https://github.github.com/gh-aw/reference/safe-outputs-pull-requests) (date not shown); [Breaking Claude Code Opus 5 Auto Mode](https://simonwillison.net/2026/Aug/27/breaking-claude-code-opus-5-auto-mode/) (2026-08-27).
+
+- When the agent runs in a GitHub Actions job, use the safe outputs of GitHub Agentic Workflows before you build a courier. The agent job runs with read-only permissions, and separate jobs create the issue, the comment, or the pull request. Build your own courier when the agent runs outside a GitHub Actions job, for example in a long-lived pod.
 - Run the courier outside the agent's sandbox, with a token scoped to the target repository and as short-lived as the platform allows.
 - Read bundles through an argv-only channel and never interpolate agent-written text into a shell command. The bundle name allow-list is part of the pattern, not decoration.
 - Rebase in the courier. A bundle made from an old clone can carry stale workflow files, and some CI tokens are not allowed to push changes to workflows even incidentally.
@@ -8298,6 +8301,8 @@ function isPersistedExternalCliAuthProfile(params: {
 
 ## How to use it
 
+**Currency (December 2026):** The OpenClaw file keeps the MiniMax owner, the refresh fence, and the cache of 15 minutes on 2026-12-15. A commit of 2026-12-13 removed the source comments that the code blocks above hold. Malware now collects the authentication files of AI tools, and on macOS a process of the user can read the credential of the Claude Code CLI from the keychain with no prompt. The pattern earns its cost when the agent runs on the machine of the user, reads no untrusted input, and the user agrees to the copy. For an agent that reads untrusted input, keep the credential outside the agent process with a credential broker or an outbox. Sources: [openclaw/src/agents/auth-profiles/external-cli-sync.ts at main · openclaw/openclaw · GitHub](https://github.com/openclaw/openclaw/blob/main/src/agents/auth-profiles/external-cli-sync.ts) (date not shown); [Infostealers Are Targeting AI: What Aokigahara Infostealer Reveals About the New Developer Attack Surface](https://blog.checkpoint.com/ai-security/infostealers-are-targeting-ai-what-aokigahara-infostealer-reveals-about-the-new-developer-attack-surface) (2026-10-23); [Skipping the lock: A Claude Code CLI weakness lets any macOS process read stored credentials](https://www.silverfort.com/blog/skipping-the-lock-a-claude-code-cli-weakness-lets-any-macos-process-read-stored-credentials) (2026-07-28); [Breaking Claude Code Opus 5 Auto Mode](https://simonwillison.net/2026/Aug/27/breaking-claude-code-opus-5-auto-mode/) (2026-08-27).
+
 1. **Identify credential sources**: Map external tools that store credentials for the same providers (Anthropic, OpenAI, etc.).
 2. **Implement credential readers**: For each source, write a function that reads credentials from its secure store (keychain, config file).
 3. **Define profile IDs**: Assign stable IDs to each external source (e.g., `minimax-cli`, one profile per provider plugin).
@@ -9223,8 +9228,9 @@ Polling must be a pure read with no side effects, so a nervous caller can check
 as often as it likes.
 
 First-party alternatives now cover part of this need. Claude Code Remote
-Control delegates cloud sessions to a local machine, and Routines or desktop
-scheduled tasks run work without the developer present. Reach for those when
+Control runs the session on your machine and shows it in a web or mobile
+window, and Routines or desktop scheduled tasks run work without the
+developer present. Reach for those when
 the agent platform is the same vendor on both sides. The spool design still
 wins when the host side is your own daemon with a custom operation whitelist,
 when you need a durable audit trail of every request, or when the cloud side is
@@ -9247,6 +9253,8 @@ not a Claude product at all.
   filesystem-watch trigger is implementation-specific and unmeasured here.
 
 ## How to use it
+
+**Currency (December 2026):** Claude Code now has first-party ways to run work on your machine: Remote Control drives a local session from another device, and Desktop scheduled tasks run while the app is open. Cloud scheduled tasks, formerly routines, run in the cloud, with no access to your local files. Remote Control makes outbound requests only and opens no inbound port, but the computer has to stay on and the `claude` process has to keep running. The spool design still earns its cost when the agent runs in a sandbox that Remote Control cannot drive, or when tasks must outlive the sandbox. It also earns its cost when the host needs its own operation whitelist and a durable record of each request. Sources: [Continue local sessions from any device with Remote Control](https://code.claude.com/docs/en/remote-control) (modified 2026-12-14); [Schedule recurring tasks in Claude Code Desktop](https://code.claude.com/docs/en/desktop-scheduled-tasks) (modified 2026-12-09); [Automate work with scheduled tasks](https://code.claude.com/docs/en/routines) (modified 2026-12-14).
 
 Reach for this when **the agent and the work live in different trust or
 lifetime domains** and the work must happen on specific hardware:
