@@ -4966,14 +4966,17 @@
     "summary": "Queries every communication platform in parallel through adapters that share one schema, then merges, deduplicates, and ranks the results",
     "signals": [
       "Users search for messages without knowing which platform holds them",
-      "Each platform has a CLI or API with search support",
-      "Cross-platform audit or compliance searches"
+      "A platform has no connector, so you write an adapter with search support for it",
+      "Cross-platform audit or compliance searches, where you want a merge that you can reproduce"
     ],
     "anti_signals": [
       "All communication is on one platform",
-      "Privacy rules do not allow aggregating data across platforms"
+      "Privacy rules do not allow aggregating data across platforms",
+      "Your platforms have connectors in claude.ai, and Enterprise Search (Team and Enterprise plans) can search them for you"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-15",
+    "last_reviewed": "2026-12-15",
+    "review_verdict": "changed",
     "excerpt": "\n## Problem\nUsers communicate across multiple platforms (email, Slack, iMessage, etc.) and need to search for information that might exist in any of them. Searching each platform manually is slow and error-prone. An agent tasked with \"find what X said about Y\" must know which platform to check—or check all of them."
   },
   {
@@ -5007,10 +5010,12 @@
     ],
     "anti_signals": [
       "Esoteric one-off integrations where Zapier or n8n is enough",
-      "Rapid prototype before a custom build",
+      "A platform trigger already covers the event: Claude Code scheduled tasks and GitHub Agentic Workflows start workflows on schedules, web requests, and repository events",
       "Non-technical users need self-service automation"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-15",
+    "last_reviewed": "2026-12-15",
+    "review_verdict": "changed",
     "excerpt": "\n## Problem\nAn internal agent only provides value when its workflows are initiated. Building out a library of workflow initialization mechanisms (triggers) is core to agent adoption. Without easy triggers, employees can't effectively automate their day-to-day workflows."
   },
   {
@@ -6800,7 +6805,9 @@
       "Signals are noisy with many false positives",
       "No cooldowns, rate limits, or kill switch to stop runaway activation"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-15",
+    "last_reviewed": "2026-12-15",
+    "review_verdict": "changed",
     "excerpt": "\n## Problem\nMost agent workflows are **command-driven**: a user types a prompt, the agent acts. This creates a bottleneck — the agent only works when someone tells it to.\n\nIn domains like sales, security, DevOps, and finance, the right moment to act is determined by **external signals** (a prospect visits a pricing page, a CVE drops, a deployment fails, a stock hits a threshold). By the time a human notices and prompts the agent, the window has often closed.\n\nPolling dashboards or relying on human triage doesn't scale. The agent needs a mechanism to **watch for signals and self-activate** when conditions are met."
   },
   {

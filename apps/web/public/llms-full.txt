@@ -13191,6 +13191,8 @@ search_all() {
 
 ## How to use it
 
+**Currency (December 2026):** The adapters are now connectors of the platform. The Model Context Protocol (MCP) server of Slack is a plugin of Claude Code with a tool to search messages and files, and the Gmail connector of Claude searches emails. The connectors of claude.ai are available in Claude Code automatically when you sign in with a claude.ai account. Enterprise Search (Team and Enterprise plans) makes Claude search across the connected tools and synthesize a unified response, so the model does the merge. This review recommends a custom aggregator only for a platform without a connector, such as Apple Messages, and for a merge that an audit must reproduce. Sources: [Connect Claude Code to tools via MCP](https://code.claude.com/docs/en/mcp) (modified 2026-12-14); [Overview | Slack Developer Docs guide](https://docs.slack.dev/ai/slack-mcp-server/) (date not shown); [Connect to Claude | Slack Developer Docs guide](https://docs.slack.dev/ai/slack-mcp-server/connect-to-claude) (date not shown); [Use Google Workspace connectors | Claude Help Center](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors) (date not shown); [Enterprise search · Claude 101 · Claude Academy](https://academy.claude.com/courses/claude-101/enterprise-search) (date not shown).
+
 **When to apply:**
 
 - User asks "where did someone mention X"
@@ -13200,7 +13202,7 @@ search_all() {
 
 **Implementation steps:**
 
-1. Create CLI wrappers for each platform with consistent output format (JSON)
+1. Use a connector or an MCP server for each platform that has one, such as the Slack MCP server and the Gmail connector in Claude Code. Write a CLI wrapper with JSON output only for a platform without a connector.
 2. Define a common schema: `{platform, sender, timestamp, content, url}`
 3. Build parallel dispatch mechanism (bash background jobs, sub-agents, or async)
 4. Implement result ranking (by recency, relevance, or platform priority)
@@ -13301,6 +13303,8 @@ Platform Event → Webhook → Agent Trigger → Workflow Execution
 
 ## How to use it
 
+**Currency (December 2026):** The platforms now give the most common triggers. Claude Code scheduled tasks run on a schedule, on a web request to the task endpoint, or on GitHub events, and channels push chat messages and webhooks into a session (both in research preview). On the Slack side, Anthropic retired its Slack integration for Claude Code and points to Claude Tag in its place for Team and Enterprise plans. GitHub Agentic Workflows start workflows on issues, labels, and schedules. Build a custom trigger only for a platform or a nuance that these do not cover, such as a Slack reacji or a status filter on a Notion database. Sources: [Automate work with scheduled tasks](https://code.claude.com/docs/en/routines) (modified 2026-12-14); [Push events into a running session with channels](https://code.claude.com/docs/en/channels) (modified 2026-12-11); [Claude Code in Slack](https://code.claude.com/docs/en/slack) (modified 2026-11-25); [GitHub Agentic Workflows](https://github.github.com/gh-aw/) (date not shown).
+
 **Implementation considerations:**
 
 **Authentication and authorization:**
@@ -13370,9 +13374,9 @@ scheduled_triggers:
     via: "github_actions"
 ```
 
-**Why not Zapier/n8n?**
+**Platform triggers, Zapier or n8n, or a custom build?**
 
-The author chose custom implementation over existing automation platforms:
+Check the triggers of your agent platform first, before you build a custom trigger. For the rest, the author chose a custom implementation over existing automation platforms:
 
 - **Full control**: Quality details facilitate adoption better than generic integration constraints
 - **Nuanced behavior**: Custom handling of entity resolution, error cases
@@ -18328,6 +18332,8 @@ The agent has full autonomy within the workflow scope but cannot exceed it — a
 
 ## How to use it
 
+**Currency (December 2026):** The trigger layer of this pattern is now part of the agent platform. Claude Code scheduled tasks run on a schedule, on a web request to the task endpoint, or on GitHub events, and channels push webhooks into a session (research preview). GitHub Agentic Workflows run on schedules and repository events, with filters on labels and a one-shot label command. The pages put the threshold in the caller: a monitoring tool calls the task endpoint when an error threshold is crossed. So the rule layer of this pattern (thresholds and cooldowns) stays with the caller, before the endpoint of the trigger. Sources: [Automate work with scheduled tasks](https://code.claude.com/docs/en/routines) (modified 2026-12-14); [Push events into a running session with channels](https://code.claude.com/docs/en/channels) (modified 2026-12-11); [LabelOps | GitHub Agentic Workflows](https://github.github.com/gh-aw/patterns/label-ops) (date not shown).
+
 **Start with one signal source and one workflow.** Example use cases:
 
 - **DevOps**: Monitor deployment logs → detect anomalies → trigger rollback investigation
@@ -18336,9 +18342,10 @@ The agent has full autonomy within the workflow scope but cannot exceed it — a
 - **Finance**: Monitor price feeds → detect threshold crossings → execute hedging strategy
 
 **Prerequisites:**
-- A CLI-first skill set (see: CLI-First Skill Design)
+- A trigger on your agent platform for each signal source, or a small router before the platform endpoint that holds your rules
+- A CLI-first skill set (see: CLI-Native Agent Orchestration)
 - At least one structured signal source
-- Defined activation thresholds per signal type
+- Defined activation thresholds and cooldowns per signal type, in the monitoring tool or in the router
 
 **Key considerations:**
 - Start with high-confidence signals (low false-positive rate) to build trust
