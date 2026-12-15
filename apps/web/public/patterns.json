@@ -828,7 +828,9 @@
       "Pipeline has thousands of steps",
       "Final output must be identical between runs"
     ],
-    "updated_at": "2026-07-23",
+    "updated_at": "2026-12-15",
+    "last_reviewed": "2026-12-15",
+    "review_verdict": "changed",
     "excerpt": "\n## Problem\nComplex data analysis tasks often require running many sequential or parallel processing steps, each producing intermediate artifacts that feed into subsequent stages. Manually coordinating these steps — ensuring correct ordering, aggregating outputs, and producing a final unified result — is tedious and error-prone. Traditional scripting approaches hardcode the pipeline, making it inflexible when steps need to be added, reordered, or debugged."
   },
   {
@@ -4191,14 +4193,18 @@
     "summary": "Spawns several agents in parallel on the same problem, often with different perspectives, then merges their ideas into one set of options",
     "signals": [
       "Task needs a wide range of ideas or solution approaches",
+      "Each agent gets a perspective that can work without waiting for the other agents",
       "A single agent keeps converging on the same answer",
-      "A coordinator agent or human can synthesize the outputs"
+      "A lead session, a coordinator agent, or a human can synthesize the outputs"
     ],
     "anti_signals": [
-      "Task has one clear correct answer",
-      "Budget cannot cover several parallel agent runs"
+      "Task has one clear correct answer; the documentation of Claude Code says that the same task handed to a subagent does not make the answer better",
+      "Budget cannot cover several parallel agent runs, because each agent has its own context window and consumes tokens on its own",
+      "The parts depend on each other and must wait for each other, so a single session is more effective"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-15",
+    "last_reviewed": "2026-12-15",
+    "review_verdict": "scoped",
     "excerpt": "\n## Problem\nFor complex problems or creative ideation, a single AI agent instance might get stuck in a local optimum or fail to explore a diverse range of solutions. Generating a breadth of ideas can be challenging for a sequential, monolithic process."
   },
   {
@@ -4475,13 +4481,17 @@
     "signals": [
       "Many untrusted documents feed one decision",
       "One malicious item must not influence results for other items",
-      "Items are independent and each gets a constrained answer"
+      "Items are independent and each gets a typed answer that code validates",
+      "The reducer is deterministic code, or a privileged model that sees validated values only"
     ],
     "anti_signals": [
       "Decision needs context across items",
-      "Only a few trusted items to process"
+      "Only a few trusted items to process",
+      "A map worker needs tools, memory, or more than one turn to answer"
     ],
-    "updated_at": "2026-11-25",
+    "updated_at": "2026-12-15",
+    "last_reviewed": "2026-12-15",
+    "review_verdict": "scoped",
     "excerpt": "\n## Problem\nWhen many untrusted documents are processed in a single reasoning context, one malicious item can influence global conclusions. This creates cross-document contamination where a single poisoned input affects unrelated items and final decisions."
   },
   {

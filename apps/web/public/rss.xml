@@ -22,6 +22,20 @@
             <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
         </item>
         <item>
+            <title><![CDATA[Artifact-Driven Analysis Pipeline Orchestration]]></title>
+            <description><![CDATA[Has an agent run independent analysis scripts, read their structured reports, and merge them into one final report or visualization]]></description>
+            <link>https://agentic-patterns.com/patterns/multi-step-analysis-pipeline-orchestration</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/multi-step-analysis-pipeline-orchestration</guid>
+            <category><![CDATA[Orchestration & Control]]></category>
+            <category><![CDATA[pipeline]]></category>
+            <category><![CDATA[multi-step]]></category>
+            <category><![CDATA[orchestration]]></category>
+            <category><![CDATA[report-generation]]></category>
+            <category><![CDATA[data-analysis]]></category>
+            <category><![CDATA[claude-code]]></category>
+            <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
             <title><![CDATA[Autonomous Workflow Agent Architecture]]></title>
             <description><![CDATA[Runs multi-step engineering workflows in containers with tmux sessions, sleep-based monitoring, checkpoints, and context-aware error recovery]]></description>
             <link>https://agentic-patterns.com/patterns/autonomous-workflow-agent-architecture</link>
@@ -144,6 +158,20 @@
             <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
         </item>
         <item>
+            <title><![CDATA[Iterative Multi-Agent Brainstorming]]></title>
+            <description><![CDATA[Spawns several agents in parallel on the same problem, often with different perspectives, then merges their ideas into one set of options]]></description>
+            <link>https://agentic-patterns.com/patterns/iterative-multi-agent-brainstorming</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/iterative-multi-agent-brainstorming</guid>
+            <category><![CDATA[Orchestration & Control]]></category>
+            <category><![CDATA[multi-agent]]></category>
+            <category><![CDATA[brainstorming]]></category>
+            <category><![CDATA[parallel processing]]></category>
+            <category><![CDATA[idea generation]]></category>
+            <category><![CDATA[sub-agents]]></category>
+            <category><![CDATA[collaborative ideation]]></category>
+            <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
             <title><![CDATA[Lane-Based Execution Queueing]]></title>
             <description><![CDATA[Routes work into named lanes, each with its own queue and concurrency limit, so sessions never interleave and background jobs never block users]]></description>
             <link>https://agentic-patterns.com/patterns/lane-based-execution-queueing</link>
@@ -155,6 +183,18 @@
             <category><![CDATA[isolation]]></category>
             <category><![CDATA[parallelism]]></category>
             <category><![CDATA[deadlock-prevention]]></category>
+            <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[LLM Map-Reduce Pattern]]></title>
+            <description><![CDATA[Processes each untrusted document in its own sandboxed LLM call with a constrained output, then aggregates the results with deterministic code]]></description>
+            <link>https://agentic-patterns.com/patterns/llm-map-reduce-pattern</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/llm-map-reduce-pattern</guid>
+            <category><![CDATA[Orchestration & Control]]></category>
+            <category><![CDATA[map-reduce]]></category>
+            <category><![CDATA[sub-agents]]></category>
+            <category><![CDATA[isolation]]></category>
+            <category><![CDATA[untrusted-data]]></category>
             <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
         </item>
         <item>
@@ -255,46 +295,6 @@
             <category><![CDATA[tool-reliability]]></category>
             <category><![CDATA[graceful-degradation]]></category>
             <category><![CDATA[resilience]]></category>
-            <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Agent Reinforcement Fine-Tuning (Agent RFT)]]></title>
-            <description><![CDATA[Trains model weights with reinforcement learning on real tool calls and custom graders to improve domain-specific tool use and multi-step reasoning]]></description>
-            <link>https://agentic-patterns.com/patterns/agent-reinforcement-fine-tuning</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/agent-reinforcement-fine-tuning</guid>
-            <category><![CDATA[Learning & Adaptation]]></category>
-            <category><![CDATA[reinforcement-learning]]></category>
-            <category><![CDATA[fine-tuning]]></category>
-            <category><![CDATA[tool-use]]></category>
-            <category><![CDATA[multi-step-rl]]></category>
-            <category><![CDATA[agent-training]]></category>
-            <category><![CDATA[exploration]]></category>
-            <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Anti-Reward-Hacking Grader Design]]></title>
-            <description><![CDATA[Design reward functions with multi-criteria evaluation and iterative hardening to reduce the gaming of graders by models, so that training rewards align with actual task quality.]]></description>
-            <link>https://agentic-patterns.com/patterns/anti-reward-hacking-grader-design</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/anti-reward-hacking-grader-design</guid>
-            <category><![CDATA[Reliability & Eval]]></category>
-            <category><![CDATA[reward-hacking]]></category>
-            <category><![CDATA[grading]]></category>
-            <category><![CDATA[reinforcement-learning]]></category>
-            <category><![CDATA[adversarial-robustness]]></category>
-            <category><![CDATA[agent-rft]]></category>
-            <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Authenticated Authority Channel]]></title>
-            <description><![CDATA[Preserve a distinguishable channel for authenticated intent so retrieved content can inform reasoning without granting itself authority.]]></description>
-            <link>https://agentic-patterns.com/patterns/authenticated-authority-channel</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/authenticated-authority-channel</guid>
-            <category><![CDATA[Security & Safety]]></category>
-            <category><![CDATA[prompt-injection]]></category>
-            <category><![CDATA[authorization]]></category>
-            <category><![CDATA[provenance]]></category>
-            <category><![CDATA[control-plane]]></category>
-            <category><![CDATA[tool-use]]></category>
             <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
         </item>
     </channel>

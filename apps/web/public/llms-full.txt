@@ -2090,6 +2090,8 @@ The agent acts as both the scheduler (deciding what to run and when) and the int
 
 ## How to use it
 
+**Currency (December 2026):** In Claude Code, the harness of Anthropic, the first plain prompt in a fresh session usually does the right thing without setup. The documentation of Claude Code says to keep CLAUDE.md short and to put a procedure in a skill, so the pipeline procedure goes into a skill. A tutorial for a chemistry package shows the same steps with Codex and Claude Code: the agent runs the calculation, writes a script that analyzes the results, and reports in markdown or HTML. Anthropic recommends code where deterministic rules are enough, so the schedule of a fixed set of scripts can be code. The agent earns its cost when it reads the intermediate reports and merges them into one output. Sources: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-11); [Extend Claude with skills](https://code.claude.com/docs/en/skills) (modified 2026-12-14); [Run Jobs with AI Agents: Codex and Claude Code](https://www.scm.com/doc/Tutorials/GettingStarted/ai-agents/ai-agents.html) (date not shown); [How Anthropic's engineers turn ideas into AI agents](https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents) (2026-12-07).
+
 **When to apply:**
 
 - You have a collection of analysis scripts that each process the same input data from different angles
@@ -2099,7 +2101,7 @@ The agent acts as both the scheduler (deciding what to run and when) and the int
 **Implementation approach:**
 
 1. Structure each analysis step as an independent script with a consistent interface (same input path, predictable output location)
-2. Use a configuration file (e.g., `CLAUDE.md`) to teach the agent about the pipeline: which scripts exist, execution order, output locations
+2. Put the pipeline procedure in a skill. Keep `CLAUDE.md` short, and hold in it only what the agent cannot work out from the code itself, such as an order of steps that no script encodes
 3. Let the agent execute each script, monitor for errors, and collect outputs
 4. Have the agent read all intermediate reports and generate the final artifact
 
@@ -11218,6 +11220,8 @@ flowchart TD
 
 ## How to use it
 
+**Currency (December 2026):** The documentation of Claude Code gives the example of three teammates that explore a problem from different angles, and the lead session synthesizes the findings. Agent teams are disabled by default, and they use significantly more tokens than a single session. A study of 2026 on up to 12 frontier models finds that the gain from parallel sampling decreases with the model release date. The documentation of Claude Code says that the same task handed to a subagent does not make the answer better. The pattern earns its cost when the task has no single correct answer, each agent gets a different perspective, and a coordinator or a human synthesizes the outputs. Sources: [Orchestrate teams of Claude Code sessions](https://code.claude.com/docs/en/agent-teams) (modified 2026-12-14); [How Inference Compute Shapes Frontier LLM Evaluation](https://arxiv.org/html/2606.17930v1) (2026-06-16); [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-11).
+
 - Use this when you need diverse perspectives or want to avoid local optimum trapping.
 - Assign distinct roles or perspectives to each agent (e.g., critic, optimist, technical realist).
 - Limit to 2-4 agents for manageable coordination (practitioner guidance, not a measured threshold); note that research on sampling-and-voting finds accuracy generally improves with more agents, so add agents when the task rewards coverage and you can afford the runs.
@@ -11967,6 +11971,8 @@ flowchart LR
 ```
 
 ## How to use it
+
+**Currency (December 2026):** The primary source is from 2025, and its description of the pattern names no model. No page of 2026 that the review read measures this pattern on a current frontier model. A guide of Microsoft still names the isolation of untrusted content in quarantined inference environments as a control, and OpenAI designs its agents so that the impact of manipulation is constrained. The structured outputs of Anthropic guarantee a response that conforms to the schema, so a map worker can return a typed value that code parses without a retry. The pattern earns its cost when many untrusted items are independent, each item needs only a typed answer, and the decision needs no context across items. Sources: [Defend against indirect prompt injection attacks](https://learn.microsoft.com/en-us/security/zero-trust/sfi/defend-indirect-prompt-injection) (modified 2026-11-04); [Designing AI agents to resist prompt injection](https://openai.com/index/designing-agents-to-resist-prompt-injection/) (2026-03-11); [Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) (date not shown).
 
 File triage, document summarization, resume filters, code migration verification—any N-to-1 decision where each item's influence should stay local.
 
