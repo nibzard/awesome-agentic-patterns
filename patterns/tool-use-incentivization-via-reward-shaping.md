@@ -7,9 +7,11 @@ category: "Feedback Loops"
 source: "https://www.youtube.com/watch?v=Xkwok_XXQgw"
 tags: [tool-use, reward-shaping, coding-agent, RL]
 summary: "Gives dense RL rewards for useful intermediate tool calls such as compile, lint, and test so the agent learns to use tools instead of only thinking"
-signals: ["Training a coding agent with reinforcement learning", "Agent uses thinking tokens instead of calling tools", "Final-only rewards are too sparse to learn from"]
-anti_signals: ["No RL training loop, only prompting", "Team cannot design and tune per-tool reward functions"]
-updated_at: "2026-10-13"
+signals: ["Training a coding agent that you host with reinforcement learning", "Agent uses thinking tokens instead of calling tools", "Final-only rewards are too sparse to learn from", "Each intermediate reward is a verifiable result of a tool call, such as a passing test"]
+anti_signals: ["No RL training loop, only prompting", "Team cannot design and tune per-tool reward functions", "An intermediate reward does not measure real progress, so the model can learn to optimize the checklist instead of the task"]
+updated_at: "2026-12-15"
+last_reviewed: "2026-12-15"
+review_verdict: "scoped"
 ---
 
 ## Problem
@@ -58,6 +60,8 @@ trajectory.append((state, action, tool_output, local_reward))
 ```
 
 ## How to use it
+
+**Currency (December 2026):** No page that the review read tests per-tool reward shaping on a current frontier model. Sources of 2026 support dense rewards for models that you train: a preprint finds that smaller models benefit from staged rewards, and a report scores a 122B terminal agent by its passing assertions. The results that report numbers take their signal from execution or from the probability of the right answer, not from a hand-tuned reward for each tool. A guide of July 2026 gives shaped tool rewards only as an example and warns that too much shaping teaches the model to optimize the checklist instead of the task. The pattern earns its cost when you train a model that you host and each intermediate signal measures real progress. Sources: [Demystifying Reinforcement Learning for Long-Horizon Tool-Using Agents: A Comprehensive Recipe](https://arxiv.org/abs/2603.21972) (2026-03-23); [T1: Terminal Agent Reinforcement Learning for Long-Horizon Tasks](https://jyyang26.github.io/t1) (2026-09-08); [Mastering Agentic Techniques: AI Agent Reinforcement Learning](https://developer.nvidia.com/blog/mastering-agentic-techniques-ai-agent-reinforcement-learning) (2026-07-01); [Information Gain-based Policy Optimization: A Simple and Effective Approach for Multi-Turn Search Agents](https://arxiv.org/abs/2510.14967) (2025-10-16).
 
 - **Instrumentation:** Wrap tool calls (e.g., `compile()`, `run_linter()`, `pytest`) with functions that return a binary or graded success signal.
 - **Hyperparameter Tuning:** Adjust reward magnitudes so that the agent does not "overfit" to one tool (e.g., getting lint rewards repeatedly without actual functionality).

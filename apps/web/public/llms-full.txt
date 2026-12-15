@@ -14538,6 +14538,8 @@ Unlike explicit programming, the parallelization emerges from exploration, from 
 
 ## How to use it
 
+**Currency (December 2026):** A current frontier model makes parallel tool calls without training: the documentation of Anthropic says that Claude 4 and later models make parallel tool calls by default. The same page says that Claude Fable 5.1 may issue fewer parallel tool calls in long agent loops, and it points to a batching instruction for that case. The documentation of OpenAI says that models from GPT-5 can call functions in parallel, and a preprint of February 2026 obtains 62.2% on BrowseComp with GPT-5-Medium and its intrinsic parallel tool calling. The page of OpenAI on model optimization says that eligible existing customers can create new training jobs until December 15, 2026. In the case of Cognition, a fine-tuned model needed 4 rounds where the base model needed 8 to 10, so the pattern earns its cost for a model that you host and train. Sources: [Parallel tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use) (date not shown); [Function calling](https://developers.openai.com/api/docs/guides/function-calling) (date not shown); [W&D:Scaling Parallel Tool Calling for Efficient Deep Research Agents](https://arxiv.org/abs/2602.07359) (2026-02-07); [Model optimization](https://developers.openai.com/api/docs/guides/fine-tuning) (date not shown); [Build Hour: Agent RFT](https://www.youtube.com/watch?v=1s_7RMG4O4U) (date not shown).
+
 **Prerequisites:**
 
 Your infrastructure must support parallel tool execution:
@@ -17123,7 +17125,7 @@ Native server-side schema enforcement has become the default for major providers
 
 ### 1. Multi-attempt retry with detailed feedback
 
-Industry practice uses 2-3 retry attempts. The Self-Refine line of work (Madaan et al., ICLR 2024) shows that iterative refinement with feedback improves output quality, without quantifying a percentage.
+Industry practice uses 2-3 retry attempts. The Self-Refine line of work (Madaan et al., ICLR 2024) shows that iterative refinement with feedback improves output quality. Its abstract reports a gain of about 20% absolute on average across 7 tasks, on GPT-3.5, ChatGPT, and GPT-4.
 
 ```typescript
 async function invokeWithRetry<T>(
@@ -17212,6 +17214,8 @@ sequenceDiagram
 
 ## How to use it
 
+**Currency (December 2026):** Two large vendors enforce the schema on the server: the page of Anthropic on structured outputs says that no retries are needed for schema violations, and its beta headers are no longer required. The page of OpenAI says that your application still needs to handle refusals and incomplete responses and to validate any business rules that the schema does not express. A preprint of June 2026 finds that a strict template-driven control method that nearly eliminates syntax errors leaves substantial structural and semantic errors. The pattern earns its cost when the provider does not enforce the schema, or when you validate rules that a JSON Schema cannot express, such as business rules. Sources: [Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) (date not shown); [Structured model outputs](https://developers.openai.com/api/docs/guides/structured-outputs) (date not shown); [Empirical Study for Structured Output Control in LLMs for Software Engineering](https://arxiv.org/abs/2606.09395) (2026-06-08).
+
 ### 1. Define strict schemas
 
 Use strict schemas with clear error messages:
@@ -17280,7 +17284,7 @@ const context: AgentContext = {
 
 - [HyperAgent GitHub Repository](https://github.com/hyperbrowserai/HyperAgent) - Original implementation (see `src/agent/tools/agent.ts` lines 424-509)
 - [Zod Validation Documentation](https://zod.dev/) - Schema validation library
-- [Self-Refine: Iterative Refinement with Self-Feedback](https://arxiv.org/abs/2303.17651) - Madaan et al., ICLR 2024 (iterative refinement with feedback; no percentage claim)
+- [Self-Refine: Iterative Refinement with Self-Feedback](https://arxiv.org/abs/2303.17651) - Madaan et al., ICLR 2024 (iterative refinement with feedback; the abstract reports ~20% absolute gain on average across 7 tasks, on GPT-3.5, ChatGPT, and GPT-4)
 - [OpenAI Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs) - server-side schema enforcement that removes the syntactic half of this pattern's job
 - [Anthropic Structured Outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) - JSON outputs plus strict tool use, generally available after a 2025-11-13 beta
 - Distinct from [Structured Output Specification](structured-output-specification.md): that pattern constrains output format at generation time, while this pattern retries validation failures and accumulates errors across steps when enforcement is unavailable or insufficient
@@ -20677,6 +20681,8 @@ trajectory.append((state, action, tool_output, local_reward))
 ```
 
 ## How to use it
+
+**Currency (December 2026):** No page that the review read tests per-tool reward shaping on a current frontier model. Sources of 2026 support dense rewards for models that you train: a preprint finds that smaller models benefit from staged rewards, and a report scores a 122B terminal agent by its passing assertions. The results that report numbers take their signal from execution or from the probability of the right answer, not from a hand-tuned reward for each tool. A guide of July 2026 gives shaped tool rewards only as an example and warns that too much shaping teaches the model to optimize the checklist instead of the task. The pattern earns its cost when you train a model that you host and each intermediate signal measures real progress. Sources: [Demystifying Reinforcement Learning for Long-Horizon Tool-Using Agents: A Comprehensive Recipe](https://arxiv.org/abs/2603.21972) (2026-03-23); [T1: Terminal Agent Reinforcement Learning for Long-Horizon Tasks](https://jyyang26.github.io/t1) (2026-09-08); [Mastering Agentic Techniques: AI Agent Reinforcement Learning](https://developer.nvidia.com/blog/mastering-agentic-techniques-ai-agent-reinforcement-learning) (2026-07-01); [Information Gain-based Policy Optimization: A Simple and Effective Approach for Multi-Turn Search Agents](https://arxiv.org/abs/2510.14967) (2025-10-16).
 
 - **Instrumentation:** Wrap tool calls (e.g., `compile()`, `run_linter()`, `pytest`) with functions that return a binary or graded success signal.
 - **Hyperparameter Tuning:** Adjust reward magnitudes so that the agent does not "overfit" to one tool (e.g., getting lint rewards repeatedly without actual functionality).

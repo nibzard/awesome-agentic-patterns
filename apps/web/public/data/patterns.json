@@ -5579,15 +5579,18 @@
     "id": "parallel-tool-call-learning",
     "summary": "Uses agent reinforcement fine-tuning to teach the model to issue independent tool calls in parallel, which cuts sequential rounds and latency",
     "signals": [
-      "Agent makes many sequential tool calls that do not depend on each other",
+      "You train a model that you host, and its base version issues independent tool calls one at a time",
       "Tool execution is faster than inference",
       "Agent RFT training and concurrent tool infrastructure are available"
     ],
     "anti_signals": [
       "Each tool result decides the next call",
-      "Tools are slow or rate-limited"
+      "Tools are slow or rate-limited",
+      "The model already makes parallel tool calls by default, as Claude 4 and later models do"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-15",
+    "last_reviewed": "2026-12-15",
+    "review_verdict": "scoped",
     "excerpt": "\n## Problem\nAgents often execute tool calls sequentially even when they could run in parallel:\n\n- **Unnecessary latency**: Sequential calls add up when tool execution time dominates inference time\n- **Inefficient exploration**: Agent waits for one result before deciding the next action\n- **Poor tool utilization**: Multiple independent information needs handled one-by-one\n- **Suboptimal learned behavior**: Base models may not naturally parallelize without training signal\n\nCognition observed this with Devon: the baseline model would make 8-10 sequential tool calls during file planning, taking significant time even though many calls could have run in parallel."
   },
   {
@@ -6507,15 +6510,17 @@
     "id": "schema-validation-retry-with-cross-step-learning",
     "summary": "Retries failed structured outputs with the validation errors as feedback and adds recent errors from earlier steps to later prompts so mistakes do not repeat",
     "signals": [
-      "Multi-step workflow depends on LLM output that matches a schema",
-      "A single schema violation ends the whole workflow",
+      "The provider enforces no schema on the server, or you use a model that you host without enforcement",
+      "You validate rules that a JSON Schema cannot express, such as cross-field business rules",
       "The same validation errors repeat across steps"
     ],
     "anti_signals": [
       "The API enforces the schema server-side through structured outputs or tool use",
       "Latency or cost of extra LLM calls is not acceptable"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-15",
+    "last_reviewed": "2026-12-15",
+    "review_verdict": "scoped",
     "excerpt": "\n## Problem\nLLMs do not always produce valid structured output that matches the expected schema. Single-attempt validation turns a correctable mistake into a task failure, and the issues compound in multi-step workflows:\n\n- **Schema violations**: the LLM generates JSON that does not match the expected Zod or JSON Schema\n- **One-and-done failure**: a single failed attempt terminates the whole workflow\n- **No learning from mistakes**: each step repeats the same errors independently\n- **Wasted tokens**: failed responses still consume context and cost money"
   },
   {
@@ -7613,15 +7618,19 @@
     "id": "tool-use-incentivization-via-reward-shaping",
     "summary": "Gives dense RL rewards for useful intermediate tool calls such as compile, lint, and test so the agent learns to use tools instead of only thinking",
     "signals": [
-      "Training a coding agent with reinforcement learning",
+      "Training a coding agent that you host with reinforcement learning",
       "Agent uses thinking tokens instead of calling tools",
-      "Final-only rewards are too sparse to learn from"
+      "Final-only rewards are too sparse to learn from",
+      "Each intermediate reward is a verifiable result of a tool call, such as a passing test"
     ],
     "anti_signals": [
       "No RL training loop, only prompting",
-      "Team cannot design and tune per-tool reward functions"
+      "Team cannot design and tune per-tool reward functions",
+      "An intermediate reward does not measure real progress, so the model can learn to optimize the checklist instead of the task"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-15",
+    "last_reviewed": "2026-12-15",
+    "review_verdict": "scoped",
     "excerpt": "\n## Problem\nCoding agents often underutilize specialized tools (e.g., compilers, linters, test runners) when left to optimize only for final task success. They default to \"thinking\" tokens—generating internal chain-of-thought—instead of invoking external tools, which can slow down development and lead to suboptimal code outputs.\n\n- Reasoning models trained in the R1 style are, as the source talk puts it, single-turn reasoners that are not yet general-purpose agents: they reason in thinking tokens by default and do not reliably reach for tools unless the reward structure makes tool use pay off.\n- Without intermediate incentives, the agent has no incentive to write code, compile, or run tests until the very end.\n- Sparse final rewards provide insufficient signal for learning optimal tool-use patterns across multi-step episodes."
   },
   {
