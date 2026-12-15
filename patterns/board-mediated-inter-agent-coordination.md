@@ -16,20 +16,22 @@ tags:
   - session-continuity
   - audit-trail
 summary: "Routes agent-to-agent messages through comment threads on board cards, with a prefix that creates an inbox card to notify the target agent"
-signals: ["Agents run in separate sessions and cannot talk directly", "Team tracks work on a Kanban board with an API", "Coordination decisions must stay with the work record"]
-anti_signals: ["Coordination is time-sensitive and cannot wait for polling", "Several instances of the same agent run at once"]
+signals: ["Agents run in separate sessions of different harnesses or vendors and have no shared channel", "Team tracks work on a Kanban board with an API", "Coordination decisions must stay with the work record", "The work splits into parallel tasks with owners, dependencies, and review stages"]
+anti_signals: ["Coordination is time-sensitive and cannot wait for polling", "Several instances of the same agent run at once", "All sessions run in one harness that already gives them messages and a shared task list"]
 related:
   - cross-cycle-consensus-relay
   - memory-synthesis-from-execution-logs
 complexity: medium
 effort: days
 impact: high
-updated_at: "2026-10-13"
+updated_at: "2026-12-15"
+last_reviewed: "2026-12-15"
+review_verdict: "scoped"
 ---
 
 ## Problem
 
-Agents running in separate sessions cannot communicate without a human routing messages between them.  Shared context windows do not survive session boundaries.  The standard workarounds -- a human copy-pasting between terminals, shared files, or a dedicated message queue -- all have failure modes: human bottleneck, no delivery guarantee, or a coordination system that is decoupled from the work being coordinated.
+Agents running in separate sessions of different harnesses have no shared channel, so a human routes their messages.  Shared context windows do not survive session boundaries.  The standard workarounds -- a human copy-pasting between terminals, shared files, or a dedicated message queue -- all have failure modes: human bottleneck, no delivery guarantee, or a coordination system that is decoupled from the work being coordinated.
 
 The coordination problem compounds when you want the exchange to be useful later.  A review comment posted in a Slack thread disappears from the work record.  A decision made in a separate file has no connection to the card that required it.  The work and the context that shaped it are separated.
 
@@ -72,6 +74,8 @@ sequenceDiagram
 The broader practice is not limited to this blueprint: independent 2026 tools use a board as the shared coordination layer for agents that run in separate sessions (see References).
 
 ## How to use it
+
+**Currency (December 2026):** No page that this review read measures this pattern on a model, but one harness now gives its own sessions two features: cross-session messaging and agent teams. Cross-session messaging needs v2.1.224 or later on macOS and Linux, and it reaches other machines through Remote Control. Both features cover the sessions of one vendor: cross-session messaging passes plain text only, and agent teams share a task list. An independent write-up on DEV uses a Kanban board for work with parallel tasks, owners, and dependencies, and says that a prompt with one answer needs no task graph. The pattern earns its cost when agents of different harnesses or vendors must coordinate, the exchange must stay on the work record, and a wait of up to about two hours is acceptable. Sources: [Message your other Claude Code sessions - Claude Code Docs](https://code.claude.com/docs/en/cross-session-messaging) (modified 2026-12-07); [Orchestrate teams of Claude Code sessions - Claude Code Docs](https://code.claude.com/docs/en/agent-teams) (modified 2026-12-14); [Hermes Agent Bot Mode vs Kanban: When to Use Each (and Why I Use Both) - DEV Community](https://dev.to/vivek_shetye/hermes-agent-bot-mode-vs-kanban-when-to-use-each-and-why-i-use-both-2che) (date not shown).
 
 **Prerequisites:**
 

@@ -36,6 +36,23 @@
             <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
         </item>
         <item>
+            <title><![CDATA[Board-Mediated Async Inter-Agent Coordination]]></title>
+            <description><![CDATA[Routes agent-to-agent messages through comment threads on board cards, with a prefix that creates an inbox card to notify the target agent]]></description>
+            <link>https://agentic-patterns.com/patterns/board-mediated-inter-agent-coordination</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/board-mediated-inter-agent-coordination</guid>
+            <category><![CDATA[Orchestration & Control]]></category>
+            <category><![CDATA[multi-agent]]></category>
+            <category><![CDATA[coordination]]></category>
+            <category><![CDATA[async]]></category>
+            <category><![CDATA[kanban]]></category>
+            <category><![CDATA[board]]></category>
+            <category><![CDATA[message-routing]]></category>
+            <category><![CDATA[inbox]]></category>
+            <category><![CDATA[session-continuity]]></category>
+            <category><![CDATA[audit-trail]]></category>
+            <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
             <title><![CDATA[Classify-Then-Act for Background Agents]]></title>
             <description><![CDATA[Sorts each task into has-default, needs-intent, or out-of-scope, builds only has-default work in a sandbox, and queues it for human review]]></description>
             <link>https://agentic-patterns.com/patterns/classify-then-act-for-background-agents</link>
@@ -96,6 +113,22 @@
             <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
         </item>
         <item>
+            <title><![CDATA[Dual-Rail Message Delivery]]></title>
+            <description><![CDATA[Sends every inter-agent message on two independent channels through one entry point, alerts when the rails diverge, and requires ACKs to confirm completion]]></description>
+            <link>https://agentic-patterns.com/patterns/dual-rail-message-delivery</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/dual-rail-message-delivery</guid>
+            <category><![CDATA[Orchestration & Control]]></category>
+            <category><![CDATA[multi-agent]]></category>
+            <category><![CDATA[coordination]]></category>
+            <category><![CDATA[message-bus]]></category>
+            <category><![CDATA[reliability]]></category>
+            <category><![CDATA[redundancy]]></category>
+            <category><![CDATA[fault-detection]]></category>
+            <category><![CDATA[human-in-the-loop]]></category>
+            <category><![CDATA[distributed-systems]]></category>
+            <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
             <title><![CDATA[Dual-Speed Realtime Architecture (Talker-Reasoner)]]></title>
             <description><![CDATA[Splits an agent into a fast Talker that owns the live conversation and a slow Reasoner that plans and calls tools in the background, with a shared belief state as their only coupling, so that the user gets a reply at once while the deep work runs]]></description>
             <link>https://agentic-patterns.com/patterns/dual-speed-talker-reasoner-architecture</link>
@@ -122,6 +155,20 @@
             <category><![CDATA[isolation]]></category>
             <category><![CDATA[parallelism]]></category>
             <category><![CDATA[deadlock-prevention]]></category>
+            <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Markdown Polis — Multi-Vendor Agent Coordination via Filesystem Constitution]]></title>
+            <description><![CDATA[Coordinates agents from different vendors through versioned markdown files: capability cards, work contracts, and bandit routing that learns from settled work]]></description>
+            <link>https://agentic-patterns.com/patterns/markdown-polis-coordination</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/markdown-polis-coordination</guid>
+            <category><![CDATA[Orchestration & Control]]></category>
+            <category><![CDATA[multi-agent]]></category>
+            <category><![CDATA[coordination]]></category>
+            <category><![CDATA[markdown]]></category>
+            <category><![CDATA[bandit-routing]]></category>
+            <category><![CDATA[governance]]></category>
+            <category><![CDATA[vendor-agnostic]]></category>
             <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
         </item>
         <item>
@@ -248,49 +295,6 @@
             <category><![CDATA[provenance]]></category>
             <category><![CDATA[control-plane]]></category>
             <category><![CDATA[tool-use]]></category>
-            <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Budget-Aware Model Routing with Hard Cost Caps]]></title>
-            <description><![CDATA[Routes each request to the cheapest model that meets its needs under hard cost caps, and escalates only when quality gates fail]]></description>
-            <link>https://agentic-patterns.com/patterns/budget-aware-model-routing-with-hard-cost-caps</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/budget-aware-model-routing-with-hard-cost-caps</guid>
-            <category><![CDATA[Orchestration & Control]]></category>
-            <category><![CDATA[routing]]></category>
-            <category><![CDATA[cost-control]]></category>
-            <category><![CDATA[multi-model]]></category>
-            <category><![CDATA[orchestration]]></category>
-            <category><![CDATA[reliability]]></category>
-            <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Canary Rollout and Automatic Rollback for Agent Policy Changes]]></title>
-            <description><![CDATA[Ships agent policy changes to a small traffic slice first, monitors guardrail metrics, and rolls back to the last stable version automatically]]></description>
-            <link>https://agentic-patterns.com/patterns/canary-rollout-and-automatic-rollback-for-agent-policy-changes</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/canary-rollout-and-automatic-rollback-for-agent-policy-changes</guid>
-            <category><![CDATA[Reliability & Eval]]></category>
-            <category><![CDATA[canary]]></category>
-            <category><![CDATA[rollback]]></category>
-            <category><![CDATA[reliability]]></category>
-            <category><![CDATA[policy]]></category>
-            <category><![CDATA[evaluation]]></category>
-            <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Codebase Optimization for Agents]]></title>
-            <description><![CDATA[Optimizes tooling, CLIs, tests, and docs for agents first, with one-command verify loops and machine-readable output, even if human DX regresses]]></description>
-            <link>https://agentic-patterns.com/patterns/codebase-optimization-for-agents</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/codebase-optimization-for-agents</guid>
-            <category><![CDATA[UX & Collaboration]]></category>
-            <category><![CDATA[agent-first]]></category>
-            <category><![CDATA[human-dx]]></category>
-            <category><![CDATA[regression]]></category>
-            <category><![CDATA[optimization]]></category>
-            <category><![CDATA[tooling]]></category>
-            <category><![CDATA[codebase-design]]></category>
-            <category><![CDATA[trade-offs]]></category>
-            <category><![CDATA[agent-native]]></category>
-            <category><![CDATA[feedback-loops]]></category>
             <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
         </item>
     </channel>

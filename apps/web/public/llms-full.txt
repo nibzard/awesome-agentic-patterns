@@ -2586,7 +2586,7 @@ Adopt it as a protocol between two agents you control on each side:
 
 ## Problem
 
-Agents running in separate sessions cannot communicate without a human routing messages between them.  Shared context windows do not survive session boundaries.  The standard workarounds -- a human copy-pasting between terminals, shared files, or a dedicated message queue -- all have failure modes: human bottleneck, no delivery guarantee, or a coordination system that is decoupled from the work being coordinated.
+Agents running in separate sessions of different harnesses have no shared channel, so a human routes their messages.  Shared context windows do not survive session boundaries.  The standard workarounds -- a human copy-pasting between terminals, shared files, or a dedicated message queue -- all have failure modes: human bottleneck, no delivery guarantee, or a coordination system that is decoupled from the work being coordinated.
 
 The coordination problem compounds when you want the exchange to be useful later.  A review comment posted in a Slack thread disappears from the work record.  A decision made in a separate file has no connection to the card that required it.  The work and the context that shaped it are separated.
 
@@ -2629,6 +2629,8 @@ sequenceDiagram
 The broader practice is not limited to this blueprint: independent 2026 tools use a board as the shared coordination layer for agents that run in separate sessions (see References).
 
 ## How to use it
+
+**Currency (December 2026):** No page that this review read measures this pattern on a model, but one harness now gives its own sessions two features: cross-session messaging and agent teams. Cross-session messaging needs v2.1.224 or later on macOS and Linux, and it reaches other machines through Remote Control. Both features cover the sessions of one vendor: cross-session messaging passes plain text only, and agent teams share a task list. An independent write-up on DEV uses a Kanban board for work with parallel tasks, owners, and dependencies, and says that a prompt with one answer needs no task graph. The pattern earns its cost when agents of different harnesses or vendors must coordinate, the exchange must stay on the work record, and a wait of up to about two hours is acceptable. Sources: [Message your other Claude Code sessions - Claude Code Docs](https://code.claude.com/docs/en/cross-session-messaging) (modified 2026-12-07); [Orchestrate teams of Claude Code sessions - Claude Code Docs](https://code.claude.com/docs/en/agent-teams) (modified 2026-12-14); [Hermes Agent Bot Mode vs Kanban: When to Use Each (and Why I Use Both) - DEV Community](https://dev.to/vivek_shetye/hermes-agent-bot-mode-vs-kanban-when-to-use-each-and-why-i-use-both-2che) (date not shown).
 
 **Prerequisites:**
 
@@ -6931,6 +6933,8 @@ graph TD
 
 ## How to use it
 
+**Currency (December 2026):** The pattern names no model: the demo of the reference implementation uses no API key and no AI calls, and the consensus engine makes zero LLM calls. The preprint of the author (2026-09-07) reports five machines over June and July 2026 and calls the study an N=1 case with no comparative baseline. The follow-up of 2026-11-06 reports more than 22,000 bus messages in 103 days on seven machines, with bus traffic growing, but text-rail acknowledgement held for 46% of commits. No page that this review read compares two rails with one rail, and the evaluation harness of the repository measures the consensus engine, not the bus. The pattern earns its cost when agents on separate machines share one synced folder and one chat that humans read, each message has a stable id, and ACK timestamps are in UTC. Sources: [Operating a Human-Governed Multi-Machine LLM Agent Fleet: An Experience Report | Zenodo](https://doi.org/10.5281/zenodo.22639714) (2026-09-07); [Coordination Decay: 103 Days of a Seven-Machine LLM Agent Fleet](https://huggingface.co/blog/TonyDzi/coordination-decay-103-days-of-a-seven-machine-llm) (2026-11-06).
+
 **Use it when:**
 
 - Two or more agents run on separate machines, networks, or operators' laptops.
@@ -6960,6 +6964,7 @@ graph TD
 - Two integrations to build and keep alive, and the health of each must be monitored separately.
 - Large payloads must be externalized to access-controlled storage; both rails carry the same opaque reference and integrity digest.
 - Secrets require an encrypted envelope or a capability/reference safe for both rails. Never silently downgrade a message to one rail; if no safe common envelope exists, use a different delivery design.
+- **Counter-evidence from the fleet of the author.** A follow-up study of 103 days on seven machines reports more than 22,000 bus messages and bus traffic that kept growing. The same study reports that text-rail acknowledgement held for 46% of commits, and that a third of the task and acknowledgement pairs had negative latency because machines wrote local time. The ACK ledger of this pattern is a rule that depends on discipline, so write timestamps in UTC and keep an append-only copy of the ledger.
 
 ## References
 
@@ -12315,7 +12320,7 @@ Treat the polis (Greek *πόλις*, "the body politic") as a folder of markdown
 
 Two governance affordances on top:
 
-- **Chavruta review** (paired review for high-stakes contracts) — any contract with `risk: high` gets a second citizen assigned as reviewer before settlement.
+- **Chavruta review** (paired review for high-stakes contracts) — any contract with `stakes: high` gets a second citizen from a different vendor as reviewer before execution.
 - **Amendments** — citizens propose changes to the constitution itself; ratified amendments are appended (never overwritten) and update the rules of routing or review.
 
 ```mermaid
@@ -12339,6 +12344,8 @@ graph TD
 
 ## How to use it
 
+**Currency (December 2026):** No page that this review read tests the polis on a current frontier model, and its worked example names `claude-opus-4-7`, `gpt-5`, and `gemini-2.5-pro`. The benchmark of the author is a modeled run on synthetic tasks: learned routing beats random and round-robin routing there, but accurate static self-ratings stay competitive on quality. A benchmark of 2026 on the routing of requests to models finds that many routing methods perform alike, and that several fail to beat a simple baseline. Anthropic still names shared state as one of five coordination patterns, and one team built a C compiler with 16 agents that coordinated through files and no orchestrator. The pattern earns its cost when a team mixes vendors with different strengths, the stream of contracts lets history replace self-ratings, and each routing decision has an explanation. Sources: [GitHub - ymxlx/polis-protocol: Markdown protocol for multi-vendor AI agent teams — capability cards, bandit routing, and lessons that compound. · GitHub](https://github.com/ymxlx/polis-protocol) (date not shown); [LLMRouterBench: A Massive Benchmark and Unified Framework for LLM Routing](https://arxiv.org/abs/2601.07206) (2026-01-12); [Multi-agent coordination patterns: Five approaches and when to use them](https://claude.com/resources/articles/multi-agent-coordination-patterns) (2026-04-10).
+
 Use when:
 
 - You have ≥ 3 long-running agent sessions touching the same codebase or knowledge base.
@@ -12356,6 +12363,7 @@ Implementation outline:
 
 - **Pros:** Vendor-agnostic — works across any tool that reads markdown. Audit trail is git-native. Routing improves with use. Governance changes (amendments) are first-class, not retrofitted comments. Low operational overhead — no daemon, no database.
 - **Cons:** Markdown-only loop has higher latency than direct RPC. Bandit routing under low contract volume is noisy. The amendment process is overkill for small teams. Trust model assumes citizens don't lie about their own capability cards — fine for cooperating-vendor teams, weaker for adversarial settings.
+- **Counter-evidence on learned routing:** The benchmark of the author is a modeled run on synthetic tasks. It reports that learned routing beats random and round-robin routing, and that accurate static self-ratings stay competitive on quality. A benchmark of 2026 on the routing of requests to models finds that many routing methods perform alike, and that several of them fail to beat a simple baseline.
 
 ## References
 

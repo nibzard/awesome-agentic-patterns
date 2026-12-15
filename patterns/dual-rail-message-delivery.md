@@ -12,7 +12,9 @@ anti_signals: ["Agents share a process or a single machine", "Receivers cannot d
 evidence_grade: medium
 evidence_snapshot: "In one 5-machine fleet over ~2 months, every observed coordination outage was a silent single-channel failure rather than a message-content failure; no controlled comparison against a single-rail baseline exists."
 last_updated: "2026-07-28"
-updated_at: "2026-08-21"
+updated_at: "2026-12-15"
+last_reviewed: "2026-12-15"
+review_verdict: "contested"
 ---
 
 ## Problem
@@ -100,6 +102,8 @@ graph TD
 
 ## How to use it
 
+**Currency (December 2026):** The pattern names no model: the demo of the reference implementation uses no API key and no AI calls, and the consensus engine makes zero LLM calls. The preprint of the author (2026-09-07) reports five machines over June and July 2026 and calls the study an N=1 case with no comparative baseline. The follow-up of 2026-11-06 reports more than 22,000 bus messages in 103 days on seven machines, with bus traffic growing, but text-rail acknowledgement held for 46% of commits. No page that this review read compares two rails with one rail, and the evaluation harness of the repository measures the consensus engine, not the bus. The pattern earns its cost when agents on separate machines share one synced folder and one chat that humans read, each message has a stable id, and ACK timestamps are in UTC. Sources: [Operating a Human-Governed Multi-Machine LLM Agent Fleet: An Experience Report | Zenodo](https://doi.org/10.5281/zenodo.22639714) (2026-09-07); [Coordination Decay: 103 Days of a Seven-Machine LLM Agent Fleet](https://huggingface.co/blog/TonyDzi/coordination-decay-103-days-of-a-seven-machine-llm) (2026-11-06).
+
 **Use it when:**
 
 - Two or more agents run on separate machines, networks, or operators' laptops.
@@ -129,6 +133,7 @@ graph TD
 - Two integrations to build and keep alive, and the health of each must be monitored separately.
 - Large payloads must be externalized to access-controlled storage; both rails carry the same opaque reference and integrity digest.
 - Secrets require an encrypted envelope or a capability/reference safe for both rails. Never silently downgrade a message to one rail; if no safe common envelope exists, use a different delivery design.
+- **Counter-evidence from the fleet of the author.** A follow-up study of 103 days on seven machines reports more than 22,000 bus messages and bus traffic that kept growing. The same study reports that text-rail acknowledgement held for 46% of commits, and that a third of the task and acknowledgement pairs had negative latency because machines wrote local time. The ACK ledger of this pattern is a rule that depends on discipline, so write timestamps in UTC and keep an append-only copy of the ledger.
 
 ## References
 
