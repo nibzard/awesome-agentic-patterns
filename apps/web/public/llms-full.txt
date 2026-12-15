@@ -18733,7 +18733,7 @@ graph TD
 
 - **Evidence Grade:** `low`
 - **Most Valuable Findings:** Non-transferable credentials prevent credential theft and impersonation; hash-based state commitments enable verifiable continuity checks without requiring identity disclosure.
-- **Unverified / Unclear:** The only public implementation we could verify (Chitin) is launch-stage — registration is free for the first 10,000 agents, its contracts repository is young, and its MCP server npm package has a single early release. Long-term operational costs and scalability across large agent fleets are unproven.
+- **Unverified / Unclear:** The public implementations are at an early stage. Chitin: registration is free for the first 10,000 agents, its contracts repository has 3 stars and 1 commit, and its MCP server npm package has one release (0.2.0, published 2026-02-09). RNWY (Soulbound Robots) runs another soulbound identity registry on Base, with a draft specification of February 2026 for robots ([specification](https://soulboundrobots.ai/specification)). Long-term operational costs and scalability across large agent fleets are unproven.
 
 ## When to use
 
@@ -18742,6 +18742,8 @@ graph TD
 - For compliance workflows requiring auditable agent-state continuity.
 
 ## How to use it
+
+**Currency (December 2026):** The pattern names no model, and no page that the review read tests a non-transferable credential for agents in deployment. A preprint of 2026-11-17 tests the inner steps in a simulation on five models, with an approved prompt hash in the identity token and a signed hash-chained log. Its check of the running prompt stops prompt tampering in every trial, but it runs once at the entry of a request, not on every hop. The public registries are at an early stage, ERC-8004 is still a Draft with a transferable identity, and NIST has a concept paper and a summary of comments on agent identity, and no draft. The pattern earns its cost when a verifier outside the operator's trust domain must check a committed configuration, and a registry and a log exist. Sources: [Agent Trust Infrastructure (ATI): A Federated Identity, Trust, Attestation, and Accountability Architecture for Cross-Organization Autonomous AI Agents](https://arxiv.org/html/2611.23202v1) (2026-11-17); [ERC-8004: Trustless Agents](https://eips.ethereum.org/EIPS/eip-8004) (2025-08-13); [Comments on Software and Agentic AI Identity Concept Paper](https://www.nist.gov/news-events/news/2026/09/comments-software-and-agentic-ai-identity-concept-paper) (2026-09-29).
 
 - Hash the normalized system prompt and configuration at registration, and commit the hash with the identity credential.
 - Issue the non-transferable credential to the agent's own address so it cannot be reassigned.
@@ -21120,10 +21122,12 @@ The key difference from PGP's web of trust: vouch chains carry semantic weight (
 ## Evidence
 
 - **Evidence Grade:** `low`
-- **Most Valuable Findings:** The isnad (chain of transmission) methodology has been used for over a millennium in hadith scholarship to evaluate reliability of transmitted information through narrator chains. The same structural principle — trust derived through verified intermediaries — applies to agent networks. Early implementations show the model works for small networks (tens of agents).
+- **Most Valuable Findings:** The isnad (chain of transmission) methodology has been used for over a millennium in hadith scholarship to evaluate reliability of transmitted information through narrator chains. The same structural principle — trust derived through verified intermediaries — applies to agent networks. The live network of one implementation has 89 registrations and 98 active vouches (2026-12-15). No page reports that the model works.
 - **Unverified / Unclear:** Scalability beyond small networks is untested. Sybil resistance depends on the cost of creating identities. Trust decay parameters need empirical tuning across different use cases.
 
 ## How to use it
+
+**Currency (December 2026):** The pattern names no model, and no page that the review read evaluates a vouch chain with decay on agents of any generation. The implementations are small: the live service of AIP reports 89 registrations and 98 active vouches on 2026-12-15, Forge has 0 stars, and the OpenA2A draft is an individual Internet-Draft. One registry design of 2026 accepts one-hop vouches and weights each by the trust and the tenure of the attester, with no decay along a chain. A preprint of 2026-11-17 builds cross-organization trust on a federation of certificate authorities instead of a vouch graph. The pattern earns its cost when identities have a cost, the network is small, and the decision is about reputation and not about permission. Sources: [Agent Trust Infrastructure (ATI): A Federated Identity, Trust, Attestation, and Accountability Architecture for Cross-Organization Autonomous AI Agents](https://arxiv.org/html/2611.23202v1) (2026-11-17); [OpenA2A Agent Identity Protocol (AIP)](https://datatracker.ietf.org/doc/draft-fane-opena2a-aip/) (2026-10-06); [AIR: A Neutral Trust & Verification Architecture for AI Agents](https://agentidentityregistry.org/whitepaper/air-trust-architecture-v1.pdf) (2026-07-11).
 
 **When to apply:**
 - Multi-agent systems where agents from different organizations or operators need to collaborate.
@@ -22606,12 +22610,14 @@ sequenceDiagram
 - **Most Valuable Findings:**
   - Workload identity at scale is proven infrastructure: SPIFFE/SPIRE joined CNCF in 2018, moved to incubating on 2020-06-22, and graduated on 2022-08-23 — but for service meshes and general workloads, not yet for production agent meshes
   - The underlying primitives are standardized: NIST SP 800-207 defines per-request verification, and Ed25519 signatures are cheap enough for per-hop verification
-  - Inter-agent protocol support is arriving but incomplete: A2A (26k+ stars) still lists authorization schemes as future work
+  - Inter-agent protocol support has shipped: A2A specification 1.0.0 gives the AgentCard security schemes and JSON Web Signatures, and the server must authenticate every incoming request
 - **Unverified / Unclear:** Native zero-trust support in major agent frameworks remains adapter-based, not first-class; no published benchmark measures the verification overhead of full identity-plus-delegation checks per inter-agent hop
 
 
 
 ## How to use it
+
+**Currency (December 2026):** The pattern names no model, and the protocols now require authentication of each request: A2A specification 1.0.0 makes the server authenticate every incoming request, and the MCP revision of 2026-07-28 requires OAuth 2.1. A preprint of 2026-11-17 measures about 174 microseconds per request for identity, trust, attestation, and policy checks in one process, on five models. It does not test delegation tokens, key rotation, or a network, and no page that the review read measures the checks on every hop. Inside one deployment, every agent is trusted by default and the checks add no value. The pattern earns its cost when agents of different owners exchange requests and the operator can run key rotation and a verifier. Sources: [Agent2Agent (A2A) Protocol Specification](https://a2a-protocol.org/latest/specification/) (date not shown); [Authorization - Model Context Protocol](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization) (2026-07-28); [Agent Trust Infrastructure (ATI): A Federated Identity, Trust, Attestation, and Accountability Architecture for Cross-Organization Autonomous AI Agents](https://arxiv.org/html/2611.23202v1) (2026-11-17); [How to secure AI agent delegation and multi-agent communication](https://workos.com/blog/ai-agent-delegation-multi-agent-security) (2026-05-27).
 
 - Enable trust checks for every inter-agent request, not just sensitive ones.
 - Keep delegation scopes narrowly scoped and short-lived.

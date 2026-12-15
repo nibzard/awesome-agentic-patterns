@@ -7,9 +7,11 @@ category: "Security & Safety"
 source: "https://www.nist.gov/publications/zero-trust-architecture"
 tags: [zero-trust, identity, delegation, multi-agent, cryptography, ed25519, governance]
 summary: "Gives each agent a cryptographic identity and verifies identity, signed delegation tokens, and chain depth on every inter-agent request"
-signals: ["Multi-agent system where agents delegate tasks to each other", "Risk of agent impersonation or privilege confusion", "Delegation chains must be auditable"]
-anti_signals: ["Single agent with no inter-agent calls", "Team cannot operate key rotation and revocation"]
-updated_at: "2026-10-13"
+signals: ["Agents of different owners exchange requests over a network, as with A2A or MCP", "Risk of agent impersonation or privilege confusion", "Delegation chains must be auditable"]
+anti_signals: ["All agents run under one operator in one deployment, where every agent is trusted by default", "Single agent with no inter-agent calls", "Team cannot operate key rotation and revocation"]
+updated_at: "2026-12-15"
+last_reviewed: "2026-12-15"
+review_verdict: "scoped"
 ---
 
 ## Problem
@@ -48,12 +50,14 @@ sequenceDiagram
 - **Most Valuable Findings:**
   - Workload identity at scale is proven infrastructure: SPIFFE/SPIRE joined CNCF in 2018, moved to incubating on 2020-06-22, and graduated on 2022-08-23 — but for service meshes and general workloads, not yet for production agent meshes
   - The underlying primitives are standardized: NIST SP 800-207 defines per-request verification, and Ed25519 signatures are cheap enough for per-hop verification
-  - Inter-agent protocol support is arriving but incomplete: A2A (26k+ stars) still lists authorization schemes as future work
+  - Inter-agent protocol support has shipped: A2A specification 1.0.0 gives the AgentCard security schemes and JSON Web Signatures, and the server must authenticate every incoming request
 - **Unverified / Unclear:** Native zero-trust support in major agent frameworks remains adapter-based, not first-class; no published benchmark measures the verification overhead of full identity-plus-delegation checks per inter-agent hop
 
 
 
 ## How to use it
+
+**Currency (December 2026):** The pattern names no model, and the protocols now require authentication of each request: A2A specification 1.0.0 makes the server authenticate every incoming request, and the MCP revision of 2026-07-28 requires OAuth 2.1. A preprint of 2026-11-17 measures about 174 microseconds per request for identity, trust, attestation, and policy checks in one process, on five models. It does not test delegation tokens, key rotation, or a network, and no page that the review read measures the checks on every hop. Inside one deployment, every agent is trusted by default and the checks add no value. The pattern earns its cost when agents of different owners exchange requests and the operator can run key rotation and a verifier. Sources: [Agent2Agent (A2A) Protocol Specification](https://a2a-protocol.org/latest/specification/) (date not shown); [Authorization - Model Context Protocol](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization) (2026-07-28); [Agent Trust Infrastructure (ATI): A Federated Identity, Trust, Attestation, and Accountability Architecture for Cross-Organization Autonomous AI Agents](https://arxiv.org/html/2611.23202v1) (2026-11-17); [How to secure AI agent delegation and multi-agent communication](https://workos.com/blog/ai-agent-delegation-multi-agent-security) (2026-05-27).
 
 - Enable trust checks for every inter-agent request, not just sensitive ones.
 - Keep delegation scopes narrowly scoped and short-lived.

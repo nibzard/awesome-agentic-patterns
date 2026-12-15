@@ -6939,15 +6939,18 @@
     "id": "soulbound-identity-verification",
     "summary": "Binds agent identity to a non-transferable credential with a committed state hash and logs signed state changes so verifiers can check continuity",
     "signals": [
-      "Delegating work to another agent across networks or organizations",
-      "Agent marketplaces need to detect impersonation",
-      "Compliance requires auditable agent-state continuity"
+      "A verifier outside the operator's own trust domain must check that an agent runs an approved configuration before it trusts the output",
+      "Compliance requires auditable agent-state continuity",
+      "Agent marketplaces need to detect impersonation or a changed prompt"
     ],
     "anti_signals": [
       "No external registry or append-only log infrastructure",
+      "All agents run under one operator, which trusts its own agents by default",
       "Semantic correctness of agent behavior matters more than state integrity"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-15",
+    "last_reviewed": "2026-12-15",
+    "review_verdict": "scoped",
     "excerpt": "\n## Problem\nAs autonomous agents interact across networks, verifying identity and detecting prompt/operator drift becomes difficult. Without durable identity and an immutable change history, agents can impersonate others or silently diverge from authorized configurations. Standardization is nascent: ERC-8004 (\"Trustless Agents\", Draft since August 2025) proposes on-chain identity, reputation, and validation registries for agents, but no widely deployed neutral standard exists yet."
   },
   {
@@ -7741,7 +7744,9 @@
       "New agents need trust at once with no vouches (cold start)",
       "Identities are cheap to create and Sybil attacks are a risk"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-15",
+    "last_reviewed": "2026-12-15",
+    "review_verdict": "unverified",
     "excerpt": "\n## Problem\nWhen autonomous agents interact without a central authority, trust decisions are binary: either you trust an agent completely or you do not trust it at all. There is no mechanism to derive partial, evidence-based trust from indirect relationships.\n\nTraditional approaches fail in different ways:\n- **Central registries** create single points of failure and require all agents to trust the same authority.\n- **Self-asserted identity** (claiming \"I am X\") provides no verification — any agent can claim any identity.\n- **Binary web-of-trust** (PGP model) only answers \"is this key valid?\" but not \"how much should I trust this agent's competence or intent?\"\n\nAgents need a way to build trust networks where trust propagates through verified relationships, decays with distance, and remains auditable end-to-end."
   },
   {
@@ -8283,15 +8288,18 @@
     "id": "zero-trust-agent-mesh",
     "summary": "Gives each agent a cryptographic identity and verifies identity, signed delegation tokens, and chain depth on every inter-agent request",
     "signals": [
-      "Multi-agent system where agents delegate tasks to each other",
+      "Agents of different owners exchange requests over a network, as with A2A or MCP",
       "Risk of agent impersonation or privilege confusion",
       "Delegation chains must be auditable"
     ],
     "anti_signals": [
+      "All agents run under one operator in one deployment, where every agent is trusted by default",
       "Single agent with no inter-agent calls",
       "Team cannot operate key rotation and revocation"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-15",
+    "last_reviewed": "2026-12-15",
+    "review_verdict": "scoped",
     "excerpt": "\n## Problem\nIn multi-agent systems, trust boundaries are often implicit: agents communicate by convention without verifiable identity, and delegation chains are hard to audit. This enables impersonation, privilege confusion, and unverifiable task delegation."
   }
 ]
