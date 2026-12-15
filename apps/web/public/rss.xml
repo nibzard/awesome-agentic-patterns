@@ -196,6 +196,20 @@
             <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
         </item>
         <item>
+            <title><![CDATA[Denial Tracking & Permission Escalation]]></title>
+            <description><![CDATA[Track repeated tool denials and auto-escalate to blanket permission prompts or fallback strategies, preventing wasted iterations in non-interactive contexts.]]></description>
+            <link>https://agentic-patterns.com/patterns/denial-tracking-permission-escalation</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/denial-tracking-permission-escalation</guid>
+            <category><![CDATA[Security & Safety]]></category>
+            <category><![CDATA[permissions]]></category>
+            <category><![CDATA[denial-tracking]]></category>
+            <category><![CDATA[escalation]]></category>
+            <category><![CDATA[background-agents]]></category>
+            <category><![CDATA[non-interactive]]></category>
+            <category><![CDATA[safety]]></category>
+            <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
             <title><![CDATA[Deterministic Security Scanning Build Loop]]></title>
             <description><![CDATA[Adds SAST, SCA, and secret scanners to the build target that the agent must run after each change, so scanner failures force the agent to fix the code]]></description>
             <link>https://agentic-patterns.com/patterns/deterministic-security-scanning-build-loop</link>
@@ -257,6 +271,21 @@
             <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
         </item>
         <item>
+            <title><![CDATA[Evidence Questions, Not Verdict Questions]]></title>
+            <description><![CDATA[Never ask the model for allow/ask/block. Ask it narrow, typed, observational questions and let code reduce the answers to the verdict, because the collapsed question is the low-confidence one.]]></description>
+            <link>https://agentic-patterns.com/patterns/evidence-questions-not-verdict-questions</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/evidence-questions-not-verdict-questions</guid>
+            <category><![CDATA[Security & Safety]]></category>
+            <category><![CDATA[policy-authoring]]></category>
+            <category><![CDATA[admission-control]]></category>
+            <category><![CDATA[decomposition]]></category>
+            <category><![CDATA[calibration]]></category>
+            <category><![CDATA[confidence]]></category>
+            <category><![CDATA[guard-rails]]></category>
+            <category><![CDATA[determinism]]></category>
+            <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
             <title><![CDATA[Intent-Level Cost Attribution]]></title>
             <description><![CDATA[Records every LLM call against the projectId/intentId/user key that caused it, at call time, so spend can be queried and enforced per work item instead of as an opaque total]]></description>
             <link>https://agentic-patterns.com/patterns/intent-level-cost-attribution</link>
@@ -267,34 +296,6 @@
             <category><![CDATA[budgeting]]></category>
             <category><![CDATA[multi-agent]]></category>
             <category><![CDATA[token-spend]]></category>
-            <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Iterative Multi-Agent Brainstorming]]></title>
-            <description><![CDATA[Spawns several agents in parallel on the same problem, often with different perspectives, then merges their ideas into one set of options]]></description>
-            <link>https://agentic-patterns.com/patterns/iterative-multi-agent-brainstorming</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/iterative-multi-agent-brainstorming</guid>
-            <category><![CDATA[Orchestration & Control]]></category>
-            <category><![CDATA[multi-agent]]></category>
-            <category><![CDATA[brainstorming]]></category>
-            <category><![CDATA[parallel processing]]></category>
-            <category><![CDATA[idea generation]]></category>
-            <category><![CDATA[sub-agents]]></category>
-            <category><![CDATA[collaborative ideation]]></category>
-            <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Lane-Based Execution Queueing]]></title>
-            <description><![CDATA[Routes work into named lanes, each with its own queue and concurrency limit, so sessions never interleave and background jobs never block users]]></description>
-            <link>https://agentic-patterns.com/patterns/lane-based-execution-queueing</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/lane-based-execution-queueing</guid>
-            <category><![CDATA[Orchestration & Control]]></category>
-            <category><![CDATA[queueing]]></category>
-            <category><![CDATA[concurrency]]></category>
-            <category><![CDATA[lanes]]></category>
-            <category><![CDATA[isolation]]></category>
-            <category><![CDATA[parallelism]]></category>
-            <category><![CDATA[deadlock-prevention]]></category>
             <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
         </item>
     </channel>

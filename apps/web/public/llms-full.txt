@@ -5970,6 +5970,8 @@ graph TD
 
 ## How to use it
 
+**Currency (December 2026):** The mechanism is now built into the auto mode of two harnesses. Claude Code counts the blocks of its classifier: after 3 blocks in a row or 20 in total, auto mode pauses and Claude Code resumes prompting, and the thresholds are not configurable. Qoder CLI turns the next action into an authorization prompt when consecutive block verdicts reach its limit. The two pages describe a count of blocks in a session and no counter per tool, and a non-interactive run of Claude Code with no permission host continues past a threshold. The pattern earns its cost outside these auto modes, and when you want a counter per tool or a fallback in a non-interactive run. Sources: [Choose a permission mode - Claude Code Docs](https://code.claude.com/docs/en/permission-modes) (modified 2026-12-14); [Permissions - Qoder Documentation](https://docs.qoder.com/cli/permissions) (date not shown).
+
 - **Per-conversation tracking:** Denial counters reset at session start. No state persists across conversations.
 - **Subagent isolation:** Subagents maintain their own local denial tracking since their state writes may be no-ops in the parent.
 - **Configurable thresholds:** Different tools may warrant different thresholds. Shell access might escalate after 2 denials; file reads after 5.
@@ -5981,9 +5983,9 @@ graph TD
 - CI/CD agents that need certain tools to complete their task
 - Long-running interactive sessions where approval fatigue is likely
 
-**Harness context (as of October 2026):**
+**Harness context (as of December 2026):**
 
-Mainstream harnesses ship the ingredients but not the loop. Claude Code offers permission modes (including `dontAsk`, which denies anything that would need approval when running unattended) and persistent permission rules, but no repeated-denial auto-escalation; its documentation describes permission configuration only. Cline and Roo Code expose auto-approval tiers and `alwaysAllowRules`. No framework surveyed ships denial-count escalation natively, so expect to implement the counter yourself in a tool-permission hook or middleware.
+Two harnesses ship a denial-count escalation in their auto mode, and a classifier gives the verdicts there instead of you. In Claude Code, auto mode pauses after 3 blocks in a row or 20 blocks in total, and Claude Code resumes prompting; the thresholds are not configurable. Qoder CLI trips a circuit breaker when consecutive block verdicts reach its limit: the next action becomes an authorization prompt. These counters count blocks in a session, not denials per tool. In a non-interactive run of Claude Code with no permission host, Claude keeps working past a threshold. When `permissions.denyInsteadOfPrompting` is on, the turn ends after 20 consecutive blocked or refused calls. Claude Code also offers `dontAsk`, which denies anything that would prompt, and persistent permission rules in settings files. Cline and Roo Code offer auto-approval settings. Outside these auto modes, implement the counter yourself in a tool-permission hook or middleware.
 
 ## Trade-offs
 
@@ -5993,7 +5995,7 @@ Mainstream harnesses ship the ingredients but not the loop. Claude Code offers p
 ## References
 
 - [AI Agent Patterns Playbook — Pattern 70: Denial Tracking](https://github.com/muriloscigliano/ai-playbook) — the playbook that proposes this technique (Pattern 70 of 78); a personal repository with no other known adoption, so treat it as one author's proposal rather than a field-tested practice
-- [Claude Code permissions documentation](https://code.claude.com/docs/en/permission-modes) — permission modes and persistent rules, including `dontAsk` for unattended runs; no denial-count escalation
+- [Claude Code permissions documentation](https://code.claude.com/docs/en/permission-modes) — permission modes and persistent rules, including `dontAsk` for unattended runs; auto mode resumes prompting after 3 blocks in a row or 20 blocks in total
 - Related: [Human-in-the-Loop Approval Framework](/patterns/human-in-loop-approval-framework) — complementary pattern for initial approval gates
 - Related: [Hook-Based Safety Guard Rails](/patterns/hook-based-safety-guard-rails) — external interceptors that can enforce denial policies
 - Related: [Sandboxed Tool Authorization](/patterns/sandboxed-tool-authorization) — scoped permissions that limit what escalation can grant
@@ -7809,6 +7811,8 @@ should fail to build rather than run.
   narrow questions well enough to run the gate offline.
 
 ## How to use it
+
+**Currency (December 2026):** The measured support is one corpus of 58 fixtures, recorded on 2026-09-18 on one judgment model, `jev-1.13.0` of TypeSafe, and no page that the review read tests the confidence gap on a current frontier model. The same page says that the gap is in the tail: the verdict-shaped heads have a median confidence of 0.93, near 0.97 for the other heads. The Decisions API of OpenAI, generally available on GPT-6 Luna since 2026-10-22, tells developers to write questions around observable criteria and to set thresholds from labelled examples. The pattern earns its cost when the policy decomposes into observable features and you measure each threshold on your own recorded calls. Sources: [GitHub - doronp/jevc: Compile agent policy prose into deterministic verdict programs: narrow evidence questions for the model, the verdict computed in code](https://github.com/doronp/jevc) (date not shown); [Build more responsive apps with the Decisions API | OpenAI](https://openai.com/index/decisions-api) (2026-10-22); [Decisions | OpenAI API](https://developers.openai.com/api/docs/guides/decisions) (date not shown).
 
 1. **Find the verdict question.** Search your prompts for the place a model is asked for an
    action rather than a fact. It is usually one prompt and it is usually the gate.
@@ -13710,6 +13714,8 @@ Agreement with another model measures consistency, not ground-truth correctness.
 
 ## How to use it
 
+**Currency (December 2026):** The judgment model is now a platform API: OpenAI made its Decisions API generally available on GPT-6 Luna on 2026-10-22, with no charge for output tokens. An independent pilot of 2026-10-08 found no quality winner between that interface and Structured Outputs on GPT-6 Luna, and found that interface about 11.3 times faster at the median. The agreement study of the pattern stays first-party: one reference model, `claude-opus-5`, one provider, one day, and one decision type below the majority class. The pattern earns its cost in loops that repeat one kind of typed decision, when you measure agreement per decision type and keep the LLM path as the fallback. Sources: [Build more responsive apps with the Decisions API | OpenAI](https://openai.com/index/decisions-api) (2026-10-22); [Jev Is Taking the AI World by Storm. We Put It to the Test for Our AI-Native Marketing Agent. | Attentive Tech Blog Articles](https://tech.attentive.com/articles/jev-is-taking-the-ai-world-by-storm) (2026-10-08); [jev-use/bench/RESULTS.md at main · shitianfang/jev-use · GitHub](https://github.com/shitianfang/jev-use/blob/main/bench/RESULTS.md) (date not shown).
+
 - **Inventory before you build.** Take a real trace from your own loop and label each step by whether its output must be text. If the decision-only steps are a thin minority, stop here — there is nothing to route.
 - **Start with the highest-frequency decision.** The economics come from repetition, so the first candidate is whatever the loop asks on every iteration: a completion check, a candidate selection, a keep/drop filter.
 - **Declare the answer space in the call, not in the prompt.** The point is that "outside the set" is unrepresentable, rather than discouraged.
@@ -13722,6 +13728,8 @@ Agreement with another model measures consistency, not ground-truth correctness.
 
 ### Known implementations
 
+- [Decisions API of OpenAI](https://developers.openai.com/api/docs/guides/decisions) -- a generally available endpoint on GPT-6 Luna for typed questions that return a probability, a choice, or a score. The application routes, filters, or reviews an answer by a threshold that you set.
+- [Decision models of the Strands Agents SDK](https://strandsagents.com/docs/user-guide/sdk/decision-models) -- a decision model with one `ask` method. The result holds a typed `Uncertain` answer, so the code handles an unsure judge as its own case.
 - [jev-use](https://github.com/shitianfang/jev-use) -- a coding-agent plugin and MCP server that routes non-text agent steps to a judgment model with a typed escalation contract. Disclosed: authored by the contributor of this pattern, listed as an example rather than a recommendation.
 
 ## Trade-offs

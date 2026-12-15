@@ -11,12 +11,14 @@ maturity: "early"
 complexity: "low"
 effort: "days"
 impact: "high"
-signals: ["A gate asks a model to classify a proposed action as allow / ask / block", "Your written policy lives in prose (CLAUDE.md, AGENTS.md, a runbook) and a model reads it at decision time", "The gate's mistakes are near-misses rather than wild misreads"]
-anti_signals: ["The decision genuinely needs open-ended judgement that cannot be decomposed into observable features", "The gate is already a pure code predicate with no model in the loop"]
+signals: ["A gate asks a model to classify a proposed action as allow / ask / block", "Your written policy lives in prose (CLAUDE.md, AGENTS.md, a runbook) and a model reads it at decision time", "The gate's mistakes are near-misses rather than wild misreads", "The answering model returns a probability for each typed answer, so you can measure one threshold per feature"]
+anti_signals: ["The decision genuinely needs open-ended judgement that cannot be decomposed into observable features", "The gate is already a pure code predicate with no model in the loop", "You have no recorded and labelled calls to measure each threshold on your own cases"]
 prerequisites: ["An enumerable set of observable features the decision depends on", "The ability to record and replay model calls so thresholds can be measured"]
 related: ["policy-gated-tool-proxy", "consequence-family-coverage-audit", "deterministic-grader-in-the-loop", "hook-based-safety-guard-rails"]
 domains: ["security", "ops", "coding"]
-updated_at: "2026-09-26"
+updated_at: "2026-12-15"
+last_reviewed: "2026-12-15"
+review_verdict: "scoped"
 ---
 
 ## Problem
@@ -106,6 +108,8 @@ should fail to build rather than run.
   narrow questions well enough to run the gate offline.
 
 ## How to use it
+
+**Currency (December 2026):** The measured support is one corpus of 58 fixtures, recorded on 2026-09-18 on one judgment model, `jev-1.13.0` of TypeSafe, and no page that the review read tests the confidence gap on a current frontier model. The same page says that the gap is in the tail: the verdict-shaped heads have a median confidence of 0.93, near 0.97 for the other heads. The Decisions API of OpenAI, generally available on GPT-6 Luna since 2026-10-22, tells developers to write questions around observable criteria and to set thresholds from labelled examples. The pattern earns its cost when the policy decomposes into observable features and you measure each threshold on your own recorded calls. Sources: [GitHub - doronp/jevc: Compile agent policy prose into deterministic verdict programs: narrow evidence questions for the model, the verdict computed in code](https://github.com/doronp/jevc) (date not shown); [Build more responsive apps with the Decisions API | OpenAI](https://openai.com/index/decisions-api) (2026-10-22); [Decisions | OpenAI API](https://developers.openai.com/api/docs/guides/decisions) (date not shown).
 
 1. **Find the verdict question.** Search your prompts for the place a model is asked for an
    action rather than a fact. It is usually one prompt and it is usually the gate.
