@@ -9,7 +9,9 @@ tags: [coherence, long-running tasks, agent capability, llm, complex projects]
 summary: "Combines models with long coherence windows with context compaction, prompt caching, and persisted state so agents stay on task for hours"
 signals: ["Tasks take hours, such as multi-hour coding or research sessions", "Agent output degrades with goal drift, contradictions, or loops in long sessions", "You can add context management and state persistence"]
 anti_signals: ["Short tasks that finish in a few turns", "No prompt caching, so long sessions become too expensive", "No infrastructure for context compaction or state persistence"]
-updated_at: "2026-10-13"
+updated_at: "2026-12-15"
+last_reviewed: "2026-12-15"
+review_verdict: "changed"
 ---
 
 ## Problem
@@ -46,9 +48,13 @@ gantt
 
 ## How to use it
 
-- Use this for complex, multi-stage tasks requiring sustained attention (multi-hour coding sessions, long-running research, autonomous workflows).
-- Implement supporting patterns first: context auto-compaction, prompt caching, and filesystem-based state.
-- Monitor for coherence degradation indicators—contradictory statements, goal drift, or repetitive loops after 10-15 conversation turns.
+**Currency (December 2026):** The supporting mechanisms are now defaults of the harnesses. Claude Code compacts the conversation as it grows, most current models have a 1M-token window, and Claude Code handles prompt caching for you unless you disable it. Compaction alone does not keep an agent on task across several context windows: the harness of Anthropic for long-running agents adds a progress file, a feature list, and git commits. The time horizon of METR measures the difficulty of a task in human-expert time, not the time that an agent stays coherent; the page of METR is no longer actively updated. The pattern earns its cost when a task spans more than one context window and you keep the state in files. Sources: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-11); [How Claude Code uses prompt caching](https://code.claude.com/docs/en/prompt-caching) (modified 2026-12-10); [Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) (2025-11-26); [Task-Completion Time Horizons of Frontier AI Models](https://metr.org/time-horizons) (modified 2026-09-08).
+
+- Use this for complex, multi-stage tasks that span more than one context window (multi-hour coding sessions, long-running research, autonomous workflows). The vendor says that Claude Opus 5.5 is built for long-running agentic coding and that its typical uses include multihour autonomous coding agents.
+- Let the harness do the context management. Claude Code compacts the conversation as it grows, most current models have a 1M-token window, and Claude Code handles prompt caching for you unless you disable it. The OpenAI API has server-side compaction. Add context management of your own only when you build without a harness.
+- Keep the state in files: a progress file, a list of features with their status, and a git commit with a descriptive message at the end of each session. Compaction alone is not sufficient for work across several context windows.
+- Treat the time horizon of METR as a measure of the difficulty of a task in human-expert time, not as the time that an agent stays coherent.
+- Monitor for coherence degradation indicators: contradictory statements, goal drift, or repetitive loops.
 
 ## Trade-offs
 

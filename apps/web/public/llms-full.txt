@@ -3008,6 +3008,8 @@ sequenceDiagram
 
 ## How to use it
 
+**Currency (December 2026):** The mechanism is now a default of the harnesses, and the chain-of-thought that you see is not the raw reasoning. Claude Code, which runs Claude Opus 5.5 by default, says to watch the first minute and to press Esc when Claude drifts, because Esc keeps the work done so far. The Codex app server has `turn/steer` and `turn/interrupt` for the same two moves. On Claude Opus 5.5 the thinking blocks that hold the text between tool calls have an empty thinking field at the default display setting; the vendor says to read summarized thinking blocks. The pattern earns its cost when a wrong first step is expensive and a person can watch the first tool calls; build your own stream and triggers only when you need programmatic triggers. Sources: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-11); [Interactive mode](https://code.claude.com/docs/en/interactive-mode) (modified 2026-12-11); [Codex App Server](https://learn.chatgpt.com/docs/app-server) (date not shown); [What's new in Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/whats-new-opus-5-5) (date not shown); [Prompting Claude Opus 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5) (date not shown).
+
 **When to apply:**
 
 - Complex refactoring where wrong file choices are costly
@@ -3040,7 +3042,7 @@ sequenceDiagram
 
 **Shipped natively by harnesses:**
 
-Agent harnesses now build in mid-run steering, which absorbs part of the advice above: Claude Code streams reasoning with escape-to-interrupt and message-based redirection, and OpenAI Codex supports steering a running session. Custom framework work is mainly needed when you want programmatic triggers.
+Agent harnesses build in mid-run steering, which absorbs most of the advice above, so build your own stream and triggers only when you need programmatic triggers. In Claude Code, Esc stops the current response or tool call mid-turn so that you can redirect, and Claude keeps the work done so far; the best-practices page says to watch the first minute and to press Esc when Claude drifts. The Codex app server has `turn/steer` to append input to a running turn and `turn/interrupt` to cancel it. What you see is not the raw chain-of-thought: on Claude Opus 5.5, the thinking blocks that hold the text between tool calls have an empty thinking field at the default display setting, and the vendor says to read the reasoning from summarized thinking blocks. So watch the first tool calls and the intermediate results more than the reasoning text.
 
 **Best practices:**
 
@@ -3074,7 +3076,7 @@ Agent harnesses now build in mid-run steering, which absorbs part of the advice 
 - [Building Companies with Claude Code](https://claude.com/blog/building-companies-with-claude-code) - Tanner Jones (Vulcan) advises: "Have your finger on the trigger to escape and interrupt any bad behavior."
 - [Effectively Controlling Reasoning Models through Thinking Intervention](https://arxiv.org/pdf/2503.24370) (Princeton et al., March 2025) - "Thinking intervention" for strategically inserting/modifying thinking tokens during generation
 - [Dynamic Early Exit in Reasoning Models](https://arxiv.org/abs/2504.15895) (arXiv:2504.15895, April 2025) - Confidence-based early stopping; ~75% of samples contain early exit opportunities
-- [OpenAI on chain-of-thought monitoring](https://openai.com/chain-of-thought-monitoring) (2025) - the major CoT-monitoring reference, including the caveat that monitoring pressure can push models to obfuscate their reasoning
+- [Detecting misbehavior in frontier reasoning models](https://openai.com/index/chain-of-thought-monitoring) (2025) - the major chain-of-thought-monitoring reference, including the caveat that penalizing "bad thoughts" makes the models hide their intent
 - [Reasoning Models Don't Always Say What They Think](https://arxiv.org/abs/2505.05410) (Chen et al., 2025) - measured CoT faithfulness rates behind the percentages above
 - [OpenTelemetry GenAI Semantic Conventions](https://opentelemetry.io/) - Standard attributes for AI agent tracing
 - Related patterns: [Spectrum of Control / Blended Initiative](spectrum-of-control-blended-initiative.md), [Verbose Reasoning Transparency](verbose-reasoning-transparency.md)
@@ -8210,9 +8212,13 @@ gantt
 
 ## How to use it
 
-- Use this for complex, multi-stage tasks requiring sustained attention (multi-hour coding sessions, long-running research, autonomous workflows).
-- Implement supporting patterns first: context auto-compaction, prompt caching, and filesystem-based state.
-- Monitor for coherence degradation indicators—contradictory statements, goal drift, or repetitive loops after 10-15 conversation turns.
+**Currency (December 2026):** The supporting mechanisms are now defaults of the harnesses. Claude Code compacts the conversation as it grows, most current models have a 1M-token window, and Claude Code handles prompt caching for you unless you disable it. Compaction alone does not keep an agent on task across several context windows: the harness of Anthropic for long-running agents adds a progress file, a feature list, and git commits. The time horizon of METR measures the difficulty of a task in human-expert time, not the time that an agent stays coherent; the page of METR is no longer actively updated. The pattern earns its cost when a task spans more than one context window and you keep the state in files. Sources: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-11); [How Claude Code uses prompt caching](https://code.claude.com/docs/en/prompt-caching) (modified 2026-12-10); [Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) (2025-11-26); [Task-Completion Time Horizons of Frontier AI Models](https://metr.org/time-horizons) (modified 2026-09-08).
+
+- Use this for complex, multi-stage tasks that span more than one context window (multi-hour coding sessions, long-running research, autonomous workflows). The vendor says that Claude Opus 5.5 is built for long-running agentic coding and that its typical uses include multihour autonomous coding agents.
+- Let the harness do the context management. Claude Code compacts the conversation as it grows, most current models have a 1M-token window, and Claude Code handles prompt caching for you unless you disable it. The OpenAI API has server-side compaction. Add context management of your own only when you build without a harness.
+- Keep the state in files: a progress file, a list of features with their status, and a git commit with a descriptive message at the end of each session. Compaction alone is not sufficient for work across several context windows.
+- Treat the time horizon of METR as a measure of the difficulty of a task in human-expert time, not as the time that an agent stays coherent.
+- Monitor for coherence degradation indicators: contradictory statements, goal drift, or repetitive loops.
 
 ## Trade-offs
 
@@ -17468,10 +17474,12 @@ flowchart TD
 
 ## How to use it
 
-- Make background output land in durable artifacts (branch, draft PR, written summary) so a takeover never depends on the agent still running.
-- Keep tool parity between background and foreground: the user who takes over should work in the same repo, terminal, and agent features the background run used.
-- Show progress while the agent works, so the user can decide early whether to wait or take over.
-- On takeover, load the agent's summary and diff into the foreground session before editing, so the finishing work starts from the agent's context.
+**Currency (December 2026):** The handoff is now a feature of the harnesses. Claude Code moves a cloud session into your terminal with `claude --teleport` or `/teleport`, and loads the conversation into your terminal; from the command line the handoff is one-way. Cursor Cloud Agents, formerly Background Agents, work on a separate branch and push the changes to your repository for handoff. A long session can be compacted before the handoff, and the foreground session then continues from the summary, so keep the decisions that the finishing work needs in durable files. The pattern earns its cost when you build your own background agent: land the output in a branch, a draft pull request, and a summary, and keep tool parity. Sources: [Use Claude Code in the cloud](https://code.claude.com/docs/en/claude-code-on-the-web) (modified 2026-12-15); [Cloud Agents](https://cursor.com/docs/cloud-agent) (modified 2026-12-09).
+
+- Check the harness before you build. Claude Code moves a cloud session into your terminal with `claude --teleport <session-id>` or `/teleport`, and loads the conversation into your terminal. From the command line, the handoff is one-way: you can pull a cloud session into your terminal, but you cannot push a terminal session to the cloud. Cloud sessions persist even if you close your laptop, and you can monitor them from anywhere.
+- Cursor Cloud Agents, formerly Background Agents, clone your repository, work on a separate branch, and push the changes to your repository for handoff. The takeover then starts from the branch and the pull request.
+- A long session can be compacted before the handoff. After compaction, the earlier messages are not copied, and the foreground session continues from the summary. Put the decisions that the finishing work needs in files that the pull request carries.
+- Build your own only for a harness without such a feature. Then make the background output land in durable artifacts (branch, draft pull request, written summary), keep tool parity between background and foreground, and show progress while the agent works, so that the user can decide early whether to wait or take over.
 
 ## Trade-offs
 
