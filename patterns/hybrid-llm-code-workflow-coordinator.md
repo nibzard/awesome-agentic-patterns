@@ -20,7 +20,7 @@ id: hybrid-llmcode-workflow-coordinator
 summary: "Lets each workflow pick an LLM or a code script as its coordinator, so teams prototype with the LLM and move to reviewed code when determinism matters"
 signals: ["Workflows start as quick LLM prototypes", "Some workflows cannot tolerate occasional LLM errors", "Critical workflow logic should go through code review", "The logic of the workflow is stable, so a reviewed script can coordinate it"]
 anti_signals: ["The task is deterministic from the start, so write code directly", "Highly exploratory tasks that always need the LLM", "No one can maintain the two code paths, the LLM handler and the script"]
-updated_at: '2026-12-12'
+updated_at: '2026-12-14'
 last_reviewed: '2026-12-12'
 review_verdict: 'scoped'
 ---
@@ -62,7 +62,7 @@ coordinator_script: scripts/pr_merged.py
 
 1. **Start with LLM** - Fast to prototype, works for many cases
 2. **Observe failures** - Track where non-determinism causes problems
-3. **Rewrite to script** - Use Claude Code to one-shot rewrite prompt → code
+3. **Rewrite to script** - Use Claude Code to rewrite the prompt into code; the source says that one shot is almost always enough
 4. **Ship with confidence** - Code goes through review, deterministic behavior
 
 ```mermaid
@@ -141,7 +141,7 @@ def handler(trigger, tools, virtual_files, subagent):
 
 - **Best of both worlds**: LLM flexibility when prototyping, code determinism when mature
 - **Token efficiency**: code execution instead of per-tool API calls can cut tokens dramatically; Anthropic reports one case of a 98.7% reduction (150,000 to 2,000 tokens) in its code-execution post. That figure is about code execution versus tool-by-tool API calls, not about the coordinator choice itself.
-- **Easy migration**: One-shot rewrite from prompt → script
+- **Easy migration**: One rewrite from prompt to script, almost always
 - **Same capabilities**: Scripts have access to all tools, can still use LLM via subagent
 - **Code review**: Critical workflows go through standard review process
 - **Progressive enhancement**: Don't over-engineer from the start

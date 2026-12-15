@@ -123,7 +123,7 @@ Implementation guidance:
 1. Start with a **small seed schema**. Define only the entity, relation, and attribute types that materially improve retrieval quality.
 2. Store `schema_type` on extracted nodes and relations so the retriever can use it later.
 3. Have the decomposer return both **sub-questions** and **involved schema types**. Without the second output, decomposition does not help retrieval much.
-4. Apply typed filtering or typed ranking before global semantic search. This is where most of the precision gain comes from.
+4. Apply typed filtering or typed ranking before global semantic search.
 5. Add keyword/community layers only after the base graph works. They help large graphs, but they are not a substitute for good schema design.
 6. Put strict thresholds around schema evolution. Otherwise the graph will drift into ontology sprawl.
 7. Evaluate separately for:

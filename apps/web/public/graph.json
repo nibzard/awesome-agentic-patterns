@@ -329,7 +329,7 @@
         "adversarial-robustness",
         "agent-rft"
       ],
-      "summary": "Design reward functions with multi-criteria evaluation and iterative hardening to prevent models from gaming graders, ensuring training rewards align with actual task quality."
+      "summary": "Design reward functions with multi-criteria evaluation and iterative hardening to reduce the gaming of graders by models, so that training rewards align with actual task quality."
     },
     {
       "id": "artifact-driven-analysis-pipeline-orchestration",
@@ -773,7 +773,7 @@
         "swarm-memory",
         "lessons-learned"
       ],
-      "summary": "Agents write solved problems as markdown lessons in a shared Git repo and search them before debugging, with GitHub Issues as the coordination layer"
+      "summary": "Agents write solved problems as markdown lessons in a shared Git repo and search them before debugging, with an MCP tool or GitHub Issues as the intake layer"
     },
     {
       "id": "cross-cycle-consensus-relay",
@@ -1582,7 +1582,7 @@
       "id": "incident-to-eval-synthesis",
       "title": "Incident-to-Eval Synthesis",
       "category": "Feedback Loops",
-      "status": "proposed",
+      "status": "emerging",
       "slug": "incident-to-eval-synthesis",
       "tags": [
         "evals",
@@ -2162,7 +2162,7 @@
         "strategic-reasoning",
         "architecture"
       ],
-      "summary": "Uses a fast, low-cost worker model for most tool use and code generation, and lets it consult an expensive oracle model when it is stuck"
+      "summary": "Uses a fast, low-cost worker model for most tool use and code generation, and lets it consult an expensive oracle model at key moments, such as when it is stuck or before it declares a task done"
     },
     {
       "id": "orchestration-prompt-writing-benchmark",
@@ -2439,7 +2439,7 @@
         "file-handling",
         "metadata"
       ],
-      "summary": "Puts only file metadata in the prompt and gives the agent load, peek, and extract tools to pull file content into context on demand"
+      "summary": "Uses the file reference and the range reads of the platform, or custom load, peek, and extract tools, to pull file content into context on demand"
     },
     {
       "id": "progressive-document-navigation-and-deterministic-verification",

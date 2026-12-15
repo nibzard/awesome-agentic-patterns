@@ -7,9 +7,9 @@ category: "UX & Collaboration"
 source: "https://www.youtube.com/watch?v=2wjnV6F2arc"
 tags: [agent-first, human-dx, regression, optimization, tooling, codebase-design, trade-offs, agent-native, feedback-loops]
 summary: "Optimizes tooling, CLIs, tests, and docs for agents first, with one-command verify loops and machine-readable output, even if human DX regresses"
-signals: ["Agents will use a workflow about 10x more than humans", "Agents cannot verify their own changes automatically", "The workflow is automatable and well-defined"]
+signals: ["Agents call the workflow a lot of times", "The repository gives the agent no command that verifies a change", "The workflow is automatable and well-defined"]
 anti_signals: ["The workflow needs human creativity or judgment", "Humans are the primary users and agents rarely touch it", "The team is not committed to agent-first development"]
-updated_at: "2026-12-12"
+updated_at: "2026-12-14"
 last_reviewed: "2026-12-12"
 review_verdict: "contested"
 ---
@@ -164,7 +164,7 @@ When faced with a choice between human and agent optimization:
 | Question | If Yes → | If No → |
 |----------|----------|---------|
 | Do humans use this daily? | Consider hybrid | Optimize for agents |
-| Will agents use this 10x more than humans? | Optimize for agents | Preserve human DX |
+| Will agents call this workflow a lot of times? | Optimize for agents | Preserve human DX |
 | Is this a core developer workflow? | Hybrid approach | Agent-first |
 | Does this require human judgment? | Human-first | Agent-first |
 
@@ -202,7 +202,7 @@ Agents excel with simple, reliable, dumb tools. Complex tools designed for human
 
 **When to optimize for agents:**
 
-- Agents will use a workflow 10x more than humans
+- Agents call a workflow a lot of times
 - The workflow is automatable and well-defined
 - Speed matters more than user experience
 - You're committed to agent-first development
@@ -216,8 +216,8 @@ Agents excel with simple, reliable, dumb tools. Complex tools designed for human
 
 ## References
 
-* [Raising an Agent Episode 9: The Assistant is Dead, Long Live the Factory](https://www.youtube.com/watch?v=2wjnV6F2arc) - AMP (Thorsten Ball, Quinn Slack, 2025)
-* [Raising an Agent Episode 10: The Assistant is Dead, Long Live the Factory](https://www.youtube.com/watch?v=4rx36wc9ugw) - AMP (Thorsten Ball, Quinn Slack, 2025)
+* [Raising an Agent Episode 9: The Assistant is Dead, Long Live the Factory](https://www.youtube.com/watch?v=2wjnV6F2arc) - AMP (Thorsten Ball, Quinn Slack)
+* [Raising An Agent Episode - Episode 10](https://www.youtube.com/watch?v=4rx36wc9ugw) - AMP (Thorsten Ball, Quinn Slack)
 * [ESAA: Event Sourcing for Autonomous Agents](https://arxiv.org/abs/2602.23193v1) - Elzo Brito dos Santos Filho (arXiv 2026-02) — validates unified logging pattern
 * [AGENTS.md](https://agents.md) - open format for guiding coding agents, used by 60,000+ open-source projects
 * Related: [Skill Library Evolution](skill-library-evolution.md), [Factory over Assistant](factory-over-assistant.md)

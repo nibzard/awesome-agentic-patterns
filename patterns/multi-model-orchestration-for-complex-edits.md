@@ -9,7 +9,7 @@ tags: [multi-model, code-generation, code-editing, retrieval, pipeline, complex-
 summary: "Splits complex code edits across specialized models: a retrieval model gathers context, a large model writes the changes, and smaller models apply them"
 signals: ["Multi-file code edits need broad context plus precise changes", "One phase needs a different model because of cost, speed, or capability, such as a small model on routine steps", "Phases can pass distilled results instead of full history"]
 anti_signals: ["One model finds the context and applies the edits well in one loop", "Team cannot afford to debug a multi-stage pipeline"]
-updated_at: "2026-12-12"
+updated_at: "2026-12-14"
 last_reviewed: "2026-12-12"
 review_verdict: "scoped"
 ---
@@ -55,7 +55,7 @@ flowchart TD
 ## References
 
 - Aman Sanger (Cursor) discusses this at 0:01:34: "...when you kind of mix the intelligence of a model like 3.5 Sonnet with a few other kind of custom models we use for retrieval and then applying the edits made by this larger model, you now have the ability to do kind of multi file edits."
-- [Building Companies with Claude Code](https://claude.com/blog/building-companies-with-claude-code) - Model-specific task delegation: Opus 4.1 for research and complex planning, Sonnet 4.5 for implementation execution
+- [How three YC startups built their companies with Claude Code](https://claude.com/blog/building-companies-with-claude-code) - Model-specific task delegation: Opus 4.1 for research and complex planning, Sonnet 4.5 for implementation execution
 - Chen, L., Zaharia, M., & Zou, J. (2023). [FrugalGPT: How to Use Large Language Models More Cheaply](https://arxiv.org/abs/2305.05176) - LLM cascading achieves cost reduction through multi-model orchestration
 - Lewis, P., Perez, E., Piktus, A., et al. (2020). [Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://arxiv.org/abs/2005.11401) - Separating retrieval from generation improves performance
 - Related pattern: [Discrete Phase Separation](discrete-phase-separation.md) - Extends multi-model orchestration to separate conversation phases

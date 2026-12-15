@@ -18,7 +18,7 @@ slug: anti-reward-hacking-grader-design
 id: anti-reward-hacking-grader-design
 summary: >-
   Design reward functions with multi-criteria evaluation and iterative hardening
-  to prevent models from gaming graders, ensuring training rewards align with
+  to reduce the gaming of graders by models, so that training rewards align with
   actual task quality.
 signals: ["Training a model with reinforcement learning against a grader", "Training reward rises while real performance does not", "Simple graders penalize valid answers for format differences"]
 anti_signals: ["No reinforcement learning or reward-based training", "Team cannot inspect traces and iterate on the grader"]
@@ -150,10 +150,10 @@ graph TD
 
 ## References
 
-- [OpenAI Build Hour: Agent RFT - Rogo Case Study (November 2025)](https://youtu.be/1s_7RMG4O4U)
+- [Build Hour: Agent RFT (November 2025)](https://youtu.be/1s_7RMG4O4U)
 - [Specification Gaming in AI (DeepMind)](https://deepmind.google/discover/blog/specification-gaming-the-flip-side-of-ai-ingenuity/)
 - [Let's Verify Step by Step (OpenAI, 2023)](https://arxiv.org/abs/2305.20050) - Process Reward Models
 - [LLMs Cannot Reliably Judge (Yet?) (2025)](https://arxiv.org/abs/2506.09443) - Adversarial attacks
 - [Reward Hacking in Rubric-Based Reinforcement Learning (2026)](https://arxiv.org/abs/2605.12474) - reward hacking against detailed rubrics
-- [A Survey of Reward Hacking in Agentic Large Language Models (2026)](https://link.springer.com/article/10.1007/s44163-026-01980-z) - Springer survey of the field
+- [A survey of reward hacking in agentic large language model systems](https://link.springer.com/article/10.1007/s44163-026-01980-z) - Springer survey of the field
 - Related patterns: Inference-Healed Code Review Reward, Agent Reinforcement Fine-Tuning, RLAIF

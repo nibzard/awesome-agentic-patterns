@@ -9,7 +9,7 @@ tags: [search, monte-carlo, tree-search, reasoning, planning, reflection, evalua
 summary: "Runs Monte Carlo Tree Search over reasoning steps, with the LLM generating candidate actions and scoring partial solutions to pick the best path"
 signals: ["Task needs multi-step planning with many possible solution paths", "A test or a checker verifies each candidate solution", "Linear ReAct or reflection loops get stuck in dead ends", "The budget allows many LLM calls for one task"]
 anti_signals: ["Task is simple or linear, or the application is cost-sensitive", "Real-time response is required", "Only the model itself can score a branch: for a Claude model, try a higher effort level first"]
-updated_at: "2026-12-12"
+updated_at: "2026-12-14"
 last_reviewed: "2026-12-12"
 review_verdict: "scoped"
 ---
@@ -35,7 +35,7 @@ The agent explores promising branches more deeply while maintaining breadth to a
 UCB(node) = Q(node) + c × √(ln(parent_visits) / node_visits)
 ```
 
-Where Q(node) is the estimated value, c is the exploration constant (typically 1.4), and the logarithmic term balances exploration of less-visited nodes. This principled approach yields better sample efficiency than breadth-first or random exploration.
+Where Q(node) is the estimated value, c is the exploration constant which the paper sets to 1, and the logarithmic term balances exploration of less-visited nodes. This principled approach yields better sample efficiency than breadth-first or random exploration.
 
 **Evaluation mechanisms** include: direct confidence scoring (0-1), critique-based evaluation, or multi-aspect scoring. The choice depends on task complexity and required precision.
 
@@ -43,7 +43,7 @@ Where Q(node) is the estimated value, c is the exploration constant (typically 1
 
 ```python
 class LATSAgent:
-    def __init__(self, llm, max_iterations=50, exploration_constant=1.4):
+    def __init__(self, llm, max_iterations=50, exploration_constant=1.0):
         self.llm = llm
         self.max_iterations = max_iterations
         self.c = exploration_constant  # UCB exploration parameter
@@ -127,7 +127,7 @@ class LATSAgent:
 - Complex reasoning tasks requiring strategic planning and multi-step decision making
 - Problems with multiple valid solution paths where exploration matters
 - Mathematical reasoning, algorithm design, or debugging with multiple potential causes
-- Budgets allow for higher computational cost (5-20x more LLM calls than simpler approaches)
+- Budgets allow for a higher computational cost than ReAct or Reflexion
 
 **When to use alternatives:**
 - Simple or linear tasks: use ReAct or Chain-of-Thought
@@ -149,7 +149,7 @@ class LATSAgent:
 - Provides interpretable reasoning traces
 
 **Cons:**
-- Higher computational cost (5-20x more LLM calls than simpler approaches)
+- Higher computational cost than ReAct or Reflexion
 - Inherently sequential—unsuitable for real-time applications
 - Implementation complexity requires correct MCTS and tree state management
 - May be overkill for simple tasks where ReAct or ToT suffice

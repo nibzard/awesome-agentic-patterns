@@ -20,11 +20,12 @@ complexity: medium
 effort: days
 impact: medium
 signals:
-  - Repeated user-flow tests against an evolving interface
+  - Repeated user-flow tests against an evolving interface, on a model that does not check its own notes
   - The agent repeatedly rediscovers the same navigation or failure cause
 anti_signals:
   - Stateless one-off checks
   - Tests whose state or evidence cannot be stored safely
+  - The model already uses memory to capture validated rules, as Claude Opus 5.5 and Claude Sonnet 5.5 do
 prerequisites:
   - A stable scope key for application and environment
   - Structured run evidence and a pass/fail oracle
@@ -40,7 +41,7 @@ domains:
   - software-testing
   - web
   - mobile
-updated_at: '2026-12-12'
+updated_at: '2026-12-14'
 last_reviewed: '2026-12-12'
 review_verdict: 'contested'
 ---

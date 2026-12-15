@@ -20,7 +20,7 @@ anti_signals:
 prerequisites:
   - "Local OS keychain or filesystem with permission to store an encrypted vault"
   - "Agent runtime that can route outbound HTTPS through a loopback proxy"
-updated_at: "2026-12-12"
+updated_at: "2026-12-14"
 last_reviewed: "2026-12-12"
 review_verdict: "scoped"
 ---
@@ -136,4 +136,4 @@ The agent only needs to know that its `HTTPS_PROXY` (or equivalent client config
 - [RFC 7636 — Proof Key for Code Exchange (PKCE)](https://datatracker.ietf.org/doc/html/rfc7636)
 - Related pattern: [/patterns/external-credential-sync](external-credential-sync.md) — for syncing existing CLI credentials across tools rather than brokering new ones.
 - Related pattern: [/patterns/sandboxed-tool-authorization](sandboxed-tool-authorization.md) — for restricting which tools an agent can call once authenticated.
-- Known implementations (disclosed: author maintains the first; star counts as of October 2026): [agentrhq/authsome](https://github.com/agentrhq/authsome) (Python, local-only, ~100 stars); [onecli/onecli](https://github.com/onecli/onecli) (Rust, per-agent scopes, ~3.6k stars); [Infisical/agent-vault](https://github.com/Infisical/agent-vault) (server-backed variant, ~2.3k stars).
+- Known implementations (disclosed: author maintains the first; star counts as of December 2026): [agentrhq/authsome](https://github.com/agentrhq/authsome) (Python, local by default, about 110 stars); [onecli/onecli](https://github.com/onecli/onecli) (Rust, per-agent scopes, about 3.7k stars); [Infisical/agent-vault](https://github.com/Infisical/agent-vault) (open-source proxy and vault, about 2.6k stars; the project no longer recommends it for any use case).

@@ -11,7 +11,7 @@ signals: ["Coding agents read the same files and command outputs many times per 
 anti_signals: ["Short sessions with few repeated reads", "Agents cannot be pointed at the runtime consistently"]
 tools: [mcp-server, editor-integration]
 domains: [coding]
-updated_at: "2026-12-12"
+updated_at: "2026-12-14"
 last_reviewed: "2026-12-12"
 review_verdict: "changed"
 ---
@@ -59,7 +59,7 @@ on_tool_read(path, mode):
 
 ## References
 
-- lean-ctx (reference implementation; Trust Core under Apache-2.0): https://github.com/yvgude/lean-ctx
+- lean-ctx (reference implementation; the open-source engine is under Apache-2.0): https://github.com/yvgude/lean-ctx
 - Model Context Protocol specification: https://modelcontextprotocol.io/
 - Related catalogue patterns: [MCP Pattern Injection](mcp-pattern-injection.md), [Context-Minimization Pattern](context-minimization-pattern.md), [Semantic Context Filtering Pattern](semantic-context-filtering.md)
 - Distinct from [Semantic Context Filtering Pattern](semantic-context-filtering.md): that pattern transforms one raw input (HTML, API response) into its semantic elements at the edge, while this one interposes a persistent runtime that caches and projects every workspace read across a session

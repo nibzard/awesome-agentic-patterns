@@ -21,7 +21,7 @@ id: opponent-processor-multi-agent-debate-pattern
 summary: "Spawns agents with opposing roles on the same context, lets them critique each other, then synthesizes their positions to expose bias and blind spots"
 signals: ["A high-stakes decision has explicit criteria and competing interests, so an independent opposing view in a fresh context adds information", "A person or a third agent resolves the positions, and the debate has a maximum number of rounds", "The opposing roles start from different viewpoints or incentives"]
 anti_signals: ["You want a better answer to the same task or a check of routine work: on current Claude models, the model checks its own work and a subagent does not make the answer better", "The agents are copies of one small model without structured roles: on models of 7B and 8B parameters, that debate costs 2.1 to 3.4 times the tokens of self-correction for equal or lower accuracy", "A simple decision, or a budget that cannot cover two or more times the token cost"]
-updated_at: '2026-12-12'
+updated_at: '2026-12-14'
 last_reviewed: '2026-12-12'
 review_verdict: 'scoped'
 ---
@@ -119,11 +119,8 @@ An early Reddit thread showed subagents as a front end dev, a back end dev, a de
 * [AI & I Podcast: How to Use Claude Code Like the People Who Built It](https://every.to/podcast/transcript-how-to-use-claude-code-like-the-people-who-built-it)
 
 **Academic foundations:**
-* Du et al. (2023), "Improving Factuality and Reasoning in Language Models through Multiagent Debate" — https://arxiv.org/abs/2305.19118
+* Du et al. (2023), "Improving Factuality and Reasoning in Language Models through Multiagent Debate" — https://arxiv.org/abs/2305.14325
 * Motger et al. (2026), "Multi-Agent Debate Strategies: Survey, Taxonomy, and Challenges" — https://arxiv.org/abs/2607.26212
 * Smit et al., "Should we be going MAD? A Look at Multi-Agent Debate Strategies for LLMs" — https://arxiv.org/abs/2311.17371
-
-**Industry implementations:**
-* Microsoft AutoGen — Multi-agent conversations with critic/reviewer agents
 
 * Related patterns: [Iterative Multi-Agent Brainstorming](iterative-multi-agent-brainstorming.md) spawns parallel role agents to generate divergent options, while this pattern pits two agents against each other adversarially; [Cross-Cycle Consensus Relay](cross-cycle-consensus-relay.md) coordinates sequential cycles through a shared relay document rather than resolving a single adversarial exchange.

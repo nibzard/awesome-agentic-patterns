@@ -9,7 +9,7 @@ tags: [payments, micropayments, x402, http-402, agent-commerce, tool-use, budget
 summary: "Server returns an HTTP 402 price quote before doing work, and the agent pays the exact amount only if it fits its budget cap"
 signals: ["Agent buys small, bounded capabilities from unknown providers mid-task", "Buyer has a funded wallet and a hard per-task budget", "No human is available to sign up for API keys"]
 anti_signals: ["Buyers are people who can register and hold API keys", "Agent has no funded wallet", "Work needs refunds or dispute handling after settlement"]
-updated_at: "2026-12-12"
+updated_at: "2026-12-14"
 last_reviewed: "2026-12-12"
 review_verdict: "contested"
 ---
@@ -123,7 +123,7 @@ The contract has three properties that make it work between strangers:
 
 ## References
 
-- [x402 protocol specification and SDKs](https://github.com/x402-foundation/x402) — canonical implementation of the pattern (Coinbase).
+- [x402 protocol specification and SDKs](https://github.com/x402-foundation/x402) — canonical implementation of the pattern, stewarded by the x402 Foundation.
 - [Reference seller implementation](https://github.com/bettergraininfo-rgb/x402-agent-economy-lab) — maintained by this pattern’s contributor, listed as an example rather than independent evidence.
-- [RFC 9110 §15.5.2 — 402 Payment Required](https://httpwg.org/specs/rfc9110.html#STATUS.402) — the reserved status code this pattern activates.
+- [RFC 9110 §15.5.3 — 402 Payment Required](https://httpwg.org/specs/rfc9110.html#STATUS.402) — the reserved status code this pattern activates.
 - [ERC-3009 — Transfer With Authorization](https://eips.ethereum.org/EIPS/eip-3009) — signed transfer authorization for compatible tokens.

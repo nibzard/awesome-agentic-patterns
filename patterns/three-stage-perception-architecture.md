@@ -9,7 +9,7 @@ tags: [architecture, perception, processing, action, pipeline, modular-design]
 summary: "Splits the agent into separate perception, processing, and action stages so each stage can be built, tested, and scaled on its own"
 signals: ["The task has a fixed sequence of input, decision, and action, as in a document or data pipeline", "Different stages need different scaling, failure handling, or owning teams, so that each one is tested on its own", "The input mixes text, images, audio, and structured data that need one internal schema"]
 anti_signals: ["Simple task where extra stages add only complexity", "Latency budget cannot absorb stage transitions", "The path to the solution is unknown at the start, so one loop that perceives, decides, and acts fits better"]
-updated_at: "2026-12-12"
+updated_at: "2026-12-14"
 last_reviewed: "2026-12-12"
 review_verdict: "scoped"
 ---
@@ -211,10 +211,10 @@ flowchart LR
 
 ## References
 
-- Xu, B. (2026). "AI Agent Systems: Architectures, Applications, and Evaluation." [arXiv:2601.01743](https://arxiv.org/abs/2601.01743) — survey documenting modular separation of perception, planning, and execution in current agent stacks; the source for this pattern's modern framing.
+- Xu, B. (2026). "AI Agent Systems: Architectures, Applications, and Evaluation." [arXiv:2601.01743](https://arxiv.org/abs/2601.01743) — a survey that says that multimodal agents often decompose perception into tools and use an LLM as the planner
 - [Types of AI Agent Architectures: 2026 Developer Guide (MLflow)](https://mlflow.org/articles/types-of-ai-agent-architectures-2026-developer-guide/) — practitioner guide recommending explicit architectural layers for perception, reasoning, planning, and oversight in production agents.
 - Yao, S., et al. (2022). "ReAct: Synergizing Reasoning and Acting in Language Models." [arXiv:2210.03629](https://arxiv.org/abs/2210.03629) — contrasting related work: ReAct interleaves reasoning and action in a single loop rather than separating them into pipeline stages.
-- Schick, T., et al. (2023). "ToolFormer: Language Models Can Teach Themselves to Use Tools." [arXiv:2302.04761](https://arxiv.org/abs/2302.04761)
+- Schick, T., et al. (2023). "Toolformer: Language Models Can Teach Themselves to Use Tools." [arXiv:2302.04761](https://arxiv.org/abs/2302.04761)
 - Newell, A., & Simon, H. A. (1972). "Human Problem Solving." Prentice-Hall
 - Brooks, R. A. (1986). "A robust layered control system for a mobile robot." IEEE Journal of Robotics and Automation
 - [Software Architecture Patterns](https://www.oreilly.com/library/view/software-architecture-patterns/9781491971437/)

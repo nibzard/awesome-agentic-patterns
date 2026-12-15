@@ -9,7 +9,7 @@ tags: [multi-agent, coordination, long-running, hierarchical, parallelism]
 summary: "Splits agents into planners that create tasks, workers that complete them in isolation, and a judge that decides each cycle whether to continue"
 signals: ["Many agents work in parallel on one large codebase for days or weeks", "Flat peer agents conflict, duplicate work, or wait on locks", "No agent owns hard problems or overall project direction"]
 anti_signals: ["Small task that one agent can finish in a single session", "No budget to run many concurrent agents", "No orchestration infrastructure for roles and task distribution"]
-updated_at: "2026-12-12"
+updated_at: "2026-12-14"
 last_reviewed: "2026-12-12"
 review_verdict: "contested"
 ---
@@ -109,7 +109,7 @@ graph TD
 
 ## Key Insights
 
-1. **Model choice matters**: GPT-5.2 models are better at extended autonomous work than Opus 4.5, which tends to stop early and take shortcuts. Different models excel at different roles - GPT-5.2 is a better planner than GPT-5.1-codex, even though the latter is coding-specific.
+1. **Model choice matters** (Cursor, January 2026): GPT-5.2 models were better at extended autonomous work than Opus 4.5, which tended to stop early and take shortcuts. Different models excel at different roles - GPT-5.2 was a better planner than GPT-5.1-codex, even though the latter is coding-specific. Compare the current models before you assign the roles.
 
 2. **Remove complexity**: Many improvements came from removing complexity rather than adding it. An initial "integrator" role for quality control created more bottlenecks than it solved - workers were already capable of handling conflicts.
 

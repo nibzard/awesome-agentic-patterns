@@ -116,9 +116,9 @@ The contract has three properties that make it work between strangers:
 
 ## References
 
-- [x402 protocol specification and SDKs](https://github.com/x402-foundation/x402) — canonical implementation of the pattern (Coinbase).
+- [x402 protocol specification and SDKs](https://github.com/x402-foundation/x402) — canonical implementation of the pattern, stewarded by the x402 Foundation.
 - [Reference seller implementation](https://github.com/bettergraininfo-rgb/x402-agent-economy-lab) — maintained by this pattern’s contributor, listed as an example rather than independent evidence.
-- [RFC 9110 §15.5.2 — 402 Payment Required](https://httpwg.org/specs/rfc9110.html#STATUS.402) — the reserved status code this pattern activates.
+- [RFC 9110 §15.5.3 — 402 Payment Required](https://httpwg.org/specs/rfc9110.html#STATUS.402) — the reserved status code this pattern activates.
 - [ERC-3009 — Transfer With Authorization](https://eips.ethereum.org/EIPS/eip-3009) — signed transfer authorization for compatible tokens.
 
 ---
@@ -315,7 +315,7 @@ graph TB
 
 **Currency (December 2026):** Replay of a recorded run still pays off in 2026: a paper on computer-using agents, with Claude Sonnet 4.6 and Gemini 3 Flash, reports a replay 8.5-13x faster, with no per-step language-model calls. No page that this review opened names a current frontier model for this pattern, which earns its cost for a workflow that repeats on a page that changes little. The same paper checks the screen at each step and hands control back to the agent when the screen differs. In HyperAgent, the recording is automatic in each `page.ai()` call, the replay options are `maxXPathRetries` and `debug`, and the script comes from `agent.createScriptFromActionCache()`. Other platforms record and replay too: Cagent of Docker returns the recorded responses from a cassette when it runs in replay mode. Sources: [PreAct: Computer-Using Agents that Get Faster on Repeated Tasks](https://arxiv.org/abs/2606.17929) (2026-06-16); [Action Caching](https://docs.hyperbrowser.ai/hyperagent/action-cache) (modified 2026-12-10); [Docker’s Cagent Brings Deterministic Testing to AI Agents](https://www.infoq.com/news/2026/01/cagent-testing) (2026-01-19).
 
-### 1. Enable action caching
+### 1. Record the workflow
 
 Action caching is on by default: HyperAgent records each action of a `page.ai()` call. Run the workflow to get its cache:
 
@@ -384,9 +384,9 @@ it('should login successfully', async () => {
 
 - [HyperAgent GitHub Repository](https://github.com/hyperbrowserai/HyperAgent) - Original implementation
 - [HyperAgent Documentation](https://docs.hyperbrowser.ai/hyperagent/introduction) - Usage guide
-- [Cost-Efficient Serving of LLM Agents via Test-Time Plan Caching](https://arxiv.org/abs/2506.14852) (Zhang et al., 2025) - Academic foundation reporting 50.31% average cost and 27.28% latency reduction from reusing cached plans
+- [Agentic Plan Caching: Test-Time Memory for Fast and Cost-Efficient LLM Agents](https://arxiv.org/abs/2506.14852) (Zhang et al., 2025) - Academic foundation reporting 50.31% average cost and 27.28% latency reduction from reusing cached plans
 - [Deterministic Replay for AI Agent Systems](https://arxiv.org/abs/2607.16200) (2026) - independent 2026 evidence for replaying agent runs by reusing recorded external interactions
-- [Docker Cagent](https://github.com/docker/cagent) - Proxy-and-cassette model for deterministic agent testing
+- [Docker Cagent](https://github.com/docker/docker-agent) - Proxy-and-cassette model for deterministic agent testing
 - Related patterns: [Structured Output Specification](structured-output-specification.md), [Schema Validation Retry](schema-validation-retry-cross-step-learning.md)
 
 ---
@@ -449,7 +449,7 @@ Provide a hard allowlist of actions (API calls, SQL templates, page links) and v
 - "ReAct" (Yao et al., 2022): Foundational reasoning-acting pattern that Action-Selector secures against injection
 - SecAlign (Chen et al., 2024): Preference optimization defense against prompt injection
 - StruQ (Chen et al., 2024): Structured query defense with type-safe construction
-- "Learning From Failure" (Wang et al., 2024): Categories of tool-use errors in LLM agents
+- Wang et al. (2024). [Learning From Failure: Integrating Negative Examples when Fine-tuning Large Language Models as Agents](https://arxiv.org/abs/2402.11651) - Failed trajectories as negative examples in fine-tuning
 - [Defeating Prompt Injections by Design (CaMeL)](https://arxiv.org/abs/2503.18813) - Debenedetti et al., 2025: same research group; system-design defense with security guarantees, stricter than selector allowlists alone
 - [OWASP GenAI Security Project](https://genai.owasp.org/) - current industry guidance including the LLM Top 10 and agent control standards
 
@@ -552,8 +552,8 @@ Concrete heuristics (example):
 * [Labruno: Scaling number of parallel sandboxes + judging winners (video)](https://www.youtube.com/watch?v=zuhHQ9aMHV0) — **Note: Uses static `MAX_SANDBOXES` rather than true signal-driven adaptation**
 * [Labruno (GitHub)](https://github.com/nibzard/labruno-agent) — Parallel execution with post-hoc judging, not adaptive fanout
 * [OpenClaw Orchestrator](https://github.com/zeynepyorulmaz/openclaw-orchestrator) — Closest verified implementation; LLM decides next steps based on accumulated results
-* [BEACON: Bayesian Optimal Stopping for Efficient LLM Sampling](https://arxiv.org/abs/2510.15945) (October 2025) — decides when to stop sampling instead of running a fixed N
-* [Optimal Stopping vs Best-of-N for Inference Time Optimization](https://arxiv.org/abs/2510.01394) (Dughmi et al., October 2025) — reports 15-35% compute savings for adaptive best-of-N over fixed best-of-N
+* [BEACON: Bayesian Optimal Stopping for Efficient LLM Sampling](https://aclanthology.org/2026.findings-emnlp.105/) (Findings of EMNLP 2026; arXiv version of October 2025) — decides when to stop sampling instead of running a fixed N
+* [Optimal Stopping vs Best-of-N for Inference Time Optimization](https://arxiv.org/abs/2510.01394) (Kalayci et al., October 2025) — reports 15-35% fewer generations on average for adaptive best-of-N over fixed best-of-N
 * Related patterns: [Swarm Migration Pattern](swarm-migration-pattern.md) (batch tuning, resource caps), [Sub-Agent Spawning](sub-agent-spawning.md) (switch to decomposition when needed)
 
 ---
@@ -896,7 +896,7 @@ Traditional fine-tuning approaches don't work well because they can't train the 
 3. **Learn multi-step reasoning**: The agent learns to reason across tool outputs in the context window
 4. **Optimize for your metrics**: Reduce tool calls, improve accuracy, or balance both based on your reward function
 
-> Provider status (December 2026): OpenAI is winding down its fine-tuning platform. Its guide says: "Eligible existing customers can create new training jobs until December 15, 2026, provided the base model is still available." Its table of methods lists supervised fine-tuning and DPO (direct preference optimization) for gpt-4.1-2025-04-14 and gpt-4.1-mini-2025-04-14, and vision fine-tuning for gpt-4o-2024-08-06. The API reference still lists the `reinforcement` method, but it does not describe tool calls in a rollout. Treat the OpenAI flow below as the demoed path from the Build Hour; the platform stops new training jobs on December 15, 2026. For new work, use a framework that works with any provider. [TRL](https://github.com/huggingface/trl) is a library with trainers for group relative policy optimization (GRPO) and for DPO. [verl](https://github.com/volcengine/verl) is a framework with proximal policy optimization (PPO), GRPO, and other algorithms, with multi-turn tool calling. A trainer such as [Agent Lightning](https://github.com/microsoft/agent-lightning) uses your real harness.
+> Provider status (December 2026): OpenAI is winding down its fine-tuning platform. Its guide says: "Eligible existing customers can create new training jobs until December 15, 2026, provided the base model is still available." Its table of methods lists supervised fine-tuning and DPO (direct preference optimization) for gpt-4.1-2025-04-14 and gpt-4.1-mini-2025-04-14, and vision fine-tuning for gpt-4o-2024-08-06. The API reference still lists the `reinforcement` method, but it does not describe tool calls in a rollout. Treat the OpenAI flow below as the demoed path from the Build Hour; the platform stops new training jobs on December 15, 2026. For new work, use a framework that works with any provider. [TRL](https://github.com/huggingface/trl) is a library with trainers for group relative policy optimization (GRPO) and for DPO. [verl](https://github.com/verl-project/verl) is a framework with proximal policy optimization (PPO), GRPO, and other algorithms, with multi-turn tool calling. A trainer such as [Agent Lightning](https://github.com/microsoft/agent-lightning) uses your real harness.
 
 This is the umbrella pattern for the loop; see the distinct-from note under References for how the four sibling patterns mined from the same video split it.
 
@@ -1017,9 +1017,9 @@ graph TD
 
 - [OpenAI Build Hour: Agent RFT (November 2025)](https://youtu.be/1s_7RMG4O4U) - presented by Theophile Sautory and William Hang
 - [Model optimization | OpenAI API](https://developers.openai.com/api/docs/guides/fine-tuning) - the fine-tuning guide of OpenAI; documents the platform wind-down ("Eligible existing customers can create new training jobs until December 15, 2026, provided the base model is still available.")
-- [OpenAI reinforcement fine-tuning docs](https://developers.openai.com/api/docs/guides/reinforcement-fine-tuning) - grader design, o4-mini-only support, tool-call grading in data
+- [Fine Tuning | OpenAI API Reference](https://developers.openai.com/api/docs/guides/reinforcement-fine-tuning) - the API reference of the method `reinforcement` and its hyperparameters
 - [TRL (Transformers Reinforcement Learning)](https://github.com/huggingface/trl) - open-source SFT/GRPO/DPO trainers
-- [verl](https://github.com/volcengine/verl) - open-source RL post-training framework with multi-turn tool rollout support
+- [verl](https://github.com/verl-project/verl) - open-source RL post-training framework with multi-turn tool rollout support
 - [ReAct: Synergizing Reasoning and Acting in Language Models](https://arxiv.org/abs/2210.03629) (Yao et al., ICLR 2023)
 - [Reflexion: Language Agents with Verbal Reinforcement Learning](https://arxiv.org/abs/2303.11366) (Shinn et al., NeurIPS 2023)
 - [DeepSeekMath: GRPO for Mathematical Reasoning](https://arxiv.org/abs/2402.03300) (Shao et al., 2024)
@@ -2036,12 +2036,12 @@ graph TD
 
 ## References
 
-- [OpenAI Build Hour: Agent RFT - Rogo Case Study (November 2025)](https://youtu.be/1s_7RMG4O4U)
+- [Build Hour: Agent RFT (November 2025)](https://youtu.be/1s_7RMG4O4U)
 - [Specification Gaming in AI (DeepMind)](https://deepmind.google/discover/blog/specification-gaming-the-flip-side-of-ai-ingenuity/)
 - [Let's Verify Step by Step (OpenAI, 2023)](https://arxiv.org/abs/2305.20050) - Process Reward Models
 - [LLMs Cannot Reliably Judge (Yet?) (2025)](https://arxiv.org/abs/2506.09443) - Adversarial attacks
 - [Reward Hacking in Rubric-Based Reinforcement Learning (2026)](https://arxiv.org/abs/2605.12474) - reward hacking against detailed rubrics
-- [A Survey of Reward Hacking in Agentic Large Language Models (2026)](https://link.springer.com/article/10.1007/s44163-026-01980-z) - Springer survey of the field
+- [A survey of reward hacking in agentic large language model systems](https://link.springer.com/article/10.1007/s44163-026-01980-z) - Springer survey of the field
 - Related patterns: Inference-Healed Code Review Reward, Agent Reinforcement Fine-Tuning, RLAIF
 
 ---
@@ -2265,7 +2265,7 @@ This pattern complements narrower controls in the catalog. Action Selector remov
 
 - **Evidence Grade:** `mixed`
 - **Most Valuable Findings:**
-  - OWASP documents indirect prompt injection through external content and recommends segregating and clearly identifying untrusted content.
+  - OWASP documents indirect prompt injection through external content and recommends that trusted instructions stay separate from untrusted data, and says that text labels are not an enforcement boundary.
   - CaMeL provides effectiveness evidence for a stronger, narrower architecture that separates trusted control flow from untrusted data and enforces capability policies at tool calls.
 - **Unverified / Unclear:** The cited research does not directly validate this broader end-to-end pattern across retrieval, summarization, compaction, delegation, and persistence. Prompt-level labels alone have not been shown to provide reliable containment, so the behavioral version should not be described as prompt-injection resistance unless the runtime also enforces the boundary.
 
@@ -2290,7 +2290,7 @@ This pattern complements narrower controls in the catalog. Action Selector remov
 - [OWASP LLM Prompt Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html)
 - Debenedetti et al., [*Defeating Prompt Injections by Design*](https://arxiv.org/abs/2503.18813) — control/data-flow separation and capability enforcement in CaMeL.
 - Beurer-Kellner et al., [*Design Patterns for Securing LLM Agents against Prompt Injections*](https://arxiv.org/abs/2506.08837)
-- [Bobert Agent Template — Untrusted-content execution boundary](https://github.com/robertaustinbell/bobert-agent-template/blob/41f498c3b1292192b7393890940dae9aa1950bd6/RUNTIMES.md#untrusted-content-execution-boundary) — author-maintained documented reference design, not evidence of runtime enforcement.
+- [Herbert, before Bobert Agent Template — Untrusted-content execution boundary](https://github.com/robertaustinbell/herbert/blob/41f498c3b1292192b7393890940dae9aa1950bd6/RUNTIMES.md#untrusted-content-execution-boundary) — author-maintained documented reference design, not evidence of runtime enforcement.
 
 ---
 
@@ -2761,7 +2761,7 @@ if quality_gate.failed(result) and policy.can_escalate(task_type):
 ## References
 
 - https://arxiv.org/abs/2305.05176 - FrugalGPT (Stanford, 2023): learned query cascades; the hard-cap layer on top is this pattern's addition, not the paper's
-- https://arxiv.org/abs/2406.18665 - RouteLLM (ICLR 2024)
+- https://arxiv.org/abs/2406.18665 - RouteLLM (ICLR 2025)
 - https://arxiv.org/html/2510.08439v1 - xRouter (2025)
 - https://arxiv.org/abs/2601.07206 - LLMRouterBench (2026): benchmark covering both performance-oriented and performance-cost routing
 - https://arxiv.org/abs/2609.37902 - Market-Aware Routing for Open-Weight LLM Inference (Sep 2026): routing must also pick the serving provider, not just the model
@@ -2828,8 +2828,8 @@ if monitors.breach(policy.version):
 
 - https://martinfowler.com/bliki/CanaryRelease.html
 - https://sre.google/sre-book/monitoring-distributed-systems/
-- https://arxiv.org/html/2508.03858v3 - MI9 Runtime Governance Framework (2025)
-- https://arxiv.org/html/2512.03180v1 - AGENTSAFE Safety Evaluation (2025)
+- https://arxiv.org/html/2508.03858v3 - MI9: An Integrated Runtime Governance Framework for Agentic AI (2025)
+- https://arxiv.org/html/2512.03180v1 - AGENTSAFE: A Unified Framework for Ethical Assurance and Governance in Agentic AI (2025)
 - https://langfuse.com/docs - Langfuse prompt management: versioned prompts with evaluation gates, an LLM-ops implementation of staged prompt rollouts (open source: https://github.com/langfuse/langfuse)
 
 ---
@@ -3606,7 +3606,7 @@ When faced with a choice between human and agent optimization:
 | Question | If Yes → | If No → |
 |----------|----------|---------|
 | Do humans use this daily? | Consider hybrid | Optimize for agents |
-| Will agents use this 10x more than humans? | Optimize for agents | Preserve human DX |
+| Will agents call this workflow a lot of times? | Optimize for agents | Preserve human DX |
 | Is this a core developer workflow? | Hybrid approach | Agent-first |
 | Does this require human judgment? | Human-first | Agent-first |
 
@@ -3644,7 +3644,7 @@ Agents excel with simple, reliable, dumb tools. Complex tools designed for human
 
 **When to optimize for agents:**
 
-- Agents will use a workflow 10x more than humans
+- Agents call a workflow a lot of times
 - The workflow is automatable and well-defined
 - Speed matters more than user experience
 - You're committed to agent-first development
@@ -3658,8 +3658,8 @@ Agents excel with simple, reliable, dumb tools. Complex tools designed for human
 
 ## References
 
-* [Raising an Agent Episode 9: The Assistant is Dead, Long Live the Factory](https://www.youtube.com/watch?v=2wjnV6F2arc) - AMP (Thorsten Ball, Quinn Slack, 2025)
-* [Raising an Agent Episode 10: The Assistant is Dead, Long Live the Factory](https://www.youtube.com/watch?v=4rx36wc9ugw) - AMP (Thorsten Ball, Quinn Slack, 2025)
+* [Raising an Agent Episode 9: The Assistant is Dead, Long Live the Factory](https://www.youtube.com/watch?v=2wjnV6F2arc) - AMP (Thorsten Ball, Quinn Slack)
+* [Raising An Agent Episode - Episode 10](https://www.youtube.com/watch?v=4rx36wc9ugw) - AMP (Thorsten Ball, Quinn Slack)
 * [ESAA: Event Sourcing for Autonomous Agents](https://arxiv.org/abs/2602.23193v1) - Elzo Brito dos Santos Filho (arXiv 2026-02) — validates unified logging pattern
 * [AGENTS.md](https://agents.md) - open format for guiding coding agents, used by 60,000+ open-source projects
 * Related: [Skill Library Evolution](skill-library-evolution.md), [Factory over Assistant](factory-over-assistant.md)
@@ -3729,7 +3729,7 @@ This separates "the agent predicted this would help" from "reality confirmed it 
   - Reflexion shows that explicit episodic feedback can improve repeated task performance without model weight updates.
   - SWE-bench-style evaluation demonstrates the value of real repository tests as settlement signals for coding agents.
   - SRE postmortem practice supports converting real outcomes into durable learning artifacts rather than relying on unaudited recollection.
-  - Independent of that implementation, outcome-driven utility updates on memory are an active technique: MemRL updates per-memory utility scores from task outcomes with the LLM frozen ([arXiv 2601.03192](https://arxiv.org/abs/2601.03192)).
+  - Independent of that implementation, outcome-driven memory credit is an active technique: MemGuard keeps the output of a verifier as persistent lifecycle metadata, with descriptors that attach to every candidate memory before activation ([MemGuard: Persisting Verifier Signals for LLM-Agent Memory Governance](https://aclanthology.org/2026.emnlp-main.423/)), and MemRL identifies high-utility strategies from environmental feedback ([arXiv 2601.03192](https://arxiv.org/abs/2601.03192)).
 - **Unverified / Unclear:** How to assign fractional credit across many retrieved memories remains implementation-specific; the reference implementation has no counterfactual harness yet.
 
 ## How to use it
@@ -3772,7 +3772,7 @@ Common applications:
 
 - AccInt uses this pattern as an implementation example: https://github.com/maxbaluev/accreted-intelligence (closed-source engine; self-reported results)
 - Reflexion: Language Agents with Verbal Reinforcement Learning: https://arxiv.org/abs/2303.11366
-- MemRL: Self-Evolving Agents via Runtime Reinforcement Learning on Episodic Memory: https://arxiv.org/abs/2601.03192 - independent evidence that outcome-driven memory utility updates are an active technique. Distinct from [Memory Reinforcement Learning (MemRL)](memory-reinforcement-learning-memrl.md), which learns utility scores inside one memory system: this pattern's contribution is the commitment ledger and provenance tiers that gate when credit may be applied.
+- MemRL: Self-Evolving Agents via Runtime Reinforcement Learning on Episodic Memory: https://arxiv.org/abs/2601.03192 - independent evidence that reinforcement learning on episodic memory is an active technique: MemRL identifies high-utility strategies through environmental feedback. Distinct from [Memory Reinforcement Learning (MemRL)](memory-reinforcement-learning-memrl.md), which learns utility scores inside one memory system: this pattern's contribution is the commitment ledger and provenance tiers that gate when credit may be applied.
 - SWE-bench: Can Language Models Resolve Real-World GitHub Issues?: https://arxiv.org/abs/2310.06770
 - Google SRE Book, Postmortem Culture: https://sre.google/sre-book/postmortem-culture/
 
@@ -4867,7 +4867,7 @@ For a reference implementation, see [MisakaNet](https://github.com/Ikalus1988/Mi
 - [MisakaNet](https://github.com/Ikalus1988/MisakaNet) — the reference implementation: a git-backed lesson corpus retrieved with BM25 over the Python standard library, plus an MCP intake tool (`misakanet_submit_intake`)
 - [Lesson template](https://github.com/Ikalus1988/MisakaNet/blob/main/lessons/TEMPLATE.md) — the required front-matter fields (`title`, `domain`, `tags`, `status`, `evidence_level`) and the Problem → Root Cause → Solution → Verification section order
 - [New-lesson issue template](https://github.com/Ikalus1988/MisakaNet/blob/main/.github/ISSUE_TEMPLATE/new-lesson.yml) — the GitHub Issue intake path for a short failure note
-- [Limitations](https://github.com/Ikalus1988/MisakaNet/blob/main/docs/LIMITATIONS.md) — the project's own honesty caveats about evidence levels and unmeasured retrieval quality
+- [Limitations](https://github.com/Ikalus1988/MisakaNet/blob/main/docs/LIMITATIONS.md) — the caveats of the project on evidence levels, keyword search, concurrent writes, and content quality
 
 ---
 
@@ -6012,8 +6012,8 @@ File partitioning does not partition `.git/`. Serialize index and commit transac
 
 - **Evidence Grade:** `low`
 - **Most Valuable Findings:**
-  - One production deployment: a fleet of ~20 headless workers sharing one checkout per repository since 2026. With explicit ownership plus atomic claims, the residual failure was duplicate *claims* on one task (two workers producing byte-identical commits), not file collisions — that is, the remaining defect was in the queue, not the partition.
-  - The early collisions that did occur were incidental writes (a tracker checkpoint file and a lockfile), which is why ownership was widened from "files edited" to "files written".
+  - One fleet of the author, in a design record of 2026-08-15. The record keeps one checkout per repository and defaults to one worker per repository for build-heavy workspaces. Its example host has 10 workers and 30 repositories. The incident of 2026-08-09 was a duplicate claim on one task: two workers produced byte-identical commits. The record says that the failure was "not a file collision".
+  - The record reports no file-contention incident from concurrent git operations. It states that one worktree for each worker "would not have prevented" the duplicate claim, and it requires tasks that touch the same file or function to block each other. It describes no ownership of paths.
 - **Unverified / Unclear:** Evidence is a single practitioner's fleet; no comparative measurement against per-agent worktrees or message-based coordination at the same scale.
 
 ## How to use it
@@ -6055,7 +6055,7 @@ An agent that produces text is routinely asked to judge that text before shippin
 Both fail the agent in the same specific way: **the verdict is not actionable and not reproducible.**
 
 - A classifier returns `87% likely AI-generated`. There is no next move encoded in that number. The agent's only recourse is to rewrite blindly and re-roll.
-- An LLM judge returns a different score for the same input across runs, and drifts with model versions, so it cannot gate a pipeline or be asserted in a test.
+- An LLM judge can return a different score for the same input across models and temperatures, and it drifts with model versions, so a test cannot assert on its score.
 - Both make an *authorship* claim from *style* evidence, and are wrong in both directions.
 
 The loop stalls because the feedback has no gradient.
@@ -6445,7 +6445,7 @@ Key implementation choices:
 
 **Pros:**
 - Predictable coordination cost (one LLM call at setup, then plain Python; zero with a hand-written plan file)
-- Deterministic behavior — same goal produces same task breakdown
+- Deterministic scheduling — the same plan gives the same task graph; the one-time decomposition is a model call
 - Faster iteration — no waiting for LLM to decide what to do next
 - Supports heterogeneous agents (Claude Code, Codex CLI, Gemini CLI, Qwen)
 
@@ -6456,7 +6456,7 @@ Key implementation choices:
 
 ## References
 
-* [Bernstein](https://github.com/sipyourdrink-ltd/bernstein) — reference implementation of this pattern (repo transferred from `chernistry/bernstein`, which now redirects). Status per its README: beta, solo-maintained, under active development.
+* [Bernstein](https://github.com/sipyourdrink-ltd/bernstein) — reference implementation of this pattern (repo transferred from `chernistry/bernstein`, which now redirects). Status per its README: beta, solo-maintained, under active development. The README that the review read in 2026 presents it as a governance layer for agents. Its scheduler still has no model call in the coordination loop.
 * See also: [Sub-Agent Spawning](sub-agent-spawning.md) for the general multi-agent delegation pattern
 * See also: [Plan-Then-Execute Pattern](plan-then-execute-pattern.md) for the planning phase approach
 
@@ -6567,7 +6567,7 @@ graph LR
 
 ## References
 
-- [Building Companies with Claude Code](https://claude.com/blog/building-companies-with-claude-code) - Jack Stettner (CTO, Ambral) emphasizes: "Don't make Claude do research while it's trying to plan, while it's trying to implement".
+- [How three YC startups built their companies with Claude Code](https://claude.com/blog/building-companies-with-claude-code) - Jack Stettner (CTO, Ambral) emphasizes: "Don't make Claude do research while it's trying to plan, while it's trying to implement".
 - [Design Patterns for Securing LLM Agents against Prompt Injections](https://arxiv.org/abs/2506.08837) - Beurer-Kellner et al., 2025 (Section 3.1: Plan-Then-Execute)
 - Related patterns: [Sub-Agent Spawning](sub-agent-spawning.md), [Plan-Then-Execute Pattern](plan-then-execute-pattern.md)
 
@@ -6672,7 +6672,7 @@ graph TB
 - Framework upgrades affecting many files
 - Organizations with high AI agent adoption
 
-**Example workflow (HumanLayer's CodeLayer):**
+**Example workflow (the design of this pattern):**
 
 1. **Task decomposition:**
    - Break project into parallelizable units
@@ -6728,7 +6728,7 @@ Extends [Sub-Agent Spawning](sub-agent-spawning.md) and [Swarm Migration Pattern
 
 ## References
 
-- [Building Companies with Claude Code](https://claude.com/blog/building-companies-with-claude-code) - HumanLayer's CodeLayer enables "teams run multiple Claude agent sessions in parallel"
+- [How three YC startups built their companies with Claude Code](https://claude.com/blog/building-companies-with-claude-code) - HumanLayer's CodeLayer enables "teams run multiple Claude agent sessions in parallel"
 - [HumanLayer](https://www.humanlayer.dev) - human-in-the-loop agent coordination (the former docs.humanlayer.dev subdomain serves an expired TLS certificate; use the apex domain)
 - [Claude Code CLI reference](https://code.claude.com/docs/en/cli-reference) - native parallel sessions via the `--worktree` flag, which starts Claude in an isolated git worktree per session
 - [Introducing the Agents API](https://openai.com/index/introducing-the-agents-api) - OpenAI, Sep 2026: managed cloud agents with long-running sessions for parallel work
@@ -8013,7 +8013,7 @@ The adapter is the enforcement point. A prompt instruction to "execute only what
 - [Implementing Stripe-like Idempotency Keys in Postgres](https://brandur.org/idempotency-keys), Brandur Leach. Recovery points and atomic phases for idempotent request handling in one database.
 - [Idempotent Agent Writes: Derive the Key From the Inputs, Never From the Attempt](https://www.willchan.me/blog/idempotency-for-agentic-writes), Will Chan. Key derivation from semantic inputs and claiming before the effect, in an agent/MCP setting.
 - [PostgreSQL INSERT ... ON CONFLICT](https://www.postgresql.org/docs/current/sql-insert.html). The unique-constraint primitive used to reserve a key.
-- [microsoft/agent-framework#3938](https://github.com/microsoft/agent-framework/issues/3938) and [mastra-ai/mastra#26133](https://github.com/microsoft/mastra/issues/26133). Real reports of side effects repeating when approved agent runs are resumed.
+- [microsoft/agent-framework#3938](https://github.com/microsoft/agent-framework/issues/3938) and [mastra-ai/mastra#26133](https://github.com/mastra-ai/mastra/issues/26133). Real reports of side effects repeating when approved agent runs are resumed.
 - [Google AIP-151: Long-running operations](https://google.aip.dev/151) and [Kubernetes API conventions: spec and status](https://github.com/kubernetes/community/blob/master/contributors/devel/sig-architecture/api-conventions.md#spec-and-status). Stable operation handles for status retrieval; desired specification separated from observed status.
 - [LedgerGuard](https://github.com/Val1-IT/Arvanta-Ledgerguard) ([execution integrity notes](https://github.com/Val1-IT/Arvanta-Ledgerguard/blob/main/docs/architecture/execution-integrity.md)). Reference implementation for PostgreSQL. **Disclosure:** written by one of the authors of this pattern entry. It's pre-1.0 with synthetic demo scenarios, and the pattern above doesn't depend on it.
 - [Human-in-the-Loop Approval Framework](human-in-loop-approval-framework.md) covers where to put approval gates. This pattern covers binding the approval to what actually executes.
@@ -8108,7 +8108,7 @@ Related patterns: [Tree-of-Thought Reasoning](tree-of-thought-reasoning.md) and 
 
 ## References
 
-- Arumugam & Griffiths, *Toward Efficient Exploration by LLM Agents* (2025)
+- Arumugam & Griffiths, [*Toward Efficient Exploration by Large Language Model Agents*](https://arxiv.org/abs/2504.20997) (ICLR 2026)
 
 - Strens, *A Bayesian Framework for Reinforcement Learning* (ICML 2000)
 
@@ -8826,7 +8826,7 @@ graph TD
 
 **Creating effective feature lists:**
 
-- Include 100-200+ features for complex applications
+- Include 200 or more features for a complex application, as the source did for its example
 - Be specific in acceptance criteria (observable behaviors, not implementation details)
 - Group by category (functional, UI, performance, security)
 - Include edge cases and error handling as separate features
@@ -9576,7 +9576,7 @@ Use simpler approaches (CoT, ToT) for:
 - [Graph of Thoughts: Solving Elaborate Problems with Large Language Models (AAAI 2024)](https://arxiv.org/abs/2308.09687) - Besta et al., ETH Zurich. On the paper's sorting task, GoT improved quality over Tree-of-Thoughts by 62% while lowering cost by over 31%; the paper does not claim a fixed compute multiplier over linear reasoning.
 - [Tree of Thoughts: Deliberate Problem Solving with Large Language Models](https://arxiv.org/abs/2305.10601) - Yao et al., NeurIPS 2023 - the tree-search special case GoT extends with merge operations
 - [Code Implementation](https://github.com/spcl/graph-of-thoughts)
-- [LangGraph - Graph-based Agent Workflows](https://www.langchain.com/langgraph)
+- [LangGraph: Agent Orchestration Framework for Reliable AI Agents](https://www.langchain.com/langgraph)
 
 ---
 
@@ -10106,7 +10106,7 @@ coordinator_script: scripts/pr_merged.py
 
 1. **Start with LLM** - Fast to prototype, works for many cases
 2. **Observe failures** - Track where non-determinism causes problems
-3. **Rewrite to script** - Use Claude Code to one-shot rewrite prompt → code
+3. **Rewrite to script** - Use Claude Code to rewrite the prompt into code; the source says that one shot is almost always enough
 4. **Ship with confidence** - Code goes through review, deterministic behavior
 
 ```mermaid
@@ -10185,7 +10185,7 @@ def handler(trigger, tools, virtual_files, subagent):
 
 - **Best of both worlds**: LLM flexibility when prototyping, code determinism when mature
 - **Token efficiency**: code execution instead of per-tool API calls can cut tokens dramatically; Anthropic reports one case of a 98.7% reduction (150,000 to 2,000 tokens) in its code-execution post. That figure is about code execution versus tool-by-tool API calls, not about the coordinator choice itself.
-- **Easy migration**: One-shot rewrite from prompt → script
+- **Easy migration**: One rewrite from prompt to script, almost always
 - **Same capabilities**: Scripts have access to all tools, can still use LLM via subagent
 - **Code review**: Critical workflows go through standard review process
 - **Progressive enhancement**: Don't over-engineer from the start
@@ -10213,7 +10213,7 @@ def handler(trigger, tools, virtual_files, subagent):
 
 ## Incident-to-Eval Synthesis
 
-**Status:** proposed
+**Status:** emerging
 **Category:** Feedback Loops
 **Authors:** Codex (@openai)
 **Source:** https://platform.claude.com/docs/en/test-and-evaluate/develop-tests
@@ -10254,7 +10254,7 @@ Distinct from [Persistent Test Memory Feedback Loop](persistent-test-memory-feed
 - **Most Valuable Findings:**
   - Blameless postmortem culture is established practice for capturing incident knowledge, but it stops at written action items rather than executable cases
   - Vendor evals guidance (Anthropic) describes building executable eval cases with pass/fail grading criteria; deriving those cases from incidents is this pattern's extension of that guidance
-- **Unverified / Unclear:** No public source yet documents incident-derived agent evals end to end. Earlier revisions of this pattern carried adoption and success-rate statistics that had no source; they have been removed.
+- **Unverified / Unclear:** No public source found for this review gives a recurrence rate for incidents that have an eval case. Anthropic reports that Code Review caught close to 80% of the real incidents in its eval by the end of September 2026, and it describes one evaluation of this type for code review in Claude Code (November and December 2026). Earlier revisions of this pattern carried adoption and success-rate statistics that had no source; they have been removed.
 
 ## How to use it
 
@@ -11096,7 +11096,7 @@ async def execute_tool(tool_name: str, rollout_id: str, params: dict):
 
 Sam's advice from Cognition:
 
-> "Sometimes like let's say there's infrastructure error and the VMs fail... that does lead to the training kind of collapsing because even the model might have done something good, it got a zero reward."
+> "Sometimes like let's say there's infrastructure error and the VMs fail... that does lead to the training kind of collapsing or like the like the model learning in a bad way because even the model might have done something good, it got a zero reward."
 
 Log `rollout`, `tool`, and `status` for every call, and return a retryable error to the trainer instead of letting an infrastructure failure become a zero-reward rollout.
 
@@ -11431,7 +11431,7 @@ graph TD
 
 **Currency (December 2026):** The sources of 2026 that this review read report no measurement of the effect of a judge-gated board on task success. A study of 2026 on Claude Opus 4.6 and Claude Opus 4.8 reports that four agents that pass messages resolve 62.1% of tasks, against 32.3% for one agent; its abstract names no judge. Anthropic says to choose shared state when findings should flow between agents in real time, and to give it a first-class termination condition. The only implementation changed its delivery gate on 2026-10-30: a note goes to a sibling unless the judge is sure that it does not matter. The pattern earns its cost when several sub-agents with distinct focuses work on one problem and you can read the logs of the judge. Sources: [Multi-agent coordination patterns: Five approaches and when to use them](https://claude.com/resources/articles/multi-agent-coordination-patterns) (2026-04-10); [AgentRadio: Passive Awareness for Long-Horizon Multi-Agent Collaboration](https://arxiv.org/abs/2607.28430) (2026-07-30); [GitHub - qybaihe/mu: mu (μ): most of what a coding agent decides isn't code. mu hands 40 kinds of yes/no calls to a small model: fewer wasted tokens, fewer approvals on autopilot, fewer runs that stop halfway. Built on pi. · GitHub](https://github.com/qybaihe/mu) (date not shown); [History for packages/kyrn-judge/src/decisions/hive.ts - qybaihe/mu · GitHub](https://github.com/qybaihe/mu/commits/main/packages/kyrn-judge/src/decisions/hive.ts) (2026-10-30).
 
-Give every sub-agent a written focus. Both the publish and the delivery question read it, and a vague one starves the delivery gate: if every focus says "look into the bug", everything looks relevant to everyone.
+Give every sub-agent a written focus. Both the publish and the delivery question read it. Under the rule of the implementation since 2026-10-30, a vague focus gives the judge less reason to hold a note back, because the judge is rarely sure that a note is of no use.
 
 Keep what the judge sees small. Publishing needs the goal, the sender's focus and the message (or the start of a tool result); delivery needs the note and the receiver's focus. Do not send transcripts.
 
@@ -11623,7 +11623,7 @@ The agent explores promising branches more deeply while maintaining breadth to a
 UCB(node) = Q(node) + c × √(ln(parent_visits) / node_visits)
 ```
 
-Where Q(node) is the estimated value, c is the exploration constant (typically 1.4), and the logarithmic term balances exploration of less-visited nodes. This principled approach yields better sample efficiency than breadth-first or random exploration.
+Where Q(node) is the estimated value, c is the exploration constant which the paper sets to 1, and the logarithmic term balances exploration of less-visited nodes. This principled approach yields better sample efficiency than breadth-first or random exploration.
 
 **Evaluation mechanisms** include: direct confidence scoring (0-1), critique-based evaluation, or multi-aspect scoring. The choice depends on task complexity and required precision.
 
@@ -11631,7 +11631,7 @@ Where Q(node) is the estimated value, c is the exploration constant (typically 1
 
 ```python
 class LATSAgent:
-    def __init__(self, llm, max_iterations=50, exploration_constant=1.4):
+    def __init__(self, llm, max_iterations=50, exploration_constant=1.0):
         self.llm = llm
         self.max_iterations = max_iterations
         self.c = exploration_constant  # UCB exploration parameter
@@ -11715,7 +11715,7 @@ class LATSAgent:
 - Complex reasoning tasks requiring strategic planning and multi-step decision making
 - Problems with multiple valid solution paths where exploration matters
 - Mathematical reasoning, algorithm design, or debugging with multiple potential causes
-- Budgets allow for higher computational cost (5-20x more LLM calls than simpler approaches)
+- Budgets allow for a higher computational cost than ReAct or Reflexion
 
 **When to use alternatives:**
 - Simple or linear tasks: use ReAct or Chain-of-Thought
@@ -11737,7 +11737,7 @@ class LATSAgent:
 - Provides interpretable reasoning traces
 
 **Cons:**
-- Higher computational cost (5-20x more LLM calls than simpler approaches)
+- Higher computational cost than ReAct or Reflexion
 - Inherently sequential—unsuitable for real-time applications
 - Implementation complexity requires correct MCTS and tree state management
 - May be overkill for simple tasks where ReAct or ToT suffice
@@ -12274,7 +12274,7 @@ The agent only needs to know that its `HTTPS_PROXY` (or equivalent client config
 - [RFC 7636 — Proof Key for Code Exchange (PKCE)](https://datatracker.ietf.org/doc/html/rfc7636)
 - Related pattern: [/patterns/external-credential-sync](external-credential-sync.md) — for syncing existing CLI credentials across tools rather than brokering new ones.
 - Related pattern: [/patterns/sandboxed-tool-authorization](sandboxed-tool-authorization.md) — for restricting which tools an agent can call once authenticated.
-- Known implementations (disclosed: author maintains the first; star counts as of October 2026): [agentrhq/authsome](https://github.com/agentrhq/authsome) (Python, local-only, ~100 stars); [onecli/onecli](https://github.com/onecli/onecli) (Rust, per-agent scopes, ~3.6k stars); [Infisical/agent-vault](https://github.com/Infisical/agent-vault) (server-backed variant, ~2.3k stars).
+- Known implementations (disclosed: author maintains the first; star counts as of December 2026): [agentrhq/authsome](https://github.com/agentrhq/authsome) (Python, local by default, about 110 stars); [onecli/onecli](https://github.com/onecli/onecli) (Rust, per-agent scopes, about 3.7k stars); [Infisical/agent-vault](https://github.com/Infisical/agent-vault) (open-source proxy and vault, about 2.6k stars; the project no longer recommends it for any use case).
 
 ---
 
@@ -12411,7 +12411,7 @@ The technique is production-scale in its docs-serving form: Context7 (Upstash) s
 - LangGraph Patterns MCP (reference impl): https://github.com/Rajathbharadwaj/langgraph-patterns-mcp
 - Context7: https://github.com/upstash/context7 - production-scale MCP server delivering current, version-specific documentation on demand
 - Anthropic Engineering, Code Execution with MCP: https://www.anthropic.com/engineering/code-execution-with-mcp - vendor guidance on MCP tool design and on-demand tool definition loading
-- Claude Desktop MCP Integration: https://docs.anthropic.com/en/docs/claude-code/mcp
+- Claude Code MCP integration: https://code.claude.com/docs/en/mcp
 - Model context protocol (MCP), documentation of Grok Build: https://docs.grok.com/build/agents-window/mcp
 
 ---
@@ -12693,7 +12693,7 @@ graph LR
 * [Neural Episodic Control](https://arxiv.org/abs/1703.01988) - Pritzel et al. (2017) - Foundation for episodic memory in RL
 * [Reflexion: Language Agents with Verbal Reinforcement Learning](https://arxiv.org/abs/2303.11366) - Shinn et al. (2023) - Demonstrates episodic memory value (91% vs 80% on HumanEval)
 
-Distinct from [Episodic Memory Retrieval & Injection](episodic-memory-retrieval-injection.md), which retrieves past episodes by similarity alone: MemRL adds learned utility scores that reorder what gets retrieved, with the LLM frozen. Related patterns: Memory Synthesis from Execution Logs (complements), Agent Reinforcement Fine-Tuning (alternative to).
+Distinct from [Episodic Memory Retrieval & Injection](episodic-memory-retrieval-injection.md), which filters by scope and ranks by similarity, recency, and a utility score set by hand: MemRL adds learned utility scores that reorder what gets retrieved, with the LLM frozen. Related patterns: Memory Synthesis from Execution Logs (complements), Agent Reinforcement Fine-Tuning (alternative to).
 
 ---
 
@@ -12842,7 +12842,7 @@ Feed synthesized insights back into:
 
 ## References
 
-* Cat Wu: "Some people at Anthropic where for every task they do, they tell Claude Code to write a diary entry in a specific format. What did it try? Why didn't it work? And then they even have these agents that look over the past memory and synthesize it into observations."
+* Cat Wu: "Some people at Anthropic where for every task they do, they tell Claude Code to write a diary entry in a specific format... they even have these agents that look over the past memory and synthesize it into observations."
 * Cat Wu: "if I say make the button pink, I don’t want you to remember to make all buttons pink in the future. And so I think synthesizing the memory from a lot of logs is a way to find these patterns more consistently."
 * [AI & I Podcast: How to Use Claude Code Like the People Who Built It](https://every.to/podcast/transcript-how-to-use-claude-code-like-the-people-who-built-it)
 * Shinn et al. [Reflexion: Language Agents with Verbal Reinforcement Learning](https://arxiv.org/abs/2303.11366) (NeurIPS 2023) - episodic memory with self-reflection achieving 91% pass@1 on HumanEval
@@ -12881,8 +12881,8 @@ Adopt a **decentralized training + model merging** approach. Will Brown's framin
 - Save checkpoint `code-specialist-ckpt.pt`.
 
 **3. Merge Techniques**
-- **Simple Weight Averaging:** Arithmetic mean of model weights (Model Soups, NeurIPS 2022).
-- **Task Arithmetic:** Treat fine-tuning as vector operations—add/subtract task vectors: `W_merged = W_base + Σ λ_i * τ_i` where `τ_task = W_finetuned - W_base` (ICLR 2024).
+- **Simple Weight Averaging:** Arithmetic mean of model weights (Model Soups, ICML 2022).
+- **Task Arithmetic:** Treat fine-tuning as vector operations—add/subtract task vectors: `W_merged = W_base + Σ λ_i * τ_i` where `τ_task = W_finetuned - W_base` (ICLR 2023).
 - **TIES Merging:** Trim top-k% parameters, elect sign direction, merge only non-conflicting parameters to reduce interference (arXiv 2023).
 - **Fisher-weighted:** Weight parameters by Fisher Information Matrix to preserve important updates (Elastic Weight Consolidation, PNAS 2017).
 
@@ -12921,8 +12921,8 @@ python merge_models.py \
 
 - Primary source — "Open Questions in Agentic RL", Will Brown (Prime Intellect), May 2025: https://www.youtube.com/watch?v=Xkwok_XXQgw (speaker named on the talk; includes the weight-averaging observation and the Cohere Command A example)
 - Model Merging in LLMs, MLLMs, and Beyond (Yang et al.) — survey of merging methods and when they help: https://arxiv.org/abs/2408.07666
-- Model Soups (Ilharco et al., NeurIPS 2022): https://arxiv.org/abs/2203.05482
-- Task Arithmetic (Ilharco et al., ICLR 2024): https://arxiv.org/abs/2212.04089
+- Model Soups (Wortsman et al., ICML 2022): https://arxiv.org/abs/2203.05482
+- Task Arithmetic (Ilharco et al., ICLR 2023): https://arxiv.org/abs/2212.04089
 - TIES-Merging (Yadav et al., 2023): https://arxiv.org/abs/2306.01708
 
 ---
@@ -13091,7 +13091,7 @@ flowchart TD
 ## References
 
 - Aman Sanger (Cursor) discusses this at 0:01:34: "...when you kind of mix the intelligence of a model like 3.5 Sonnet with a few other kind of custom models we use for retrieval and then applying the edits made by this larger model, you now have the ability to do kind of multi file edits."
-- [Building Companies with Claude Code](https://claude.com/blog/building-companies-with-claude-code) - Model-specific task delegation: Opus 4.1 for research and complex planning, Sonnet 4.5 for implementation execution
+- [How three YC startups built their companies with Claude Code](https://claude.com/blog/building-companies-with-claude-code) - Model-specific task delegation: Opus 4.1 for research and complex planning, Sonnet 4.5 for implementation execution
 - Chen, L., Zaharia, M., & Zou, J. (2023). [FrugalGPT: How to Use Large Language Models More Cheaply](https://arxiv.org/abs/2305.05176) - LLM cascading achieves cost reduction through multi-model orchestration
 - Lewis, P., Perez, E., Piktus, A., et al. (2020). [Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks](https://arxiv.org/abs/2005.11401) - Separating retrieval from generation improves performance
 - Related pattern: [Discrete Phase Separation](discrete-phase-separation.md) - Extends multi-model orchestration to separate conversation phases
@@ -13927,12 +13927,9 @@ An early Reddit thread showed subagents as a front end dev, a back end dev, a de
 * [AI & I Podcast: How to Use Claude Code Like the People Who Built It](https://every.to/podcast/transcript-how-to-use-claude-code-like-the-people-who-built-it)
 
 **Academic foundations:**
-* Du et al. (2023), "Improving Factuality and Reasoning in Language Models through Multiagent Debate" — https://arxiv.org/abs/2305.19118
+* Du et al. (2023), "Improving Factuality and Reasoning in Language Models through Multiagent Debate" — https://arxiv.org/abs/2305.14325
 * Motger et al. (2026), "Multi-Agent Debate Strategies: Survey, Taxonomy, and Challenges" — https://arxiv.org/abs/2607.26212
 * Smit et al., "Should we be going MAD? A Look at Multi-Agent Debate Strategies for LLMs" — https://arxiv.org/abs/2311.17371
-
-**Industry implementations:**
-* Microsoft AutoGen — Multi-agent conversations with critic/reviewer agents
 
 * Related patterns: [Iterative Multi-Agent Brainstorming](iterative-multi-agent-brainstorming.md) spawns parallel role agents to generate divergent options, while this pattern pits two agents against each other adversarially; [Cross-Cycle Consensus Relay](cross-cycle-consensus-relay.md) coordinates sequential cycles through a shared relay document rather than resolving a single adversarial exchange.
 
@@ -15008,7 +15005,7 @@ graph TD
 
 ## Key Insights
 
-1. **Model choice matters**: GPT-5.2 models are better at extended autonomous work than Opus 4.5, which tends to stop early and take shortcuts. Different models excel at different roles - GPT-5.2 is a better planner than GPT-5.1-codex, even though the latter is coding-specific.
+1. **Model choice matters** (Cursor, January 2026): GPT-5.2 models were better at extended autonomous work than Opus 4.5, which tended to stop early and take shortcuts. Different models excel at different roles - GPT-5.2 was a better planner than GPT-5.1-codex, even though the latter is coding-specific. Compare the current models before you assign the roles.
 
 2. **Remove complexity**: Many improvements came from removing complexity rather than adding it. An initial "integrator" role for quality control created more bottlenecks than it solved - workers were already capable of handling conflicts.
 
@@ -15098,7 +15095,7 @@ sequenceDiagram
 
 ## How to use it
 
-**Currency (December 2026):** The mechanism holds, and sources of 2026 name it as the control: Microsoft asks for an identity-aware gateway in front of every server, and a guide of 2026-12-03 repeats the need. The proxy sees only the calls that pass through it, so the agent must have no other path to the tool. Two harnesses carry an approval layer for one client: Claude Code enforces its own rules for each MCP tool, and Codex routes approval requests to the user or to a reviewer agent. The pattern earns its cost when several agents or clients must share one policy and one audit trail, or when the client is not trusted. One guide says that its gateway binds an approval to a specific action and arguments, and an open issue of 2026-04-20 on another gateway asks for human confirmation before a critical call. Sources: [The state of MCP security in 2026](https://techcommunity.microsoft.com/blog/microsoft-security-blog/the-state-of-mcp-security-in-2026/4531327) (2026-06-26); [MCP Gateways: Security and Governance Controls for AI Agents](https://paclabs.substack.com/p/mcp-gateways-security-and-governance) (2026-12-03); [Configure permissions - Claude Code Docs](https://code.claude.com/docs/en/permissions) (modified 2026-12-11); [Agent approvals & security](https://learn.chatgpt.com/docs/agent-approvals-security) (date not shown); [Human-in-the-Loop for MCP Tool Calls · Issue #2073 · theagentrouter/agent-router · GitHub](https://github.com/envoyproxy/ai-gateway/issues/2073) (2026-04-20).
+**Currency (December 2026):** The mechanism holds, and sources of 2026 name it as the control: Microsoft asks for an identity-aware gateway in front of every server, and a guide of 2026-12-03 repeats the need. The proxy sees only the calls that pass through it, so the agent must have no other path to the tool. Two harnesses carry an approval layer for one client: Claude Code enforces its own rules for each MCP tool, and Codex routes approval requests to the user or to a reviewer agent. The pattern earns its cost when several agents or clients must share one policy and one audit trail, or when the client is not trusted. One guide says that its gateway binds an approval to a specific action and arguments, and an open issue of 2026-04-20 on another gateway asks for human confirmation before a critical call. Sources: [The state of MCP security in 2026](https://techcommunity.microsoft.com/blog/microsoft-security-blog/the-state-of-mcp-security-in-2026/4531327) (2026-06-26); [MCP Gateways: Security and Governance Controls for AI Agents](https://paclabs.substack.com/p/mcp-gateways-security-and-governance) (2026-12-03); [Configure permissions - Claude Code Docs](https://code.claude.com/docs/en/permissions) (modified 2026-12-11); [Agent approvals & security](https://learn.chatgpt.com/docs/agent-approvals-security) (date not shown); [Human-in-the-Loop for MCP Tool Calls · Issue #2073 · theagentrouter/agent-router · GitHub](https://github.com/theagentrouter/agent-router/issues/2073) (2026-04-20).
 
 **When to apply:**
 
@@ -15158,7 +15155,7 @@ rules:
 
 - [Awesome MCP Gateways](https://github.com/e2b-dev/awesome-mcp-gateways) -- catalog of proxy/gateway implementations for MCP
 - [Design Patterns for Securing LLM Agents](https://arxiv.org/abs/2506.08837) (Beurer-Kellner et al., ETH Zurich, 2025) -- formalizes separation of proposal and execution in agent security, though it does not describe a policy-gated proxy itself
-- [SidClaw](https://github.com/sidclawhq/platform) -- open-source implementation of this pattern for MCP servers with hash-chain audit trails (disclosed: authored by this pattern's authors)
+- [SidClaw](https://github.com/sidclawhq/platform) -- implementation of this pattern for MCP servers with hash-chain audit trails (disclosed: authored by this pattern's authors). The SDK and the MCP proxy have the Apache 2.0 license. The platform has the Functional Source License 1.1, a source-available license.
 - Related pattern: [Unified Tool Gateway](unified-tool-gateway.md) -- routes every tool call through one interposition point too, but for integration concerns (discovery, authentication, billing, execution); this pattern governs the same chokepoint with a policy engine, approval routing, and an audit trail
 - Related pattern: [Human-in-the-Loop Approval Framework](human-in-loop-approval-framework.md)
 - Related pattern: [Sandboxed Tool Authorization](sandboxed-tool-authorization.md)
@@ -15256,7 +15253,7 @@ A parser alone does not establish which tests execute a symbol. Attach coverage 
 
 ## Problem
 
-Modern models like Claude Sonnet 4.5 proactively attempt to externalize their state by writing summaries and notes (e.g., `CHANGELOG.md`, `SUMMARY.md`) to the file system without explicit prompting. However:
+A model of 2025, Claude Sonnet 4.5, proactively attempts to externalize its state by writing summaries and notes (for example, `CHANGELOG.md`, `SUMMARY.md`) to the file system without explicit prompting. However:
 
 - Self-generated notes are often incomplete or miss crucial context
 - Models may spend more tokens on documentation than actual problem-solving
@@ -15271,7 +15268,7 @@ When the harness auto-compacts context (see [Context Window Auto-Compaction](con
 Implement structured approaches to leverage and enhance the model's natural tendency toward state externalization:
 
 **1. Guided Self-Documentation Framework**
-- Provide templates and schemas for agent-generated notes
+- For an older model, provide templates and schemas for agent-generated notes
 - Define minimum information requirements for state preservation
 - Establish validation checkpoints for self-generated summaries
 
@@ -15350,7 +15347,7 @@ Monitor self-documentation quality and supplement with external memory systems w
 
 ## References
 
-* [Cognition AI: Devin & Claude Sonnet 4.5 - Lessons and Challenges](https://cognition.com/blog/devin-sonnet-4-5-lessons-and-challenges) (September 2025)
+* [Rebuilding Devin for Claude Sonnet 4.5: Lessons and Challenges](https://cognition.com/blog/devin-sonnet-4-5-lessons-and-challenges) (September 2025)
 * Related: [Filesystem-Based Agent State](filesystem-based-agent-state.md) — the deliberate, workflow-level counterpart that checkpoints state on purpose rather than reacting to context pressure
 * Related: [Context Window Auto-Compaction](context-window-auto-compaction.md) — the harness mechanism that changes when this behavior triggers
 * Related: [Episodic Memory Retrieval & Injection](episodic-memory-retrieval-injection.md)
@@ -15957,7 +15954,6 @@ def extract_file(file_id: str, extraction: str = "text") -> str:
 * Agent Skills use the same progressive-disclosure model for instructions: a `SKILL.md` with metadata loads up front and full instructions are read only on demand - https://code.claude.com/docs/en/skills
 * Related: [Progressive Tool Discovery](progressive-tool-discovery.md) - the same lazy-loading idea applied to tool definitions rather than file contents
 * Related: [Context-Minimization Pattern](context-minimization-pattern.md) - Complementary pattern for reducing context bloat
-* LangChain - Document loaders with metadata-first approach ([github.com/langchain-ai/langchain](https://github.com/langchain-ai/langchain))
 
 ---
 
@@ -16393,7 +16389,7 @@ graph LR
 
 ## How to use it
 
-**Currency (December 2026):** The providers still label reasoning and answer as different types, and the guide of Claude Opus 5.5 tells harness authors to select content blocks by their type field. On Claude Opus 5.5, on OpenAI reasoning models, and on grok-4.7, that channel holds a summary or no readable text; DeepSeek returns the chain of thought itself in `reasoning_content`. Extended thinking is a legacy feature of the Anthropic API, and Claude 4.7 and later models reject it with a 400 error. The response shape of Claude Opus 5.5 changed: its progress notes between tool calls come back in thinking blocks, so a firewall that reads only text blocks needs a separate channel for them. The pattern still earns its cost where a harness assembles a result from a raw stream, such as an adapter for coding-agent CLIs; one public adapter now covers ten harnesses. Sources: [What's new in Claude Opus 5.5 - Claude Platform Docs](https://platform.claude.com/docs/en/models/opus-5-5/whats-new-opus-5-5) (date not shown); [Reasoning models | OpenAI API](https://developers.openai.com/api/docs/guides/reasoning) (date not shown); [Reasoning | SpaceXSI Docs](https://docs.x.ai/docs/guides/reasoning) (2026-12-09); [Thinking Mode | DeepSeek API Docs](https://api-docs.deepseek.com/guides/thinking_mode) (date not shown); [Extended thinking - Claude Platform Docs](https://platform.claude.com/docs/en/build-with-claude/extended-thinking) (date not shown); [aeon/harness-adapter at main · aeonfun/aeon · GitHub](https://github.com/aeonfun/aeon/tree/main/harness-adapter) (date not shown).
+**Currency (December 2026):** The providers still label reasoning and answer as different types, and the guide of Claude Opus 5.5 tells harness authors to select content blocks by their type field. On Claude Opus 5.5, on OpenAI reasoning models, and on grok-4.7, that channel holds a summary or no readable text; DeepSeek returns the chain of thought itself in `reasoning_content`. Extended thinking is a legacy feature of the Anthropic API, and Claude 4.7 and later models reject it with a 400 error. The response shape of Claude Opus 5.5 changed: its progress notes between tool calls come back in thinking blocks, so a firewall that reads only text blocks needs a separate channel for them. The pattern still earns its cost where a harness assembles a result from a raw stream, such as an adapter for coding-agent CLIs; one public adapter now covers ten harnesses. Sources: [What's new in Claude Opus 5.5 - Claude Platform Docs](https://platform.claude.com/docs/en/models/opus-5-5/whats-new-opus-5-5) (date not shown); [Reasoning models | OpenAI API](https://developers.openai.com/api/docs/guides/reasoning) (date not shown); [Reasoning | SpaceXSI Docs](https://docs.x.ai/docs/guides/reasoning) (2026-12-09); [Thinking Mode | DeepSeek API Docs](https://api-docs.deepseek.com/guides/thinking_mode) (date not shown); [Extended thinking - Claude Platform Docs](https://platform.claude.com/docs/en/build-with-claude/extended-thinking) (date not shown); [diel-cloud/harness-adapter at main · aeonfun/diel-cloud · GitHub](https://github.com/aeonfun/diel-cloud/tree/main/harness-adapter) (date not shown).
 
 - Reach for it whenever a harness exposes reasoning as a distinct stream channel (OpenAI reasoning models, Anthropic thinking blocks, DeepSeek `reasoning_content`, xAI thought chunks) **and** the answer is persisted or forwarded. Extended thinking is a legacy feature of the Anthropic API, and Claude 4.7 and later models reject it with a 400 error.
 - Select the answer-typed events only, as before. On Claude Opus 5.5, on OpenAI reasoning models, and on grok-4.7, the reasoning channel holds a summary or no readable text. DeepSeek returns the chain of thought itself.
@@ -16416,7 +16412,7 @@ graph LR
 
 ## References
 
-- Aeon harness-adapter, a nine-harness implementation of the firewall: https://github.com/aeonfun/aeon/tree/main/harness-adapter
+- Aeon harness-adapter, a ten-harness implementation of the firewall: https://github.com/aeonfun/diel-cloud/tree/main/harness-adapter
 - DeepSeek Thinking Mode, which returns `reasoning_content` separately from `content`: https://api-docs.deepseek.com/guides/thinking_mode
 - Anthropic extended thinking, where thinking blocks are a distinct block type from text blocks: https://platform.claude.com/docs/en/build-with-claude/extended-thinking
 - Related and complementary: `chain-of-thought-monitoring-interruption` (watches CoT for safety mid-run; different intent, same channel).
@@ -17297,7 +17293,7 @@ Implementation guidance:
 1. Start with a **small seed schema**. Define only the entity, relation, and attribute types that materially improve retrieval quality.
 2. Store `schema_type` on extracted nodes and relations so the retriever can use it later.
 3. Have the decomposer return both **sub-questions** and **involved schema types**. Without the second output, decomposition does not help retrieval much.
-4. Apply typed filtering or typed ranking before global semantic search. This is where most of the precision gain comes from.
+4. Apply typed filtering or typed ranking before global semantic search.
 5. Add keyword/community layers only after the base graph works. They help large graphs, but they are not a substitute for good schema design.
 6. Put strict thresholds around schema evolution. Otherwise the graph will drift into ontology sprawl.
 7. Evaluate separately for:
@@ -17882,7 +17878,7 @@ if passes_guardrails(delta):
 * Goodman, *Meta-Prompt: A Simple Self-Improving Language Agent*. ([noahgoodman.substack.com](https://noahgoodman.substack.com/p/meta-prompt-a-simple-self-improving))
 * Shinn et al., *Reflexion: Language Agents with Verbal Reinforcement Learning*. arXiv:2303.11366 (2023)
 * Madaan et al., *Self-Refine: Iterative Refinement with Self-Feedback*. arXiv:2303.17651 (2023)
-* Khattab et al., *DSPy: Declarative Self-Improving Language Programs*. ([github.com/stanfordnlp/dspy](https://github.com/stanfordnlp/dspy))
+* Khattab et al., *DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines*. ([github.com/stanfordnlp/dspy](https://github.com/stanfordnlp/dspy))
 * GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning (2025). [arXiv:2507.19457](https://arxiv.org/abs/2507.19457) / [gepa-ai/gepa](https://github.com/gepa-ai/gepa) — evolutionary prompt and agent optimization, active through 2026
 
 ---
@@ -18071,8 +18067,8 @@ await llm.generate({ prompt: `Analyze this page: ${JSON.stringify(filtered)}` })
 - [HyperAgent GitHub Repository](https://github.com/hyperbrowserai/HyperAgent) - Accessibility-tree context with no screenshots and automatic ad-frame filtering
 - [Playwright MCP](https://github.com/microsoft/playwright-mcp) - browser automation server that exposes the accessibility tree instead of raw DOM or screenshots
 - Kohlschütter et al., ["Boilerplate Detection using Shallow Text Features"](https://doi.org/10.1145/1718487.1718542), WSDM 2010 - foundational research showing shallow text features detect boilerplate that carries no page-specific signal
-- Beurer-Kellner et al., ["Design Patterns for Securing LLM Agents"](https://arxiv.org/abs/2506.08837), arXiv 2025 - Context-Minimization Pattern (security framework)
-- [WAI-ARIA Accessibility Tree](https://www.w3.org/TR/core-aam-1.1/) - Browser accessibility API
+- Beurer-Kellner et al., ["Design Patterns for Securing LLM Agents against Prompt Injections"](https://arxiv.org/abs/2506.08837), arXiv 2025 - Context-Minimization Pattern (security framework)
+- [Core Accessibility API Mappings 1.1](https://www.w3.org/TR/core-aam-1.1/) - Browser accessibility API
 - Related patterns: [Context Window Auto-Compaction](context-window-auto-compaction.md), [Curated Code Context Window](curated-code-context-window.md)
 - Distinct from [Context-Minimization Pattern](context-minimization-pattern.md): that pattern decides how much total context the agent keeps as a security and budget discipline, while this one transforms a specific raw input into its semantic elements before it reaches the context at all
 
@@ -18128,7 +18124,7 @@ on_tool_read(path, mode):
 
 ## References
 
-- lean-ctx (reference implementation; Trust Core under Apache-2.0): https://github.com/yvgude/lean-ctx
+- lean-ctx (reference implementation; the open-source engine is under Apache-2.0): https://github.com/yvgude/lean-ctx
 - Model Context Protocol specification: https://modelcontextprotocol.io/
 - Related catalogue patterns: [MCP Pattern Injection](mcp-pattern-injection.md), [Context-Minimization Pattern](context-minimization-pattern.md), [Semantic Context Filtering Pattern](semantic-context-filtering.md)
 - Distinct from [Semantic Context Filtering Pattern](semantic-context-filtering.md): that pattern transforms one raw input (HTML, API response) into its semantic elements at the edge, while this one interposes a persistent runtime that caches and projects every workspace read across a session
@@ -18952,9 +18948,9 @@ Two complementary formats have emerged:
 > Platform Name: One API key, multiple infrastructure services.
 
 ## Available Services
-- Memory: Persistent storage with vector search (/v1/memory)
-- Scheduler: Cron-based task scheduling (/v1/scheduler)
-- Event Bus: Pub/sub messaging (/v1/events)
+- [Memory](/v1/memory): Persistent storage with vector search
+- [Scheduler](/v1/scheduler): Cron-based task scheduling
+- [Event Bus](/v1/events): Pub/sub messaging
 
 ## Authentication
 All endpoints require X-API-Key header.
@@ -19009,14 +19005,14 @@ The agent workflow becomes:
 
 **Cons:**
 
-- Standards have consolidated but differ by domain: `agents.md` is the settled convention for repository-level coding-agent instructions, while `llms.txt` (v2, 2026) has wide but voluntary adoption for websites and structured JSON manifests remain fragmented
+- Standards have consolidated but differ by domain: `agents.md` is the settled convention for repository-level coding-agent instructions, while `llms.txt` (v2.1, 2026) has wide but voluntary adoption for websites and structured JSON manifests remain fragmented
 - Static manifests can drift from actual API state if not kept in sync
 - Only describes *what* is available, not *how* to use each endpoint in detail (still need OpenAPI or MCP for full schemas)
 - May expose surface area to adversarial agents if not paired with proper auth
 
 ## References
 
-- llmstxt.org: Community specification for the `llms.txt` convention, v2 (modified August 10, 2026): https://llmstxt.org
+- llmstxt.org: Community specification for the `llms.txt` convention, v2.1 (November 2026): https://llmstxt.org
 - agents.md: Open format for guiding coding agents, stewarded by the Agentic AI Foundation under the Linux Foundation: https://agents.md
 - agents.md repository (spec, FAQ, and adopter list): https://github.com/agentsmd/agents.md
 - Anthropic Model Context Protocol: Complementary runtime tool protocol: https://modelcontextprotocol.io
@@ -19621,7 +19617,7 @@ sequenceDiagram
 
 - Inspired by subagent spawning for code-related subtasks in Will Brown's Open Source Agent RL talk (May 2025). The talk motivates the pattern but does not verifiably describe this compilation-checker variant in detail.
 - Will Brown's note on decoupling long I/O-bound steps from the main model's inference to avoid context explosion.
-- Madaan, A., et al. (2023). "Self-Refine: Iterative Refinement with Self-Feedback." *arXiv:2303.17651* (ICLR 2024)
+- Madaan, A., et al. (2023). "Self-Refine: Iterative Refinement with Self-Feedback." *arXiv:2303.17651* (NeurIPS 2023)
 - Debenedetti, E., et al. (2025). "CaMeL: Defeating Prompt Injections by Design." *arXiv:2503.18813* (Google DeepMind)
 - Beurer-Kellner, L., et al. (2025). "Design Patterns for Securing LLM Agents against Prompt Injections." *arXiv:2506.08837*
 - [Claude Code subagents documentation](https://code.claude.com/docs/en/sub-agents) - first-party subagent mechanism with per-subagent context and tool scoping
@@ -20372,10 +20368,10 @@ flowchart LR
 
 ## References
 
-- Xu, B. (2026). "AI Agent Systems: Architectures, Applications, and Evaluation." [arXiv:2601.01743](https://arxiv.org/abs/2601.01743) — survey documenting modular separation of perception, planning, and execution in current agent stacks; the source for this pattern's modern framing.
+- Xu, B. (2026). "AI Agent Systems: Architectures, Applications, and Evaluation." [arXiv:2601.01743](https://arxiv.org/abs/2601.01743) — a survey that says that multimodal agents often decompose perception into tools and use an LLM as the planner
 - [Types of AI Agent Architectures: 2026 Developer Guide (MLflow)](https://mlflow.org/articles/types-of-ai-agent-architectures-2026-developer-guide/) — practitioner guide recommending explicit architectural layers for perception, reasoning, planning, and oversight in production agents.
 - Yao, S., et al. (2022). "ReAct: Synergizing Reasoning and Acting in Language Models." [arXiv:2210.03629](https://arxiv.org/abs/2210.03629) — contrasting related work: ReAct interleaves reasoning and action in a single loop rather than separating them into pipeline stages.
-- Schick, T., et al. (2023). "ToolFormer: Language Models Can Teach Themselves to Use Tools." [arXiv:2302.04761](https://arxiv.org/abs/2302.04761)
+- Schick, T., et al. (2023). "Toolformer: Language Models Can Teach Themselves to Use Tools." [arXiv:2302.04761](https://arxiv.org/abs/2302.04761)
 - Newell, A., & Simon, H. A. (1972). "Human Problem Solving." Prentice-Hall
 - Brooks, R. A. (1986). "A robust layered control system for a mobile robot." IEEE Journal of Robotics and Automation
 - [Software Architecture Patterns](https://www.oreilly.com/library/view/software-architecture-patterns/9781491971437/)
@@ -20512,9 +20508,9 @@ function validateToolChain(tools: string[]): boolean {
 
 - Primary source: [The lethal trifecta for AI agents: private data, untrusted content, and external communication](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/) (Simon Willison, June 16, 2025)
 - [MCP security best practices](https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices) — official Model Context Protocol guidance on least-privilege tool design and attack vectors
-- [OpenClaw](https://github.com/openclaw/openclaw) (formerly Clawdbot) — open-source agent with profile-based tool policies; `github.com/clawdbot/clawdbot` now redirects here
+- [OpenClaw](https://github.com/openclaw/openclaw) — open-source agent; its README names "trusted gateway, untrusted execution, policy enforced by code" and says that tools run on the host unless you configure sandboxing; `github.com/clawdbot/clawdbot` opens the same page
 - Beurer-Kellner et al., [Design Patterns for Securing LLM Agents against Prompt Injections](https://arxiv.org/abs/2506.08837) (arXiv:2506.08837, June 2025) — academic catalog of agent security patterns, including capability-based isolation
-- NVIDIA NeMo Guardrails (policy-based enforcement): https://github.com/NVIDIA/NeMo-Guardrails
+- NVIDIA NeMo Guardrails (policy-based enforcement): https://github.com/NVIDIA-NeMo/Guardrails
 
 ---
 
@@ -22245,7 +22241,7 @@ This leads to redundant work, forgotten tasks, and confused users.
 
 Use session task-tracking tools (in Claude Code: `TaskCreate`, `TaskGet`, `TaskUpdate`, and `TaskList`; earlier versions exposed a single `TodoWrite` tool) to maintain explicit working memory throughout the session. This serves as both agent and user visibility into session state.
 
-**Theoretical foundation:** Externalizes working memory per Baddeley's episodic buffer model and Miller's 7±2 capacity limit—humans and LLMs both struggle to track more than a handful of items internally.
+**Theoretical foundation:** Externalizes working memory per Baddeley's episodic buffer model and Miller's 7±2 capacity limit—humans struggle to track more than a handful of items internally.
 
 **What to track:**
 
@@ -22364,7 +22360,7 @@ stateDiagram-v2
 ## References
 
 * [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) (Anthropic) — recommends agentic memory such as notes and todo lists for long-horizon tasks, including Claude Code's to-do list
-* [Todo tracking (Claude Agent SDK docs)](https://code.claude.com/docs/en/agent-sdk/todo-tracking) — current behavior: task-tracking tools by model, opt-in flags, and the `TodoWrite` legacy fallback (replaces the dead `docs.anthropic.com` task-lists page)
+* [Track todos - Claude Code Docs](https://code.claude.com/docs/en/agent-sdk/todo-tracking) — current behavior: task-tracking tools by model, opt-in flags, and the `TodoWrite` legacy fallback (replaces the dead `docs.anthropic.com` task-lists page)
 * Original evidence base: the author's 88-session Claude analysis (`github.com/nibzard/SKILLS-AGENTIC-LESSONS`) is no longer available (HTTP 404), so the usage table above cannot be independently verified
 * Related patterns: [Proactive Agent State Externalization](proactive-agent-state-externalization.md), [Filesystem-Based Agent State](filesystem-based-agent-state.md)
 * Baddeley, A. (2000). "The Episodic Buffer: A New Component of Working Memory?" *Trends in Cognitive Sciences*, 4(11), 417-423.

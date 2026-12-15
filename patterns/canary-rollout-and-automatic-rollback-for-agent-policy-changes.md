@@ -65,6 +65,6 @@ if monitors.breach(policy.version):
 
 - https://martinfowler.com/bliki/CanaryRelease.html
 - https://sre.google/sre-book/monitoring-distributed-systems/
-- https://arxiv.org/html/2508.03858v3 - MI9 Runtime Governance Framework (2025)
-- https://arxiv.org/html/2512.03180v1 - AGENTSAFE Safety Evaluation (2025)
+- https://arxiv.org/html/2508.03858v3 - MI9: An Integrated Runtime Governance Framework for Agentic AI (2025)
+- https://arxiv.org/html/2512.03180v1 - AGENTSAFE: A Unified Framework for Ethical Assurance and Governance in Agentic AI (2025)
 - https://langfuse.com/docs - Langfuse prompt management: versioned prompts with evaluation gates, an LLM-ops implementation of staged prompt rollouts (open source: https://github.com/langfuse/langfuse)

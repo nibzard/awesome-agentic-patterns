@@ -9,7 +9,7 @@ tags: [RL, PSRL, exploration, planning, decision-making]
 summary: "Embeds Posterior Sampling for RL in the LLM's reasoning: sample a task model, plan, act, observe reward, and update the posterior"
 signals: ["Agent explores an uncertain environment and gets stuck on its first plausible strategy", "The environment gives measurable, informative reward signals", "The environment has very few states with stochastic transitions: the paper reports regret on par with classic PSRL in a river of three states"]
 anti_signals: ["No reliable reward signal is available", "The state space is large or has no good state abstraction: the paper reports linear regret when its stochastic river grows from three states to four", "Simple tasks where extra complexity and compute are not justified"]
-updated_at: "2026-12-12"
+updated_at: "2026-12-14"
 last_reviewed: "2026-12-12"
 review_verdict: "scoped"
 ---
@@ -95,7 +95,7 @@ Related patterns: [Tree-of-Thought Reasoning](tree-of-thought-reasoning.md) and 
 
 ## References
 
-- Arumugam & Griffiths, *Toward Efficient Exploration by LLM Agents* (2025)
+- Arumugam & Griffiths, [*Toward Efficient Exploration by Large Language Model Agents*](https://arxiv.org/abs/2504.20997) (ICLR 2026)
 
 - Strens, *A Bayesian Framework for Reinforcement Learning* (ICML 2000)
 

@@ -124,7 +124,7 @@ graph TB
 
 **Currency (December 2026):** Replay of a recorded run still pays off in 2026: a paper on computer-using agents, with Claude Sonnet 4.6 and Gemini 3 Flash, reports a replay 8.5-13x faster, with no per-step language-model calls. No page that this review opened names a current frontier model for this pattern, which earns its cost for a workflow that repeats on a page that changes little. The same paper checks the screen at each step and hands control back to the agent when the screen differs. In HyperAgent, the recording is automatic in each `page.ai()` call, the replay options are `maxXPathRetries` and `debug`, and the script comes from `agent.createScriptFromActionCache()`. Other platforms record and replay too: Cagent of Docker returns the recorded responses from a cassette when it runs in replay mode. Sources: [PreAct: Computer-Using Agents that Get Faster on Repeated Tasks](https://arxiv.org/abs/2606.17929) (2026-06-16); [Action Caching](https://docs.hyperbrowser.ai/hyperagent/action-cache) (modified 2026-12-10); [Docker’s Cagent Brings Deterministic Testing to AI Agents](https://www.infoq.com/news/2026/01/cagent-testing) (2026-01-19).
 
-### 1. Enable action caching
+### 1. Record the workflow
 
 Action caching is on by default: HyperAgent records each action of a `page.ai()` call. Run the workflow to get its cache:
 
@@ -193,7 +193,7 @@ it('should login successfully', async () => {
 
 - [HyperAgent GitHub Repository](https://github.com/hyperbrowserai/HyperAgent) - Original implementation
 - [HyperAgent Documentation](https://docs.hyperbrowser.ai/hyperagent/introduction) - Usage guide
-- [Cost-Efficient Serving of LLM Agents via Test-Time Plan Caching](https://arxiv.org/abs/2506.14852) (Zhang et al., 2025) - Academic foundation reporting 50.31% average cost and 27.28% latency reduction from reusing cached plans
+- [Agentic Plan Caching: Test-Time Memory for Fast and Cost-Efficient LLM Agents](https://arxiv.org/abs/2506.14852) (Zhang et al., 2025) - Academic foundation reporting 50.31% average cost and 27.28% latency reduction from reusing cached plans
 - [Deterministic Replay for AI Agent Systems](https://arxiv.org/abs/2607.16200) (2026) - independent 2026 evidence for replaying agent runs by reusing recorded external interactions
-- [Docker Cagent](https://github.com/docker/cagent) - Proxy-and-cassette model for deterministic agent testing
+- [Docker Cagent](https://github.com/docker/docker-agent) - Proxy-and-cassette model for deterministic agent testing
 - Related patterns: [Structured Output Specification](structured-output-specification.md), [Schema Validation Retry](schema-validation-retry-cross-step-learning.md)

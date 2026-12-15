@@ -24,7 +24,7 @@ prerequisites:
   - "A decomposition step that produces tasks with explicit path ownership"
 related: ["lane-based-execution-queueing", "workspace-native-multi-agent-orchestration", "board-mediated-inter-agent-coordination", "deterministic-zero-llm-orchestration"]
 domains: ["coding", "ops"]
-updated_at: "2026-12-12"
+updated_at: "2026-12-14"
 last_reviewed: "2026-12-12"
 review_verdict: "scoped"
 ---
@@ -60,8 +60,8 @@ File partitioning does not partition `.git/`. Serialize index and commit transac
 
 - **Evidence Grade:** `low`
 - **Most Valuable Findings:**
-  - One production deployment: a fleet of ~20 headless workers sharing one checkout per repository since 2026. With explicit ownership plus atomic claims, the residual failure was duplicate *claims* on one task (two workers producing byte-identical commits), not file collisions — that is, the remaining defect was in the queue, not the partition.
-  - The early collisions that did occur were incidental writes (a tracker checkpoint file and a lockfile), which is why ownership was widened from "files edited" to "files written".
+  - One fleet of the author, in a design record of 2026-08-15. The record keeps one checkout per repository and defaults to one worker per repository for build-heavy workspaces. Its example host has 10 workers and 30 repositories. The incident of 2026-08-09 was a duplicate claim on one task: two workers produced byte-identical commits. The record says that the failure was "not a file collision".
+  - The record reports no file-contention incident from concurrent git operations. It states that one worktree for each worker "would not have prevented" the duplicate claim, and it requires tasks that touch the same file or function to block each other. It describes no ownership of paths.
 - **Unverified / Unclear:** Evidence is a single practitioner's fleet; no comparative measurement against per-agent worktrees or message-based coordination at the same scale.
 
 ## How to use it

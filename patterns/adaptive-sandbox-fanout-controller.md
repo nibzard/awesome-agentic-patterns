@@ -9,7 +9,7 @@ tags: [fan-out, adaptive, parallel-sandboxes, early-stopping, controller, varian
 summary: "Starts a small batch of parallel sandboxes, then scales up, stops early, or refines the prompt based on early success, variance, and error signals"
 signals: ["Running best-of-N code generation in parallel sandboxes on a small or open model, where adaptive stopping has a measured gain", "One success is enough, as the metric pass@k measures", "Cheap objective checks such as unit tests exist", "A fixed N wastes cost and latency"]
 anti_signals: ["No objective check or reliable scoring function for results", "One run per task is enough", "You cannot measure the gain on your own tasks: on up to 12 frontier models of 2026, the value of parallel attempts varies by benchmark"]
-updated_at: "2026-12-12"
+updated_at: "2026-12-14"
 last_reviewed: "2026-12-12"
 review_verdict: "scoped"
 ---
@@ -104,6 +104,6 @@ Concrete heuristics (example):
 * [Labruno: Scaling number of parallel sandboxes + judging winners (video)](https://www.youtube.com/watch?v=zuhHQ9aMHV0) — **Note: Uses static `MAX_SANDBOXES` rather than true signal-driven adaptation**
 * [Labruno (GitHub)](https://github.com/nibzard/labruno-agent) — Parallel execution with post-hoc judging, not adaptive fanout
 * [OpenClaw Orchestrator](https://github.com/zeynepyorulmaz/openclaw-orchestrator) — Closest verified implementation; LLM decides next steps based on accumulated results
-* [BEACON: Bayesian Optimal Stopping for Efficient LLM Sampling](https://arxiv.org/abs/2510.15945) (October 2025) — decides when to stop sampling instead of running a fixed N
-* [Optimal Stopping vs Best-of-N for Inference Time Optimization](https://arxiv.org/abs/2510.01394) (Dughmi et al., October 2025) — reports 15-35% compute savings for adaptive best-of-N over fixed best-of-N
+* [BEACON: Bayesian Optimal Stopping for Efficient LLM Sampling](https://aclanthology.org/2026.findings-emnlp.105/) (Findings of EMNLP 2026; arXiv version of October 2025) — decides when to stop sampling instead of running a fixed N
+* [Optimal Stopping vs Best-of-N for Inference Time Optimization](https://arxiv.org/abs/2510.01394) (Kalayci et al., October 2025) — reports 15-35% fewer generations on average for adaptive best-of-N over fixed best-of-N
 * Related patterns: [Swarm Migration Pattern](swarm-migration-pattern.md) (batch tuning, resource caps), [Sub-Agent Spawning](sub-agent-spawning.md) (switch to decomposition when needed)

@@ -34,8 +34,8 @@ Adopt a **decentralized training + model merging** approach. Will Brown's framin
 - Save checkpoint `code-specialist-ckpt.pt`.
 
 **3. Merge Techniques**
-- **Simple Weight Averaging:** Arithmetic mean of model weights (Model Soups, NeurIPS 2022).
-- **Task Arithmetic:** Treat fine-tuning as vector operations—add/subtract task vectors: `W_merged = W_base + Σ λ_i * τ_i` where `τ_task = W_finetuned - W_base` (ICLR 2024).
+- **Simple Weight Averaging:** Arithmetic mean of model weights (Model Soups, ICML 2022).
+- **Task Arithmetic:** Treat fine-tuning as vector operations—add/subtract task vectors: `W_merged = W_base + Σ λ_i * τ_i` where `τ_task = W_finetuned - W_base` (ICLR 2023).
 - **TIES Merging:** Trim top-k% parameters, elect sign direction, merge only non-conflicting parameters to reduce interference (arXiv 2023).
 - **Fisher-weighted:** Weight parameters by Fisher Information Matrix to preserve important updates (Elastic Weight Consolidation, PNAS 2017).
 
@@ -74,6 +74,6 @@ python merge_models.py \
 
 - Primary source — "Open Questions in Agentic RL", Will Brown (Prime Intellect), May 2025: https://www.youtube.com/watch?v=Xkwok_XXQgw (speaker named on the talk; includes the weight-averaging observation and the Cohere Command A example)
 - Model Merging in LLMs, MLLMs, and Beyond (Yang et al.) — survey of merging methods and when they help: https://arxiv.org/abs/2408.07666
-- Model Soups (Ilharco et al., NeurIPS 2022): https://arxiv.org/abs/2203.05482
-- Task Arithmetic (Ilharco et al., ICLR 2024): https://arxiv.org/abs/2212.04089
+- Model Soups (Wortsman et al., ICML 2022): https://arxiv.org/abs/2203.05482
+- Task Arithmetic (Ilharco et al., ICLR 2023): https://arxiv.org/abs/2212.04089
 - TIES-Merging (Yadav et al., 2023): https://arxiv.org/abs/2306.01708

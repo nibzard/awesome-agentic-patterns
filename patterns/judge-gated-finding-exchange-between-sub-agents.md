@@ -14,7 +14,7 @@ complexity: medium
 effort: days
 impact: medium
 related: ["board-mediated-inter-agent-coordination", "non-generative-judgment-routing", "sub-agent-spawning"]
-updated_at: "2026-12-12"
+updated_at: "2026-12-14"
 last_reviewed: "2026-12-12"
 review_verdict: "changed"
 ---
@@ -88,7 +88,7 @@ graph TD
 
 **Currency (December 2026):** The sources of 2026 that this review read report no measurement of the effect of a judge-gated board on task success. A study of 2026 on Claude Opus 4.6 and Claude Opus 4.8 reports that four agents that pass messages resolve 62.1% of tasks, against 32.3% for one agent; its abstract names no judge. Anthropic says to choose shared state when findings should flow between agents in real time, and to give it a first-class termination condition. The only implementation changed its delivery gate on 2026-10-30: a note goes to a sibling unless the judge is sure that it does not matter. The pattern earns its cost when several sub-agents with distinct focuses work on one problem and you can read the logs of the judge. Sources: [Multi-agent coordination patterns: Five approaches and when to use them](https://claude.com/resources/articles/multi-agent-coordination-patterns) (2026-04-10); [AgentRadio: Passive Awareness for Long-Horizon Multi-Agent Collaboration](https://arxiv.org/abs/2607.28430) (2026-07-30); [GitHub - qybaihe/mu: mu (μ): most of what a coding agent decides isn't code. mu hands 40 kinds of yes/no calls to a small model: fewer wasted tokens, fewer approvals on autopilot, fewer runs that stop halfway. Built on pi. · GitHub](https://github.com/qybaihe/mu) (date not shown); [History for packages/kyrn-judge/src/decisions/hive.ts - qybaihe/mu · GitHub](https://github.com/qybaihe/mu/commits/main/packages/kyrn-judge/src/decisions/hive.ts) (2026-10-30).
 
-Give every sub-agent a written focus. Both the publish and the delivery question read it, and a vague one starves the delivery gate: if every focus says "look into the bug", everything looks relevant to everyone.
+Give every sub-agent a written focus. Both the publish and the delivery question read it. Under the rule of the implementation since 2026-10-30, a vague focus gives the judge less reason to hold a note back, because the judge is rarely sure that a note is of no use.
 
 Keep what the judge sees small. Publishing needs the goal, the sender's focus and the message (or the start of a tool result); delivery needs the note and the receiver's focus. Do not send transcripts.
 

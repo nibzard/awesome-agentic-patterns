@@ -9,7 +9,7 @@ tags: [reasoning, graph-based, problem-solving, thought-exploration, backtrackin
 summary: "Represents reasoning as a directed graph of thoughts so the model can branch, aggregate, refine, and revisit reasoning paths"
 signals: ["Problems need several solution approaches merged into one", "Early decisions may need revision based on later insights", "Reasoning steps have interdependencies that do not fit a chain or tree", "A small, open-source, or older model does the reasoning, and a program can score and merge the partial solutions"]
 anti_signals: ["Straightforward problems with a single viable solution path, or branches that never need to recombine", "Compute is limited, since cost is much higher than linear reasoning and the gains can be unstable", "The model thinks by default, as current Claude models do: raise the effort before you add scripted reasoning"]
-updated_at: "2026-12-12"
+updated_at: "2026-12-14"
 last_reviewed: "2026-12-12"
 review_verdict: "scoped"
 ---
@@ -156,4 +156,4 @@ Use simpler approaches (CoT, ToT) for:
 - [Graph of Thoughts: Solving Elaborate Problems with Large Language Models (AAAI 2024)](https://arxiv.org/abs/2308.09687) - Besta et al., ETH Zurich. On the paper's sorting task, GoT improved quality over Tree-of-Thoughts by 62% while lowering cost by over 31%; the paper does not claim a fixed compute multiplier over linear reasoning.
 - [Tree of Thoughts: Deliberate Problem Solving with Large Language Models](https://arxiv.org/abs/2305.10601) - Yao et al., NeurIPS 2023 - the tree-search special case GoT extends with merge operations
 - [Code Implementation](https://github.com/spcl/graph-of-thoughts)
-- [LangGraph - Graph-based Agent Workflows](https://www.langchain.com/langgraph)
+- [LangGraph: Agent Orchestration Framework for Reliable AI Agents](https://www.langchain.com/langgraph)

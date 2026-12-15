@@ -17,9 +17,9 @@ tags:
   - metadata
 slug: progressive-disclosure-large-files
 id: progressive-disclosure-for-large-files
-summary: "Puts only file metadata in the prompt and gives the agent load, peek, and extract tools to pull file content into context on demand"
+summary: "Uses the file reference and the range reads of the platform, or custom load, peek, and extract tools, to pull file content into context on demand"
 signals: ["Agent works with large PDFs, DOCX files, or images", "Files are much bigger than the relevant text they contain", "Workflows compare documents or read ticket attachments"]
-anti_signals: ["Files are small enough to load in full", "Extra tool round-trips are not acceptable"]
+anti_signals: ["Files are small enough to load in full", "Extra tool round-trips are not acceptable", "The harness already reads files in pages, and the file is within the limits of the platform"]
 updated_at: '2026-12-14'
 last_reviewed: '2026-12-14'
 review_verdict: 'changed'
@@ -135,4 +135,3 @@ def extract_file(file_id: str, extraction: str = "text") -> str:
 * Agent Skills use the same progressive-disclosure model for instructions: a `SKILL.md` with metadata loads up front and full instructions are read only on demand - https://code.claude.com/docs/en/skills
 * Related: [Progressive Tool Discovery](progressive-tool-discovery.md) - the same lazy-loading idea applied to tool definitions rather than file contents
 * Related: [Context-Minimization Pattern](context-minimization-pattern.md) - Complementary pattern for reducing context bloat
-* LangChain - Document loaders with metadata-first approach ([github.com/langchain-ai/langchain](https://github.com/langchain-ai/langchain))

@@ -9,7 +9,7 @@ tags: [capability-segregation, least-privilege, tool-permissions]
 summary: "Splits tools into reader, processor, and writer classes with scoped permissions and blocks tool chains that combine private data, untrusted input, and external writes"
 signals: ["Agent tools read private data and also reach the network", "Untrusted input can reach tools that write or send data", "MCP or framework tools mix several capability classes", "The agent runner can block a tool call in code, and a person maintains the capability list of each tool"]
 anti_signals: ["All tools are read-only and local", "Team cannot maintain per-tool permission manifests", "The capability list would come from the model or from a server that you do not trust, or the rule would be the only layer of defense"]
-updated_at: "2026-12-12"
+updated_at: "2026-12-14"
 last_reviewed: "2026-12-12"
 review_verdict: "scoped"
 ---
@@ -78,6 +78,6 @@ function validateToolChain(tools: string[]): boolean {
 
 - Primary source: [The lethal trifecta for AI agents: private data, untrusted content, and external communication](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/) (Simon Willison, June 16, 2025)
 - [MCP security best practices](https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices) — official Model Context Protocol guidance on least-privilege tool design and attack vectors
-- [OpenClaw](https://github.com/openclaw/openclaw) (formerly Clawdbot) — open-source agent with profile-based tool policies; `github.com/clawdbot/clawdbot` now redirects here
+- [OpenClaw](https://github.com/openclaw/openclaw) — open-source agent; its README names "trusted gateway, untrusted execution, policy enforced by code" and says that tools run on the host unless you configure sandboxing; `github.com/clawdbot/clawdbot` opens the same page
 - Beurer-Kellner et al., [Design Patterns for Securing LLM Agents against Prompt Injections](https://arxiv.org/abs/2506.08837) (arXiv:2506.08837, June 2025) — academic catalog of agent security patterns, including capability-based isolation
-- NVIDIA NeMo Guardrails (policy-based enforcement): https://github.com/NVIDIA/NeMo-Guardrails
+- NVIDIA NeMo Guardrails (policy-based enforcement): https://github.com/NVIDIA-NeMo/Guardrails

@@ -9,7 +9,7 @@ tags: [prompt-injection, control-flow, safety, tool-use]
 summary: "LLM maps user intent to a pre-approved action ID with schema-validated parameters, and tool outputs never return to the selector"
 signals: ["Agent processes untrusted data such as emails, web pages, or API responses", "Allowed actions are finite and auditable", "Prompt injection must not change which action runs"]
 anti_signals: ["Tasks need open-ended tool use or frequent new capabilities", "Main risk is poisoned parameters passed to approved tools"]
-updated_at: "2026-12-12"
+updated_at: "2026-12-14"
 last_reviewed: "2026-12-12"
 review_verdict: "contested"
 ---
@@ -65,6 +65,6 @@ Provide a hard allowlist of actions (API calls, SQL templates, page links) and v
 - "ReAct" (Yao et al., 2022): Foundational reasoning-acting pattern that Action-Selector secures against injection
 - SecAlign (Chen et al., 2024): Preference optimization defense against prompt injection
 - StruQ (Chen et al., 2024): Structured query defense with type-safe construction
-- "Learning From Failure" (Wang et al., 2024): Categories of tool-use errors in LLM agents
+- Wang et al. (2024). [Learning From Failure: Integrating Negative Examples when Fine-tuning Large Language Models as Agents](https://arxiv.org/abs/2402.11651) - Failed trajectories as negative examples in fine-tuning
 - [Defeating Prompt Injections by Design (CaMeL)](https://arxiv.org/abs/2503.18813) - Debenedetti et al., 2025: same research group; system-design defense with security guarantees, stricter than selector allowlists alone
 - [OWASP GenAI Security Project](https://genai.owasp.org/) - current industry guidance including the LLM Top 10 and agent control standards

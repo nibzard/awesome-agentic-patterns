@@ -9,7 +9,7 @@ tags: [service-discovery, agent-infrastructure, llms-txt, machine-readable, api-
 summary: "Serves a static llms.txt or agent.json file at a well-known URL that lists services, auth, and limits so agents can plan before they call"
 signals: ["API platform exposes many services behind one base URL", "Agents must discover capabilities before planning", "Different API keys unlock different service subsets", "You control the prompt or the skill of the agent, so you can tell it to read the manifest first"]
 anti_signals: ["You do not control the instructions of the agent: in one study of 2026, an agent did not fetch llms.txt unless a prompt told it to", "API changes too often to keep a static manifest in sync", "Agents need full per-endpoint schemas, not a summary"]
-updated_at: "2026-12-12"
+updated_at: "2026-12-14"
 last_reviewed: "2026-12-12"
 review_verdict: "scoped"
 ---
@@ -58,9 +58,9 @@ Two complementary formats have emerged:
 > Platform Name: One API key, multiple infrastructure services.
 
 ## Available Services
-- Memory: Persistent storage with vector search (/v1/memory)
-- Scheduler: Cron-based task scheduling (/v1/scheduler)
-- Event Bus: Pub/sub messaging (/v1/events)
+- [Memory](/v1/memory): Persistent storage with vector search
+- [Scheduler](/v1/scheduler): Cron-based task scheduling
+- [Event Bus](/v1/events): Pub/sub messaging
 
 ## Authentication
 All endpoints require X-API-Key header.
@@ -115,14 +115,14 @@ The agent workflow becomes:
 
 **Cons:**
 
-- Standards have consolidated but differ by domain: `agents.md` is the settled convention for repository-level coding-agent instructions, while `llms.txt` (v2, 2026) has wide but voluntary adoption for websites and structured JSON manifests remain fragmented
+- Standards have consolidated but differ by domain: `agents.md` is the settled convention for repository-level coding-agent instructions, while `llms.txt` (v2.1, 2026) has wide but voluntary adoption for websites and structured JSON manifests remain fragmented
 - Static manifests can drift from actual API state if not kept in sync
 - Only describes *what* is available, not *how* to use each endpoint in detail (still need OpenAPI or MCP for full schemas)
 - May expose surface area to adversarial agents if not paired with proper auth
 
 ## References
 
-- llmstxt.org: Community specification for the `llms.txt` convention, v2 (modified August 10, 2026): https://llmstxt.org
+- llmstxt.org: Community specification for the `llms.txt` convention, v2.1 (November 2026): https://llmstxt.org
 - agents.md: Open format for guiding coding agents, stewarded by the Agentic AI Foundation under the Linux Foundation: https://agents.md
 - agents.md repository (spec, FAQ, and adopter list): https://github.com/agentsmd/agents.md
 - Anthropic Model Context Protocol: Complementary runtime tool protocol: https://modelcontextprotocol.io

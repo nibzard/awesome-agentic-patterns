@@ -9,7 +9,7 @@ tags: [orchestration, multi-agent, parallel-execution, deterministic, test-drive
 summary: "A deterministic code orchestrator splits goals, runs parallel coding agents, verifies with tests, and commits, spending LLM tokens only on the one-time goal decomposition"
 signals: ["The workflow has a known structure, and rules can assign and order each task", "Each task has clear acceptance criteria and a check that verifies it, such as tests", "The tasks are independent, and parallel agents earn their cost"]
 anti_signals: ["One agent loop can finish the work in a handful of tool calls", "The goal is ambiguous or exploratory, and the plan must change during the run", "Routing needs a semantic judgment that rules cannot write"]
-updated_at: "2026-12-12"
+updated_at: "2026-12-14"
 last_reviewed: "2026-12-12"
 review_verdict: "scoped"
 ---
@@ -66,7 +66,7 @@ Key implementation choices:
 
 **Pros:**
 - Predictable coordination cost (one LLM call at setup, then plain Python; zero with a hand-written plan file)
-- Deterministic behavior — same goal produces same task breakdown
+- Deterministic scheduling — the same plan gives the same task graph; the one-time decomposition is a model call
 - Faster iteration — no waiting for LLM to decide what to do next
 - Supports heterogeneous agents (Claude Code, Codex CLI, Gemini CLI, Qwen)
 
@@ -77,6 +77,6 @@ Key implementation choices:
 
 ## References
 
-* [Bernstein](https://github.com/sipyourdrink-ltd/bernstein) — reference implementation of this pattern (repo transferred from `chernistry/bernstein`, which now redirects). Status per its README: beta, solo-maintained, under active development.
+* [Bernstein](https://github.com/sipyourdrink-ltd/bernstein) — reference implementation of this pattern (repo transferred from `chernistry/bernstein`, which now redirects). Status per its README: beta, solo-maintained, under active development. The README that the review read in 2026 presents it as a governance layer for agents. Its scheduler still has no model call in the coordination loop.
 * See also: [Sub-Agent Spawning](sub-agent-spawning.md) for the general multi-agent delegation pattern
 * See also: [Plan-Then-Execute Pattern](plan-then-execute-pattern.md) for the planning phase approach

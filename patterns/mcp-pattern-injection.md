@@ -9,7 +9,7 @@ tags: [mcp, code-patterns, tool-injection, context-enhancement, langgraph]
 summary: "Runs an MCP server that exposes framework best-practice patterns as tools, so the coding assistant fetches current patterns on demand"
 signals: ["Team uses a fast-moving framework that model training data covers poorly", "A maintained pattern library must serve several MCP clients", "Patterns hold knowledge that the model cannot find on its own, such as the conventions of a team", "Coding assistant supports MCP"]
 anti_signals: ["Framework is stable and well covered by training data", "No one can maintain the pattern library", "One assistant with skills: a skill is a file, and Claude Code reads its body only when the task calls for it"]
-updated_at: "2026-12-12"
+updated_at: "2026-12-14"
 last_reviewed: "2026-12-12"
 review_verdict: "scoped"
 ---
@@ -65,5 +65,5 @@ The technique is production-scale in its docs-serving form: Context7 (Upstash) s
 - LangGraph Patterns MCP (reference impl): https://github.com/Rajathbharadwaj/langgraph-patterns-mcp
 - Context7: https://github.com/upstash/context7 - production-scale MCP server delivering current, version-specific documentation on demand
 - Anthropic Engineering, Code Execution with MCP: https://www.anthropic.com/engineering/code-execution-with-mcp - vendor guidance on MCP tool design and on-demand tool definition loading
-- Claude Desktop MCP Integration: https://docs.anthropic.com/en/docs/claude-code/mcp
+- Claude Code MCP integration: https://code.claude.com/docs/en/mcp
 - Model context protocol (MCP), documentation of Grok Build: https://docs.grok.com/build/agents-window/mcp

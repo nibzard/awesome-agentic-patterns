@@ -18,7 +18,7 @@ id: discrete-phase-separation
 summary: "Splits work into separate research, planning, and implementation conversations, each with fresh context, passing only distilled outputs between phases"
 signals: ["Complex features need significant background research", "Refactors where understanding existing code is critical", "Mixing research and implementation in one conversation causes a measured loss of quality on your model", "A written research document or plan is the handoff to a fresh session for the build"]
 anti_signals: ["Small tasks where phase handoffs add more overhead than value", "Latency or total token usage must stay low", "The task fits one conversation on a model with a large context window and automatic compaction"]
-updated_at: '2026-12-12'
+updated_at: '2026-12-14'
 last_reviewed: '2026-12-12'
 review_verdict: 'scoped'
 ---
@@ -121,6 +121,6 @@ graph LR
 
 ## References
 
-- [Building Companies with Claude Code](https://claude.com/blog/building-companies-with-claude-code) - Jack Stettner (CTO, Ambral) emphasizes: "Don't make Claude do research while it's trying to plan, while it's trying to implement".
+- [How three YC startups built their companies with Claude Code](https://claude.com/blog/building-companies-with-claude-code) - Jack Stettner (CTO, Ambral) emphasizes: "Don't make Claude do research while it's trying to plan, while it's trying to implement".
 - [Design Patterns for Securing LLM Agents against Prompt Injections](https://arxiv.org/abs/2506.08837) - Beurer-Kellner et al., 2025 (Section 3.1: Plan-Then-Execute)
 - Related patterns: [Sub-Agent Spawning](sub-agent-spawning.md), [Plan-Then-Execute Pattern](plan-then-execute-pattern.md)

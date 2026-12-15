@@ -11,7 +11,7 @@ effort: "hours"
 impact: "medium"
 signals: ["The agent must judge a quality attribute of its own output before shipping it", "You want the same input to always produce the same verdict", "You want the verdict to be assertable in a test or CI gate"]
 anti_signals: ["The quality attribute genuinely requires semantic judgement (factual correctness, tone-for-this-audience)", "You have no way to enumerate observable features of 'good'"]
-updated_at: "2026-12-12"
+updated_at: "2026-12-14"
 last_reviewed: "2026-12-12"
 review_verdict: "contested"
 ---
@@ -23,7 +23,7 @@ An agent that produces text is routinely asked to judge that text before shippin
 Both fail the agent in the same specific way: **the verdict is not actionable and not reproducible.**
 
 - A classifier returns `87% likely AI-generated`. There is no next move encoded in that number. The agent's only recourse is to rewrite blindly and re-roll.
-- An LLM judge returns a different score for the same input across runs, and drifts with model versions, so it cannot gate a pipeline or be asserted in a test.
+- An LLM judge can return a different score for the same input across models and temperatures, and it drifts with model versions, so a test cannot assert on its score.
 - Both make an *authorship* claim from *style* evidence, and are wrong in both directions.
 
 The loop stalls because the feedback has no gradient.

@@ -9,7 +9,7 @@ tags: [context, memory, working-memory, state, todo-tracking, dependencies, sess
 summary: "Keeps an explicit task list with status, blockers, and next steps during the session so agent and user can track progress"
 signals: ["A weaker or older model loses track of a multi-step task without a written plan", "An application logs task activity or renders a progress display from the task tool calls", "An unattended agent loop needs a checklist of the task parts that the model updates", "A stronger model repeats checks after an edit, and a plan of open steps lowers the cost"]
 anti_signals: ["A newer model in Claude Code, when no application reads the task tool calls", "Simple single-step tasks", "Tasks that finish in seconds or quick questions"]
-updated_at: "2026-12-12"
+updated_at: "2026-12-14"
 last_reviewed: "2026-12-12"
 review_verdict: "scoped"
 ---
@@ -28,7 +28,7 @@ This leads to redundant work, forgotten tasks, and confused users.
 
 Use session task-tracking tools (in Claude Code: `TaskCreate`, `TaskGet`, `TaskUpdate`, and `TaskList`; earlier versions exposed a single `TodoWrite` tool) to maintain explicit working memory throughout the session. This serves as both agent and user visibility into session state.
 
-**Theoretical foundation:** Externalizes working memory per Baddeley's episodic buffer model and Miller's 7±2 capacity limit—humans and LLMs both struggle to track more than a handful of items internally.
+**Theoretical foundation:** Externalizes working memory per Baddeley's episodic buffer model and Miller's 7±2 capacity limit—humans struggle to track more than a handful of items internally.
 
 **What to track:**
 
@@ -147,7 +147,7 @@ stateDiagram-v2
 ## References
 
 * [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents) (Anthropic) — recommends agentic memory such as notes and todo lists for long-horizon tasks, including Claude Code's to-do list
-* [Todo tracking (Claude Agent SDK docs)](https://code.claude.com/docs/en/agent-sdk/todo-tracking) — current behavior: task-tracking tools by model, opt-in flags, and the `TodoWrite` legacy fallback (replaces the dead `docs.anthropic.com` task-lists page)
+* [Track todos - Claude Code Docs](https://code.claude.com/docs/en/agent-sdk/todo-tracking) — current behavior: task-tracking tools by model, opt-in flags, and the `TodoWrite` legacy fallback (replaces the dead `docs.anthropic.com` task-lists page)
 * Original evidence base: the author's 88-session Claude analysis (`github.com/nibzard/SKILLS-AGENTIC-LESSONS`) is no longer available (HTTP 404), so the usage table above cannot be independently verified
 * Related patterns: [Proactive Agent State Externalization](proactive-agent-state-externalization.md), [Filesystem-Based Agent State](filesystem-based-agent-state.md)
 * Baddeley, A. (2000). "The Episodic Buffer: A New Component of Working Memory?" *Trends in Cognitive Sciences*, 4(11), 417-423.

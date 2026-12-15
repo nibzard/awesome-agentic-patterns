@@ -19,7 +19,7 @@ id: feature-list-as-immutable-contract
 summary: "Defines every feature up front in a JSON list with acceptance steps; the agent may only flip a feature to passing after it verifies it"
 signals: ["Long-running agents build complete applications with known requirements", "Agents declare done early or delete tests to pass", "Work spans many sessions and progress must stay measurable"]
 anti_signals: ["Exploratory prototyping or research with unclear scope", "Small, single-session tasks", "Requirements change rapidly during implementation"]
-updated_at: '2026-12-12'
+updated_at: '2026-12-14'
 last_reviewed: '2026-12-12'
 review_verdict: 'contested'
 ---
@@ -114,7 +114,7 @@ graph TD
 
 **Creating effective feature lists:**
 
-- Include 100-200+ features for complex applications
+- Include 200 or more features for a complex application, as the source did for its example
 - Be specific in acceptance criteria (observable behaviors, not implementation details)
 - Group by category (functional, UI, performance, security)
 - Include edge cases and error handling as separate features
