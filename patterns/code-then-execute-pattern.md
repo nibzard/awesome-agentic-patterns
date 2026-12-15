@@ -9,7 +9,9 @@ tags: [dsl, sandbox, program-synthesis, auditability]
 summary: "LLM writes a sandboxed program or DSL script, a static taint checker verifies data flows, and an interpreter runs it in a locked sandbox"
 signals: ["Security-sensitive workflows where tainted input must not reach dangerous sinks", "Multi-step agents such as SQL copilots or workflow automators that need auditability", "You need formal verification or replay logs of agent actions"]
 anti_signals: ["You cannot invest in DSL design and static-analysis infrastructure", "Simple tasks where sandbox execution overhead outweighs audit value"]
-updated_at: "2026-11-23"
+updated_at: "2026-12-15"
+last_reviewed: "2026-12-15"
+review_verdict: "changed"
 ---
 
 ## Problem
@@ -58,7 +60,9 @@ check(email.recipient == "john@acme.com")  = ok
 
 ## How to use it
 
-Use this for complex multi-step agents such as SQL copilots, software-engineering bots, and workflow automators where auditability matters. Start with a small DSL and explicit forbidden flows, then expand language features as checks mature.
+**Currency (December 2026):** The base pattern is a feature of the platforms: programmatic tool calling lets Claude write code that calls tools in a container, on the current Claude models with tool version `code_execution_20260120` or later. Cloudflare and Bifrost ship code-mode MCP servers that run the code in a sandbox. The security form did not move: the pages of the platforms offer no checker of data flows, and the documentation says not to rely on `allowed_callers` as a security boundary. CaMeL, the variant with capabilities on each value, is a preprint of 2025 with no model of 2026, and Microsoft lists information flow control as one mitigation. Build a DSL and a static checker only when a policy on data flows must hold, and make the tool handler check each call. Sources: [Programmatic tool calling](https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling) (date not shown); [Code Mode: give agents an entire API in 1,000 tokens](https://blog.cloudflare.com/code-mode-mcp) (2026-02-20); [Defend against indirect prompt injection attacks](https://learn.microsoft.com/en-us/security/zero-trust/sfi/defend-indirect-prompt-injection) (modified 2026-11-04).
+
+Use this for complex multi-step agents such as SQL copilots, software-engineering bots, and workflow automators where auditability matters. For the token purpose, use the code execution container of the platform: programmatic tool calling on the Claude API, or a code-mode MCP server. For the security purpose, write a small DSL with explicit forbidden flows only when you must show that untrusted data cannot reach a sink, because the platforms offer no checker of data flows. Make the tool handler check each call, because the API does not treat `allowed_callers` as a security boundary. Expand the language features as the checks mature.
 
 ## Trade-offs
 

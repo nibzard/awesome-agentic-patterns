@@ -1381,7 +1381,9 @@
       "You cannot invest in DSL design and static-analysis infrastructure",
       "Simple tasks where sandbox execution overhead outweighs audit value"
     ],
-    "updated_at": "2026-11-23",
+    "updated_at": "2026-12-15",
+    "last_reviewed": "2026-12-15",
+    "review_verdict": "changed",
     "excerpt": "\n## Problem\nFree-form plan-and-act loops are difficult to audit because critical control decisions stay implicit in natural-language reasoning. In security-sensitive workflows, teams need verifiable guarantees that tainted inputs cannot flow into dangerous sinks (for example, external messages, payments, or destructive commands). Plain-text plans are too weak for formal validation."
   },
   {
@@ -2452,7 +2454,9 @@
       "Security scanners are too slow for a per-change inner loop",
       "No capacity to review false positives from scanners"
     ],
-    "updated_at": "2026-12-10",
+    "updated_at": "2026-12-15",
+    "last_reviewed": "2026-12-15",
+    "review_verdict": "changed",
     "excerpt": "\n## Problem\nNon-deterministic approaches to security in AI code generation (Cursor rules, MCP security tools) are fundamentally flawed because security requires absolute determinism - code is either secure or not secure, with no grey area. These approaches are merely suggestions to the LLM that may or may not be followed consistently."
   },
   {
@@ -2483,14 +2487,17 @@
     "summary": "Apply deterministic regex rules as a first-pass security layer to detect known threat patterns in AI agent tool calls and skill definitions.",
     "signals": [
       "Agent consumes tool descriptions, responses, or skill files from external MCP servers",
-      "You need a detection layer that prompt injection cannot bypass",
-      "You want to reserve LLM security review for ambiguous cases"
+      "You scan tool definitions before deployment against the static indicators of entry MCP03 of the OWASP MCP Top 10",
+      "You want a first pass on known signatures that reserves LLM security review for ambiguous cases"
     ],
     "anti_signals": [
       "You need detection of novel attacks without rule updates",
+      "You need the rules alone to catch behavioral injection or obfuscated payloads: add a model-based layer behind the rules",
       "No one can maintain the rule library as threats change"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-15",
+    "last_reviewed": "2026-12-15",
+    "review_verdict": "scoped",
     "excerpt": "\n## Problem\nAI agents that invoke external tools (MCP servers, function calls, skill files) are exposed to a class of attacks where malicious content is embedded in tool descriptions, responses, or skill definitions. These attacks include prompt injection via tool output, data exfiltration through encoded parameters, privilege escalation via hidden instructions, and tool poisoning through manipulated descriptions.\n\nLLM-based detection alone is unreliable for these threats: adversaries can craft payloads that exploit the same reasoning flexibility that makes LLMs useful. Security requires a deterministic baseline that cannot be bypassed by clever prompt engineering."
   },
   {

@@ -95,6 +95,18 @@
             <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
         </item>
         <item>
+            <title><![CDATA[Code-Then-Execute Pattern]]></title>
+            <description><![CDATA[LLM writes a sandboxed program or DSL script, a static taint checker verifies data flows, and an interpreter runs it in a locked sandbox]]></description>
+            <link>https://agentic-patterns.com/patterns/code-then-execute-pattern</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/code-then-execute-pattern</guid>
+            <category><![CDATA[Security & Safety]]></category>
+            <category><![CDATA[dsl]]></category>
+            <category><![CDATA[sandbox]]></category>
+            <category><![CDATA[program-synthesis]]></category>
+            <category><![CDATA[auditability]]></category>
+            <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
             <title><![CDATA[Cross-Cycle Consensus Relay]]></title>
             <description><![CDATA[Each loop cycle reads a structured relay document, does its work, and atomically writes back decisions, open questions, and the single next action]]></description>
             <link>https://agentic-patterns.com/patterns/cross-cycle-consensus-relay</link>
@@ -166,6 +178,36 @@
             <category><![CDATA[supervisor]]></category>
             <category><![CDATA[gate]]></category>
             <category><![CDATA[cross-platform]]></category>
+            <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Deterministic Security Scanning Build Loop]]></title>
+            <description><![CDATA[Adds SAST, SCA, and secret scanners to the build target that the agent must run after each change, so scanner failures force the agent to fix the code]]></description>
+            <link>https://agentic-patterns.com/patterns/deterministic-security-scanning-build-loop</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/deterministic-security-scanning-build-loop</guid>
+            <category><![CDATA[Security & Safety]]></category>
+            <category><![CDATA[security]]></category>
+            <category><![CDATA[deterministic]]></category>
+            <category><![CDATA[build-loop]]></category>
+            <category><![CDATA[backpressure]]></category>
+            <category><![CDATA[static-analysis]]></category>
+            <category><![CDATA[supply-chain]]></category>
+            <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Deterministic Threat Rule Scanning]]></title>
+            <description><![CDATA[Apply deterministic regex rules as a first-pass security layer to detect known threat patterns in AI agent tool calls and skill definitions.]]></description>
+            <link>https://agentic-patterns.com/patterns/deterministic-threat-rule-scanning</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/deterministic-threat-rule-scanning</guid>
+            <category><![CDATA[Security & Safety]]></category>
+            <category><![CDATA[security]]></category>
+            <category><![CDATA[threat-detection]]></category>
+            <category><![CDATA[regex]]></category>
+            <category><![CDATA[deterministic]]></category>
+            <category><![CDATA[prompt-injection]]></category>
+            <category><![CDATA[tool-poisoning]]></category>
+            <category><![CDATA[mcp]]></category>
+            <category><![CDATA[agent-safety]]></category>
             <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
         </item>
         <item>
@@ -250,46 +292,6 @@
             <category><![CDATA[sub-agents]]></category>
             <category><![CDATA[isolation]]></category>
             <category><![CDATA[untrusted-data]]></category>
-            <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Markdown Polis — Multi-Vendor Agent Coordination via Filesystem Constitution]]></title>
-            <description><![CDATA[Coordinates agents from different vendors through versioned markdown files: capability cards, work contracts, and bandit routing that learns from settled work]]></description>
-            <link>https://agentic-patterns.com/patterns/markdown-polis-coordination</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/markdown-polis-coordination</guid>
-            <category><![CDATA[Orchestration & Control]]></category>
-            <category><![CDATA[multi-agent]]></category>
-            <category><![CDATA[coordination]]></category>
-            <category><![CDATA[markdown]]></category>
-            <category><![CDATA[bandit-routing]]></category>
-            <category><![CDATA[governance]]></category>
-            <category><![CDATA[vendor-agnostic]]></category>
-            <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Milestone Escrow for Agent Resource Funding]]></title>
-            <description><![CDATA[Holds agent funding in escrow and releases each payment only after independent verification of a measurable milestone]]></description>
-            <link>https://agentic-patterns.com/patterns/milestone-escrow-agent-funding</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/milestone-escrow-agent-funding</guid>
-            <category><![CDATA[UX & Collaboration]]></category>
-            <category><![CDATA[resource-funding]]></category>
-            <category><![CDATA[escrow]]></category>
-            <category><![CDATA[milestones]]></category>
-            <category><![CDATA[agent-governance]]></category>
-            <category><![CDATA[budget-controls]]></category>
-            <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Multi-Platform Communication Aggregation]]></title>
-            <description><![CDATA[Queries every communication platform in parallel through adapters that share one schema, then merges, deduplicates, and ranks the results]]></description>
-            <link>https://agentic-patterns.com/patterns/multi-platform-communication-aggregation</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/multi-platform-communication-aggregation</guid>
-            <category><![CDATA[Tool Use & Environment]]></category>
-            <category><![CDATA[search]]></category>
-            <category><![CDATA[aggregation]]></category>
-            <category><![CDATA[parallel]]></category>
-            <category><![CDATA[communication]]></category>
-            <category><![CDATA[unified-interface]]></category>
             <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
         </item>
     </channel>
