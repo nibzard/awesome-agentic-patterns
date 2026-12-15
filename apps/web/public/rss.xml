@@ -80,6 +80,20 @@
             <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
         </item>
         <item>
+            <title><![CDATA[Cross-Cycle Consensus Relay]]></title>
+            <description><![CDATA[Each loop cycle reads a structured relay document, does its work, and atomically writes back decisions, open questions, and the single next action]]></description>
+            <link>https://agentic-patterns.com/patterns/cross-cycle-consensus-relay</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/cross-cycle-consensus-relay</guid>
+            <category><![CDATA[Orchestration & Control]]></category>
+            <category><![CDATA[multi-agent]]></category>
+            <category><![CDATA[state-management]]></category>
+            <category><![CDATA[persistence]]></category>
+            <category><![CDATA[long-running-tasks]]></category>
+            <category><![CDATA[orchestration]]></category>
+            <category><![CDATA[autonomous-loops]]></category>
+            <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
             <title><![CDATA[Cross-Domain Agent Conflict Resolution]]></title>
             <description><![CDATA[A coordination layer that cross-references recommendations from independent domain agents, detects conflicts on shared resources, and resolves them through policy-as-code.]]></description>
             <link>https://agentic-patterns.com/patterns/cross-domain-agent-conflict-resolution</link>
@@ -106,6 +120,19 @@
             <category><![CDATA[websocket]]></category>
             <category><![CDATA[custom-infra]]></category>
             <category><![CDATA[iterative]]></category>
+            <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Dead-Man's Switch for Scheduled Agent Jobs]]></title>
+            <description><![CDATA[Each scheduled job writes a success sentinel to its log, and a separate checker files a task when the sentinel is missing or stale]]></description>
+            <link>https://agentic-patterns.com/patterns/dead-mans-switch-for-scheduled-agent-jobs</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/dead-mans-switch-for-scheduled-agent-jobs</guid>
+            <category><![CDATA[Reliability & Eval]]></category>
+            <category><![CDATA[scheduled-agents]]></category>
+            <category><![CDATA[silent-failure]]></category>
+            <category><![CDATA[watchdog]]></category>
+            <category><![CDATA[observability]]></category>
+            <category><![CDATA[automation]]></category>
             <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
         </item>
         <item>
@@ -269,35 +296,6 @@
             <category><![CDATA[integrations]]></category>
             <category><![CDATA[collaboration]]></category>
             <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[402-First Machine Payments (Price-Before-Work Tool Purchases)]]></title>
-            <description><![CDATA[Server returns an HTTP 402 price quote before doing work, and the agent pays the exact amount only if it fits its budget cap]]></description>
-            <link>https://agentic-patterns.com/patterns/402-first-machine-payments</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/402-first-machine-payments</guid>
-            <category><![CDATA[Orchestration & Control]]></category>
-            <category><![CDATA[payments]]></category>
-            <category><![CDATA[micropayments]]></category>
-            <category><![CDATA[x402]]></category>
-            <category><![CDATA[http-402]]></category>
-            <category><![CDATA[agent-commerce]]></category>
-            <category><![CDATA[tool-use]]></category>
-            <category><![CDATA[budget-guards]]></category>
-            <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Action Caching & Replay Pattern]]></title>
-            <description><![CDATA[Records each agent action with XPath and frame metadata so later runs replay it without LLM calls, with LLM fallback when replay fails]]></description>
-            <link>https://agentic-patterns.com/patterns/action-caching-replay</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/action-caching-replay</guid>
-            <category><![CDATA[Reliability & Eval]]></category>
-            <category><![CDATA[caching]]></category>
-            <category><![CDATA[replay]]></category>
-            <category><![CDATA[regression-testing]]></category>
-            <category><![CDATA[cost-reduction]]></category>
-            <category><![CDATA[deterministic]]></category>
-            <category><![CDATA[xpath]]></category>
-            <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
         </item>
     </channel>
 </rss>

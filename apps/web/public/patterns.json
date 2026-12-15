@@ -1923,16 +1923,18 @@
     "id": "cross-cycle-consensus-relay",
     "summary": "Each loop cycle reads a structured relay document, does its work, and atomically writes back decisions, open questions, and the single next action",
     "signals": [
-      "Autonomous agent loops run across many cycles, hours, or days",
+      "Each cycle starts as a fresh session, so no conversation carries the state to the next cycle",
       "Context and decisions must survive crashes and restarts",
       "Agents re-debate settled questions or stall without shipping"
     ],
     "anti_signals": [
-      "High-frequency loops faster than about one cycle per minute",
+      "One continuous session with automatic compaction holds the whole run, as in one harness of Anthropic on Claude Opus 4.5, so no cycle reads a handoff file",
       "Single-session tasks that finish in one cycle",
       "State would include secrets that must not go in a file"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-15",
+    "last_reviewed": "2026-12-15",
+    "review_verdict": "scoped",
     "excerpt": "\n## Problem\nAutonomous multi-agent loops that run across many cycles (minutes, hours, or days) need a way to reliably transfer context, decisions, and next actions between cycles. In-memory state is lost on crash or restart. Generic checkpoint files don't encode the *structured reasoning* — what was decided, why, and what comes next — that agents need to make good decisions in subsequent cycles.\n\nWithout a structured relay mechanism, autonomous loops suffer from:\n- **Drift**: each cycle restarts without awareness of prior decisions\n- **Repetition**: agents re-debate already-settled questions\n- **Stalls**: no convergence signal — agents loop indefinitely without shipping"
   },
   {
@@ -2122,7 +2124,9 @@
       "Jobs run but produce wrong output, which a sentinel does not detect",
       "Only on-demand jobs with no regular cadence"
     ],
-    "updated_at": "2026-07-23",
+    "updated_at": "2026-12-15",
+    "last_reviewed": "2026-12-15",
+    "review_verdict": "changed",
     "excerpt": "\n## Problem\nAn agent workspace accumulates scheduled jobs: a morning digest, a background task manager, a weekly self-audit, a memory consolidation pass. These fail silently. A scheduler misconfiguration, an expired OAuth token, or a permission regression doesn't throw an error anywhere a human looks — the job's logs simply stop appearing. Nothing watches for absence, so a broken daily job can stay broken for weeks before anyone notices the output is missing."
   },
   {
@@ -2960,6 +2964,8 @@
       "progressive-autonomy-with-model-evolution"
     ],
     "updated_at": "2026-12-12",
+    "last_reviewed": "2026-12-15",
+    "review_verdict": "confirmed",
     "excerpt": "\n## Problem\nAn agent cannot see time pass. A tool call can take a second or an hour, and the next request looks the same in both cases. A harness that limits a run with a timeout adds a deadline that the agent cannot see.\n\nTwo failures follow. The agent starts work that it cannot finish before the timeout. Or it stops while it still has time to check its work. A lead agent also loses speed, because Anthropic uses the same signal to speed up a team through better parallelization.\n\nA prompt does not supply the missing fact. A sentence such as \"take your time\" states an attitude, not the seconds that remain. [Context Window Auto-Compaction](context-window-auto-compaction.md) makes the same point for tokens: the budget that the agent sees must be the real one."
   },
   {

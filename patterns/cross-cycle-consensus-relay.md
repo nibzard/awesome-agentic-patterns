@@ -7,9 +7,11 @@ category: Orchestration & Control
 source: "https://github.com/NikitaDmitrieff/auto-co-meta"
 tags: [multi-agent, state-management, persistence, long-running-tasks, orchestration, autonomous-loops]
 summary: "Each loop cycle reads a structured relay document, does its work, and atomically writes back decisions, open questions, and the single next action"
-signals: ["Autonomous agent loops run across many cycles, hours, or days", "Context and decisions must survive crashes and restarts", "Agents re-debate settled questions or stall without shipping"]
-anti_signals: ["High-frequency loops faster than about one cycle per minute", "Single-session tasks that finish in one cycle", "State would include secrets that must not go in a file"]
-updated_at: "2026-10-13"
+signals: ["Each cycle starts as a fresh session, so no conversation carries the state to the next cycle", "Context and decisions must survive crashes and restarts", "Agents re-debate settled questions or stall without shipping"]
+anti_signals: ["One continuous session with automatic compaction holds the whole run, as in one harness of Anthropic on Claude Opus 4.5, so no cycle reads a handoff file", "Single-session tasks that finish in one cycle", "State would include secrets that must not go in a file"]
+updated_at: "2026-12-15"
+last_reviewed: "2026-12-15"
+review_verdict: "scoped"
 ---
 
 ## Problem
@@ -98,6 +100,8 @@ mv memories/.consensus.tmp memories/consensus.md
 ```
 
 ## How to use it
+
+**Currency (December 2026):** No page that the review read tests the relay document on a current frontier model. A harness report of Anthropic used a structured handoff at each context reset, and then dropped the resets after Claude Opus 4.5: the build ran as one continuous session with automatic compaction. The pattern earns its cost when each cycle is a fresh session, when the run must survive a crash or a restart, or when several agents share one state. A hand-off that nothing reads is lost: on a toy support-desk benchmark of Anthropic with a countdown of tokens, Claude wrote hand-off notes that nothing picked up. Sources: [Harness design for long-running apps](https://www.anthropic.com/engineering/harness-design-long-running-apps) (2026-03-24); [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (2026-12-08).
 
 **Best for:**
 

@@ -4974,6 +4974,8 @@ mv memories/.consensus.tmp memories/consensus.md
 
 ## How to use it
 
+**Currency (December 2026):** No page that the review read tests the relay document on a current frontier model. A harness report of Anthropic used a structured handoff at each context reset, and then dropped the resets after Claude Opus 4.5: the build ran as one continuous session with automatic compaction. The pattern earns its cost when each cycle is a fresh session, when the run must survive a crash or a restart, or when several agents share one state. A hand-off that nothing reads is lost: on a toy support-desk benchmark of Anthropic with a countdown of tokens, Claude wrote hand-off notes that nothing picked up. Sources: [Harness design for long-running apps](https://www.anthropic.com/engineering/harness-design-long-running-apps) (2026-03-24); [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (2026-12-08).
+
 **Best for:**
 
 - Long-running autonomous agent loops (multi-cycle, multi-day execution)
@@ -5484,7 +5486,7 @@ Invert the monitoring direction: alert on missing success instead of on errors.
 - A freshness checker knows each tracked task, its cadence, and its staleness window. It scans the most recent log per task: sentinel present and recent means FRESH; missing, stale, or sentinel-less files a finding.
 - Findings land in the agent's own task queue — the place the operator already reads — not a separate dashboard nobody opens.
 - A per-task `manual` flag exempts on-demand jobs from staleness, so the watchdog doesn't cry wolf on tasks that legitimately run irregularly.
-- The checker runs from a different cadence than the jobs it watches (a weekly audit plus on-demand), which answers who-watches-the-watchman without new infrastructure.
+- The checker runs from a different cadence than the jobs it watches. In the source workspace, a daily task of the operating system runs it.
 
 ```pseudo
 for task in tracked_tasks:
@@ -5505,7 +5507,9 @@ for task in tracked_tasks:
 
 ## How to use it
 
-Worth adopting once a workspace has two or more scheduled agent jobs. Requirements: durable per-run logs, a success-sentinel convention written into every job's instructions, and a checker invoked by a cadence you already trust (a recurring self-audit is the natural host). Tune staleness windows per task — a 2-hourly job and a weekly job need different definitions of "late."
+**Currency (December 2026):** The pattern names no model, and its watchdog does not depend on one. The source changed the checker: it runs daily as a task of the operating system with a `RUNNING` state, and since 2026-09-24 it judges a task with an artifact by what it produces first. The source says that the scheduled-tasks feature of the agent app does not fire on some systems, so the scheduler of the operating system is the durable path. A post of April 2026 describes the silent failure of cron jobs that start agent workflows, and a service sells the same check-in for scheduled agents. The pattern earns its cost when each job writes a sentinel as its last act and a checker outside the job scans for it. Sources: [agent-workspace-architecture/META_ARCHITECTURE.md](https://github.com/jimy-r/agent-workspace-architecture/blob/main/META_ARCHITECTURE.md) (modified 2026-11-01); [Event-Driven Agent Scheduling: Why Cron + REST Calls Fail for Recurring AI Workloads](https://tianpan.co/blog/2026/04/17/event-driven-agent-scheduling-cron-failure-message-queue) (2026-04-17); [CronObserver – Know when your AI agents silently fail](https://cronobserver.com) (date not shown).
+
+Worth adopting once a workspace has two or more scheduled agent jobs. Requirements: durable per-run logs, a success-sentinel convention written into every job's instructions, and a checker that a scheduler runs on its own cadence. In the source workspace, a daily task of the operating system runs the checker. On a system where the scheduled-tasks feature of the agent does not fire on its own, the scheduler of the operating system is the durable host. Tune staleness windows per task — a 2-hourly job and a weekly job need different definitions of "late."
 
 ## Trade-offs
 
