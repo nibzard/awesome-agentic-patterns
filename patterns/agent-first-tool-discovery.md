@@ -111,7 +111,7 @@ The workflow replaces the human loop of "search Google, read docs, evaluate, int
 - [Smithery](https://smithery.ai) — production registry that indexes MCP servers with structured metadata (descriptions, tools, auth, pricing); an example of the aggregator role the MCP Registry documentation describes
 - [agents.txt](https://agents-txt.com) — the agents.txt convention: a well-known file that advertises supported agent protocols (MCP, A2A, payments, and others) with an `agents.json` machine-readable companion. It documents one discovery layer this pattern aggregates, not the aggregation itself
 - [A2A Protocol](https://github.com/a2aproject/A2A) — open agent-to-agent protocol repository, an open-source project under the Linux Foundation (contributed by Google)
-- [Introducing the Agents API (OpenAI, October 2026)](https://openai.com/index/introducing-the-agents-api) — adjacent 2026 evidence: a managed service whose built-in tool search loads relevant tool definitions as needed at runtime. It manages definitions within one provider rather than cross-registry discovery.
+- [Introducing the Agents API (OpenAI, September 2026)](https://openai.com/index/introducing-the-agents-api) — adjacent 2026 evidence: a managed service whose built-in tool search loads relevant tool definitions as needed at runtime. It manages definitions within one provider rather than cross-registry discovery.
 - llms.txt community specification: https://llmstxt.org
 - Model Context Protocol (MCP): https://modelcontextprotocol.io — background on the protocol, not on cross-registry aggregation
 - An earlier revision linked agentsprotocol.ai for an "ACDP" specification; that domain no longer resolves, so it was removed

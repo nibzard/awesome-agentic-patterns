@@ -92,7 +92,7 @@ await enqueueCommandInLane(sessionLane, () =>
 - `hook-dispatch`: External hook agent-run dispatch, in its own lane rather than the cron budget
 - `background`, `active-memory`, `nested`: Housekeeping work that must not block user lanes
 - `subagent:<session>`: Per-session spawned-agent queues (default 8 per spawning session); `subagent:swarm:<group>` collectors default to 32
-- `session:<key>`: Per-session serial queues shared by CLI, embedded, and CLI-backend runs
+- `session:<key>`: Per-session serial queues shared by CLI, embedded, and Codex runs
 
 ## How to use it
 

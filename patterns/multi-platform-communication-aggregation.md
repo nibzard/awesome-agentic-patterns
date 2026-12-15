@@ -135,7 +135,7 @@ Results presented in unified table, grouped by platform.
 
 * Sub-Agent Spawning pattern for parallel execution
 * LLM Map-Reduce pattern for result aggregation
-* **Academic**: Shokouhi, M. (2013). *Federated Search*. Foundations and Trends in Information Retrieval 6(4-5) - the standard survey of federated search; the earlier "Callan (2020)" citation in this file could not be found in any index and has been removed
+* **Academic**: Shokouhi, M., & Si, L. (2011). *Federated Search*. Foundations and Trends in Information Retrieval 5(1), 1-102 - the standard survey of federated search; the earlier "Callan (2020)" citation in this file could not be found in any index and has been removed
 * Practitioner-contributed: the aggregation design and the `/search-all` skill example come from the author's personal Claude Code skill setup; Anthropic documents no such built-in skill, and the source repository below is the CLI the skill runs in, not a description of this pattern
 
 - Primary source: https://github.com/anthropics/claude-code

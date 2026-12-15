@@ -77,7 +77,7 @@ sequenceDiagram
 - Beurer-Kellner et al. (2025). "Design Patterns for Securing LLM Agents against Prompt Injections" [arXiv:2506.08837](https://doi.org/10.48550/arXiv.2506.08837)
 - Greshake et al. (2023). "Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications" [arXiv:2302.12173](https://doi.org/10.48550/arXiv.2302.12173)
 - [SPIFFE/SPIRE](https://spiffe.io/) and the [CNCF project page](https://www.cncf.io/projects/spiffe/) — graduated 2022-08-23
-- [Microsoft Agent Governance Toolkit](https://github.com/microsoft/agent-governance-toolkit) — includes the AgentMesh component as one part of a broader governance toolkit (Public Preview)
+- [Microsoft Agent Governance Toolkit](https://github.com/microsoft/agent-governance-toolkit) — includes the AgentMesh component as one part of a broader governance toolkit
 - [A2A Protocol](https://github.com/a2aproject/A2A) — inter-agent protocol; formalizing authorization schemes in the AgentCard is on its roadmap, not shipped
 - Adjacent pattern: [Transitive Vouch-Chain Trust](transitive-vouch-chain-trust.md) — derives trust from signed vouches between peers rather than verifying a cryptographic identity on every request
 - Adjacent pattern: [Soulbound Identity Verification](soulbound-identity-verification.md) — binds identity to a non-transferable credential for continuity, complementing per-request verification here

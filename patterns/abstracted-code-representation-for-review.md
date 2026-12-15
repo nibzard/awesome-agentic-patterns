@@ -80,4 +80,4 @@ With drill-down capability to verify the underlying Python code matches the abst
 
 - [SemanticDiff](https://semanticdiff.com/) — language-aware diff tool that hides non-functional changes
 
-- [Evaluating AST-aware semantic diffing for code review at scale](https://rammehta1899.github.io/blog/2026/09/25/evaluating-ast-aware-semantic-diffing-for-code-review-at-scale/) (2026) — practitioner evaluation of the mapping problem at scale
+- [Evaluating AST-Aware Semantic Diffing for Code Review](https://rammehta1899.github.io/blog/2026/09/25/evaluating-ast-aware-semantic-diffing-for-code-review-at-scale/) (2026) — practitioner evaluation of the mapping problem at scale

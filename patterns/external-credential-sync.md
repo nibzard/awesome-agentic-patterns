@@ -134,7 +134,7 @@ This pattern is a convenience, not a security hardening. Sync copies raw credent
 - [OpenClaw CLI credential readers](https://github.com/openclaw/openclaw/blob/main/src/agents/cli-credentials.ts) - Codex, MiniMax, and Gemini readers
 - [OpenClaw credential types](https://github.com/openclaw/openclaw/blob/main/src/agents/auth-profiles/types.ts) - Type definitions
 - RFC 6749: [OAuth 2.0 Authorization Framework](https://datatracker.ietf.org/doc/html/rfc6749) - Refresh token semantics
-- RFC 9700: [OAuth 2.0 Security Best Current Practice](https://datatracker.ietf.org/doc/html/rfc9700) - Token storage, expiry, and protection guidance
+- RFC 9700: [Best Current Practice for OAuth 2.0 Security](https://datatracker.ietf.org/doc/html/rfc9700) - Token storage, expiry, and protection guidance
 - Related: [PII Tokenization](/patterns/pii-tokenization) for credential security patterns
 - Contrasting alternative: [Local-First Credential Broker](local-first-credential-broker.md) - injects credentials at the network layer, so the agent never holds the raw secret
 - Contrasting alternative: [Credential-Free Outbox](credential-free-outbox.md) - publishes through a separate job that holds the token, so the agent never holds a credential that can publish

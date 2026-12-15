@@ -190,8 +190,8 @@ gives durability; it gives no safety on its own.
 - [cowork-to-code-bridge](https://github.com/abhinaykrupa/cowork-to-code-bridge)
   — a working implementation, maintained by this pattern's author.
 - [Claude Code Remote Control](https://code.claude.com/docs/en/remote-control) —
-  first-party cloud-to-local delegation for Claude sessions.
-- [Claude Code Routines](https://code.claude.com/docs/en/routines) and
+  first-party sessions that run directly on your machine; the web and mobile interfaces are a window into that local session.
+- [Claude Code: scheduled tasks, formerly routines](https://code.claude.com/docs/en/routines) and
   [desktop scheduled tasks](https://code.claude.com/docs/en/desktop-scheduled-tasks)
   — vendor-managed alternatives for running work away from the developer's
   interactive session.

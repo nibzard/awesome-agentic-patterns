@@ -196,7 +196,7 @@ With drill-down capability to verify the underlying Python code matches the abst
 
 - [SemanticDiff](https://semanticdiff.com/) — language-aware diff tool that hides non-functional changes
 
-- [Evaluating AST-aware semantic diffing for code review at scale](https://rammehta1899.github.io/blog/2026/09/25/evaluating-ast-aware-semantic-diffing-for-code-review-at-scale/) (2026) — practitioner evaluation of the mapping problem at scale
+- [Evaluating AST-Aware Semantic Diffing for Code Review](https://rammehta1899.github.io/blog/2026/09/25/evaluating-ast-aware-semantic-diffing-for-code-review-at-scale/) (2026) — practitioner evaluation of the mapping problem at scale
 
 ---
 
@@ -866,8 +866,8 @@ The fundamental challenge: Different modes require fundamentally different user 
 ## References
 
 * [Raising an Agent, Season 1, Episode 10](https://www.youtube.com/watch?v=4rx36wc9ugw) - AMP (Thorsten Ball, Quinn Slack). The episode itself is untitled; "the assistant is dead, long live the factory" is the theme of the preceding episode in the series.
-* [Anthropic: Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) - System prompt patterns and persona configuration (2024)
-* [OpenAI: Prompt Engineering Best Practices](https://platform.openai.com/docs/guides/prompt-engineering) - System prompts and personality modes (2024)
+* [Anthropic: Building effective AI agents](https://www.anthropic.com/research/building-effective-agents) - Building blocks, workflows, and agents (2024)
+* [OpenAI: Prompt engineering](https://platform.openai.com/docs/guides/prompt-engineering) - Writing effective instructions for a model, and message formatting with Markdown and XML
 * Related: [Oracle and Worker Multi-Model Approach](oracle-and-worker-multi-model.md), [Progressive Autonomy with Model Evolution](progressive-autonomy-with-model-evolution.md)
 
 ---
@@ -1412,7 +1412,7 @@ The workflow replaces the human loop of "search Google, read docs, evaluate, int
 - [Smithery](https://smithery.ai) — production registry that indexes MCP servers with structured metadata (descriptions, tools, auth, pricing); an example of the aggregator role the MCP Registry documentation describes
 - [agents.txt](https://agents-txt.com) — the agents.txt convention: a well-known file that advertises supported agent protocols (MCP, A2A, payments, and others) with an `agents.json` machine-readable companion. It documents one discovery layer this pattern aggregates, not the aggregation itself
 - [A2A Protocol](https://github.com/a2aproject/A2A) — open agent-to-agent protocol repository, an open-source project under the Linux Foundation (contributed by Google)
-- [Introducing the Agents API (OpenAI, October 2026)](https://openai.com/index/introducing-the-agents-api) — adjacent 2026 evidence: a managed service whose built-in tool search loads relevant tool definitions as needed at runtime. It manages definitions within one provider rather than cross-registry discovery.
+- [Introducing the Agents API (OpenAI, September 2026)](https://openai.com/index/introducing-the-agents-api) — adjacent 2026 evidence: a managed service whose built-in tool search loads relevant tool definitions as needed at runtime. It manages definitions within one provider rather than cross-registry discovery.
 - llms.txt community specification: https://llmstxt.org
 - Model Context Protocol (MCP): https://modelcontextprotocol.io — background on the protocol, not on cross-registry aggregation
 - An earlier revision linked agentsprotocol.ai for an "ACDP" specification; that domain no longer resolves, so it was removed
@@ -3138,7 +3138,7 @@ Worth adopting once a background or scheduled agent handles more than a handful 
 - [PATTERNS.md #2 (agent-workspace-architecture)](https://github.com/jimy-r/agent-workspace-architecture/blob/main/PATTERNS.md#2-classify-then-act-not-ask-then-wait). The pattern as originally stated.
 - [PATTERNS.md #14 (agent-workspace-architecture)](https://github.com/jimy-r/agent-workspace-architecture/blob/main/PATTERNS.md#14-delegation-is-a-queue-you-fill-not-work-the-agent-finds). The successor pattern, and the retrospective on what specifically failed and what carried forward.
 - [CHANGELOG.md, 2026-08-08 (agent-workspace-architecture)](https://github.com/jimy-r/agent-workspace-architecture/blob/main/CHANGELOG.md#2026-08-08). The dated record of the retirement, and the note that the classifier and rejection log "still hold."
-- [Software Engineering at Google, ch. 22: Large-Scale Changes](https://abseil.io/resources/swe-book/html/ch22.html). Long-standing industry precedent for the build-speculatively-then-lodge-for-human-review half of this pattern: machine-generated changes sharded into per-owner review queues, with humans approving before anything lands.
+- [Software Engineering at Google, ch. 22: Large-Scale Changes](https://abseil.io/resources/swe-book/html/ch22.html). Long-standing industry precedent for the lodge-for-human-review half of this pattern: machine-generated changes split into shards that are tested, reviewed, and submitted independently, with humans verifying some classes of changes.
 
 ---
 
@@ -3164,7 +3164,7 @@ Run the agent through its **non-interactive print mode**. In Claude Code this is
 - `--allowedTools` and `--permission-mode` — pre-approve a bounded tool set; `--permission-prompts none` for unattended runs.
 - `--max-turns` and `--max-budget-usd` — cap runaway loops and spend.
 - `--continue` / `--resume <session>` — chain multi-step runs on one conversation.
-- `--bare` — skip loading hooks, skills, plugins, and CLAUDE.md for fast, hermetic runs in CI.
+- `--bare` — skip loading hooks, skills, custom commands, subagents, MCP servers, auto memory, and CLAUDE.md for faster scripted runs; settings files and their permission rules still load, and background tasks are off.
 
 Developers wrap these calls in Makefiles, Git hooks, cron jobs, and CI steps, and parse results with `jq`. The CLI becomes the stable contract between humans, scripts, and automation, with an auditable command history.
 
@@ -5082,7 +5082,7 @@ mv memories/.consensus.tmp memories/consensus.md
 
 - [Anthropic Engineering: Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)
 - [Claude Code CLI reference](https://code.claude.com/docs/en/cli-reference) — no `--context` flag exists; the closest primitives are `--append-system-prompt-file`, `-c`/`--continue`, and `-r`/`--resume`
-- [BabyAGI](https://github.com/yoheinakajima/babyagi) — early task-loop example with persistent task artifacts
+- [BabyAGI](https://github.com/yoheinakajima/babyagi) — the original of March 2023 introduced task planning for autonomous agents; the page says that the project is archived and moved to the `babyagi_archive` repository
 - Related: [Filesystem-Based Agent State](filesystem-based-agent-state.md) — for checkpointing within a single cycle. Distinct from that pattern: the relay document is a structured cross-cycle handoff with a directed next action, not a general state checkpoint.
 - Related: [Continuous Autonomous Task Loop Pattern](continuous-autonomous-task-loop-pattern.md) — that pattern runs the loop itself; this pattern defines what passes between cycles. Distinct from it: the relay document carries phase, decisions, and convergence state, not just task selection.
 - Related: [Proactive Agent State Externalization](proactive-agent-state-externalization.md) — for agents that self-initiate state writes
@@ -7008,7 +7008,7 @@ graph TD
 **Implementation note (author affiliation: I maintain the repository below).**
 
 - [claude-consensus](https://github.com/Palo-Alto-AI-Research-Lab/claude-consensus) — the reference implementation the evidence in this entry comes from: the bus, the ACK discipline, and the consensus protocol built on top of it.
-- [FAILURE-MODES.md](https://github.com/Palo-Alto-AI-Research-Lab/claude-consensus/blob/main/docs/FAILURE-MODES.md) — nine production failure modes, each of which occurred before the guard that now prevents it.
+- [FAILURE-MODES.md](https://github.com/Palo-Alto-AI-Research-Lab/claude-consensus/blob/main/docs/FAILURE-MODES.md) — the catalog of sixteen failure modes. The preprint reports nine of them, each of which occurred before the guard that now prevents it.
 - [EVALS.md](https://github.com/Palo-Alto-AI-Research-Lab/claude-consensus/blob/main/docs/EVALS.md) — the offline, zero-token evaluation harness and its measured output.
 
 ---
@@ -8227,7 +8227,7 @@ gantt
 
 ## References
 
-- Primary source for the trend: METR, "Measuring AI Ability to Complete Long Tasks" (arXiv:2503.14499, NeurIPS 2025; revised July 2026) — task time horizons double roughly every 7 months. See also the [time-horizons results page](https://metr.org/time-horizons) (updated September 2026) and the [Time Horizon 1.1 methodology](https://metr.org/blog/2026-1-29-time-horizon-1-1) (January 2026).
+- Primary source for the trend: METR, "Measuring AI Ability to Complete Long Software Tasks" (arXiv:2503.14499, NeurIPS 2025; revised July 2026) — task time horizons double roughly every 7 months. See also the [time-horizons results page](https://metr.org/time-horizons) (updated September 2026) and the [Time Horizon 1.1 methodology](https://metr.org/blog/2026-1-29-time-horizon-1-1) (January 2026).
 - Secondary color, quoted in a largely AI-generated blog post: "Every seven months, we're actually doubling the number of minutes that the AI can work and stay coherent... The latest models can maintain coherence for hours." Described as a "qualitative shift." [Source](https://www.nibzard.com/silent-revolution)
 - Liu et al. (2023). "Lost in the Middle: How Language Models Use Long Contexts." arXiv:2307.03172—Establishes a U-shaped performance curve: information at the beginning and end of context is used more reliably than information in the middle.
 - Packer et al. (2023). "MemGPT: Towards LLMs as Operating Systems." arXiv:2310.08560—Hierarchical memory architecture (primary context, secondary memory, archival) for extended sessions.
@@ -8361,7 +8361,7 @@ This pattern is a convenience, not a security hardening. Sync copies raw credent
 - [OpenClaw CLI credential readers](https://github.com/openclaw/openclaw/blob/main/src/agents/cli-credentials.ts) - Codex, MiniMax, and Gemini readers
 - [OpenClaw credential types](https://github.com/openclaw/openclaw/blob/main/src/agents/auth-profiles/types.ts) - Type definitions
 - RFC 6749: [OAuth 2.0 Authorization Framework](https://datatracker.ietf.org/doc/html/rfc6749) - Refresh token semantics
-- RFC 9700: [OAuth 2.0 Security Best Current Practice](https://datatracker.ietf.org/doc/html/rfc9700) - Token storage, expiry, and protection guidance
+- RFC 9700: [Best Current Practice for OAuth 2.0 Security](https://datatracker.ietf.org/doc/html/rfc9700) - Token storage, expiry, and protection guidance
 - Related: [PII Tokenization](/patterns/pii-tokenization) for credential security patterns
 - Contrasting alternative: [Local-First Credential Broker](local-first-credential-broker.md) - injects credentials at the network layer, so the agent never holds the raw secret
 - Contrasting alternative: [Credential-Free Outbox](credential-free-outbox.md) - publishes through a separate job that holds the token, so the agent never holds a credential that can publish
@@ -9322,8 +9322,8 @@ gives durability; it gives no safety on its own.
 - [cowork-to-code-bridge](https://github.com/abhinaykrupa/cowork-to-code-bridge)
   — a working implementation, maintained by this pattern's author.
 - [Claude Code Remote Control](https://code.claude.com/docs/en/remote-control) —
-  first-party cloud-to-local delegation for Claude sessions.
-- [Claude Code Routines](https://code.claude.com/docs/en/routines) and
+  first-party sessions that run directly on your machine; the web and mobile interfaces are a window into that local session.
+- [Claude Code: scheduled tasks, formerly routines](https://code.claude.com/docs/en/routines) and
   [desktop scheduled tasks](https://code.claude.com/docs/en/desktop-scheduled-tasks)
   — vendor-managed alternatives for running work away from the developer's
   interactive session.
@@ -11619,7 +11619,7 @@ await enqueueCommandInLane(sessionLane, () =>
 - `hook-dispatch`: External hook agent-run dispatch, in its own lane rather than the cron budget
 - `background`, `active-memory`, `nested`: Housekeeping work that must not block user lanes
 - `subagent:<session>`: Per-session spawned-agent queues (default 8 per spawning session); `subagent:swarm:<group>` collectors default to 32
-- `session:<key>`: Per-session serial queues shared by CLI, embedded, and CLI-backend runs
+- `session:<key>`: Per-session serial queues shared by CLI, embedded, and Codex runs
 
 ## How to use it
 
@@ -12218,7 +12218,7 @@ The idea has since been embodied in ecosystem conventions: AGENTS.md gives agent
 
 - ReAct: Synergizing Reasoning and Acting in Language Models (Yao et al., ICLR 2023): https://arxiv.org/abs/2210.03629
 
-- Gorilla: Fine-tuned LLMs for API Calls (Berkeley, 2023): https://arxiv.org/abs/2305.15334
+- Gorilla: Large Language Model Connected with Massive APIs (Berkeley, 2023): https://arxiv.org/abs/2305.15334
 
 - Model Context Protocol (Anthropic): Standardized tool schemas for LLM consumption: https://modelcontextprotocol.io
 
@@ -13298,7 +13298,7 @@ Results presented in unified table, grouped by platform.
 
 * Sub-Agent Spawning pattern for parallel execution
 * LLM Map-Reduce pattern for result aggregation
-* **Academic**: Shokouhi, M. (2013). *Federated Search*. Foundations and Trends in Information Retrieval 6(4-5) - the standard survey of federated search; the earlier "Callan (2020)" citation in this file could not be found in any index and has been removed
+* **Academic**: Shokouhi, M., & Si, L. (2011). *Federated Search*. Foundations and Trends in Information Retrieval 5(1), 1-102 - the standard survey of federated search; the earlier "Callan (2020)" citation in this file could not be found in any index and has been removed
 * Practitioner-contributed: the aggregation design and the `/search-all` skill example come from the author's personal Claude Code skill setup; Anthropic documents no such built-in skill, and the source repository below is the CLI the skill runs in, not a description of this pattern
 
 - Primary source: https://github.com/anthropics/claude-code
@@ -17498,7 +17498,7 @@ flowchart TD
 
 - Allen, J. R., & Guinn, C. I. (2000). Mixed-Initiative Systems: A Survey and Framework. AI Magazine. (Foundational theory for control transfer)
 
-- Zou, H. P., Huang, W.-C., Wu, Y., et al. (2025). A Survey on Large Language Model based Human-Agent Systems. arXiv:2505.00753 (Validates human-in-the-loop as primary paradigm over full autonomy)
+- Zou, H. P., Huang, W.-C., Wu, Y., et al. (2025). LLM-Based Human-Agent Collaboration and Interaction Systems: A Survey. arXiv:2505.00753 (Validates human-in-the-loop as primary paradigm over full autonomy)
 
 - Cursor's background agents are now documented as [Cloud Agents](https://cursor.com/docs/cloud-agent), the current product name for this background-to-foreground workflow.
 
@@ -18445,7 +18445,7 @@ The agent has full autonomy within the workflow scope but cannot exceed it — a
 ## References
 
 - [Triggers for Agents — Will Larson, Irrational Exuberance (December 2025)](https://lethain.com/agents-triggers/) — primary source. Documents event-initiated triggers (webhooks, Slack messages and reacji, scheduled events) for starting agent workflows in a production internal agent. It covers trigger mechanics and adoption, not the declarative threshold/cooldown rule layer described here.
-- [Event-Driven Architecture (Martin Fowler)](https://martinfowler.com/articles/201701-event-driven.html)
+- [What do you mean by “Event-Driven”? (Martin Fowler)](https://martinfowler.com/articles/201701-event-driven.html)
 - [SOAR Playbook Activation (Gartner)](https://www.gartner.com/en/information-technology/glossary/security-orchestration-automation-response-soar)
 - [Dual-Use Tool Design (this catalogue)](dual-use-tool-design.md)
 - [CLI-Native Agent Orchestration (this catalogue)](cli-native-agent-orchestration.md)
@@ -20941,7 +20941,7 @@ on turn_end(item):
 - **Evidence Grade:** `medium`
 - **Most Valuable Findings:**
   - The write-back half is already normative guidance for a major tracker vendor. Linear instructs agent developers: "If your agent is delegated by a human to work on an issue that is not in a `started`, `completed`, or `canceled` status type, move the issue to the first status in `started` when your agent begins work."
-  - The tracker item as the unit of agent dispatch is shipping at scale: GitHub's coding agent works from an assigned issue and "can open exactly one pull request to address each task it is assigned" — a per-item idempotency bound, which is the same constraint this pattern enforces with a claim.
+  - The tracker item as the unit of agent dispatch is shipping at scale: GitHub's coding agent works from an assigned issue and "can open one pull request per task" — a per-item idempotency bound, which is the same constraint this pattern enforces with a claim.
   - The level-triggered principle itself is load-bearing and long-validated in control planes outside agent systems, stated explicitly in the Kubernetes architecture design proposals and implemented by every Kubernetes controller.
 - **Unverified / Unclear:**
   - No published longitudinal comparison of edge-triggered versus level-triggered agent dispatch (lost-task rate, duplicate rate, mean recovery time). The reliability argument here is structural, not measured.
@@ -22706,7 +22706,7 @@ sequenceDiagram
 - Beurer-Kellner et al. (2025). "Design Patterns for Securing LLM Agents against Prompt Injections" [arXiv:2506.08837](https://doi.org/10.48550/arXiv.2506.08837)
 - Greshake et al. (2023). "Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications" [arXiv:2302.12173](https://doi.org/10.48550/arXiv.2302.12173)
 - [SPIFFE/SPIRE](https://spiffe.io/) and the [CNCF project page](https://www.cncf.io/projects/spiffe/) — graduated 2022-08-23
-- [Microsoft Agent Governance Toolkit](https://github.com/microsoft/agent-governance-toolkit) — includes the AgentMesh component as one part of a broader governance toolkit (Public Preview)
+- [Microsoft Agent Governance Toolkit](https://github.com/microsoft/agent-governance-toolkit) — includes the AgentMesh component as one part of a broader governance toolkit
 - [A2A Protocol](https://github.com/a2aproject/A2A) — inter-agent protocol; formalizing authorization schemes in the AgentCard is on its roadmap, not shipped
 - Adjacent pattern: [Transitive Vouch-Chain Trust](transitive-vouch-chain-trust.md) — derives trust from signed vouches between peers rather than verifying a cryptographic identity on every request
 - Adjacent pattern: [Soulbound Identity Verification](soulbound-identity-verification.md) — binds identity to a non-transferable credential for continuity, complementing per-request verification here

@@ -9,7 +9,7 @@ tags: [cli, automation, local-dev, headless, ci]
 summary: "Drives agents through their non-interactive CLI mode (claude -p with JSON output and exit codes) so Makefiles, Git hooks, cron jobs, and CI can script and replay agent runs"
 signals: ["Agent runs must repeat the same way in local dev and CI", "You want to compose agent steps with shell tools, make targets, or Git hooks", "Scripts need to parse agent results, costs, and exit codes"]
 anti_signals: ["Exploratory tasks with unclear next steps", "Long-running interactive pair-programming sessions", "You need streaming responses inside an application (use the Agent SDK instead)"]
-updated_at: "2026-10-13"
+updated_at: "2026-12-15"
 last_reviewed: "2026-12-15"
 review_verdict: "confirmed"
 ---
@@ -29,7 +29,7 @@ Run the agent through its **non-interactive print mode**. In Claude Code this is
 - `--allowedTools` and `--permission-mode` — pre-approve a bounded tool set; `--permission-prompts none` for unattended runs.
 - `--max-turns` and `--max-budget-usd` — cap runaway loops and spend.
 - `--continue` / `--resume <session>` — chain multi-step runs on one conversation.
-- `--bare` — skip loading hooks, skills, plugins, and CLAUDE.md for fast, hermetic runs in CI.
+- `--bare` — skip loading hooks, skills, custom commands, subagents, MCP servers, auto memory, and CLAUDE.md for faster scripted runs; settings files and their permission rules still load, and background tasks are off.
 
 Developers wrap these calls in Makefiles, Git hooks, cron jobs, and CI steps, and parse results with `jq`. The CLI becomes the stable contract between humans, scripts, and automation, with an auditable command history.
 

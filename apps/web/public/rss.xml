@@ -172,6 +172,19 @@
             <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
         </item>
         <item>
+            <title><![CDATA[CLI-Native Agent Orchestration]]></title>
+            <description><![CDATA[Drives agents through their non-interactive CLI mode (claude -p with JSON output and exit codes) so Makefiles, Git hooks, cron jobs, and CI can script and replay agent runs]]></description>
+            <link>https://agentic-patterns.com/patterns/cli-native-agent-orchestration</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/cli-native-agent-orchestration</guid>
+            <category><![CDATA[Tool Use & Environment]]></category>
+            <category><![CDATA[cli]]></category>
+            <category><![CDATA[automation]]></category>
+            <category><![CDATA[local-dev]]></category>
+            <category><![CDATA[headless]]></category>
+            <category><![CDATA[ci]]></category>
+            <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
             <title><![CDATA[Code-Then-Execute Pattern]]></title>
             <description><![CDATA[LLM writes a sandboxed program or DSL script, a static taint checker verifies data flows, and an interpreter runs it in a locked sandbox]]></description>
             <link>https://agentic-patterns.com/patterns/code-then-execute-pattern</link>
@@ -285,20 +298,6 @@
             <category><![CDATA[supervisor]]></category>
             <category><![CDATA[gate]]></category>
             <category><![CDATA[cross-platform]]></category>
-            <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Denial Tracking & Permission Escalation]]></title>
-            <description><![CDATA[Track repeated tool denials and auto-escalate to blanket permission prompts or fallback strategies, preventing wasted iterations in non-interactive contexts.]]></description>
-            <link>https://agentic-patterns.com/patterns/denial-tracking-permission-escalation</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/denial-tracking-permission-escalation</guid>
-            <category><![CDATA[Security & Safety]]></category>
-            <category><![CDATA[permissions]]></category>
-            <category><![CDATA[denial-tracking]]></category>
-            <category><![CDATA[escalation]]></category>
-            <category><![CDATA[background-agents]]></category>
-            <category><![CDATA[non-interactive]]></category>
-            <category><![CDATA[safety]]></category>
             <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
         </item>
     </channel>

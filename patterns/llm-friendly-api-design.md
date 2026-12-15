@@ -54,7 +54,7 @@ The idea has since been embodied in ecosystem conventions: AGENTS.md gives agent
 
 - ReAct: Synergizing Reasoning and Acting in Language Models (Yao et al., ICLR 2023): https://arxiv.org/abs/2210.03629
 
-- Gorilla: Fine-tuned LLMs for API Calls (Berkeley, 2023): https://arxiv.org/abs/2305.15334
+- Gorilla: Large Language Model Connected with Massive APIs (Berkeley, 2023): https://arxiv.org/abs/2305.15334
 
 - Model Context Protocol (Anthropic): Standardized tool schemas for LLM consumption: https://modelcontextprotocol.io
 

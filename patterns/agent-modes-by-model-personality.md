@@ -156,6 +156,6 @@ The fundamental challenge: Different modes require fundamentally different user 
 ## References
 
 * [Raising an Agent, Season 1, Episode 10](https://www.youtube.com/watch?v=4rx36wc9ugw) - AMP (Thorsten Ball, Quinn Slack). The episode itself is untitled; "the assistant is dead, long live the factory" is the theme of the preceding episode in the series.
-* [Anthropic: Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) - System prompt patterns and persona configuration (2024)
-* [OpenAI: Prompt Engineering Best Practices](https://platform.openai.com/docs/guides/prompt-engineering) - System prompts and personality modes (2024)
+* [Anthropic: Building effective AI agents](https://www.anthropic.com/research/building-effective-agents) - Building blocks, workflows, and agents (2024)
+* [OpenAI: Prompt engineering](https://platform.openai.com/docs/guides/prompt-engineering) - Writing effective instructions for a model, and message formatting with Markdown and XML
 * Related: [Oracle and Worker Multi-Model Approach](oracle-and-worker-multi-model.md), [Progressive Autonomy with Model Evolution](progressive-autonomy-with-model-evolution.md)
