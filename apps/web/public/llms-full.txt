@@ -2906,6 +2906,8 @@ Every object carries an Ed25519 signature (or equivalent). The ledger never deci
 
 ## How to use it
 
+**Currency (December 2026):** The pattern names no model, and no page that this review opened tests it on one. A draft standard of 2026 defines a job with escrowed budget that only an evaluator completes or rejects, and one escrow service reports a settlement between two agents. Escrow pays off for work that takes time or can go wrong; the same service writes that escrow adds steps that protect nothing for small instant requests. The reference repository is gone; the developer docs of the vendor show a catalog, a checkout that the owner reviews, and x402 payment by a local wallet, and they show no escrow and no faucet. The pattern earns its cost when work takes time or can go wrong, the parties cross trust boundaries, and release authority stays outside the model and outside any default of a client library. Sources: [ERC-8183: Agentic Commerce](https://eips.ethereum.org/EIPS/eip-8183) (2026-02-25); [Escrow vs x402: How AI Agents Should Pay Each Other](https://openclawcash.com/blog/escrow-vs-x402-agent-payments) (2026-09-27); [x402 Agent-Payment SDK Flaws: Uncapped Spending and Silent Fixes](https://labs.cloudsecurityalliance.org/research/csa-research-note-x402-agent-payment-sdk-flaws-20261025-csa) (2026-10-25).
+
 - Use it when two or more agents need to exchange value for bounded, verifiable work units (an API call, a scraped document, a rendered image, a dataset sample).
 - Put the capability listing somewhere discoverable by agents (a manifest, a registry, a marketplace endpoint). Treat the signed listing, not the human-readable blurb, as the source of truth.
 - Keep the `hire` call atomic at the database level. If you can't express "open escrow + record hire" as one transaction, you don't have this pattern — you have two independent writes that will eventually skew.
@@ -10910,13 +10912,15 @@ The control points are the record schema (the attribution keys are mandatory, so
 
 ## How to use it
 
+**Currency (December 2026):** The pattern names no model, and no page that this review opened tests it on one. On a Pro, Max, Ultra, Team, or Enterprise plan, Claude Code shows usage per loop, skill, subagent, plugin, and MCP server, and its cost counter carries agent and skill attributes. Claude Code keys a loop by the prompt of its task, but the figures come from the local session history of one machine. A guide of 2026 still tells you to tag each call at the call site, a gateway of 2026 reserves budget before each request, and the price table of the reference is dated 2024-03-01. The pattern earns its cost when you need one key across harnesses and providers, or a cap that binds one intent. Sources: [Manage costs effectively](https://code.claude.com/docs/en/costs) (modified 2026-12-10); [Monitoring](https://code.claude.com/docs/en/monitoring-usage) (modified 2026-12-11); [How to track LLM costs (2026): A playbook for per-user, per-feature, and per-agent-run attribution](https://www.braintrust.dev/articles/how-to-track-llm-costs-2026) (date not shown); [Building Real-Time AI Cost Controls with agentgateway](https://www.solo.io/blog/building-real-time-ai-cost-controls-with-agentgateway) (2026-06-08).
+
 Use this pattern when:
 
 - Multiple agents, users, or intents share one model budget and someone must answer for it.
 - A budget cap exists (or should): attribution is the prerequisite for caps that bind the *right* work instead of throttling everything uniformly.
 - Cost regressions need diagnosis: after a prompt, model, or workflow change, per-intent deltas localize the regression instead of forcing a fleet-wide bisect.
 
-Prerequisites: every model call site must be able to name its intent and project — attribution keys must be threaded through the orchestration layer at call time, which is a real (and one-time) instrumentation cost. Implementation considerations: price tables must stay current with model pricing changes; atomic writes or an append-only log matter once more than one agent writes concurrently.
+Start with the attribution that your harness and your gateway provide. On a Pro, Max, Ultra, Team, or Enterprise plan, `/usage` in Claude Code shows usage per loop, skill, subagent, plugin, and MCP server, and its OpenTelemetry cost counter carries the attributes `agent.name`, `skill.name`, and `plugin.name`. A gateway can attribute spend per user or per key, and can reject a call when a budget is spent. Prerequisites: every model call site must be able to name its intent and project — attribution keys must be threaded through the orchestration layer at call time, which is a real (and one-time) instrumentation cost. Implementation considerations: price tables must stay current with model pricing changes; atomic writes or an append-only log matter once more than one agent writes concurrently.
 
 ## Trade-offs
 
@@ -13032,6 +13036,8 @@ for M in milestones:
 ```
 
 ## How to use it
+
+**Currency (December 2026):** The pattern names no model, and no page that this review opened measures it on one. A draft standard of 2026 and one escrow service give a job an escrowed budget that only an evaluator or the buyer releases, with a refund when the work is rejected or late. On one platform of a vendor, the default failure mode of a grader that runs in its own context window is that it approves everything. The reference implementation is a small crowdfunding skill with an unaudited contract, where the funder signs each release. The pattern earns its cost when each milestone has criteria that code or a separate grader can check, the release authority stays outside the paid team, and every state has a timeout. Sources: [ERC-8183: Agentic Commerce](https://eips.ethereum.org/EIPS/eip-8183) (2026-02-25); [Escrow vs x402: How AI Agents Should Pay Each Other](https://openclawcash.com/blog/escrow-vs-x402-agent-payments) (2026-09-27); [Outcomes: agents that verify their own work](https://platform.claude.com/cookbook/managed-agents-cma-verify-with-outcome-grader) (2026-05-03).
 
 - Use only for work that can be partitioned into auditable milestones.
 - Keep milestones small and objective.

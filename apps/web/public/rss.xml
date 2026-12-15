@@ -67,6 +67,21 @@
             <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
         </item>
         <item>
+            <title><![CDATA[Capability-Escrow-Receipt]]></title>
+            <description><![CDATA[Binds a signed capability listing, an atomic escrow-plus-hire step, and a signed work receipt into one loop for agent-to-agent payment]]></description>
+            <link>https://agentic-patterns.com/patterns/capability-escrow-receipt</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/capability-escrow-receipt</guid>
+            <category><![CDATA[Orchestration & Control]]></category>
+            <category><![CDATA[multi-agent]]></category>
+            <category><![CDATA[coordination]]></category>
+            <category><![CDATA[payments]]></category>
+            <category><![CDATA[escrow]]></category>
+            <category><![CDATA[receipts]]></category>
+            <category><![CDATA[capabilities]]></category>
+            <category><![CDATA[atomic-hire]]></category>
+            <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
             <title><![CDATA[Classify-Then-Act for Background Agents]]></title>
             <description><![CDATA[Sorts each task into has-default, needs-intent, or out-of-scope, builds only has-default work in a sandbox, and queues it for human review]]></description>
             <link>https://agentic-patterns.com/patterns/classify-then-act-for-background-agents</link>
@@ -185,6 +200,19 @@
             <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
         </item>
         <item>
+            <title><![CDATA[Intent-Level Cost Attribution]]></title>
+            <description><![CDATA[Records every LLM call against the projectId/intentId/user key that caused it, at call time, so spend can be queried and enforced per work item instead of as an opaque total]]></description>
+            <link>https://agentic-patterns.com/patterns/intent-level-cost-attribution</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/intent-level-cost-attribution</guid>
+            <category><![CDATA[Reliability & Eval]]></category>
+            <category><![CDATA[cost-control]]></category>
+            <category><![CDATA[observability]]></category>
+            <category><![CDATA[budgeting]]></category>
+            <category><![CDATA[multi-agent]]></category>
+            <category><![CDATA[token-spend]]></category>
+            <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
             <title><![CDATA[Iterative Multi-Agent Brainstorming]]></title>
             <description><![CDATA[Spawns several agents in parallel on the same problem, often with different perspectives, then merges their ideas into one set of options]]></description>
             <link>https://agentic-patterns.com/patterns/iterative-multi-agent-brainstorming</link>
@@ -239,6 +267,19 @@
             <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
         </item>
         <item>
+            <title><![CDATA[Milestone Escrow for Agent Resource Funding]]></title>
+            <description><![CDATA[Holds agent funding in escrow and releases each payment only after independent verification of a measurable milestone]]></description>
+            <link>https://agentic-patterns.com/patterns/milestone-escrow-agent-funding</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/milestone-escrow-agent-funding</guid>
+            <category><![CDATA[UX & Collaboration]]></category>
+            <category><![CDATA[resource-funding]]></category>
+            <category><![CDATA[escrow]]></category>
+            <category><![CDATA[milestones]]></category>
+            <category><![CDATA[agent-governance]]></category>
+            <category><![CDATA[budget-controls]]></category>
+            <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
             <title><![CDATA[Multi-Platform Communication Aggregation]]></title>
             <description><![CDATA[Queries every communication platform in parallel through adapters that share one schema, then merges, deduplicates, and ranks the results]]></description>
             <link>https://agentic-patterns.com/patterns/multi-platform-communication-aggregation</link>
@@ -249,52 +290,6 @@
             <category><![CDATA[parallel]]></category>
             <category><![CDATA[communication]]></category>
             <category><![CDATA[unified-interface]]></category>
-            <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Multi-Platform Webhook Triggers]]></title>
-            <description><![CDATA[Starts agent workflows from Slack, Notion, and Jira webhooks, emoji reactions, and schedules, with idempotency and signature checks on each event]]></description>
-            <link>https://agentic-patterns.com/patterns/multi-platform-webhook-triggers</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/multi-platform-webhook-triggers</guid>
-            <category><![CDATA[Tool Use & Environment]]></category>
-            <category><![CDATA[webhooks]]></category>
-            <category><![CDATA[triggers]]></category>
-            <category><![CDATA[integrations]]></category>
-            <category><![CDATA[slack]]></category>
-            <category><![CDATA[notion]]></category>
-            <category><![CDATA[jira]]></category>
-            <category><![CDATA[scheduled-events]]></category>
-            <category><![CDATA[event-driven]]></category>
-            <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Signal-Driven Agent Activation]]></title>
-            <description><![CDATA[Watches external sources for structured signals and starts predefined agent workflows when declarative rules with thresholds and cooldowns match]]></description>
-            <link>https://agentic-patterns.com/patterns/signal-driven-agent-activation</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/signal-driven-agent-activation</guid>
-            <category><![CDATA[Orchestration & Control]]></category>
-            <category><![CDATA[signals]]></category>
-            <category><![CDATA[event-driven]]></category>
-            <category><![CDATA[automation]]></category>
-            <category><![CDATA[orchestration]]></category>
-            <category><![CDATA[reactive]]></category>
-            <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Workspace-Native Multi-Agent Orchestration]]></title>
-            <description><![CDATA[Runs agents inside the team's workspace platform so they share its memory, knowledge sources, event triggers, and integrations with humans]]></description>
-            <link>https://agentic-patterns.com/patterns/workspace-native-multi-agent-orchestration</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/workspace-native-multi-agent-orchestration</guid>
-            <category><![CDATA[Orchestration & Control]]></category>
-            <category><![CDATA[multi-agent]]></category>
-            <category><![CDATA[orchestration]]></category>
-            <category><![CDATA[workflow-automation]]></category>
-            <category><![CDATA[workspace]]></category>
-            <category><![CDATA[mcp]]></category>
-            <category><![CDATA[knowledge-base]]></category>
-            <category><![CDATA[persistent-memory]]></category>
-            <category><![CDATA[integrations]]></category>
-            <category><![CDATA[collaboration]]></category>
             <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
         </item>
     </channel>

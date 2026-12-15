@@ -1178,16 +1178,19 @@
     "id": "capability-escrow-receipt",
     "summary": "Binds a signed capability listing, an atomic escrow-plus-hire step, and a signed work receipt into one loop for agent-to-agent payment",
     "signals": [
-      "Agents pay other agents for bounded, verifiable work units",
+      "Agents pay other agents for bounded work that takes time or can go wrong, such as a report or a dataset",
       "Budget hold and hire record must not drift apart",
-      "Parties cross organizational trust boundaries"
+      "Parties cross organizational trust boundaries",
+      "Release authority sits outside the model and outside any default of a client library"
     ],
     "anti_signals": [
-      "Ledger cannot do multi-write transactions",
-      "Agents cannot manage signing keys safely",
-      "No one can verify work or decide contested receipts"
+      "The purchase is a small instant request: a pay-per-request flow needs no escrow",
+      "Ledger cannot do multi-write transactions, or agents cannot manage signing keys safely",
+      "No one can verify work or decide contested receipts before a timeout"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-15",
+    "last_reviewed": "2026-12-15",
+    "review_verdict": "scoped",
     "excerpt": "\n## Problem\nWhen autonomous agents pay each other for work, three concerns collide:\n\n- **Discovery:** How does a hiring agent find a provider that can do the job, with a price it trusts?\n- **Atomicity:** If \"reserve budget\" and \"record the hire\" happen as separate calls, an agent can double-spend, or a provider can do the work and find the budget was never held.\n- **Accountability:** If work is delivered, who attests that it was done, and how is that attestation tied to the specific payment being released?\n\nExisting primitives cover only slices. Plain transfer loses atomicity. Milestone escrow with a human oracle doesn't scale agent-to-agent. Invoice-then-pay invites repudiation. Agents need a single, narrow flow that binds capability discovery, payment hold, and signed proof of work into one loop."
   },
   {
@@ -4092,7 +4095,9 @@
       "A single agent with a single user and no budget enforcement - a daily total is enough",
       "Call sites cannot name their intent or project, and threading attribution keys through the orchestration layer is not feasible"
     ],
-    "updated_at": "2026-10-20",
+    "updated_at": "2026-12-15",
+    "last_reviewed": "2026-12-15",
+    "review_verdict": "changed",
     "excerpt": "\n## Problem\nAgent fleets spend LLM budget continuously and opaquely. When a bill spikes or a budget cap trips, the operator can usually answer *how much* was spent but not *which work caused it*: a single daily total hides whether the spend came from a misbehaving retry loop, one user's abnormal usage, a specific intent that quietly grew, or steady baseline load across the fleet. Without attribution at the level of the work item that triggered the calls, cost control degenerates into guesswork — you can cut a budget, but you cannot cut the right thing, and you cannot tell whether a change actually reduced waste or just moved it somewhere else."
   },
   {
@@ -4903,14 +4908,18 @@
     "summary": "Holds agent funding in escrow and releases each payment only after independent verification of a measurable milestone",
     "signals": [
       "Autonomous agent teams need ongoing compute or API spend",
-      "Work splits into small, auditable milestones",
+      "Work splits into small milestones with acceptance criteria that code, a test run, or a separate grader can check",
+      "A funder or a verifier outside the paid team holds the release, and every state has a timeout",
       "Budget runaway is a risk without heavy human oversight"
     ],
     "anti_signals": [
       "Work cannot be split into objective milestones",
-      "No one is assigned to verify milestones or handle disputes"
+      "No one is assigned to verify milestones or handle disputes",
+      "The work is one small deliverable: a single escrow with an evaluator is enough"
     ],
-    "updated_at": "2026-11-25",
+    "updated_at": "2026-12-15",
+    "last_reviewed": "2026-12-15",
+    "review_verdict": "scoped",
     "excerpt": "\n## Problem\nAutonomous agent teams can need ongoing resources (compute, API spend, tools) over many steps. Without a funding model that enforces guardrails, they either require heavy human intervention or risk budget runaway."
   },
   {

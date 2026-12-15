@@ -14,7 +14,9 @@ signals:
 anti_signals:
   - "A single agent with a single user and no budget enforcement - a daily total is enough"
   - "Call sites cannot name their intent or project, and threading attribution keys through the orchestration layer is not feasible"
-updated_at: "2026-10-20"
+updated_at: "2026-12-15"
+last_reviewed: "2026-12-15"
+review_verdict: "changed"
 ---
 
 ## Problem
@@ -56,13 +58,15 @@ The control points are the record schema (the attribution keys are mandatory, so
 
 ## How to use it
 
+**Currency (December 2026):** The pattern names no model, and no page that this review opened tests it on one. On a Pro, Max, Ultra, Team, or Enterprise plan, Claude Code shows usage per loop, skill, subagent, plugin, and MCP server, and its cost counter carries agent and skill attributes. Claude Code keys a loop by the prompt of its task, but the figures come from the local session history of one machine. A guide of 2026 still tells you to tag each call at the call site, a gateway of 2026 reserves budget before each request, and the price table of the reference is dated 2024-03-01. The pattern earns its cost when you need one key across harnesses and providers, or a cap that binds one intent. Sources: [Manage costs effectively](https://code.claude.com/docs/en/costs) (modified 2026-12-10); [Monitoring](https://code.claude.com/docs/en/monitoring-usage) (modified 2026-12-11); [How to track LLM costs (2026): A playbook for per-user, per-feature, and per-agent-run attribution](https://www.braintrust.dev/articles/how-to-track-llm-costs-2026) (date not shown); [Building Real-Time AI Cost Controls with agentgateway](https://www.solo.io/blog/building-real-time-ai-cost-controls-with-agentgateway) (2026-06-08).
+
 Use this pattern when:
 
 - Multiple agents, users, or intents share one model budget and someone must answer for it.
 - A budget cap exists (or should): attribution is the prerequisite for caps that bind the *right* work instead of throttling everything uniformly.
 - Cost regressions need diagnosis: after a prompt, model, or workflow change, per-intent deltas localize the regression instead of forcing a fleet-wide bisect.
 
-Prerequisites: every model call site must be able to name its intent and project — attribution keys must be threaded through the orchestration layer at call time, which is a real (and one-time) instrumentation cost. Implementation considerations: price tables must stay current with model pricing changes; atomic writes or an append-only log matter once more than one agent writes concurrently.
+Start with the attribution that your harness and your gateway provide. On a Pro, Max, Ultra, Team, or Enterprise plan, `/usage` in Claude Code shows usage per loop, skill, subagent, plugin, and MCP server, and its OpenTelemetry cost counter carries the attributes `agent.name`, `skill.name`, and `plugin.name`. A gateway can attribute spend per user or per key, and can reject a call when a budget is spent. Prerequisites: every model call site must be able to name its intent and project — attribution keys must be threaded through the orchestration layer at call time, which is a real (and one-time) instrumentation cost. Implementation considerations: price tables must stay current with model pricing changes; atomic writes or an append-only log matter once more than one agent writes concurrently.
 
 ## Trade-offs
 
