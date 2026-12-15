@@ -949,7 +949,9 @@
       "Workflow is too long for the agent context window",
       "Short one-off task that does not justify container and monitoring setup"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-15",
+    "last_reviewed": "2026-12-15",
+    "review_verdict": "changed",
     "excerpt": "\n## Problem\nComplex, long-running engineering workflows traditionally require extensive human oversight and intervention. Tasks like model training pipelines, infrastructure configuration, and multi-step deployment processes involve:\n\n- Manual coordination of multiple tools and systems\n- Constant monitoring for errors and edge cases  \n- Time-consuming context switching between different workflow stages\n- Risk of human error in repetitive tasks\n- Difficulty scaling engineering processes across teams\n\nEngineers spend significant time on operational overhead rather than core development work, and workflows often fail at intermediate steps requiring manual debugging and restart."
   },
   {
@@ -1283,6 +1285,8 @@
       "You need streaming responses inside an application (use the Agent SDK instead)"
     ],
     "updated_at": "2026-10-13",
+    "last_reviewed": "2026-12-15",
+    "review_verdict": "confirmed",
     "excerpt": "\n## Problem\nMost agent workflows start in chat UIs that are optimized for one-off conversations, not repeatable engineering operations. Teams struggle to automate runs, compose agent steps with existing shell tools, and enforce the same behavior in local development and CI. Without a scriptable surface, orchestration logic becomes manual and hard to reproduce."
   },
   {

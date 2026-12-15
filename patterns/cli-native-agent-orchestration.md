@@ -10,6 +10,8 @@ summary: "Drives agents through their non-interactive CLI mode (claude -p with J
 signals: ["Agent runs must repeat the same way in local dev and CI", "You want to compose agent steps with shell tools, make targets, or Git hooks", "Scripts need to parse agent results, costs, and exit codes"]
 anti_signals: ["Exploratory tasks with unclear next steps", "Long-running interactive pair-programming sessions", "You need streaming responses inside an application (use the Agent SDK instead)"]
 updated_at: "2026-10-13"
+last_reviewed: "2026-12-15"
+review_verdict: "confirmed"
 ---
 
 ## Problem

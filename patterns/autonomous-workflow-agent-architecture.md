@@ -19,7 +19,9 @@ id: autonomous-workflow-agent-architecture
 summary: "Runs multi-step engineering workflows in containers with tmux sessions, sleep-based monitoring, checkpoints, and context-aware error recovery"
 signals: ["Long-running engineering workflows such as training pipelines or deployments", "Workflows fail at intermediate steps and need manual restart", "Engineers spend much time on monitoring and operational overhead"]
 anti_signals: ["Critical workflow needs human validation at each step", "Workflow is too long for the agent context window", "Short one-off task that does not justify container and monitoring setup"]
-updated_at: '2026-10-13'
+updated_at: '2026-12-15'
+last_reviewed: '2026-12-15'
+review_verdict: 'changed'
 ---
 
 ## Problem
@@ -97,6 +99,8 @@ Traditional workflow automation follows a pre-defined script; autonomous agents 
 
 ## How to use it
 
+**Currency (December 2026):** The only source is a vendor case study published 2025-08-21, and no page of 2026 that the review read tests this architecture on a model of 2026. The wait mechanism is now a part of one harness: in Claude Code, scheduled tasks poll on an interval, and the Monitor tool streams a background script where it is available. Channels push events into the open session, and they are in research preview. The scheduled tasks of a session and the channels need a session that stays open, and a cloud scheduled task of the same harness does not. So tmux sessions with sleep-based monitoring still earn their cost for workflows of several days that must survive a restart of the agent session, when a cloud scheduled task is not an option. Sources: [Run prompts on a schedule](https://code.claude.com/docs/en/scheduled-tasks) (modified 2026-12-03); [Push events into a running session with channels](https://code.claude.com/docs/en/channels) (modified 2026-12-11).
+
 **Ideal Use Cases:**
 
 - Model training and evaluation pipelines
@@ -116,7 +120,7 @@ Traditional workflow automation follows a pre-defined script; autonomous agents 
 
 1. **Define Workflow Stages**: Break complex processes into discrete, monitorable steps
 2. **Create Execution Environment**: Set up containerized environment with all required tools
-3. **Implement Session Management**: Configure tmux or similar for process coordination
+3. **Choose the Wait Mechanism**: Use the wait primitives of the harness before you add your own. In Claude Code, use scheduled tasks to poll on an interval, or ask for a dynamic /loop schedule, which uses the Monitor tool where it is available. Use channels, which are in research preview, to push events into the open session. Use tmux sessions with sleep-based monitoring when the workflow must survive a restart of the agent session and a cloud scheduled task is not an option
 4. **Add Monitoring Hooks**: Insert checkpoints and progress indicators throughout workflow
 5. **Design Recovery Strategies**: Plan fallback approaches for common failure modes (transient errors → adaptive retry; permanent errors → alternative path)
 6. **Test and Iterate**: Run workflows with increasing complexity to validate robustness
