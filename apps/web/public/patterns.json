@@ -1240,19 +1240,21 @@
     "id": "classify-then-act-for-background-agents",
     "summary": "Sorts each task into has-default, needs-intent, or out-of-scope, builds only has-default work in a sandbox, and queues it for human review",
     "signals": [
-      "Background agent handles many task shapes",
-      "Full autonomy is too risky but asking about everything stalls work",
-      "Same rejected ideas keep coming back"
+      "Tasks reach a background agent from an explicit human-delegated queue, and the mandate is unambiguous",
+      "The same task shapes recur, so a rejection log pays off",
+      "Full autonomy is too risky but asking about everything stalls work"
     ],
     "anti_signals": [
-      "No explicit human-delegated mandate defines which tasks belong to the agent",
+      "The agent must discover its own tasks or infer intent from text written for a person",
       "No one reads the review queue on their normal path"
     ],
     "related": [
       "human-in-loop-approval-framework",
       "custom-sandboxed-background-agent"
     ],
-    "updated_at": "2026-09-26",
+    "updated_at": "2026-12-15",
+    "last_reviewed": "2026-12-15",
+    "review_verdict": "scoped",
     "excerpt": "\n## Problem\nA background agent working through a task list has two failure modes at the extremes. Act on everything with full confidence and it ships work nobody wanted. Ask before doing anything and it becomes a nag that stalls on every ambiguous item, until the human stops trusting it to do anything alone."
   },
   {
@@ -2070,16 +2072,19 @@
     "id": "custom-sandboxed-background-agent",
     "summary": "Builds an in-house background coding agent that runs in sandboxed dev environments, streams progress over WebSocket, and iterates on compiler and test feedback",
     "signals": [
-      "Off-the-shelf agents cannot integrate with internal tools, private repos, or workflows",
-      "You need model-agnostic infrastructure to switch providers",
-      "Developers need real-time visibility into agent progress"
+      "A vendor agent on a runner that you operate, or its SDK in your service, still cannot reach your internal tools or workflows",
+      "You need to switch between model vendors, which the agent SDK of one vendor does not offer",
+      "You need a real-time progress view and feedback loops of your own, not those of the vendor"
     ],
     "anti_signals": [
-      "Off-the-shelf agents already cover your generic tasks",
-      "No devops capacity to build and maintain sandbox and WebSocket infrastructure"
+      "A vendor agent on your own infrastructure, or its SDK in your service, already covers your tasks",
+      "No devops capacity to build and maintain sandbox and streaming infrastructure",
+      "You need only a sandbox for shell commands, which the vendor harness already includes"
     ],
-    "updated_at": "2026-10-13",
-    "excerpt": "\n## Problem\nOff-the-shelf coding agents (e.g., Devin, Claude Code, Cursor) are either:\n\n- **Too generic** - Not deeply integrated with company-specific dev environments, tools, and workflows\n- **Vendor-locked** - Tightly coupled to one model provider, limiting flexibility and creating dependency\n- **Limited context** - Cannot access internal infrastructure, private repos, or company-specific tooling\n\nCompanies need coding agents that:\n\n- Work within their specific development environment\n- Can iterate with closed feedback loops (compiler, linter, tests)\n- Provide real-time visibility into agent progress\n- Are model-agnostic to switch providers as needed"
+    "updated_at": "2026-12-15",
+    "last_reviewed": "2026-12-15",
+    "review_verdict": "scoped",
+    "excerpt": "\n## Problem\nOff-the-shelf coding agents (e.g., Devin, Claude Code, Cursor) are either:\n\n- **Too generic** - Not deeply integrated with company-specific dev environments, tools, and workflows\n- **Vendor-locked** - Tightly coupled to one model provider, limiting flexibility and creating dependency\n- **Limited context** - Cannot access internal infrastructure, private repos, or company-specific tooling, unless you run the agent on your own infrastructure or embed its loop in your service\n\nCompanies need coding agents that:\n\n- Work within their specific development environment\n- Can iterate with closed feedback loops (compiler, linter, tests)\n- Provide real-time visibility into agent progress\n- Are model-agnostic to switch providers as needed"
   },
   {
     "title": "Dead-Man's Switch for Scheduled Agent Jobs",
@@ -3655,6 +3660,8 @@
       "llm-observability"
     ],
     "updated_at": "2026-12-10",
+    "last_reviewed": "2026-12-15",
+    "review_verdict": "confirmed",
     "excerpt": "\n## Problem\nAn unattended run has nobody to ask. Batch jobs, evaluations, and background agents start, work, and end without a person.\n\nWhen a part of the task or of the environment is broken, the agent has no way to say so. Anthropic names three examples: a missing file, a credential that does not work, and a tool that fails without an error. The agent can then retry the same call and spend the run on it. It can work around the problem and return a result that looks complete. Or it can stop with a failure that does not name the cause.\n\nThe harness sees an exit code and a transcript. A check that counts failures cannot catch a tool that fails without an error, because there is no error to count. [Denial Tracking & Permission Escalation](denial-tracking-permission-escalation.md) and [Agent Circuit Breaker](agent-circuit-breaker.md) detect a blocker from the outside, through denials and failure rates. The report tool adds a signal from the inside."
   },
   {
