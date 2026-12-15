@@ -1954,13 +1954,17 @@
     "signals": [
       "Several domain agents assess or act on the same resources",
       "Conflicting recommendations have financial, operational, or compliance cost",
-      "You need an auditable record of why one recommendation won"
+      "You need an auditable record of why one recommendation won",
+      "The rule that decides each conflict is deterministic, so you can write it as policy code"
     ],
     "anti_signals": [
       "Only one agent acts on the resources",
-      "Agents do not share a common resource identifier scheme"
+      "Agents do not share a common resource identifier scheme",
+      "A partition of the resources at design time keeps the agents apart, so no conflict can arise"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-15",
+    "last_reviewed": "2026-12-15",
+    "review_verdict": "scoped",
     "excerpt": "\n## Problem\nTeams increasingly run several independent, domain-specific agents against the\nsame environment or dataset — e.g., a cost-optimization agent, a reliability\nagent, a compliance agent, and a performance agent all assessing the same\ncloud infrastructure. Each agent is individually competent within its domain,\nbut none of them are aware the others exist.\n\nThis produces silent, unresolved conflicts: one agent recommends deallocating\nan idle resource to save cost, while another recommends adding redundancy to\nthe same resource for reliability, and a third recommends scaling it up for\nperformance. If recommendations are acted on independently (e.g., via\nauto-remediation), the result is thrashing, wasted work, or actively harmful\nchanges — with no record of *why* the conflict happened or *which*\nrecommendation should have won."
   },
   {
@@ -2198,7 +2202,9 @@
       "You need platform-specific features the declarative layer cannot express",
       "A single simple agent with no multi-agent topology"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-15",
+    "last_reviewed": "2026-12-15",
+    "review_verdict": "changed",
     "excerpt": "\n## Problem\nMulti-agent systems today are wired imperatively: each framework has its own SDK, config format, and orchestration primitives. This creates several problems:\n\n- **Vendor lock-in**: A supervisor topology built for one framework must be rewritten from scratch to run on another.\n- **Implicit topology**: The agent graph — who talks to whom, what gates block progress, which flows fan out — is buried in code rather than visible at a glance.\n- **No single source of truth**: When the topology lives across scattered config files, prompts, and glue code, refactoring or auditing the system requires reading everything.\n- **Repeated scaffolding work**: Teams re-implement the same patterns (pipeline, fan-out, debate, human-in-the-loop gate) in every new project and every new framework."
   },
   {
@@ -8161,7 +8167,9 @@
       "Team cannot accept coupling to one workspace platform",
       "Workflows need custom agent code the platform cannot run"
     ],
-    "updated_at": "2026-12-08",
+    "updated_at": "2026-12-15",
+    "last_reviewed": "2026-12-15",
+    "review_verdict": "changed",
     "excerpt": "\n## Problem\nMany teams struggle to run agentic workflows because their agent tooling is separate from their day-to-day collaboration environment. The result is fragmented context, brittle integrations, and high setup overhead.\n\nCommon pain points include:\n\n- Agents are difficult to create and version for non-engineering users.\n- Context, memory, and knowledge sources are spread across ad hoc systems.\n- Multi-agent workflows require custom glue for routing, event triggers, and state transfer.\n- Integrating agents with operational tools (issue trackers, docs, chat, CRM) is expensive."
   },
   {

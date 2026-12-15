@@ -5136,6 +5136,8 @@ graph TD
 
 ## How to use it
 
+**Currency (December 2026):** No page that the review read tests the full layer on a model of 2026. The only evaluated part, a governance layer that intercepts the output of each agent, ran in simulation on open-source models of 2025. Pages of 2026 support the parts: agents that share a codebase can make incompatible changes, deterministic rules belong in code, and a gateway can check policy on every call. A team of 1,000 agents on an early version of Claude Fable 5.2 ran under a classifier that can block each tool call; the page shows a governance layer above the agents, and no arbitration. The pattern earns its cost when more than one agent team acts on the same resources, the recommendations carry a shared resource identifier, and the rule that decides each conflict is deterministic. Sources: [Multi-agent coordination patterns: Five approaches and when to use them](https://claude.com/resources/articles/multi-agent-coordination-patterns) (2026-04-10); [How Anthropic's engineers turn ideas into AI agents](https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents) (2026-12-07); [Safely scaling multi-agent teams with Claude Fable 5.2](https://claude.dev/blog/safely-scaling-multi-agent-teams-with-fable-5-2) (2026-11-09); [The state of MCP security in 2026](https://techcommunity.microsoft.com/blog/microsoft-security-blog/the-state-of-mcp-security-in-2026/4531327) (2026-06-26).
+
 **Applicable when:**
 
 - More than one agent (or team) independently assesses/acts on the same
@@ -5738,9 +5740,12 @@ graph TD
 
 ## How to use it
 
+**Currency (December 2026):** The reference compiler changed its mechanism: it now has two lifecycles. It scaffolds a topology to the files of a platform, or it hands an execution brief to the coding agent, which enacts the topology with its own sub-agents and writes no files. In December 2026 Claude Code is its one supported target, and Codex, Cursor, and a workflow script are experimental. No page that the review read tests a declarative topology on a current frontier model, and a preprint of 2026 reports in its abstract that architectures by experts beat generated architectures on its diagnostic dataset. The pattern earns its cost when one declared topology must serve more than one target, or when a team wants one reviewable file for the topology that its coding agent enacts. Sources: [GitHub - agentopology/agentopology: Harness as code — the Terraform for AI agents.](https://github.com/agentopology/agentopology) (date not shown); [The Illusion of Multi-Agent Advantage](https://arxiv.org/abs/2606.13003) (2026-06-11).
+
 - **Start with a common pattern**: Pipeline, fan-out/fan-in, or supervisor are good first topologies. Express the agent graph declaratively before writing any imperative glue.
-- **Compile to your target**: Use a binding/compiler to emit the platform-specific configuration or code. If your framework is not yet supported, the AST is a clean compilation target.
-- **Enforce gates declaratively**: Rather than sprinkling approval logic throughout your code, declare gates at specific flow positions. The compiler maps them to each platform's strongest enforcement mechanism.
+- **Choose one of two lifecycles**: Scaffold the topology to emit the configuration files of a target, or hand the validated topology to your coding agent as an execution brief. The agent then enacts the topology with its own sub-agents and writes no files.
+- **Check the targets of the compiler**: In December 2026 the reference compiler supports Claude Code only, and keeps Codex, Cursor, and a workflow script as experimental targets. A topology that must run on another framework needs a new binding, or the team writes the port by hand.
+- **Enforce gates declaratively**: Rather than sprinkling approval logic throughout your code, declare gates at specific flow positions. A scaffolded gate becomes a hook that the platform runs. A gate in an execution brief is an evidence contract, so keep a gate that needs mechanical enforcement on the scaffold path.
 - **Version the topology**: The declarative file is small, diffable, and reviewable. Check it into version control alongside your code.
 - **Visualize before running**: Generate a diagram from the topology to verify the agent graph matches your intent before deploying.
 
@@ -22419,11 +22424,13 @@ graph TD
 
 ## How to use it
 
+**Currency (December 2026):** The integration surface of this pattern is now a default of the two workspace platforms that the review read, and the vendor of the example implementation hosts its own MCP (Model Context Protocol) server. Google Workspace made its hosted MCP servers generally available on 2026-11-24, and from 2027-02-01 agents must reach Workspace data through them or through the Workspace CLI. Microsoft writes that MCP is the default way agents reach tools and data, and that this reach is the attack surface; Google puts policy checks and human confirmation in the request path. No page that the review read measures this pattern on a named model, and the example page of the vendor gives no result on a named model. The pattern earns its cost when the team accepts the coupling to one platform, starts with one agent and one use-case, and keeps the controls of the platform on every agent call. Sources: [Simplifying agent access while keeping organizations in control: MCP servers, CLI, standardized usage tiers, and admin policies](https://workspaceupdates.googleblog.com/2026/11/mcp-servers-cli-standardized-usage-tiers-now-available.html) (2026-11-24); [Built for trust and control: Powering the next wave of AI agents across Google Workspace and Google Cloud](https://cloud.google.com/blog/products/identity-security/deploying-agents-safely-in-your-enterprise) (2026-11-25); [The state of MCP security in 2026](https://techcommunity.microsoft.com/blog/microsoft-security-blog/the-state-of-mcp-security-in-2026/4531327) (2026-06-26).
+
 - Start with one use-case, then scale to more complex agent handoffs.
 - Define a clear contract per agent (scope, outputs, allowed tools).
 - Use shared memory sources and update them programmatically when workflows complete.
 - Keep trigger graph small at first; expand to chained agents only where dependencies are clear.
-- Prefer protocol-based integrations so alternate agent runtimes can consume the same workspace actions.
+- Use the protocol servers that the workspace platform hosts, so alternate agent runtimes consume the same workspace actions without custom integration code. Turn on the admin policies, the confirmations for sensitive actions, and the audit logs of the platform for that traffic.
 
 ## Trade-offs
 

@@ -36,6 +36,38 @@
             <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
         </item>
         <item>
+            <title><![CDATA[Cross-Domain Agent Conflict Resolution]]></title>
+            <description><![CDATA[A coordination layer that cross-references recommendations from independent domain agents, detects conflicts on shared resources, and resolves them through policy-as-code.]]></description>
+            <link>https://agentic-patterns.com/patterns/cross-domain-agent-conflict-resolution</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/cross-domain-agent-conflict-resolution</guid>
+            <category><![CDATA[Orchestration & Control]]></category>
+            <category><![CDATA[multi-agent]]></category>
+            <category><![CDATA[conflict-resolution]]></category>
+            <category><![CDATA[policy-as-code]]></category>
+            <category><![CDATA[governance]]></category>
+            <category><![CDATA[orchestration]]></category>
+            <category><![CDATA[drift-detection]]></category>
+            <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Declarative Multi-Agent Topology Definition]]></title>
+            <description><![CDATA[Define multi-agent systems declaratively in a single topology file — agents, flows, gates, hooks, group chats — then compile to platform-specific configurations for any agentic framework.]]></description>
+            <link>https://agentic-patterns.com/patterns/declarative-multi-agent-topology-definition</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/declarative-multi-agent-topology-definition</guid>
+            <category><![CDATA[Orchestration & Control]]></category>
+            <category><![CDATA[multi-agent]]></category>
+            <category><![CDATA[topology]]></category>
+            <category><![CDATA[declarative]]></category>
+            <category><![CDATA[orchestration]]></category>
+            <category><![CDATA[scaffolding]]></category>
+            <category><![CDATA[pipeline]]></category>
+            <category><![CDATA[fan-out]]></category>
+            <category><![CDATA[supervisor]]></category>
+            <category><![CDATA[gate]]></category>
+            <category><![CDATA[cross-platform]]></category>
+            <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
             <title><![CDATA[Dual-Speed Realtime Architecture (Talker-Reasoner)]]></title>
             <description><![CDATA[Splits an agent into a fast Talker that owns the live conversation and a slow Reasoner that plans and calls tools in the background, with a shared belief state as their only coupling, so that the user gets a reply at once while the deep work runs]]></description>
             <link>https://agentic-patterns.com/patterns/dual-speed-talker-reasoner-architecture</link>
@@ -62,6 +94,23 @@
             <category><![CDATA[isolation]]></category>
             <category><![CDATA[parallelism]]></category>
             <category><![CDATA[deadlock-prevention]]></category>
+            <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Workspace-Native Multi-Agent Orchestration]]></title>
+            <description><![CDATA[Runs agents inside the team's workspace platform so they share its memory, knowledge sources, event triggers, and integrations with humans]]></description>
+            <link>https://agentic-patterns.com/patterns/workspace-native-multi-agent-orchestration</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/workspace-native-multi-agent-orchestration</guid>
+            <category><![CDATA[Orchestration & Control]]></category>
+            <category><![CDATA[multi-agent]]></category>
+            <category><![CDATA[orchestration]]></category>
+            <category><![CDATA[workflow-automation]]></category>
+            <category><![CDATA[workspace]]></category>
+            <category><![CDATA[mcp]]></category>
+            <category><![CDATA[knowledge-base]]></category>
+            <category><![CDATA[persistent-memory]]></category>
+            <category><![CDATA[integrations]]></category>
+            <category><![CDATA[collaboration]]></category>
             <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
         </item>
         <item>
@@ -240,48 +289,6 @@
             <category><![CDATA[git-based]]></category>
             <category><![CDATA[swarm-memory]]></category>
             <category><![CDATA[lessons-learned]]></category>
-            <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Design-Time File Partition as Concurrency Control]]></title>
-            <description><![CDATA[Each task declares every path it will write; overlapping tasks get a blocking dependency so only disjoint work runs at once on a shared checkout]]></description>
-            <link>https://agentic-patterns.com/patterns/design-time-file-partition</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/design-time-file-partition</guid>
-            <category><![CDATA[Orchestration & Control]]></category>
-            <category><![CDATA[multi-agent]]></category>
-            <category><![CDATA[concurrency]]></category>
-            <category><![CDATA[decomposition]]></category>
-            <category><![CDATA[task-queue]]></category>
-            <category><![CDATA[shared-checkout]]></category>
-            <category><![CDATA[headless]]></category>
-            <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Deterministic Grader in the Loop]]></title>
-            <description><![CDATA[Replace the LLM-as-judge in an agent's self-review loop with a deterministic scorer that returns the raw counts behind each sub-score, so the agent has something specific to fix.]]></description>
-            <link>https://agentic-patterns.com/patterns/deterministic-grader-in-the-loop</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/deterministic-grader-in-the-loop</guid>
-            <category><![CDATA[Feedback Loops]]></category>
-            <category><![CDATA[feedback-loop]]></category>
-            <category><![CDATA[self-critique]]></category>
-            <category><![CDATA[evaluation]]></category>
-            <category><![CDATA[determinism]]></category>
-            <category><![CDATA[llm-as-judge]]></category>
-            <category><![CDATA[reproducibility]]></category>
-            <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Deterministic Zero-LLM Orchestration]]></title>
-            <description><![CDATA[A deterministic code orchestrator splits goals, runs parallel coding agents, verifies with tests, and commits, spending LLM tokens only on the one-time goal decomposition]]></description>
-            <link>https://agentic-patterns.com/patterns/deterministic-zero-llm-orchestration</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/deterministic-zero-llm-orchestration</guid>
-            <category><![CDATA[Orchestration & Control]]></category>
-            <category><![CDATA[orchestration]]></category>
-            <category><![CDATA[multi-agent]]></category>
-            <category><![CDATA[parallel-execution]]></category>
-            <category><![CDATA[deterministic]]></category>
-            <category><![CDATA[test-driven]]></category>
-            <category><![CDATA[zero-llm-overhead]]></category>
             <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
         </item>
     </channel>
