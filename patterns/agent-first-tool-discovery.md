@@ -10,7 +10,9 @@ slug: "agent-first-tool-discovery"
 summary: "Indexes tools and agents across MCP registries, A2A cards, OpenAPI specs, and custom directories into one normalized search surface ranked by agent-relevant signals"
 signals: ["Agent must find and acquire new tools at runtime without human help", "Orchestrator routes tasks to tools by capability match", "No single registry covers every protocol your platform uses"]
 anti_signals: ["Tool set is fixed and known in advance", "Needed tools are private and not in any index", "You need protocol-specific metadata that normalization would drop"]
-updated_at: "2026-11-23"
+updated_at: "2026-12-15"
+last_reviewed: "2026-12-15"
+review_verdict: "unverified"
 ---
 
 ## Problem
@@ -59,6 +61,8 @@ graph TD
 The workflow replaces the human loop of "search Google, read docs, evaluate, integrate" with a single programmatic query that returns agent-ready results. As of October 2026 we could not verify a neutral, cross-registry implementation of the full aggregation architecture, so treat that part as a proposal built from the listed protocol sources.
 
 ## How to use it
+
+**Currency (December 2026):** No page that the review read measures a cross-registry index on a current model, and the review found no neutral index that spans registries. The MCP Registry is in preview still, and it says that host applications should consume downstream registries, such as marketplaces. Three vendors ship discovery inside one ecosystem: Google Cloud Agent Registry lets an application discover the agents, endpoints, and MCP servers of its environment. Claude Code browses the Anthropic Directory, and the Agents API of OpenAI loads relevant tool definitions as needed. The pattern earns its cost only when an agent must find tools across registries at runtime and you operate the index. Sources: [The MCP Registry](https://modelcontextprotocol.io/registry/about) (modified 2026-11-09); [Use the Agent Registry MCP server](https://docs.cloud.google.com/agent-registry/use-agentregistry-mcp) (modified 2026-12-10); [Connect Claude Code to tools via MCP](https://code.claude.com/docs/en/mcp) (modified 2026-12-15); [Introducing the Agents API](https://openai.com/index/introducing-the-agents-api) (2026-09-10).
 
 **Best for:**
 

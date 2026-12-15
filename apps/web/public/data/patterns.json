@@ -506,7 +506,9 @@
       "Needed tools are private and not in any index",
       "You need protocol-specific metadata that normalization would drop"
     ],
-    "updated_at": "2026-11-23",
+    "updated_at": "2026-12-15",
+    "last_reviewed": "2026-12-15",
+    "review_verdict": "unverified",
     "excerpt": "\n## Problem\nAgent and tool discovery is spread across several mechanisms that do not reference each other:\n\n- **MCP**: an official community registry (in preview since September 2025) coexists with earlier third-party directories, each with partial coverage\n- **agents.txt**: a robots.txt-style convention, a plain-text file at `<origin>/agents.txt` that advertises which agent-facing protocols and features a site supports, with a machine-readable `agents.json` companion\n- **A2A (Agent2Agent)**: an open protocol for agent discovery and collaboration, contributed by Google and now an open-source project under the Linux Foundation\n- **OpenAPI specs and platform directories**: individual services describe themselves, and vendor marketplaces each keep their own listings\n\nAn agent listed in an MCP registry will not appear in an A2A agent card or an agents.txt file, and vice versa. Meanwhile, tool catalogs are hardcoded into system prompts or require a human to search documentation written for people. When an agent needs a capability it lacks, there is no programmatic search that returns structured, verified results across all of these surfaces. This is a discovery gap analogous to the web before meta-search engines."
   },
   {
@@ -4622,7 +4624,9 @@
       "API is consumed only by humans",
       "Agent already uses a small, stable tool surface without errors"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-15",
+    "last_reviewed": "2026-12-15",
+    "review_verdict": "contested",
     "excerpt": "\n## Problem\nFor AI agents to reliably and effectively use tools, especially APIs or internal libraries, the design of these interfaces matters. APIs designed solely for human consumption might be ambiguous or overly complex for an LLM to use correctly without extensive fine-tuning or elaborate prompting."
   },
   {
@@ -5902,16 +5906,18 @@
     "id": "proactive-trigger-vocabulary",
     "summary": "Gives each skill an explicit, documented list of trigger phrases and patterns so input routes to skills predictably, with optional proactive activation",
     "signals": [
-      "Agent has many skills and must route input to the right one",
-      "Users need to know which phrases activate which skill",
-      "Some skills should activate without an explicit request"
+      "Users need a predictable route for a high-frequency command: the user types the skill name as a command",
+      "A skill must not activate without an explicit request: `disable-model-invocation: true` turns off the invocation by the model",
+      "Users need to know which phrases activate which skill: the trigger words go in the description or in `when_to_use`"
     ],
     "anti_signals": [
-      "Users phrase requests in many ways that a fixed list cannot cover",
+      "Users phrase requests in many ways that a fixed list cannot cover: the model routes them from the description",
       "Team cannot maintain trigger lists as vocabulary changes",
-      "Users work in languages where the triggers do not translate"
+      "A deterministic matcher of phrases is needed: the Agent Skills standard has no trigger field, and Claude Code routes a skill by the description or by the command `/name`"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-15",
+    "last_reviewed": "2026-12-15",
+    "review_verdict": "scoped",
     "excerpt": "\n## Problem\nAgents with many skills face a routing problem: given a user's natural language input, which skill should handle it? The recognized mechanism in current skill systems is model judgment over descriptions: each skill declares a name and description, and the agent decides from those whether to load the full skill (the Agent Skills standard calls this progressive disclosure). That mechanism is flexible but probabilistic—users cannot predict exactly which phrasing activates which capability.\n\nAdditionally, agents may have skills that should activate *proactively* (without explicit request) when certain topics arise, but without explicit trigger lists, the agent may miss opportunities or activate inappropriately."
   },
   {
