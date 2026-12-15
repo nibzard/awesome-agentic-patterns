@@ -19,7 +19,9 @@ anti_signals:
 evidence_grade: medium
 related: ["oracle-and-worker-multi-model", "multi-model-orchestration-for-complex-edits", "budget-aware-model-routing-with-hard-cost-caps", "seamless-background-to-foreground-handoff"]
 domains: ["coaching", "customer-support", "coding"]
-updated_at: "2026-11-25"
+updated_at: "2026-12-15"
+last_reviewed: "2026-12-15"
+review_verdict: "changed"
 ---
 
 ## Problem
@@ -90,13 +92,15 @@ async def reasoner(utterance, turn, cancel):
 
 ## How to use it
 
+**Currency (December 2026):** The split now ships in the platform of one vendor: OpenAI writes that GPT-Live consults frontier models such as GPT-5.5 on a separate asynchronous path, which decouples talking from deeper thinking. Pipecat still marks `LLMWithBackend` as alpha; by default, a frontend service that sets a reasoning default runs at its lowest reasoning effort, and a backend at the default effort of the provider. The paper of 2024 reports a qualitative study on Gemini 1.5 Flash, and no page that the review read gives a number of latency or a result of accuracy on a current model. A text frontend pays one whole inference before it delegates, and a voice model cannot hide an arbitrarily slow response. The pattern earns its cost when a live user needs a reply at once while tool work runs; a batch task needs no split. Sources: [How we built a realtime system for responsive voice AI in six months](https://openai.com/index/continuous-voice-interaction-with-gpt-live) (2026-08-03); [LLM with a Backend](https://docs.pipecat.ai/pipecat/learn/llm-with-backend) (modified 2026-10-29); [Dissecting GPT-Live](https://desh2608.github.io/2026-09-11-dissecting-gpt-live) (2026-09-11).
+
 1. **Write the belief schema first.** Give each field a name and a type: goal, facts, plan, phase, open questions. If the schema is not clear, the split is not ready.
 2. **Assign one writer to each record.** The Reasoner writes the belief. The Talker writes the dialogue history. A late write must never overwrite a field that the other role owns.
 3. **Keep the Talker off the tool path.** Make one generation per turn. If the reply needs a tool, the Talker says that it will check, and the Reasoner runs the tool.
 4. **Derive the wait switch from the belief.** Do not wait on each turn "to be safe". Count the share of turns that wait, and watch the latency of the reply.
 5. **Tag each Reasoner run with its turn.** Commit a result only when its turn is the current turn. Cancel the tools of a superseded run, or let a new request join the run in flight.
 6. **Bound the Talker.** Instruct it to state facts and to make commitments only from the belief. When the user asks for a plan and the belief holds no plan, the Talker waits or asks a question.
-7. **Select a model for each role.** [Budget-Aware Model Routing with Hard Cost Caps](budget-aware-model-routing-with-hard-cost-caps.md) sets the spend limit of each role.
+7. **Select a model for each role, or one model at two effort levels.** By default, Pipecat runs a frontend service that sets a reasoning default at the lowest reasoning effort of the model, and a backend at the default effort of the provider. The frontend can also be a speech-to-speech model that delegates by design, such as GPT-Live of OpenAI. [Budget-Aware Model Routing with Hard Cost Caps](budget-aware-model-routing-with-hard-cost-caps.md) sets the spend limit of each role.
 8. **Test the races.** Cover an interruption during a run, a request that supersedes the run, and a result that arrives after the user changed the topic. The example of Pipecat includes behavioral evals for these cases, such as cancel and replace, partial cancel, and a result during an interruption.
 9. **Compose with the voice and handoff patterns.** [Voice Agent Turn-Taking & Barge-In Handling](voice-agent-turn-taking-barge-in.md) supplies the filler for a slow tool call and the barge-in that a Reasoner run must respect. When the background work needs a person, [Seamless Background-to-Foreground Handoff](seamless-background-to-foreground-handoff.md) carries the context to the foreground.
 

@@ -7,9 +7,11 @@ category: "Reliability & Eval"
 source: "https://github.com/hyperbrowserai/HyperAgent"
 tags: [retry, validation, cross-step-learning, structured-output, zod, error-accumulation]
 summary: "Retries failed structured outputs with the validation errors as feedback and adds recent errors from earlier steps to later prompts so mistakes do not repeat"
-signals: ["Multi-step workflow depends on LLM output that matches a schema", "A single schema violation ends the whole workflow", "The same validation errors repeat across steps"]
+signals: ["The provider enforces no schema on the server, or you use a model that you host without enforcement", "You validate rules that a JSON Schema cannot express, such as cross-field business rules", "The same validation errors repeat across steps"]
 anti_signals: ["The API enforces the schema server-side through structured outputs or tool use", "Latency or cost of extra LLM calls is not acceptable"]
-updated_at: "2026-10-13"
+updated_at: "2026-12-15"
+last_reviewed: "2026-12-15"
+review_verdict: "scoped"
 ---
 
 ## Problem
@@ -29,7 +31,7 @@ Native server-side schema enforcement has become the default for major providers
 
 ### 1. Multi-attempt retry with detailed feedback
 
-Industry practice uses 2-3 retry attempts. The Self-Refine line of work (Madaan et al., ICLR 2024) shows that iterative refinement with feedback improves output quality, without quantifying a percentage.
+Industry practice uses 2-3 retry attempts. The Self-Refine line of work (Madaan et al., ICLR 2024) shows that iterative refinement with feedback improves output quality. Its abstract reports a gain of about 20% absolute on average across 7 tasks, on GPT-3.5, ChatGPT, and GPT-4.
 
 ```typescript
 async function invokeWithRetry<T>(
@@ -118,6 +120,8 @@ sequenceDiagram
 
 ## How to use it
 
+**Currency (December 2026):** Two large vendors enforce the schema on the server: the page of Anthropic on structured outputs says that no retries are needed for schema violations, and its beta headers are no longer required. The page of OpenAI says that your application still needs to handle refusals and incomplete responses and to validate any business rules that the schema does not express. A preprint of June 2026 finds that a strict template-driven control method that nearly eliminates syntax errors leaves substantial structural and semantic errors. The pattern earns its cost when the provider does not enforce the schema, or when you validate rules that a JSON Schema cannot express, such as business rules. Sources: [Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) (date not shown); [Structured model outputs](https://developers.openai.com/api/docs/guides/structured-outputs) (date not shown); [Empirical Study for Structured Output Control in LLMs for Software Engineering](https://arxiv.org/abs/2606.09395) (2026-06-08).
+
 ### 1. Define strict schemas
 
 Use strict schemas with clear error messages:
@@ -186,7 +190,7 @@ const context: AgentContext = {
 
 - [HyperAgent GitHub Repository](https://github.com/hyperbrowserai/HyperAgent) - Original implementation (see `src/agent/tools/agent.ts` lines 424-509)
 - [Zod Validation Documentation](https://zod.dev/) - Schema validation library
-- [Self-Refine: Iterative Refinement with Self-Feedback](https://arxiv.org/abs/2303.17651) - Madaan et al., ICLR 2024 (iterative refinement with feedback; no percentage claim)
+- [Self-Refine: Iterative Refinement with Self-Feedback](https://arxiv.org/abs/2303.17651) - Madaan et al., ICLR 2024 (iterative refinement with feedback; the abstract reports ~20% absolute gain on average across 7 tasks, on GPT-3.5, ChatGPT, and GPT-4)
 - [OpenAI Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs) - server-side schema enforcement that removes the syntactic half of this pattern's job
 - [Anthropic Structured Outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) - JSON outputs plus strict tool use, generally available after a 2025-11-13 beta
 - Distinct from [Structured Output Specification](structured-output-specification.md): that pattern constrains output format at generation time, while this pattern retries validation failures and accumulates errors across steps when enforcement is unavailable or insufficient

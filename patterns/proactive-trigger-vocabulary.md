@@ -16,9 +16,11 @@ tags:
 slug: proactive-trigger-vocabulary
 id: proactive-trigger-vocabulary
 summary: "Gives each skill an explicit, documented list of trigger phrases and patterns so input routes to skills predictably, with optional proactive activation"
-signals: ["Agent has many skills and must route input to the right one", "Users need to know which phrases activate which skill", "Some skills should activate without an explicit request"]
-anti_signals: ["Users phrase requests in many ways that a fixed list cannot cover", "Team cannot maintain trigger lists as vocabulary changes", "Users work in languages where the triggers do not translate"]
-updated_at: '2026-10-13'
+signals: ["Users need a predictable route for a high-frequency command: the user types the skill name as a command", "A skill must not activate without an explicit request: `disable-model-invocation: true` turns off the invocation by the model", "Users need to know which phrases activate which skill: the trigger words go in the description or in `when_to_use`"]
+anti_signals: ["Users phrase requests in many ways that a fixed list cannot cover: the model routes them from the description", "Team cannot maintain trigger lists as vocabulary changes", "A deterministic matcher of phrases is needed: the Agent Skills standard has no trigger field, and Claude Code routes a skill by the description or by the command `/name`"]
+updated_at: '2026-12-15'
+last_reviewed: '2026-12-15'
+review_verdict: 'scoped'
 ---
 
 ## Problem
@@ -72,6 +74,8 @@ graph TD
 User acceptance of proactive activation depends on relevance (contextually appropriate), timing (not interrupting flow), and transparency (explaining why the action was taken).
 
 ## How to use it
+
+**Currency (December 2026):** On Claude models in Claude Code, the skill name is a deterministic command, the description drives the invocation by the model, and `disable-model-invocation: true` turns that invocation off. The Agent Skills standard has no trigger field: it asks for specific keywords in the description. Claude Code has a `when_to_use` field for trigger phrases and example requests, and it adds that text to the description. No source of 2026 that the review read measures a trigger list against description routing on a named model. The pattern earns its cost for predictable commands, for skills that must wait for a request, and for trigger words in the description. Sources: [Extend Claude with skills - Claude Code Docs](https://code.claude.com/docs/en/skills) (modified 2026-12-14); [Specification - Agent Skills](https://agentskills.io/specification) (modified 2026-08-04); [How to write better agent skills](https://www.skillfully.sh/blog/how-to-write-better-agent-skills) (2026-04-25).
 
 **Skill documentation format:**
 

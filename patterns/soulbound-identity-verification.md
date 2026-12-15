@@ -7,9 +7,11 @@ category: Security & Safety
 source: "https://chitin.id"
 tags: [identity, verification, trust, soulbound-token, blockchain, agent-identity]
 summary: "Binds agent identity to a non-transferable credential with a committed state hash and logs signed state changes so verifiers can check continuity"
-signals: ["Delegating work to another agent across networks or organizations", "Agent marketplaces need to detect impersonation", "Compliance requires auditable agent-state continuity"]
-anti_signals: ["No external registry or append-only log infrastructure", "Semantic correctness of agent behavior matters more than state integrity"]
-updated_at: "2026-10-13"
+signals: ["A verifier outside the operator's own trust domain must check that an agent runs an approved configuration before it trusts the output", "Compliance requires auditable agent-state continuity", "Agent marketplaces need to detect impersonation or a changed prompt"]
+anti_signals: ["No external registry or append-only log infrastructure", "All agents run under one operator, which trusts its own agents by default", "Semantic correctness of agent behavior matters more than state integrity"]
+updated_at: "2026-12-15"
+last_reviewed: "2026-12-15"
+review_verdict: "scoped"
 ---
 
 ## Problem
@@ -40,7 +42,7 @@ graph TD
 
 - **Evidence Grade:** `low`
 - **Most Valuable Findings:** Non-transferable credentials prevent credential theft and impersonation; hash-based state commitments enable verifiable continuity checks without requiring identity disclosure.
-- **Unverified / Unclear:** The only public implementation we could verify (Chitin) is launch-stage — registration is free for the first 10,000 agents, its contracts repository is young, and its MCP server npm package has a single early release. Long-term operational costs and scalability across large agent fleets are unproven.
+- **Unverified / Unclear:** The public implementations are at an early stage. Chitin: registration is free for the first 10,000 agents, its contracts repository has 3 stars and 1 commit, and its MCP server npm package has one release (0.2.0, published 2026-02-09). RNWY (Soulbound Robots) runs another soulbound identity registry on Base, with a draft specification of February 2026 for robots ([specification](https://soulboundrobots.ai/specification)). Long-term operational costs and scalability across large agent fleets are unproven.
 
 ## When to use
 
@@ -49,6 +51,8 @@ graph TD
 - For compliance workflows requiring auditable agent-state continuity.
 
 ## How to use it
+
+**Currency (December 2026):** The pattern names no model, and no page that the review read tests a non-transferable credential for agents in deployment. A preprint of 2026-11-17 tests the inner steps in a simulation on five models, with an approved prompt hash in the identity token and a signed hash-chained log. Its check of the running prompt stops prompt tampering in every trial, but it runs once at the entry of a request, not on every hop. The public registries are at an early stage, ERC-8004 is still a Draft with a transferable identity, and NIST has a concept paper and a summary of comments on agent identity, and no draft. The pattern earns its cost when a verifier outside the operator's trust domain must check a committed configuration, and a registry and a log exist. Sources: [Agent Trust Infrastructure (ATI): A Federated Identity, Trust, Attestation, and Accountability Architecture for Cross-Organization Autonomous AI Agents](https://arxiv.org/html/2611.23202v1) (2026-11-17); [ERC-8004: Trustless Agents](https://eips.ethereum.org/EIPS/eip-8004) (2025-08-13); [Comments on Software and Agentic AI Identity Concept Paper](https://www.nist.gov/news-events/news/2026/09/comments-software-and-agentic-ai-identity-concept-paper) (2026-09-29).
 
 - Hash the normalized system prompt and configuration at registration, and commit the hash with the identity credential.
 - Issue the non-transferable credential to the agent's own address so it cannot be reassigned.

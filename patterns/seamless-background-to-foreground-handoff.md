@@ -9,7 +9,9 @@ tags: [background-agent, human-in-the-loop, task-handoff, interactive-refinement
 summary: "Lets a user take over a background agent's unfinished work in the foreground, with the agent's branch, PR, and summaries carried over as context"
 signals: ["Background agents finish most of a task but not all of it", "Remaining work needs human judgment or finesse", "Agent output lands in durable artifacts such as branches or draft PRs"]
 anti_signals: ["Background agent output is usually fully correct", "No infrastructure to preserve context or show progress at the handoff"]
-updated_at: "2026-10-13"
+updated_at: "2026-12-15"
+last_reviewed: "2026-12-15"
+review_verdict: "changed"
 ---
 
 ## Problem
@@ -52,10 +54,12 @@ flowchart TD
 
 ## How to use it
 
-- Make background output land in durable artifacts (branch, draft PR, written summary) so a takeover never depends on the agent still running.
-- Keep tool parity between background and foreground: the user who takes over should work in the same repo, terminal, and agent features the background run used.
-- Show progress while the agent works, so the user can decide early whether to wait or take over.
-- On takeover, load the agent's summary and diff into the foreground session before editing, so the finishing work starts from the agent's context.
+**Currency (December 2026):** The handoff is now a feature of the harnesses. Claude Code moves a cloud session into your terminal with `claude --teleport` or `/teleport`, and loads the conversation into your terminal; from the command line the handoff is one-way. Cursor Cloud Agents, formerly Background Agents, work on a separate branch and push the changes to your repository for handoff. A long session can be compacted before the handoff, and the foreground session then continues from the summary, so keep the decisions that the finishing work needs in durable files. The pattern earns its cost when you build your own background agent: land the output in a branch, a draft pull request, and a summary, and keep tool parity. Sources: [Use Claude Code in the cloud](https://code.claude.com/docs/en/claude-code-on-the-web) (modified 2026-12-15); [Cloud Agents](https://cursor.com/docs/cloud-agent) (modified 2026-12-09).
+
+- Check the harness before you build. Claude Code moves a cloud session into your terminal with `claude --teleport <session-id>` or `/teleport`, and loads the conversation into your terminal. From the command line, the handoff is one-way: you can pull a cloud session into your terminal, but you cannot push a terminal session to the cloud. Cloud sessions persist even if you close your laptop, and you can monitor them from anywhere.
+- Cursor Cloud Agents, formerly Background Agents, clone your repository, work on a separate branch, and push the changes to your repository for handoff. The takeover then starts from the branch and the pull request.
+- A long session can be compacted before the handoff. After compaction, the earlier messages are not copied, and the foreground session continues from the summary. Put the decisions that the finishing work needs in files that the pull request carries.
+- Build your own only for a harness without such a feature. Then make the background output land in durable artifacts (branch, draft pull request, written summary), keep tool parity between background and foreground, and show progress while the agent works, so that the user can decide early whether to wait or take over.
 
 ## Trade-offs
 
@@ -70,6 +74,6 @@ flowchart TD
 
 - Allen, J. R., & Guinn, C. I. (2000). Mixed-Initiative Systems: A Survey and Framework. AI Magazine. (Foundational theory for control transfer)
 
-- Zou, H. P., Huang, W.-C., Wu, Y., et al. (2025). A Survey on Large Language Model based Human-Agent Systems. arXiv:2505.00753 (Validates human-in-the-loop as primary paradigm over full autonomy)
+- Zou, H. P., Huang, W.-C., Wu, Y., et al. (2025). LLM-Based Human-Agent Collaboration and Interaction Systems: A Survey. arXiv:2505.00753 (Validates human-in-the-loop as primary paradigm over full autonomy)
 
 - Cursor's background agents are now documented as [Cloud Agents](https://cursor.com/docs/cloud-agent), the current product name for this background-to-foreground workflow.

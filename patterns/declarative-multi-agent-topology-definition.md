@@ -12,7 +12,9 @@ summary: >-
   agentic framework.
 signals: ["The same multi-agent topology must run on more than one framework", "The agent graph is hidden in scattered glue code", "Teams repeat pipeline, fan-out, or gate scaffolding in each project"]
 anti_signals: ["You need platform-specific features the declarative layer cannot express", "A single simple agent with no multi-agent topology"]
-updated_at: "2026-10-13"
+updated_at: "2026-12-15"
+last_reviewed: "2026-12-15"
+review_verdict: "changed"
 ---
 
 ## Problem
@@ -81,9 +83,12 @@ graph TD
 
 ## How to use it
 
+**Currency (December 2026):** The reference compiler changed its mechanism: it now has two lifecycles. It scaffolds a topology to the files of a platform, or it hands an execution brief to the coding agent, which enacts the topology with its own sub-agents and writes no files. In December 2026 Claude Code is its one supported target, and Codex, Cursor, and a workflow script are experimental. No page that the review read tests a declarative topology on a current frontier model, and a preprint of 2026 reports in its abstract that architectures by experts beat generated architectures on its diagnostic dataset. The pattern earns its cost when one declared topology must serve more than one target, or when a team wants one reviewable file for the topology that its coding agent enacts. Sources: [GitHub - agentopology/agentopology: Harness as code — the Terraform for AI agents.](https://github.com/agentopology/agentopology) (date not shown); [The Illusion of Multi-Agent Advantage](https://arxiv.org/abs/2606.13003) (2026-06-11).
+
 - **Start with a common pattern**: Pipeline, fan-out/fan-in, or supervisor are good first topologies. Express the agent graph declaratively before writing any imperative glue.
-- **Compile to your target**: Use a binding/compiler to emit the platform-specific configuration or code. If your framework is not yet supported, the AST is a clean compilation target.
-- **Enforce gates declaratively**: Rather than sprinkling approval logic throughout your code, declare gates at specific flow positions. The compiler maps them to each platform's strongest enforcement mechanism.
+- **Choose one of two lifecycles**: Scaffold the topology to emit the configuration files of a target, or hand the validated topology to your coding agent as an execution brief. The agent then enacts the topology with its own sub-agents and writes no files.
+- **Check the targets of the compiler**: In December 2026 the reference compiler supports Claude Code only, and keeps Codex, Cursor, and a workflow script as experimental targets. A topology that must run on another framework needs a new binding, or the team writes the port by hand.
+- **Enforce gates declaratively**: Rather than sprinkling approval logic throughout your code, declare gates at specific flow positions. A scaffolded gate becomes a hook that the platform runs. A gate in an execution brief is an evidence contract, so keep a gate that needs mechanical enforcement on the scaffold path.
 - **Version the topology**: The declarative file is small, diffable, and reviewable. Check it into version control alongside your code.
 - **Visualize before running**: Generate a diagram from the topology to verify the agent graph matches your intent before deploying.
 

@@ -9,7 +9,9 @@ tags: [reward-modeling, code-review, inference-healing, quality-assessment]
 summary: "Replaces a binary tests-passed reward with a critic that scores correctness, style, performance, and security, explains low scores, and combines them"
 signals: ["RL coding agents pass tests but produce low-quality patches", "The agent needs to know which quality aspect caused a low reward", "Linters, benchmarks, and static analyzers are available to feed sub-scores"]
 anti_signals: ["Test pass/fail fully captures what you care about", "Reward latency and compute from extra checks is not acceptable", "No labeled patch data to train or calibrate the critic"]
-updated_at: "2026-10-13"
+updated_at: "2026-12-15"
+last_reviewed: "2026-12-15"
+review_verdict: "contested"
 ---
 
 ## Problem
@@ -74,6 +76,8 @@ return final_score, subscores, comments
 
 ## How to use it
 
+**Currency (December 2026):** Sources of 2026 support a judge that scores a patch against explicit criteria: one preprint reports that rubric rewards "preserve pass@1 while significantly improving patch and trajectory quality". In internal testing on structured file generation, outside RL, a separate grader with a rubric at Anthropic "improved task success by up to 10 points over a standard prompting loop". Two parts are contested: a second preprint says that a linear combination of criterion scores rests on assumptions that are unreliable when the criteria are heterogeneous. NVIDIA warns that "Too much shaping can teach the model to optimize the checklist instead of the task", and Anthropic's guide says to "choose the fastest, most reliable, most scalable method: Code-based grading". The pattern earns its cost for criteria that code cannot grade, with a judge that is different from the policy; grade tests, style, benchmarks, and static analysis with code first. Sources: [What Makes a Good Rubric Reward? Reinforcement Learning for Coding Agents Beyond Correctness](https://arxiv.org/abs/2612.16829) (2026-12-10); [RLVR$^{2}$: Reinforcement Learning with Verifiable Rubric-based Ranking](https://arxiv.org/abs/2609.23457) (modified 2026-11-24); [How the Claude Code team thinks about verification](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification) (2026-11-16); [Mastering Agentic Techniques: AI Agent Reinforcement Learning](https://developer.nvidia.com/blog/mastering-agentic-techniques-ai-agent-reinforcement-learning) (2026-07-01); [Define success criteria and build evaluations](https://platform.claude.com/docs/en/test-and-evaluate/define-success) (date not shown).
+
 - **Critic Dataset Collection:** Gather examples of good vs. bad code patches, labeled along each subcriterion.
 - **Critic Training:** Fine-tune a small LLM (e.g., 1–2 B parameters) to produce sub-scores and CoT justifications.
 - **Integration into RL Loop:** Replace or augment the existing binary "tests-passed" reward with `inference_healed_reward(patch)`.
@@ -89,6 +93,7 @@ return final_score, subscores, comments
 - **Cons/Considerations:**
   - **Compute Overhead:** Each reward invocation may involve running tests, linters, benchmarks, and a static analysis, adding latency.
   - **Critic Maintenance:** As coding standards or security rules evolve, retrain or update the critic models and rubrics.
+  - **Reward Hacking and Over-Shaping:** A shaped reward with many sub-scores gives the policy more to game. NVIDIA's guide warns that "Too much shaping can teach the model to optimize the checklist instead of the task." A preprint of 2026 on verifiable rubric-based ranking says that a linear combination of criterion scores rests on assumptions that are unreliable when the criteria are semantically heterogeneous. Anthropic's guide says to "choose the fastest, most reliable, most scalable method: Code-based grading", and tests, linters, benchmarks, and static analyzers are checks that code can run.
 
 ## References
 

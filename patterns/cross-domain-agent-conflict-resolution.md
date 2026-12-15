@@ -7,9 +7,11 @@ category: "Orchestration & Control"
 source: "https://arxiv.org/abs/2508.18765"
 tags: [multi-agent, conflict-resolution, policy-as-code, governance, orchestration, drift-detection]
 summary: "A coordination layer that cross-references recommendations from independent domain agents, detects conflicts on shared resources, and resolves them through policy-as-code."
-signals: ["Several domain agents assess or act on the same resources", "Conflicting recommendations have financial, operational, or compliance cost", "You need an auditable record of why one recommendation won"]
-anti_signals: ["Only one agent acts on the resources", "Agents do not share a common resource identifier scheme"]
-updated_at: '2026-10-13'
+signals: ["Several domain agents assess or act on the same resources", "Conflicting recommendations have financial, operational, or compliance cost", "You need an auditable record of why one recommendation won", "The rule that decides each conflict is deterministic, so you can write it as policy code"]
+anti_signals: ["Only one agent acts on the resources", "Agents do not share a common resource identifier scheme", "A partition of the resources at design time keeps the agents apart, so no conflict can arise"]
+updated_at: '2026-12-15'
+last_reviewed: '2026-12-15'
+review_verdict: 'scoped'
 ---
 
 ## Problem
@@ -76,6 +78,8 @@ graph TD
   a proposal built from established parts, not as a deployed pattern.
 
 ## How to use it
+
+**Currency (December 2026):** No page that the review read tests the full layer on a model of 2026. The only evaluated part, a governance layer that intercepts the output of each agent, ran in simulation on open-source models of 2025. Pages of 2026 support the parts: agents that share a codebase can make incompatible changes, deterministic rules belong in code, and a gateway can check policy on every call. A team of 1,000 agents on an early version of Claude Fable 5.2 ran under a classifier that can block each tool call; the page shows a governance layer above the agents, and no arbitration. The pattern earns its cost when more than one agent team acts on the same resources, the recommendations carry a shared resource identifier, and the rule that decides each conflict is deterministic. Sources: [Multi-agent coordination patterns: Five approaches and when to use them](https://claude.com/resources/articles/multi-agent-coordination-patterns) (2026-04-10); [How Anthropic's engineers turn ideas into AI agents](https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents) (2026-12-07); [Safely scaling multi-agent teams with Claude Fable 5.2](https://claude.dev/blog/safely-scaling-multi-agent-teams-with-fable-5-2) (2026-11-09); [The state of MCP security in 2026](https://techcommunity.microsoft.com/blog/microsoft-security-blog/the-state-of-mcp-security-in-2026/4531327) (2026-06-26).
 
 **Applicable when:**
 

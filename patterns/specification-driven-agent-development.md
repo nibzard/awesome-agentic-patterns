@@ -7,9 +7,11 @@ category: Orchestration & Control
 source: "https://jorypestorious.com/blog/ai-engineer-spec/"
 tags: [spec-first, scaffolding, contract, requirements, validation, drift-detection, continuous-testing]
 summary: "Makes a version-controlled spec the agent's main input, scaffolds code from it, and regenerates executable tests from it on every commit to catch drift"
-signals: ["Loose prompts cause agents to drift from stakeholder intent", "Requirements can be written as Markdown, OpenAPI, or JSON Schema", "Team needs audit trails from code back to requirements", "Spec and code change often and drift apart"]
-anti_signals: ["Requirements are too coarse or unknown to specify", "Quick exploratory work where writing a spec costs more than it saves", "CI capacity cannot run generated tests on each commit"]
-updated_at: "2026-11-23"
+signals: ["Loose prompts cause agents to drift from stakeholder intent", "The change is a feature or a data pipeline that touches three or more files, where a spec paid off in a benchmark of 2026", "Team needs audit trails from code back to requirements", "Spec and code change often and drift apart"]
+anti_signals: ["Requirements are too coarse or unknown to specify", "Bug fixes, refactors, test-writing tasks, and tickets of one or two files, where a spec did not pay for itself or showed little advantage in a benchmark of 2026", "CI capacity cannot run generated tests on each commit"]
+updated_at: "2026-12-15"
+last_reviewed: "2026-12-15"
+review_verdict: "scoped"
 ---
 
 ## Problem
@@ -64,6 +66,8 @@ The source article describes TASK DELTA as a human-driven loop: a person re-deri
 - **Unverified:** An earlier claim of production use at Anthropic, OpenAI, and LangChain misattributed training-time and model-eval techniques to this CI pattern and has been removed.
 
 ## How to use it
+
+**Currency (December 2026):** A controlled benchmark of 2026 ran 50 Python tickets with `claude-sonnet-5` in each of its five arms. A spec paid for itself on feature and data-pipeline tickets and did not pay for itself on bug-fix, refactor, or test-writing tickets, and the gains showed on tickets that touch three or more files. The merged code did not match its own spec in 7.9% of the merged tickets with a spec, and the spec phase used 35.1% of the tokens. A preprint of 2026 reports more reliable agent behavior with specs and greater planning and review costs, and it finds that practitioners describe spec-code checks mainly when a change is complete rather than over time. The pattern earns its cost on feature work that touches three or more files, with a spec that a person reviews before the build. Sources: [Spec-Driven Development Benchmark 2026: Spec Kit vs Kiro vs BMAD vs OpenSpec vs No Spec on 50 Production Python Tickets](https://uvik.net/blog/spec-driven-development-benchmark) (modified 2026-12-13); [Spec-Driven Development as Prescribed and as Practiced](https://arxiv.org/abs/2608.25202) (2026-08-25).
 
 Write specifications first (Markdown files in git), then let agents scaffold from them. Documentation IS the spec: write it before code.
 

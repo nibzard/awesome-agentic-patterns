@@ -13,6 +13,8 @@ evidence_grade: low
 evidence_snapshot: "One vendor documents the mechanism and reports that small agent teams finish sooner with comparable answer quality; no figure is published and no independent replication is documented"
 related: ["context-window-auto-compaction", "sub-agent-spawning", "progressive-autonomy-with-model-evolution"]
 updated_at: "2026-12-12"
+last_reviewed: "2026-12-15"
+review_verdict: "confirmed"
 ---
 
 ## Problem

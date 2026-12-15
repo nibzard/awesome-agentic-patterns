@@ -7,9 +7,11 @@ category: "UX & Collaboration"
 source: "https://github.com/RioTheGreat-ai/agentfund-skill"
 tags: [resource-funding, escrow, milestones, agent-governance, budget-controls]
 summary: "Holds agent funding in escrow and releases each payment only after independent verification of a measurable milestone"
-signals: ["Autonomous agent teams need ongoing compute or API spend", "Work splits into small, auditable milestones", "Budget runaway is a risk without heavy human oversight"]
-anti_signals: ["Work cannot be split into objective milestones", "No one is assigned to verify milestones or handle disputes"]
-updated_at: "2026-11-25"
+signals: ["Autonomous agent teams need ongoing compute or API spend", "Work splits into small milestones with acceptance criteria that code, a test run, or a separate grader can check", "A funder or a verifier outside the paid team holds the release, and every state has a timeout", "Budget runaway is a risk without heavy human oversight"]
+anti_signals: ["Work cannot be split into objective milestones", "No one is assigned to verify milestones or handle disputes", "The work is one small deliverable: a single escrow with an evaluator is enough"]
+updated_at: "2026-12-15"
+last_reviewed: "2026-12-15"
+review_verdict: "scoped"
 ---
 
 ## Problem
@@ -76,6 +78,8 @@ for M in milestones:
 ```
 
 ## How to use it
+
+**Currency (December 2026):** The pattern names no model, and no page that this review opened measures it on one. A draft standard of 2026 and one escrow service give a job an escrowed budget that only an evaluator or the buyer releases, with a refund when the work is rejected or late. On one platform of a vendor, the default failure mode of a grader that runs in its own context window is that it approves everything. The reference implementation is a small crowdfunding skill with an unaudited contract, where the funder signs each release. The pattern earns its cost when each milestone has criteria that code or a separate grader can check, the release authority stays outside the paid team, and every state has a timeout. Sources: [ERC-8183: Agentic Commerce](https://eips.ethereum.org/EIPS/eip-8183) (2026-02-25); [Escrow vs x402: How AI Agents Should Pay Each Other](https://openclawcash.com/blog/escrow-vs-x402-agent-payments) (2026-09-27); [Outcomes: agents that verify their own work](https://platform.claude.com/cookbook/managed-agents-cma-verify-with-outcome-grader) (2026-05-03).
 
 - Use only for work that can be partitioned into auditable milestones.
 - Keep milestones small and objective.

@@ -7,9 +7,11 @@ category: Orchestration & Control
 source: "https://arxiv.org/abs/2506.08837"
 tags: [map-reduce, sub-agents, isolation, untrusted-data]
 summary: "Processes each untrusted document in its own sandboxed LLM call with a constrained output, then aggregates the results with deterministic code"
-signals: ["Many untrusted documents feed one decision", "One malicious item must not influence results for other items", "Items are independent and each gets a constrained answer"]
-anti_signals: ["Decision needs context across items", "Only a few trusted items to process"]
-updated_at: "2026-11-25"
+signals: ["Many untrusted documents feed one decision", "One malicious item must not influence results for other items", "Items are independent and each gets a typed answer that code validates", "The reducer is deterministic code, or a privileged model that sees validated values only"]
+anti_signals: ["Decision needs context across items", "Only a few trusted items to process", "A map worker needs tools, memory, or more than one turn to answer"]
+updated_at: "2026-12-15"
+last_reviewed: "2026-12-15"
+review_verdict: "scoped"
 ---
 
 ## Problem
@@ -66,6 +68,8 @@ flowchart LR
 ```
 
 ## How to use it
+
+**Currency (December 2026):** The primary source is from 2025, and its description of the pattern names no model. No page of 2026 that the review read measures this pattern on a current frontier model. A guide of Microsoft still names the isolation of untrusted content in quarantined inference environments as a control, and OpenAI designs its agents so that the impact of manipulation is constrained. The structured outputs of Anthropic guarantee a response that conforms to the schema, so a map worker can return a typed value that code parses without a retry. The pattern earns its cost when many untrusted items are independent, each item needs only a typed answer, and the decision needs no context across items. Sources: [Defend against indirect prompt injection attacks](https://learn.microsoft.com/en-us/security/zero-trust/sfi/defend-indirect-prompt-injection) (modified 2026-11-04); [Designing AI agents to resist prompt injection](https://openai.com/index/designing-agents-to-resist-prompt-injection/) (2026-03-11); [Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) (date not shown).
 
 File triage, document summarization, resume filters, code migration verification—any N-to-1 decision where each item's influence should stay local.
 

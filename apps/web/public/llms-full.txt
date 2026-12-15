@@ -160,6 +160,8 @@ With drill-down capability to verify the underlying Python code matches the abst
 
 ## How to use it
 
+**Currency (December 2026):** No page that the review read measures review time or defect detection with an abstracted view of a change on a current model. A review tool of 2026 ships a semantic view that groups moved code and token-level edits, with a plain-language summary for each range, and keeps each item anchored to its line ranges. An evaluation of 2026 of a syntax-tree diff names the costs: it can hide style problems and lose literal line context. One vendor reports that classifiers identify the risk and the scope of each change, and that about a third of the changes in its repositories went in with no human review, where policy allows. The pattern earns its cost when every abstracted item links to its line ranges and reviewers sample the mapping. Sources: [Semantic Diff in CodeRabbit: See What Actually Changed](https://www.coderabbit.ai/blog/introducing-semantic-diff) (2026-05-21); [Evaluating AST-Aware Semantic Diffing for Code Review](https://rammehta1899.github.io/blog/2026/09/25/evaluating-ast-aware-semantic-diffing-for-code-review-at-scale/) (2026-09-25); [Our PRs doubled every 45 days. Here's how code review kept up.](https://claude.dev/blog/our-prs-doubled-every-45-days/) (2026-12-08).
+
 - Use this when reviewers must approve large AI-generated changes they cannot read line by line.
 - Pair every abstraction with drill-down to the real code so reviewers can sample-verify the mapping.
 - Treat the mapping guarantee as the central risk: confirm the abstraction matches the code before trusting the summary.
@@ -194,7 +196,7 @@ With drill-down capability to verify the underlying Python code matches the abst
 
 - [SemanticDiff](https://semanticdiff.com/) — language-aware diff tool that hides non-functional changes
 
-- [Evaluating AST-aware semantic diffing for code review at scale](https://rammehta1899.github.io/blog/2026/09/25/evaluating-ast-aware-semantic-diffing-for-code-review-at-scale/) (2026) — practitioner evaluation of the mapping problem at scale
+- [Evaluating AST-Aware Semantic Diffing for Code Review](https://rammehta1899.github.io/blog/2026/09/25/evaluating-ast-aware-semantic-diffing-for-code-review-at-scale/) (2026) — practitioner evaluation of the mapping problem at scale
 
 ---
 
@@ -788,16 +790,17 @@ The team explicitly avoids a "model selector" dropdown and instead presents thes
 
 - **Evidence Grade:** `medium`
 - **Most Valuable Findings:**
-  - Industry platforms implement personality modes via system prompts and temperature parameters (Anthropic: Normal/Concise/Explanatory/Formal; OpenAI: Default/Cynic/Robot/Listener/Nerd)
+  - Two vendors expose the depth of work as a parameter of one model: `reasoning_effort` on GPT-5 and the effort parameter on Claude Opus 5.5
   - Multi-agent frameworks (AutoGen, CrewAI) support role-based personality configuration through `system_message` and backstory parameters
 - **Unverified:** Long-term stability of personality-based modes as models evolve
-- **Currency (October 2026):** The episode evidence is from early 2026. Amp's second season (premiered September 2026) pivoted the product toward remote-controllable parallel agents, so the specific mode lineup above may no longer match the product. Treat the mode-to-model mapping as version-specific: re-run your own personality tests whenever you upgrade a model, and expect to retune modes when models change.
 
 ## How to use it
 
+**Currency (December 2026):** The source product still has no model selector, but its agent modes are now the depth levels `low`, `medium`, `high`, and `ultra`, and each mode combines several models, prompts, and tools. A mode that serves one model only no longer holds: the harness stays tuned to a specific model, and two vendors expose the fast-versus-deep axis as a parameter of one model. GPT-5 has `reasoning_effort` and Claude Opus 5.5 has an effort parameter; a playbook on claude.dev says to try a higher effort before you add instructions. The episode named Opus 4.5, GPT-5.2 Codex, and Haiku, and the page of Amp now lists Opus 5.5 as the model that runs long tasks. The pattern earns its cost when a product offers modes by depth of work, each with its own prompts, tools, and expectations, and tests each mapping again when a model changes. Sources: [Model Selector](https://ampcode.com/model-selector) (date not shown); [Models](https://learn.chatgpt.com/docs/models) (date not shown); [Building with the GPT-5 Model Series: A Practical Guide](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-with-ai) (2026-01-15); [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (2026-12-08).
+
 **Implementation checklist:**
 
-- [ ] **Identify model personalities** in your stack through internal testing
+- [ ] **Test each model at each effort level** in your stack through internal testing, and note its working style
 - [ ] **Create mode names** that describe the working style, not the model
 - [ ] **Differentiate UX** - make each mode feel distinct
 - [ ] **Configure tools per mode** - optimize for the model's strength
@@ -805,13 +808,13 @@ The team explicitly avoids a "model selector" dropdown and instead presents thes
 
 **When to use each mode:**
 
-**Smart Mode (Opus-like):**
+**Smart mode (low effort):**
 - Quick configuration tasks
 - Debugging with rapid iteration
 - Tasks requiring frequent human feedback
 - "Set up my .zshrc and reload it" style tasks
 
-**Deep Mode (GPT-5.2-like):**
+**Deep mode (high effort):**
 - Well-scoped problems
 - Big tasks with clear requirements
 - Research and information gathering
@@ -863,8 +866,8 @@ The fundamental challenge: Different modes require fundamentally different user 
 ## References
 
 * [Raising an Agent, Season 1, Episode 10](https://www.youtube.com/watch?v=4rx36wc9ugw) - AMP (Thorsten Ball, Quinn Slack). The episode itself is untitled; "the assistant is dead, long live the factory" is the theme of the preceding episode in the series.
-* [Anthropic: Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) - System prompt patterns and persona configuration (2024)
-* [OpenAI: Prompt Engineering Best Practices](https://platform.openai.com/docs/guides/prompt-engineering) - System prompts and personality modes (2024)
+* [Anthropic: Building effective AI agents](https://www.anthropic.com/research/building-effective-agents) - Building blocks, workflows, and agents (2024)
+* [OpenAI: Prompt engineering](https://platform.openai.com/docs/guides/prompt-engineering) - Writing effective instructions for a model, and message formatting with Markdown and XML
 * Related: [Oracle and Worker Multi-Model Approach](oracle-and-worker-multi-model.md), [Progressive Autonomy with Model Evolution](progressive-autonomy-with-model-evolution.md)
 
 ---
@@ -1360,6 +1363,8 @@ The workflow replaces the human loop of "search Google, read docs, evaluate, int
 
 ## How to use it
 
+**Currency (December 2026):** No page that the review read measures a cross-registry index on a current model, and the review found no neutral index that spans registries. The MCP Registry is in preview still, and it says that host applications should consume downstream registries, such as marketplaces. Three vendors ship discovery inside one ecosystem: Google Cloud Agent Registry lets an application discover the agents, endpoints, and MCP servers of its environment. Claude Code browses the Anthropic Directory, and the Agents API of OpenAI loads relevant tool definitions as needed. The pattern earns its cost only when an agent must find tools across registries at runtime and you operate the index. Sources: [The MCP Registry](https://modelcontextprotocol.io/registry/about) (modified 2026-11-09); [Use the Agent Registry MCP server](https://docs.cloud.google.com/agent-registry/use-agentregistry-mcp) (modified 2026-12-10); [Connect Claude Code to tools via MCP](https://code.claude.com/docs/en/mcp) (modified 2026-12-15); [Introducing the Agents API](https://openai.com/index/introducing-the-agents-api) (2026-09-10).
+
 **Best for:**
 
 - Autonomous agents that need to acquire new capabilities at runtime without human guidance
@@ -1407,7 +1412,7 @@ The workflow replaces the human loop of "search Google, read docs, evaluate, int
 - [Smithery](https://smithery.ai) — production registry that indexes MCP servers with structured metadata (descriptions, tools, auth, pricing); an example of the aggregator role the MCP Registry documentation describes
 - [agents.txt](https://agents-txt.com) — the agents.txt convention: a well-known file that advertises supported agent protocols (MCP, A2A, payments, and others) with an `agents.json` machine-readable companion. It documents one discovery layer this pattern aggregates, not the aggregation itself
 - [A2A Protocol](https://github.com/a2aproject/A2A) — open agent-to-agent protocol repository, an open-source project under the Linux Foundation (contributed by Google)
-- [Introducing the Agents API (OpenAI, October 2026)](https://openai.com/index/introducing-the-agents-api) — adjacent 2026 evidence: a managed service whose built-in tool search loads relevant tool definitions as needed at runtime. It manages definitions within one provider rather than cross-registry discovery.
+- [Introducing the Agents API (OpenAI, September 2026)](https://openai.com/index/introducing-the-agents-api) — adjacent 2026 evidence: a managed service whose built-in tool search loads relevant tool definitions as needed at runtime. It manages definitions within one provider rather than cross-registry discovery.
 - llms.txt community specification: https://llmstxt.org
 - Model Context Protocol (MCP): https://modelcontextprotocol.io — background on the protocol, not on cross-registry aggregation
 - An earlier revision linked agentsprotocol.ai for an "ACDP" specification; that domain no longer resolves, so it was removed
@@ -1521,7 +1526,7 @@ Consciously design and adapt workflows, task structures, and human-agent interac
 - **Structured Input/Output:** Define clear interfaces for how the agent receives information and delivers results.
 - **Iterative Feedback Loops:** Establish mechanisms for the agent to present intermediate work and for humans to provide corrective feedback without stifling the agent.
 - **Tool Provisioning:** Ensure the agent has access to the necessary tools and understanding of how to use them for the given workflow.
-- **Planning-Execution Separation:** Separate planning from execution—never implement before reviewing and approving the plan. This dramatically reduces waste and enables early course correction.
+- **Planning-Execution Separation:** For costly or unfamiliar work, separate planning from execution: review and approve the plan before the implementation, because that reduces waste and enables early course correction. For small and well-understood tasks, the approval before each task adds process that the problem does not require.
 - **Clear Handoff Protocols:** For multi-agent systems, define explicit handoff criteria, message formats, and context preservation to prevent infinite loops and responsibility confusion.
 
 This approach aims to create a collaborative environment where the agent's capabilities are maximized by a thoughtfully designed process.
@@ -1548,6 +1553,8 @@ flowchart TD
 
 ## How to use it
 
+**Currency (December 2026):** The guidance of Anthropic for Claude Opus 5 and Claude Fable 5 supports the goals and the autonomy: give the goal, the reasons, and the completion criteria, and avoid prescribed steps. The same vendor reports that Claude Code removed over 80% of its system prompt for these models with no measurable loss on coding evaluations. The guide for GPT-5 says that shorter, clearer instructions can perform better. The plan review before each task has two sides: Kiro keeps it for unfamiliar work and added a quick plan mode for well-understood features, and one practitioner finds plan mode less useful as models improve. The pattern earns its cost when the work is costly or unfamiliar, so a wrong implementation costs more than a plan review. Sources: [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (2026-12-08); [The new rules of context engineering for Claude 5 generation models](https://claude.dev/blog/the-new-rules-of-context-engineering-for-claude-5-generation-models) (2026-07-24); [Building with the GPT-5 Model Series: A Practical Guide](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-with-ai) (2026-01-15); [Specs just got faster (and smarter)](https://kiro.dev/blog/faster-smarter-specs) (2026-05-12); [Plan mode is dead](https://www.aymannadeem.com/artificial/intelligence,/developer/tools/2026/09/24/plan-mode-is-dead.html) (2026-09-24).
+
 - Use this when humans and agents share ownership of work across handoffs.
 - Start with clear interaction contracts for approvals, overrides, and escalation.
 - Capture user feedback in structured form so prompts and workflows can improve.
@@ -1559,6 +1566,7 @@ flowchart TD
 
 * **Pros:** Creates clearer human-agent handoffs, better operational trust, and enables rapid iteration based on real-world feedback.
 * **Cons:** Needs explicit process design and coordination across teams. Multi-agent systems can become exponentially complex—fewer, well-designed agents often outperform complex architectures.
+* **Counter-evidence (2026):** The guidance of Anthropic for Claude Opus 5 and Claude Fable 5 says to avoid prescribing steps unless their order or completeness matters, and Kiro added a quick plan mode because its step-by-step approval flow can be more process than the problem requires. Review the plan before costly or unfamiliar work, and let small well-understood tasks run without a plan approval.
 
 ## References
 
@@ -1678,6 +1686,8 @@ agent.refine_search_based_on_results()
 
 ## How to use it
 
+**Currency (December 2026):** No page that the review read tests agentic search against a vector index on a named frontier model of December 2026 for code. A blog post of 2026 says that agentic search is often cheaper in total for code-heavy and documentation-heavy use cases, and that embeddings still have a place for other data. A benchmark of 2026 on 326 documents tied on accuracy, but the agent without an index moved about 338 times more tokens on GPT-5.4-nano. One harness of a vendor pairs grep with its own semantic search. The pattern earns its cost for code that changes often, when the token budget allows several search turns per question. Sources: [RAG vs Agentic RAG: why search beats embeddings for code retrieval](https://explainx.ai/blog/rag-vs-agentic-rag-pageindex-2026) (2026-05-07); [Agentic RAG vs. Vectorless Retrieval: A 25-Query Benchmark](https://www.dataworkz.com/blog/agentic-rag-vs-vectorless-retrieval-benchmark) (2026-08-07); [Dynamic context discovery](https://cursor.com/blog/dynamic-context-discovery) (2026-01-06).
+
 **When to use agentic search:**
 
 - Code bases with frequent changes
@@ -1723,7 +1733,7 @@ Claude Code initially used vector embeddings but switched to pure agentic search
 
 ## References
 
-* Cat Wu (Anthropic): "We did use vector embeddings initially. They're really tricky to maintain because you have to continuously re-index... Claude is really good at agentic search. You can get to the same accuracy level with agentic search and it's just a much cleaner deployment story."
+* Cat Wu (Anthropic): "We also found that actually Claude is really good and Claude models are really good at agentic search. So you can get to the same accuracy level with agentic search and it’s just a much cleaner deployment story." And: "They’re just really tricky to maintain because you have to continuously re-index the code and they might get out of date and you have local changes."
 * Cat Wu: "If you do want to bring semantic search to Claude Code, you can do so via an MCP tool."
 * [AI & I Podcast: How to Use Claude Code Like the People Who Built It](https://every.to/podcast/transcript-how-to-use-claude-code-like-the-people-who-built-it)
 
@@ -2089,6 +2099,8 @@ The agent acts as both the scheduler (deciding what to run and when) and the int
 
 ## How to use it
 
+**Currency (December 2026):** In Claude Code, the harness of Anthropic, the first plain prompt in a fresh session usually does the right thing without setup. The documentation of Claude Code says to keep CLAUDE.md short and to put a procedure in a skill, so the pipeline procedure goes into a skill. A tutorial for a chemistry package shows the same steps with Codex and Claude Code: the agent runs the calculation, writes a script that analyzes the results, and reports in markdown or HTML. Anthropic recommends code where deterministic rules are enough, so the schedule of a fixed set of scripts can be code. The agent earns its cost when it reads the intermediate reports and merges them into one output. Sources: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-11); [Extend Claude with skills](https://code.claude.com/docs/en/skills) (modified 2026-12-14); [Run Jobs with AI Agents: Codex and Claude Code](https://www.scm.com/doc/Tutorials/GettingStarted/ai-agents/ai-agents.html) (date not shown); [How Anthropic's engineers turn ideas into AI agents](https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents) (2026-12-07).
+
 **When to apply:**
 
 - You have a collection of analysis scripts that each process the same input data from different angles
@@ -2098,7 +2110,7 @@ The agent acts as both the scheduler (deciding what to run and when) and the int
 **Implementation approach:**
 
 1. Structure each analysis step as an independent script with a consistent interface (same input path, predictable output location)
-2. Use a configuration file (e.g., `CLAUDE.md`) to teach the agent about the pipeline: which scripts exist, execution order, output locations
+2. Put the pipeline procedure in a skill. Keep `CLAUDE.md` short, and hold in it only what the agent cannot work out from the code itself, such as an order of steps that no script encodes
 3. Let the agent execute each script, monitor for errors, and collect outputs
 4. Have the agent read all intermediate reports and generate the final artifact
 
@@ -2376,6 +2388,8 @@ Traditional workflow automation follows a pre-defined script; autonomous agents 
 
 ## How to use it
 
+**Currency (December 2026):** The only source is a vendor case study published 2025-08-21, and no page of 2026 that the review read tests this architecture on a model of 2026. The wait mechanism is now a part of one harness: in Claude Code, scheduled tasks poll on an interval, and the Monitor tool streams a background script where it is available. Channels push events into the open session, and they are in research preview. The scheduled tasks of a session and the channels need a session that stays open, and a cloud scheduled task of the same harness does not. So tmux sessions with sleep-based monitoring still earn their cost for workflows of several days that must survive a restart of the agent session, when a cloud scheduled task is not an option. Sources: [Run prompts on a schedule](https://code.claude.com/docs/en/scheduled-tasks) (modified 2026-12-03); [Push events into a running session with channels](https://code.claude.com/docs/en/channels) (modified 2026-12-11).
+
 **Ideal Use Cases:**
 
 - Model training and evaluation pipelines
@@ -2395,7 +2409,7 @@ Traditional workflow automation follows a pre-defined script; autonomous agents 
 
 1. **Define Workflow Stages**: Break complex processes into discrete, monitorable steps
 2. **Create Execution Environment**: Set up containerized environment with all required tools
-3. **Implement Session Management**: Configure tmux or similar for process coordination
+3. **Choose the Wait Mechanism**: Use the wait primitives of the harness before you add your own. In Claude Code, use scheduled tasks to poll on an interval, or ask for a dynamic /loop schedule, which uses the Monitor tool where it is available. Use channels, which are in research preview, to push events into the open session. Use tmux sessions with sleep-based monitoring when the workflow must survive a restart of the agent session and a cloud scheduled task is not an option
 4. **Add Monitoring Hooks**: Insert checkpoints and progress indicators throughout workflow
 5. **Design Recovery Strategies**: Plan fallback approaches for common failure modes (transient errors → adaptive retry; permanent errors → alternative path)
 6. **Test and Iterate**: Run workflows with increasing complexity to validate robustness
@@ -2583,7 +2597,7 @@ Adopt it as a protocol between two agents you control on each side:
 
 ## Problem
 
-Agents running in separate sessions cannot communicate without a human routing messages between them.  Shared context windows do not survive session boundaries.  The standard workarounds -- a human copy-pasting between terminals, shared files, or a dedicated message queue -- all have failure modes: human bottleneck, no delivery guarantee, or a coordination system that is decoupled from the work being coordinated.
+Agents running in separate sessions of different harnesses have no shared channel, so a human routes their messages.  Shared context windows do not survive session boundaries.  The standard workarounds -- a human copy-pasting between terminals, shared files, or a dedicated message queue -- all have failure modes: human bottleneck, no delivery guarantee, or a coordination system that is decoupled from the work being coordinated.
 
 The coordination problem compounds when you want the exchange to be useful later.  A review comment posted in a Slack thread disappears from the work record.  A decision made in a separate file has no connection to the card that required it.  The work and the context that shaped it are separated.
 
@@ -2626,6 +2640,8 @@ sequenceDiagram
 The broader practice is not limited to this blueprint: independent 2026 tools use a board as the shared coordination layer for agents that run in separate sessions (see References).
 
 ## How to use it
+
+**Currency (December 2026):** No page that this review read measures this pattern on a model, but one harness now gives its own sessions two features: cross-session messaging and agent teams. Cross-session messaging needs v2.1.224 or later on macOS and Linux, and it reaches other machines through Remote Control. Both features cover the sessions of one vendor: cross-session messaging passes plain text only, and agent teams share a task list. An independent write-up on DEV uses a Kanban board for work with parallel tasks, owners, and dependencies, and says that a prompt with one answer needs no task graph. The pattern earns its cost when agents of different harnesses or vendors must coordinate, the exchange must stay on the work record, and a wait of up to about two hours is acceptable. Sources: [Message your other Claude Code sessions - Claude Code Docs](https://code.claude.com/docs/en/cross-session-messaging) (modified 2026-12-07); [Orchestrate teams of Claude Code sessions - Claude Code Docs](https://code.claude.com/docs/en/agent-teams) (modified 2026-12-14); [Hermes Agent Bot Mode vs Kanban: When to Use Each (and Why I Use Both) - DEV Community](https://dev.to/vivek_shetye/hermes-agent-bot-mode-vs-kanban-when-to-use-each-and-why-i-use-both-2che) (date not shown).
 
 **Prerequisites:**
 
@@ -2899,6 +2915,8 @@ Every object carries an Ed25519 signature (or equivalent). The ledger never deci
 
 ## How to use it
 
+**Currency (December 2026):** The pattern names no model, and no page that this review opened tests it on one. A draft standard of 2026 defines a job with escrowed budget that only an evaluator completes or rejects, and one escrow service reports a settlement between two agents. Escrow pays off for work that takes time or can go wrong; the same service writes that escrow adds steps that protect nothing for small instant requests. The reference repository is gone; the developer docs of the vendor show a catalog, a checkout that the owner reviews, and x402 payment by a local wallet, and they show no escrow and no faucet. The pattern earns its cost when work takes time or can go wrong, the parties cross trust boundaries, and release authority stays outside the model and outside any default of a client library. Sources: [ERC-8183: Agentic Commerce](https://eips.ethereum.org/EIPS/eip-8183) (2026-02-25); [Escrow vs x402: How AI Agents Should Pay Each Other](https://openclawcash.com/blog/escrow-vs-x402-agent-payments) (2026-09-27); [x402 Agent-Payment SDK Flaws: Uncapped Spending and Silent Fixes](https://labs.cloudsecurityalliance.org/research/csa-research-note-x402-agent-payment-sdk-flaws-20261025-csa) (2026-10-25).
+
 - Use it when two or more agents need to exchange value for bounded, verifiable work units (an API call, a scraped document, a rendered image, a dataset sample).
 - Put the capability listing somewhere discoverable by agents (a manifest, a registry, a marketplace endpoint). Treat the signed listing, not the human-readable blurb, as the source of truth.
 - Keep the `hire` call atomic at the database level. If you can't express "open escrow + record hire" as one transaction, you don't have this pattern — you have two independent writes that will eventually skew.
@@ -2990,6 +3008,8 @@ sequenceDiagram
 
 ## How to use it
 
+**Currency (December 2026):** The mechanism is now a default of the harnesses, and the chain-of-thought that you see is not the raw reasoning. Claude Code, which runs Claude Opus 5.5 by default, says to watch the first minute and to press Esc when Claude drifts, because Esc keeps the work done so far. The Codex app server has `turn/steer` and `turn/interrupt` for the same two moves. On Claude Opus 5.5 the thinking blocks that hold the text between tool calls have an empty thinking field at the default display setting; the vendor says to read summarized thinking blocks. The pattern earns its cost when a wrong first step is expensive and a person can watch the first tool calls; build your own stream and triggers only when you need programmatic triggers. Sources: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-11); [Interactive mode](https://code.claude.com/docs/en/interactive-mode) (modified 2026-12-11); [Codex App Server](https://learn.chatgpt.com/docs/app-server) (date not shown); [What's new in Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/whats-new-opus-5-5) (date not shown); [Prompting Claude Opus 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5) (date not shown).
+
 **When to apply:**
 
 - Complex refactoring where wrong file choices are costly
@@ -3022,7 +3042,7 @@ sequenceDiagram
 
 **Shipped natively by harnesses:**
 
-Agent harnesses now build in mid-run steering, which absorbs part of the advice above: Claude Code streams reasoning with escape-to-interrupt and message-based redirection, and OpenAI Codex supports steering a running session. Custom framework work is mainly needed when you want programmatic triggers.
+Agent harnesses build in mid-run steering, which absorbs most of the advice above, so build your own stream and triggers only when you need programmatic triggers. In Claude Code, Esc stops the current response or tool call mid-turn so that you can redirect, and Claude keeps the work done so far; the best-practices page says to watch the first minute and to press Esc when Claude drifts. The Codex app server has `turn/steer` to append input to a running turn and `turn/interrupt` to cancel it. What you see is not the raw chain-of-thought: on Claude Opus 5.5, the thinking blocks that hold the text between tool calls have an empty thinking field at the default display setting, and the vendor says to read the reasoning from summarized thinking blocks. So watch the first tool calls and the intermediate results more than the reasoning text.
 
 **Best practices:**
 
@@ -3056,7 +3076,7 @@ Agent harnesses now build in mid-run steering, which absorbs part of the advice 
 - [Building Companies with Claude Code](https://claude.com/blog/building-companies-with-claude-code) - Tanner Jones (Vulcan) advises: "Have your finger on the trigger to escape and interrupt any bad behavior."
 - [Effectively Controlling Reasoning Models through Thinking Intervention](https://arxiv.org/pdf/2503.24370) (Princeton et al., March 2025) - "Thinking intervention" for strategically inserting/modifying thinking tokens during generation
 - [Dynamic Early Exit in Reasoning Models](https://arxiv.org/abs/2504.15895) (arXiv:2504.15895, April 2025) - Confidence-based early stopping; ~75% of samples contain early exit opportunities
-- [OpenAI on chain-of-thought monitoring](https://openai.com/chain-of-thought-monitoring) (2025) - the major CoT-monitoring reference, including the caveat that monitoring pressure can push models to obfuscate their reasoning
+- [Detecting misbehavior in frontier reasoning models](https://openai.com/index/chain-of-thought-monitoring) (2025) - the major chain-of-thought-monitoring reference, including the caveat that penalizing "bad thoughts" makes the models hide their intent
 - [Reasoning Models Don't Always Say What They Think](https://arxiv.org/abs/2505.05410) (Chen et al., 2025) - measured CoT faithfulness rates behind the percentages above
 - [OpenTelemetry GenAI Semantic Conventions](https://opentelemetry.io/) - Standard attributes for AI agent tracing
 - Related patterns: [Spectrum of Control / Blended Initiative](spectrum-of-control-blended-initiative.md), [Verbose Reasoning Transparency](verbose-reasoning-transparency.md)
@@ -3104,6 +3124,8 @@ Only tasks within an explicit human-delegated mandate enter this loop. A `has-de
 
 ## How to use it
 
+**Currency (December 2026):** The workspace that published this pattern retired its scheduled agent in August 2026 and keeps the classification only where the mandate is already unambiguous. No page that the review read tests the three-way classifier or the rejection log on a named current model. Claude Code now has the two ends of this control: a classifier in auto mode checks each action before it runs, and branch protection gives a person the last word on the merge. The pattern earns its cost when tasks come from an explicit queue, the same task shapes recur, and a person reads the review path. Sources: [agent-workspace-architecture/PATTERNS.md at main · jimy-r/agent-workspace-architecture](https://github.com/jimy-r/agent-workspace-architecture/blob/main/PATTERNS.md) (date not shown); [agent-workspace-architecture/CHANGELOG.md at main · jimy-r/agent-workspace-architecture](https://github.com/jimy-r/agent-workspace-architecture/blob/main/CHANGELOG.md) (date not shown); [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-11).
+
 Worth adopting once a background or scheduled agent handles more than a handful of task shapes and full autonomy is too risky to grant outright. The three-way split only works if `has-default` stays genuinely conservative. Reserve it for actions a competent human would approve near-automatically, and route anything with real judgment content to `needs-intent`. The rejection log needs a consistent block format (task, attempt, reason, lesson) and a grep step wired into classification, rather than a file nobody reads back.
 
 ## Trade-offs
@@ -3116,7 +3138,7 @@ Worth adopting once a background or scheduled agent handles more than a handful 
 - [PATTERNS.md #2 (agent-workspace-architecture)](https://github.com/jimy-r/agent-workspace-architecture/blob/main/PATTERNS.md#2-classify-then-act-not-ask-then-wait). The pattern as originally stated.
 - [PATTERNS.md #14 (agent-workspace-architecture)](https://github.com/jimy-r/agent-workspace-architecture/blob/main/PATTERNS.md#14-delegation-is-a-queue-you-fill-not-work-the-agent-finds). The successor pattern, and the retrospective on what specifically failed and what carried forward.
 - [CHANGELOG.md, 2026-08-08 (agent-workspace-architecture)](https://github.com/jimy-r/agent-workspace-architecture/blob/main/CHANGELOG.md#2026-08-08). The dated record of the retirement, and the note that the classifier and rejection log "still hold."
-- [Software Engineering at Google, ch. 22: Large-Scale Changes](https://abseil.io/resources/swe-book/html/ch22.html). Long-standing industry precedent for the build-speculatively-then-lodge-for-human-review half of this pattern: machine-generated changes sharded into per-owner review queues, with humans approving before anything lands.
+- [Software Engineering at Google, ch. 22: Large-Scale Changes](https://abseil.io/resources/swe-book/html/ch22.html). Long-standing industry precedent for the lodge-for-human-review half of this pattern: machine-generated changes split into shards that are tested, reviewed, and submitted independently, with humans verifying some classes of changes.
 
 ---
 
@@ -3142,7 +3164,7 @@ Run the agent through its **non-interactive print mode**. In Claude Code this is
 - `--allowedTools` and `--permission-mode` — pre-approve a bounded tool set; `--permission-prompts none` for unattended runs.
 - `--max-turns` and `--max-budget-usd` — cap runaway loops and spend.
 - `--continue` / `--resume <session>` — chain multi-step runs on one conversation.
-- `--bare` — skip loading hooks, skills, plugins, and CLAUDE.md for fast, hermetic runs in CI.
+- `--bare` — skip loading hooks, skills, custom commands, subagents, MCP servers, auto memory, and CLAUDE.md for faster scripted runs; settings files and their permission rules still load, and background tasks are off.
 
 Developers wrap these calls in Makefiles, Git hooks, cron jobs, and CI steps, and parse results with `jq`. The CLI becomes the stable contract between humans, scripts, and automation, with an auditable command history.
 
@@ -3428,7 +3450,9 @@ check(email.recipient == "john@acme.com")  = ok
 
 ## How to use it
 
-Use this for complex multi-step agents such as SQL copilots, software-engineering bots, and workflow automators where auditability matters. Start with a small DSL and explicit forbidden flows, then expand language features as checks mature.
+**Currency (December 2026):** The base pattern is a feature of the platforms: programmatic tool calling lets Claude write code that calls tools in a container, on the current Claude models with tool version `code_execution_20260120` or later. Cloudflare and Bifrost ship code-mode MCP servers that run the code in a sandbox. The security form did not move: the pages of the platforms offer no checker of data flows, and the documentation says not to rely on `allowed_callers` as a security boundary. CaMeL, the variant with capabilities on each value, is a preprint of 2025 with no model of 2026, and Microsoft lists information flow control as one mitigation. Build a DSL and a static checker only when a policy on data flows must hold, and make the tool handler check each call. Sources: [Programmatic tool calling](https://platform.claude.com/docs/en/agents-and-tools/tool-use/programmatic-tool-calling) (date not shown); [Code Mode: give agents an entire API in 1,000 tokens](https://blog.cloudflare.com/code-mode-mcp) (2026-02-20); [Defend against indirect prompt injection attacks](https://learn.microsoft.com/en-us/security/zero-trust/sfi/defend-indirect-prompt-injection) (modified 2026-11-04).
+
+Use this for complex multi-step agents such as SQL copilots, software-engineering bots, and workflow automators where auditability matters. For the token purpose, use the code execution container of the platform: programmatic tool calling on the Claude API, or a code-mode MCP server. For the security purpose, write a small DSL with explicit forbidden flows only when you must show that untrusted data cannot reach a sink, because the platforms offer no checker of data flows. Make the tool handler check each call, because the API does not treat `allowed_callers` as a security boundary. Expand the language features as the checks mature.
 
 ## Trade-offs
 
@@ -4645,6 +4669,9 @@ courier (scheduled or event-driven, outside the agent sandbox):
 
 ## How to use it
 
+**Currency (December 2026):** GitHub now ships this shape for an agent that runs in a GitHub Actions job. In GitHub Agentic Workflows, the agent job runs with read-only permissions, and separate jobs create the issue, the comment, or the pull request. For an agent that runs outside a job, the courier still earns its cost. The `GITHUB_TOKEN` expires when the job finishes, its pushes start no new workflow run, and a push that changes a workflow file needs a credential that the job token lacks. In August 2026, one author claims an attack that makes a Claude Code agent on Opus 5 run planted code in auto mode 80% of the time. Sources: [The outbox: agents that hold no credentials at all](https://tinysystems.io/blog/the-outbox/) (2026-08-29); [Security Architecture | GitHub Agentic Workflows](https://github.github.com/gh-aw/introduction/architecture) (date not shown); [GITHUB_TOKEN - GitHub Docs](https://docs.github.com/en/actions/concepts/security/github_token) (date not shown); [Safe Outputs (Pull Requests) | GitHub Agentic Workflows](https://github.github.com/gh-aw/reference/safe-outputs-pull-requests) (date not shown); [Breaking Claude Code Opus 5 Auto Mode](https://simonwillison.net/2026/Aug/27/breaking-claude-code-opus-5-auto-mode/) (2026-08-27).
+
+- When the agent runs in a GitHub Actions job, use the safe outputs of GitHub Agentic Workflows before you build a courier. The agent job runs with read-only permissions, and separate jobs create the issue, the comment, or the pull request. Build your own courier when the agent runs outside a GitHub Actions job, for example in a long-lived pod.
 - Run the courier outside the agent's sandbox, with a token scoped to the target repository and as short-lived as the platform allows.
 - Read bundles through an argv-only channel and never interpolate agent-written text into a shell command. The bundle name allow-list is part of the pattern, not decoration.
 - Rebase in the courier. A bundle made from an old clone can carry stale workflow files, and some CI tokens are not allowed to push changes to workflows even incidentally.
@@ -4965,6 +4992,8 @@ mv memories/.consensus.tmp memories/consensus.md
 
 ## How to use it
 
+**Currency (December 2026):** No page that the review read tests the relay document on a current frontier model. A harness report of Anthropic used a structured handoff at each context reset, and then dropped the resets after Claude Opus 4.5: the build ran as one continuous session with automatic compaction. The pattern earns its cost when each cycle is a fresh session, when the run must survive a crash or a restart, or when several agents share one state. A hand-off that nothing reads is lost: on a toy support-desk benchmark of Anthropic with a countdown of tokens, Claude wrote hand-off notes that nothing picked up. Sources: [Harness design for long-running apps](https://www.anthropic.com/engineering/harness-design-long-running-apps) (2026-03-24); [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (2026-12-08).
+
 **Best for:**
 
 - Long-running autonomous agent loops (multi-cycle, multi-day execution)
@@ -5053,7 +5082,7 @@ mv memories/.consensus.tmp memories/consensus.md
 
 - [Anthropic Engineering: Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)
 - [Claude Code CLI reference](https://code.claude.com/docs/en/cli-reference) — no `--context` flag exists; the closest primitives are `--append-system-prompt-file`, `-c`/`--continue`, and `-r`/`--resume`
-- [BabyAGI](https://github.com/yoheinakajima/babyagi) — early task-loop example with persistent task artifacts
+- [BabyAGI](https://github.com/yoheinakajima/babyagi) — the original of March 2023 introduced task planning for autonomous agents; the page says that the project is archived and moved to the `babyagi_archive` repository
 - Related: [Filesystem-Based Agent State](filesystem-based-agent-state.md) — for checkpointing within a single cycle. Distinct from that pattern: the relay document is a structured cross-cycle handoff with a directed next action, not a general state checkpoint.
 - Related: [Continuous Autonomous Task Loop Pattern](continuous-autonomous-task-loop-pattern.md) — that pattern runs the loop itself; this pattern defines what passes between cycles. Distinct from it: the relay document carries phase, decisions, and convergence state, not just task selection.
 - Related: [Proactive Agent State Externalization](proactive-agent-state-externalization.md) — for agents that self-initiate state writes
@@ -5133,6 +5162,8 @@ graph TD
 
 ## How to use it
 
+**Currency (December 2026):** No page that the review read tests the full layer on a model of 2026. The only evaluated part, a governance layer that intercepts the output of each agent, ran in simulation on open-source models of 2025. Pages of 2026 support the parts: agents that share a codebase can make incompatible changes, deterministic rules belong in code, and a gateway can check policy on every call. A team of 1,000 agents on an early version of Claude Fable 5.2 ran under a classifier that can block each tool call; the page shows a governance layer above the agents, and no arbitration. The pattern earns its cost when more than one agent team acts on the same resources, the recommendations carry a shared resource identifier, and the rule that decides each conflict is deterministic. Sources: [Multi-agent coordination patterns: Five approaches and when to use them](https://claude.com/resources/articles/multi-agent-coordination-patterns) (2026-04-10); [How Anthropic's engineers turn ideas into AI agents](https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents) (2026-12-07); [Safely scaling multi-agent teams with Claude Fable 5.2](https://claude.dev/blog/safely-scaling-multi-agent-teams-with-fable-5-2) (2026-11-09); [The state of MCP security in 2026](https://techcommunity.microsoft.com/blog/microsoft-security-blog/the-state-of-mcp-security-in-2026/4531327) (2026-06-26).
+
 **Applicable when:**
 
 - More than one agent (or team) independently assesses/acts on the same
@@ -5210,13 +5241,15 @@ The governance layer operates as middleware that wraps the agent tool-calling in
 
 - **Evidence Grade:** medium
 - **Most Valuable Findings:**
-  - SCITT architecture (IETF RFC 9334) validates the append-only signed receipt pattern for supply chain integrity
+  - SCITT architecture (IETF RFC 9943, June 2026) defines signed statements in an append-only transparency ledger for supply chain integrity; RFC 9334 is the remote attestation (RATS) architecture, and Internet-Drafts of 2026 profile SCITT for AI-agent action receipts
   - OWASP's Agentic AI Threats and Mitigations guide (February 2025) covers logging and traceability as part of agent security hygiene, though neither it nor the OWASP Top 10 for Agentic Applications (ASI01-ASI10) lists lack of an audit trail as a named top vulnerability
 - **Unverified / Unclear:** Long-term storage and verification overhead at scale needs more production data
 
 ## How to use it
 
-- Apply to any agent framework that supports tool-calling middleware (LangChain, CrewAI, MCP, etc.)
+**Currency (December 2026):** The pattern names no model, and its mechanism does not depend on one. The reference SDK signs cloud receipts on its server and local receipts with Ed25519 or ES256, and says that only 8 of its 29 integrations can stop an action: the others sign after the fact. Tracekit signs each call, decision, and result through a signer that the agent cannot reach, and says that a verified run proves that the record is intact, not that a result is true. An Internet-Draft of August 2026 profiles SCITT for AI-agent action receipts and makes the same narrow claim. The pattern earns its cost when a party outside your team must verify what an agent did, the signer runs outside the agent's reach, and the integration can block a call before it runs. Sources: [jagmarques/asqav-sdk](https://github.com/jagmarques/asqav-sdk) (date not shown); [Cygnux-Labs/Tracekit](https://github.com/Cygnux-Labs/Tracekit) (date not shown); [A SCITT Profile for AI-Agent Action Receipts](https://datatracker.ietf.org/doc/html/draft-noa-scitt-ai-agent-receipt-01) (date not shown).
+
+- Apply the middleware only to an integration whose hook can block a call before it runs. The reference SDK rates each integration by coverage: a hook of the harness such as Claude Code can block, a callback of CrewAI blocks with `fail_closed` on, and a callback of LangChain or LlamaIndex only observes, so the SDK signs after the fact
 - Define policies in YAML specifying which tools are allowed, rate limits, and data access rules
 - Store signed receipts locally or export to a compliance system
 - Use for EU AI Act Article 12 (record-keeping) and SOC2 audit evidence
@@ -5327,7 +5360,7 @@ Off-the-shelf coding agents (e.g., Devin, Claude Code, Cursor) are either:
 
 - **Too generic** - Not deeply integrated with company-specific dev environments, tools, and workflows
 - **Vendor-locked** - Tightly coupled to one model provider, limiting flexibility and creating dependency
-- **Limited context** - Cannot access internal infrastructure, private repos, or company-specific tooling
+- **Limited context** - Cannot access internal infrastructure, private repos, or company-specific tooling, unless you run the agent on your own infrastructure or embed its loop in your service
 
 Companies need coding agents that:
 
@@ -5398,6 +5431,8 @@ flowchart TD
 
 ## How to use it
 
+**Currency (December 2026):** Most of the parts that this pattern tells you to build are now options of the vendor harness, and no page that the review read measures a custom build against them on a named model. Claude Code runs cloud sessions on infrastructure that you operate through self-hosted environments, which are in public beta and off by default. Its Agent SDK embeds the same agent loop in a Python or TypeScript service, and Managed Agents run the loop in an Anthropic-managed cloud sandbox or a self-hosted sandbox. The Bash sandbox of Claude Code is off until you turn it on and is not a security boundary, so a sandbox of your own still earns its cost when you need that boundary. The Agent SDK of Anthropic names no other model provider on its overview page, so a path to switch between vendors still needs your own abstraction. Sources: [Self-hosted environments](https://code.claude.com/docs/en/self-hosted-environments) (modified 2026-11-12); [Agent SDK overview](https://platform.claude.com/docs/en/api/agent-sdk/overview) (modified 2026-12-02); [Bash sandboxing overview](https://code.claude.com/docs/en/sandboxing) (modified 2026-12-14).
+
 **Architecture Components:**
 - **Sandbox provider**: Modal, sprites.dev, or custom container orchestration
 - **WebSocket server**: For real-time bidirectional communication
@@ -5419,10 +5454,10 @@ flowchart TD
 
 **Why Custom vs. Off-the-Shelf:**
 - Off-the-shelf agents (Devin, Cursor) work great for generic tasks
-- But they can't deeply integrate with your company's specific infrastructure
+- But by default they cannot deeply integrate with your company's specific infrastructure, unless you run them on your own infrastructure or embed their loop in your service
 - Building custom lets you optimize for your workflows, tools, and security requirements
 
-**When off-the-shelf suffices (2026 update):** the integration gap has narrowed. Claude Code now supports self-hosted environments and cloud sessions on company infrastructure (`--environment ccpool_...`), and agent SDKs let you embed the agent loop in your own service. Before building, check whether a vendor agent plus your own runner gives you the sandbox control and internal access you need; build custom when you also need real-time streaming UX, model-agnostic switching, and bespoke feedback loops.
+**When off-the-shelf suffices:** before you build, check whether a vendor agent on a runner that you operate gives you the sandbox control and the internal access that you need. Build custom when you also need a real-time progress view of your own, switching between model vendors, and feedback loops of your own.
 
 **Sourced adoption evidence:** Ramp reports that roughly 30% of all pull requests merged to their frontend and backend repos are written by their in-house agent Inspect.
 
@@ -5471,7 +5506,7 @@ Invert the monitoring direction: alert on missing success instead of on errors.
 - A freshness checker knows each tracked task, its cadence, and its staleness window. It scans the most recent log per task: sentinel present and recent means FRESH; missing, stale, or sentinel-less files a finding.
 - Findings land in the agent's own task queue — the place the operator already reads — not a separate dashboard nobody opens.
 - A per-task `manual` flag exempts on-demand jobs from staleness, so the watchdog doesn't cry wolf on tasks that legitimately run irregularly.
-- The checker runs from a different cadence than the jobs it watches (a weekly audit plus on-demand), which answers who-watches-the-watchman without new infrastructure.
+- The checker runs from a different cadence than the jobs it watches. In the source workspace, a daily task of the operating system runs it.
 
 ```pseudo
 for task in tracked_tasks:
@@ -5492,7 +5527,9 @@ for task in tracked_tasks:
 
 ## How to use it
 
-Worth adopting once a workspace has two or more scheduled agent jobs. Requirements: durable per-run logs, a success-sentinel convention written into every job's instructions, and a checker invoked by a cadence you already trust (a recurring self-audit is the natural host). Tune staleness windows per task — a 2-hourly job and a weekly job need different definitions of "late."
+**Currency (December 2026):** The pattern names no model, and its watchdog does not depend on one. The source changed the checker: it runs daily as a task of the operating system with a `RUNNING` state, and since 2026-09-24 it judges a task with an artifact by what it produces first. The source says that the scheduled-tasks feature of the agent app does not fire on some systems, so the scheduler of the operating system is the durable path. A post of April 2026 describes the silent failure of cron jobs that start agent workflows, and a service sells the same check-in for scheduled agents. The pattern earns its cost when each job writes a sentinel as its last act and a checker outside the job scans for it. Sources: [agent-workspace-architecture/META_ARCHITECTURE.md](https://github.com/jimy-r/agent-workspace-architecture/blob/main/META_ARCHITECTURE.md) (modified 2026-11-01); [Event-Driven Agent Scheduling: Why Cron + REST Calls Fail for Recurring AI Workloads](https://tianpan.co/blog/2026/04/17/event-driven-agent-scheduling-cron-failure-message-queue) (2026-04-17); [CronObserver – Know when your AI agents silently fail](https://cronobserver.com) (date not shown).
+
+Worth adopting once a workspace has two or more scheduled agent jobs. Requirements: durable per-run logs, a success-sentinel convention written into every job's instructions, and a checker that a scheduler runs on its own cadence. In the source workspace, a daily task of the operating system runs the checker. On a system where the scheduled-tasks feature of the agent does not fire on its own, the scheduler of the operating system is the durable host. Tune staleness windows per task — a 2-hourly job and a weekly job need different definitions of "late."
 
 ## Trade-offs
 
@@ -5735,9 +5772,12 @@ graph TD
 
 ## How to use it
 
+**Currency (December 2026):** The reference compiler changed its mechanism: it now has two lifecycles. It scaffolds a topology to the files of a platform, or it hands an execution brief to the coding agent, which enacts the topology with its own sub-agents and writes no files. In December 2026 Claude Code is its one supported target, and Codex, Cursor, and a workflow script are experimental. No page that the review read tests a declarative topology on a current frontier model, and a preprint of 2026 reports in its abstract that architectures by experts beat generated architectures on its diagnostic dataset. The pattern earns its cost when one declared topology must serve more than one target, or when a team wants one reviewable file for the topology that its coding agent enacts. Sources: [GitHub - agentopology/agentopology: Harness as code — the Terraform for AI agents.](https://github.com/agentopology/agentopology) (date not shown); [The Illusion of Multi-Agent Advantage](https://arxiv.org/abs/2606.13003) (2026-06-11).
+
 - **Start with a common pattern**: Pipeline, fan-out/fan-in, or supervisor are good first topologies. Express the agent graph declaratively before writing any imperative glue.
-- **Compile to your target**: Use a binding/compiler to emit the platform-specific configuration or code. If your framework is not yet supported, the AST is a clean compilation target.
-- **Enforce gates declaratively**: Rather than sprinkling approval logic throughout your code, declare gates at specific flow positions. The compiler maps them to each platform's strongest enforcement mechanism.
+- **Choose one of two lifecycles**: Scaffold the topology to emit the configuration files of a target, or hand the validated topology to your coding agent as an execution brief. The agent then enacts the topology with its own sub-agents and writes no files.
+- **Check the targets of the compiler**: In December 2026 the reference compiler supports Claude Code only, and keeps Codex, Cursor, and a workflow script as experimental targets. A topology that must run on another framework needs a new binding, or the team writes the port by hand.
+- **Enforce gates declaratively**: Rather than sprinkling approval logic throughout your code, declare gates at specific flow positions. A scaffolded gate becomes a hook that the platform runs. A gate in an execution brief is an evidence contract, so keep a gate that needs mechanical enforcement on the scaffold path.
 - **Version the topology**: The declarative file is small, diffable, and reviewable. Check it into version control alongside your code.
 - **Visualize before running**: Generate a diagram from the topology to verify the agent graph matches your intent before deploying.
 
@@ -5944,6 +5984,8 @@ graph TD
 
 ## How to use it
 
+**Currency (December 2026):** The mechanism is now built into the auto mode of two harnesses. Claude Code counts the blocks of its classifier: after 3 blocks in a row or 20 in total, auto mode pauses and Claude Code resumes prompting, and the thresholds are not configurable. Qoder CLI turns the next action into an authorization prompt when consecutive block verdicts reach its limit. The two pages describe a count of blocks in a session and no counter per tool, and a non-interactive run of Claude Code with no permission host continues past a threshold. The pattern earns its cost outside these auto modes, and when you want a counter per tool or a fallback in a non-interactive run. Sources: [Choose a permission mode - Claude Code Docs](https://code.claude.com/docs/en/permission-modes) (modified 2026-12-14); [Permissions - Qoder Documentation](https://docs.qoder.com/cli/permissions) (date not shown).
+
 - **Per-conversation tracking:** Denial counters reset at session start. No state persists across conversations.
 - **Subagent isolation:** Subagents maintain their own local denial tracking since their state writes may be no-ops in the parent.
 - **Configurable thresholds:** Different tools may warrant different thresholds. Shell access might escalate after 2 denials; file reads after 5.
@@ -5955,9 +5997,9 @@ graph TD
 - CI/CD agents that need certain tools to complete their task
 - Long-running interactive sessions where approval fatigue is likely
 
-**Harness context (as of October 2026):**
+**Harness context (as of December 2026):**
 
-Mainstream harnesses ship the ingredients but not the loop. Claude Code offers permission modes (including `dontAsk`, which denies anything that would need approval when running unattended) and persistent permission rules, but no repeated-denial auto-escalation; its documentation describes permission configuration only. Cline and Roo Code expose auto-approval tiers and `alwaysAllowRules`. No framework surveyed ships denial-count escalation natively, so expect to implement the counter yourself in a tool-permission hook or middleware.
+Two harnesses ship a denial-count escalation in their auto mode, and a classifier gives the verdicts there instead of you. In Claude Code, auto mode pauses after 3 blocks in a row or 20 blocks in total, and Claude Code resumes prompting; the thresholds are not configurable. Qoder CLI trips a circuit breaker when consecutive block verdicts reach its limit: the next action becomes an authorization prompt. These counters count blocks in a session, not denials per tool. In a non-interactive run of Claude Code with no permission host, Claude keeps working past a threshold. When `permissions.denyInsteadOfPrompting` is on, the turn ends after 20 consecutive blocked or refused calls. Claude Code also offers `dontAsk`, which denies anything that would prompt, and persistent permission rules in settings files. Cline and Roo Code offer auto-approval settings. Outside these auto modes, implement the counter yourself in a tool-permission hook or middleware.
 
 ## Trade-offs
 
@@ -5967,7 +6009,7 @@ Mainstream harnesses ship the ingredients but not the loop. Claude Code offers p
 ## References
 
 - [AI Agent Patterns Playbook — Pattern 70: Denial Tracking](https://github.com/muriloscigliano/ai-playbook) — the playbook that proposes this technique (Pattern 70 of 78); a personal repository with no other known adoption, so treat it as one author's proposal rather than a field-tested practice
-- [Claude Code permissions documentation](https://code.claude.com/docs/en/permission-modes) — permission modes and persistent rules, including `dontAsk` for unattended runs; no denial-count escalation
+- [Claude Code permissions documentation](https://code.claude.com/docs/en/permission-modes) — permission modes and persistent rules, including `dontAsk` for unattended runs; auto mode resumes prompting after 3 blocks in a row or 20 blocks in total
 - Related: [Human-in-the-Loop Approval Framework](/patterns/human-in-loop-approval-framework) — complementary pattern for initial approval gates
 - Related: [Hook-Based Safety Guard Rails](/patterns/hook-based-safety-guard-rails) — external interceptors that can enforce denial policies
 - Related: [Sandboxed Tool Authorization](/patterns/sandboxed-tool-authorization) — scoped permissions that limit what escalation can grant
@@ -6195,7 +6237,7 @@ After every code change:
 2. Resolve the security issues that the build reports before you continue, so that a failure does not reach the next change.
 ```
 
-For deterministic enforcement, gate the stop of the turn instead of the prompt. Claude Code Stop hooks run a check as a script and block the turn from ending until it passes; the official guidance states that unlike CLAUDE.md instructions, which are advisory, hooks are deterministic. Wiring `make security-scan` into a Stop hook makes the scanner impossible to skip:
+For deterministic enforcement, gate the stop of the turn instead of the prompt. A Claude Code `Stop` hook runs your script each time Claude tries to end its turn, and sends Claude back to work when the script exits with code 2. The guidance of December 2026 sorts each instruction in two kinds: a line in `CLAUDE.md` is non-deterministic, and the model can decide not to follow it; a hook is deterministic, and the harness runs it every time. Wiring `make security-scan` into a Stop hook means that the model cannot skip the scanner. The harness ends the turn after eight blocked stops in a row with no tool call between them, so raise `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` or let a person review a turn that stays blocked:
 
 ```json
 {
@@ -6223,10 +6265,12 @@ graph TD
 
 ## How to use it
 
+**Currency (December 2026):** The deterministic loop still earns its cost in Claude Code: the guidance says that Claude stops when the work looks done unless it has a check to run. The guidance of 2026-12-11 sorts a hook as a deterministic instruction that the harness executes every time, and a line in CLAUDE.md as a guideline with no guarantee. A Stop hook that exits with code 2 sends Claude back to work, but the harness ends the turn after eight blocked stops in a row with no tool call between them. Claude Code now ships an opt-in security-guidance plugin: its per-edit check is a deterministic string match, its other reviews use a model, and no layer blocks a write. The vendor says to pair the plugin with a hook that blocks or a CI check, so your scanners in the Stop hook stay the deterministic control. Sources: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-11); [Hooks reference](https://code.claude.com/docs/en/hooks) (modified 2026-12-11); [Catch security issues as Claude writes code](https://code.claude.com/docs/en/security-guidance) (modified 2026-12-10).
+
 1. **Inner Loop (Development)**:
    
 - Integrate existing security scanning tools into your build target
-   - Configure agent instructions to run build after every change
+   - Enforce the build with a `Stop` hook that exits with code 2 when the build fails; the instruction to run the build stays a guideline
    - Let the agent see security tool output and iterate
 
 2. **Outer Loop (CI/CD)**:
@@ -6237,7 +6281,7 @@ graph TD
 3. **Implementation Steps**:
    
 - Add security scanning tools to Makefile/package.json/build script
-   - Update agent configuration (AGENTS.md/Cursor rules) to mandate build execution
+   - Add the `Stop` hook to `.claude/settings.json` in Claude Code, or to the hook mechanism of your harness; a rule in AGENTS.md or Cursor rules is a request that the model can skip
    - Ensure security tools exit with non-zero codes on violations
 
 ## Trade-offs
@@ -6256,7 +6300,7 @@ graph TD
 ## References
 
 * [Geoffrey Huntley's blog post on secure code generation](https://ghuntley.com/secure-codegen/) (2025-09-03) - primary source; full content is behind a subscription paywall, so the specific build-loop advice cannot be verified publicly
-* [Claude Code best practices](https://code.claude.com/docs/en/best-practices) - public corroboration of the gating mechanism: "Give Claude a check it can run: tests, a build" and "a Stop hook runs your check as a script and blocks the turn from ending until it passes"; "Unlike CLAUDE.md instructions which are advisory, hooks are deterministic"
+* [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-11) - public corroboration of the gating mechanism: "Give Claude something it can run that comes back pass or fail" and "a Stop hook runs your script whenever Claude tries to end its turn, and sends Claude back to work if the script exits with code 2"; the page sorts a hook as a "Deterministic" instruction and a line in CLAUDE.md as "Non-deterministic"
 * Lance Martin (Anthropic), [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (December 8, 2026) - avoid boosters such as IMPORTANT, MUST, and CRITICAL, which are a secondary, uncalibrated effort signal on newer models
 * [SLSA (Supply-chain Levels for Software Artifacts)](https://slsa.dev) - Framework for supply chain security
 * [Build Systems à la Carte (Mokhov, Mitchell, Peyton Jones, ICFP 2018)](https://dl.acm.org/doi/10.1145/3236774) - Formal build system theory including incremental recomputation and dependencies
@@ -6342,6 +6386,8 @@ The key insight is layered defense: deterministic rules catch known patterns che
   - Effectiveness against adversarial evasion techniques (e.g., encoding variations, Unicode obfuscation) has not been systematically benchmarked.
 
 ## How to use it
+
+**Currency (December 2026):** Deterministic rules still earn their cost as a first pass on known signatures, and not as the only detector. Entry MCP03 of the OWASP (Open Worldwide Application Security Project) MCP Top 10 defines five static indicators, updated on 2026-07-29, and the guide of Microsoft says to scan tool definitions with them before deployment. Snyk writes that its engine combines deterministic rules with several models, and that regex-only scanners miss behavioral prompt injection. Elastic writes that obfuscation hides payloads from simple regex searches. The rule library that this pattern cites shows no adopter and no benchmark on 2026-12-15, so add a model-based layer behind the rules and maintain the rules. Sources: [MCP03: Tool Poisoning - OWASP MCP Top 10 Security Guidance for Azure](https://microsoft.github.io/mcp-azure-security-guide/mcp/mcp03-tool-poisoning) (modified 2026-11-29); [Snyk Finds Prompt Injection in 36%, 1467 Malicious Payloads in a ToxicSkills Study of Agent Skills Supply Chain Compromise](https://snyk.io/blog/toxicskills-malicious-ai-agent-skills-clawhub) (2026-02-05); [AI agent security: Detect prompt injection in GenAI logs](https://www.elastic.co/security-labs/blog/prompt-injection-detection-ai-agents) (2026-11-23).
 
 1. **Choose interception points** based on your agent framework:
    - Tool descriptions (scan when tools are registered)
@@ -6919,6 +6965,8 @@ graph TD
 
 ## How to use it
 
+**Currency (December 2026):** The pattern names no model: the demo of the reference implementation uses no API key and no AI calls, and the consensus engine makes zero LLM calls. The preprint of the author (2026-09-07) reports five machines over June and July 2026 and calls the study an N=1 case with no comparative baseline. The follow-up of 2026-11-06 reports more than 22,000 bus messages in 103 days on seven machines, with bus traffic growing, but text-rail acknowledgement held for 46% of commits. No page that this review read compares two rails with one rail, and the evaluation harness of the repository measures the consensus engine, not the bus. The pattern earns its cost when agents on separate machines share one synced folder and one chat that humans read, each message has a stable id, and ACK timestamps are in UTC. Sources: [Operating a Human-Governed Multi-Machine LLM Agent Fleet: An Experience Report | Zenodo](https://doi.org/10.5281/zenodo.22639714) (2026-09-07); [Coordination Decay: 103 Days of a Seven-Machine LLM Agent Fleet](https://huggingface.co/blog/TonyDzi/coordination-decay-103-days-of-a-seven-machine-llm) (2026-11-06).
+
 **Use it when:**
 
 - Two or more agents run on separate machines, networks, or operators' laptops.
@@ -6948,6 +6996,7 @@ graph TD
 - Two integrations to build and keep alive, and the health of each must be monitored separately.
 - Large payloads must be externalized to access-controlled storage; both rails carry the same opaque reference and integrity digest.
 - Secrets require an encrypted envelope or a capability/reference safe for both rails. Never silently downgrade a message to one rail; if no safe common envelope exists, use a different delivery design.
+- **Counter-evidence from the fleet of the author.** A follow-up study of 103 days on seven machines reports more than 22,000 bus messages and bus traffic that kept growing. The same study reports that text-rail acknowledgement held for 46% of commits, and that a third of the task and acknowledgement pairs had negative latency because machines wrote local time. The ACK ledger of this pattern is a rule that depends on discipline, so write timestamps in UTC and keep an append-only copy of the ledger.
 
 ## References
 
@@ -6959,7 +7008,7 @@ graph TD
 **Implementation note (author affiliation: I maintain the repository below).**
 
 - [claude-consensus](https://github.com/Palo-Alto-AI-Research-Lab/claude-consensus) — the reference implementation the evidence in this entry comes from: the bus, the ACK discipline, and the consensus protocol built on top of it.
-- [FAILURE-MODES.md](https://github.com/Palo-Alto-AI-Research-Lab/claude-consensus/blob/main/docs/FAILURE-MODES.md) — nine production failure modes, each of which occurred before the guard that now prevents it.
+- [FAILURE-MODES.md](https://github.com/Palo-Alto-AI-Research-Lab/claude-consensus/blob/main/docs/FAILURE-MODES.md) — the catalog of sixteen failure modes. The preprint reports nine of them, each of which occurred before the guard that now prevents it.
 - [EVALS.md](https://github.com/Palo-Alto-AI-Research-Lab/claude-consensus/blob/main/docs/EVALS.md) — the offline, zero-token evaluation harness and its measured output.
 
 ---
@@ -7039,13 +7088,15 @@ async def reasoner(utterance, turn, cancel):
 
 ## How to use it
 
+**Currency (December 2026):** The split now ships in the platform of one vendor: OpenAI writes that GPT-Live consults frontier models such as GPT-5.5 on a separate asynchronous path, which decouples talking from deeper thinking. Pipecat still marks `LLMWithBackend` as alpha; by default, a frontend service that sets a reasoning default runs at its lowest reasoning effort, and a backend at the default effort of the provider. The paper of 2024 reports a qualitative study on Gemini 1.5 Flash, and no page that the review read gives a number of latency or a result of accuracy on a current model. A text frontend pays one whole inference before it delegates, and a voice model cannot hide an arbitrarily slow response. The pattern earns its cost when a live user needs a reply at once while tool work runs; a batch task needs no split. Sources: [How we built a realtime system for responsive voice AI in six months](https://openai.com/index/continuous-voice-interaction-with-gpt-live) (2026-08-03); [LLM with a Backend](https://docs.pipecat.ai/pipecat/learn/llm-with-backend) (modified 2026-10-29); [Dissecting GPT-Live](https://desh2608.github.io/2026-09-11-dissecting-gpt-live) (2026-09-11).
+
 1. **Write the belief schema first.** Give each field a name and a type: goal, facts, plan, phase, open questions. If the schema is not clear, the split is not ready.
 2. **Assign one writer to each record.** The Reasoner writes the belief. The Talker writes the dialogue history. A late write must never overwrite a field that the other role owns.
 3. **Keep the Talker off the tool path.** Make one generation per turn. If the reply needs a tool, the Talker says that it will check, and the Reasoner runs the tool.
 4. **Derive the wait switch from the belief.** Do not wait on each turn "to be safe". Count the share of turns that wait, and watch the latency of the reply.
 5. **Tag each Reasoner run with its turn.** Commit a result only when its turn is the current turn. Cancel the tools of a superseded run, or let a new request join the run in flight.
 6. **Bound the Talker.** Instruct it to state facts and to make commitments only from the belief. When the user asks for a plan and the belief holds no plan, the Talker waits or asks a question.
-7. **Select a model for each role.** [Budget-Aware Model Routing with Hard Cost Caps](budget-aware-model-routing-with-hard-cost-caps.md) sets the spend limit of each role.
+7. **Select a model for each role, or one model at two effort levels.** By default, Pipecat runs a frontend service that sets a reasoning default at the lowest reasoning effort of the model, and a backend at the default effort of the provider. The frontend can also be a speech-to-speech model that delegates by design, such as GPT-Live of OpenAI. [Budget-Aware Model Routing with Hard Cost Caps](budget-aware-model-routing-with-hard-cost-caps.md) sets the spend limit of each role.
 8. **Test the races.** Cover an interruption during a run, a request that supersedes the run, and a result that arrives after the user changed the topic. The example of Pipecat includes behavioral evals for these cases, such as cancel and replace, partial cancel, and a result during an interruption.
 9. **Compose with the voice and handoff patterns.** [Voice Agent Turn-Taking & Barge-In Handling](voice-agent-turn-taking-barge-in.md) supplies the filler for a slow tool call and the barge-in that a Reasoner run must respect. When the background work needs a person, [Seamless Background-to-Foreground Handoff](seamless-background-to-foreground-handoff.md) carries the context to the foreground.
 
@@ -7775,6 +7826,8 @@ should fail to build rather than run.
 
 ## How to use it
 
+**Currency (December 2026):** The measured support is one corpus of 58 fixtures, recorded on 2026-09-18 on one judgment model, `jev-1.13.0` of TypeSafe, and no page that the review read tests the confidence gap on a current frontier model. The same page says that the gap is in the tail: the verdict-shaped heads have a median confidence of 0.93, near 0.97 for the other heads. The Decisions API of OpenAI, generally available on GPT-6 Luna since 2026-10-22, tells developers to write questions around observable criteria and to set thresholds from labelled examples. The pattern earns its cost when the policy decomposes into observable features and you measure each threshold on your own recorded calls. Sources: [GitHub - doronp/jevc: Compile agent policy prose into deterministic verdict programs: narrow evidence questions for the model, the verdict computed in code](https://github.com/doronp/jevc) (date not shown); [Build more responsive apps with the Decisions API | OpenAI](https://openai.com/index/decisions-api) (2026-10-22); [Decisions | OpenAI API](https://developers.openai.com/api/docs/guides/decisions) (date not shown).
+
 1. **Find the verdict question.** Search your prompts for the place a model is asked for an
    action rather than a fact. It is usually one prompt and it is usually the gate.
 2. **Name the features the written rule already depends on.** Take the prose rule and
@@ -8159,9 +8212,13 @@ gantt
 
 ## How to use it
 
-- Use this for complex, multi-stage tasks requiring sustained attention (multi-hour coding sessions, long-running research, autonomous workflows).
-- Implement supporting patterns first: context auto-compaction, prompt caching, and filesystem-based state.
-- Monitor for coherence degradation indicators—contradictory statements, goal drift, or repetitive loops after 10-15 conversation turns.
+**Currency (December 2026):** The supporting mechanisms are now defaults of the harnesses. Claude Code compacts the conversation as it grows, most current models have a 1M-token window, and Claude Code handles prompt caching for you unless you disable it. Compaction alone does not keep an agent on task across several context windows: the harness of Anthropic for long-running agents adds a progress file, a feature list, and git commits. The time horizon of METR measures the difficulty of a task in human-expert time, not the time that an agent stays coherent; the page of METR is no longer actively updated. The pattern earns its cost when a task spans more than one context window and you keep the state in files. Sources: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-11); [How Claude Code uses prompt caching](https://code.claude.com/docs/en/prompt-caching) (modified 2026-12-10); [Effective harnesses for long-running agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) (2025-11-26); [Task-Completion Time Horizons of Frontier AI Models](https://metr.org/time-horizons) (modified 2026-09-08).
+
+- Use this for complex, multi-stage tasks that span more than one context window (multi-hour coding sessions, long-running research, autonomous workflows). The vendor says that Claude Opus 5.5 is built for long-running agentic coding and that its typical uses include multihour autonomous coding agents.
+- Let the harness do the context management. Claude Code compacts the conversation as it grows, most current models have a 1M-token window, and Claude Code handles prompt caching for you unless you disable it. The OpenAI API has server-side compaction. Add context management of your own only when you build without a harness.
+- Keep the state in files: a progress file, a list of features with their status, and a git commit with a descriptive message at the end of each session. Compaction alone is not sufficient for work across several context windows.
+- Treat the time horizon of METR as a measure of the difficulty of a task in human-expert time, not as the time that an agent stays coherent.
+- Monitor for coherence degradation indicators: contradictory statements, goal drift, or repetitive loops.
 
 ## Trade-offs
 
@@ -8170,7 +8227,7 @@ gantt
 
 ## References
 
-- Primary source for the trend: METR, "Measuring AI Ability to Complete Long Tasks" (arXiv:2503.14499, NeurIPS 2025; revised July 2026) — task time horizons double roughly every 7 months. See also the [time-horizons results page](https://metr.org/time-horizons) (updated September 2026) and the [Time Horizon 1.1 methodology](https://metr.org/blog/2026-1-29-time-horizon-1-1) (January 2026).
+- Primary source for the trend: METR, "Measuring AI Ability to Complete Long Software Tasks" (arXiv:2503.14499, NeurIPS 2025; revised July 2026) — task time horizons double roughly every 7 months. See also the [time-horizons results page](https://metr.org/time-horizons) (updated September 2026) and the [Time Horizon 1.1 methodology](https://metr.org/blog/2026-1-29-time-horizon-1-1) (January 2026).
 - Secondary color, quoted in a largely AI-generated blog post: "Every seven months, we're actually doubling the number of minutes that the AI can work and stay coherent... The latest models can maintain coherence for hours." Described as a "qualitative shift." [Source](https://www.nibzard.com/silent-revolution)
 - Liu et al. (2023). "Lost in the Middle: How Language Models Use Long Contexts." arXiv:2307.03172—Establishes a U-shaped performance curve: information at the beginning and end of context is used more reliably than information in the middle.
 - Packer et al. (2023). "MemGPT: Towards LLMs as Operating Systems." arXiv:2310.08560—Hierarchical memory architecture (primary context, secondary memory, archival) for extended sessions.
@@ -8259,6 +8316,8 @@ function isPersistedExternalCliAuthProfile(params: {
 
 ## How to use it
 
+**Currency (December 2026):** The OpenClaw file keeps the MiniMax owner, the refresh fence, and the cache of 15 minutes on 2026-12-15. A commit of 2026-12-13 removed the source comments that the code blocks above hold. Malware now collects the authentication files of AI tools, and on macOS a process of the user can read the credential of the Claude Code CLI from the keychain with no prompt. The pattern earns its cost when the agent runs on the machine of the user, reads no untrusted input, and the user agrees to the copy. For an agent that reads untrusted input, keep the credential outside the agent process with a credential broker or an outbox. Sources: [openclaw/src/agents/auth-profiles/external-cli-sync.ts at main · openclaw/openclaw · GitHub](https://github.com/openclaw/openclaw/blob/main/src/agents/auth-profiles/external-cli-sync.ts) (date not shown); [Infostealers Are Targeting AI: What Aokigahara Infostealer Reveals About the New Developer Attack Surface](https://blog.checkpoint.com/ai-security/infostealers-are-targeting-ai-what-aokigahara-infostealer-reveals-about-the-new-developer-attack-surface) (2026-10-23); [Skipping the lock: A Claude Code CLI weakness lets any macOS process read stored credentials](https://www.silverfort.com/blog/skipping-the-lock-a-claude-code-cli-weakness-lets-any-macos-process-read-stored-credentials) (2026-07-28); [Breaking Claude Code Opus 5 Auto Mode](https://simonwillison.net/2026/Aug/27/breaking-claude-code-opus-5-auto-mode/) (2026-08-27).
+
 1. **Identify credential sources**: Map external tools that store credentials for the same providers (Anthropic, OpenAI, etc.).
 2. **Implement credential readers**: For each source, write a function that reads credentials from its secure store (keychain, config file).
 3. **Define profile IDs**: Assign stable IDs to each external source (e.g., `minimax-cli`, one profile per provider plugin).
@@ -8302,7 +8361,7 @@ This pattern is a convenience, not a security hardening. Sync copies raw credent
 - [OpenClaw CLI credential readers](https://github.com/openclaw/openclaw/blob/main/src/agents/cli-credentials.ts) - Codex, MiniMax, and Gemini readers
 - [OpenClaw credential types](https://github.com/openclaw/openclaw/blob/main/src/agents/auth-profiles/types.ts) - Type definitions
 - RFC 6749: [OAuth 2.0 Authorization Framework](https://datatracker.ietf.org/doc/html/rfc6749) - Refresh token semantics
-- RFC 9700: [OAuth 2.0 Security Best Current Practice](https://datatracker.ietf.org/doc/html/rfc9700) - Token storage, expiry, and protection guidance
+- RFC 9700: [Best Current Practice for OAuth 2.0 Security](https://datatracker.ietf.org/doc/html/rfc9700) - Token storage, expiry, and protection guidance
 - Related: [PII Tokenization](/patterns/pii-tokenization) for credential security patterns
 - Contrasting alternative: [Local-First Credential Broker](local-first-credential-broker.md) - injects credentials at the network layer, so the agent never holds the raw secret
 - Contrasting alternative: [Credential-Free Outbox](credential-free-outbox.md) - publishes through a separate job that holds the token, so the agent never holds a credential that can publish
@@ -9184,8 +9243,9 @@ Polling must be a pure read with no side effects, so a nervous caller can check
 as often as it likes.
 
 First-party alternatives now cover part of this need. Claude Code Remote
-Control delegates cloud sessions to a local machine, and Routines or desktop
-scheduled tasks run work without the developer present. Reach for those when
+Control runs the session on your machine and shows it in a web or mobile
+window, and Routines or desktop scheduled tasks run work without the
+developer present. Reach for those when
 the agent platform is the same vendor on both sides. The spool design still
 wins when the host side is your own daemon with a custom operation whitelist,
 when you need a durable audit trail of every request, or when the cloud side is
@@ -9208,6 +9268,8 @@ not a Claude product at all.
   filesystem-watch trigger is implementation-specific and unmeasured here.
 
 ## How to use it
+
+**Currency (December 2026):** Claude Code now has first-party ways to run work on your machine: Remote Control drives a local session from another device, and Desktop scheduled tasks run while the app is open. Cloud scheduled tasks, formerly routines, run in the cloud, with no access to your local files. Remote Control makes outbound requests only and opens no inbound port, but the computer has to stay on and the `claude` process has to keep running. The spool design still earns its cost when the agent runs in a sandbox that Remote Control cannot drive, or when tasks must outlive the sandbox. It also earns its cost when the host needs its own operation whitelist and a durable record of each request. Sources: [Continue local sessions from any device with Remote Control](https://code.claude.com/docs/en/remote-control) (modified 2026-12-14); [Schedule recurring tasks in Claude Code Desktop](https://code.claude.com/docs/en/desktop-scheduled-tasks) (modified 2026-12-09); [Automate work with scheduled tasks](https://code.claude.com/docs/en/routines) (modified 2026-12-14).
 
 Reach for this when **the agent and the work live in different trust or
 lifetime domains** and the work must happen on specific hardware:
@@ -9260,8 +9322,8 @@ gives durability; it gives no safety on its own.
 - [cowork-to-code-bridge](https://github.com/abhinaykrupa/cowork-to-code-bridge)
   — a working implementation, maintained by this pattern's author.
 - [Claude Code Remote Control](https://code.claude.com/docs/en/remote-control) —
-  first-party cloud-to-local delegation for Claude sessions.
-- [Claude Code Routines](https://code.claude.com/docs/en/routines) and
+  first-party sessions that run directly on your machine; the web and mobile interfaces are a window into that local session.
+- [Claude Code: scheduled tasks, formerly routines](https://code.claude.com/docs/en/routines) and
   [desktop scheduled tasks](https://code.claude.com/docs/en/desktop-scheduled-tasks)
   — vendor-managed alternatives for running work away from the developer's
   interactive session.
@@ -10345,6 +10407,8 @@ return final_score, subscores, comments
 
 ## How to use it
 
+**Currency (December 2026):** Sources of 2026 support a judge that scores a patch against explicit criteria: one preprint reports that rubric rewards "preserve pass@1 while significantly improving patch and trajectory quality". In internal testing on structured file generation, outside RL, a separate grader with a rubric at Anthropic "improved task success by up to 10 points over a standard prompting loop". Two parts are contested: a second preprint says that a linear combination of criterion scores rests on assumptions that are unreliable when the criteria are heterogeneous. NVIDIA warns that "Too much shaping can teach the model to optimize the checklist instead of the task", and Anthropic's guide says to "choose the fastest, most reliable, most scalable method: Code-based grading". The pattern earns its cost for criteria that code cannot grade, with a judge that is different from the policy; grade tests, style, benchmarks, and static analysis with code first. Sources: [What Makes a Good Rubric Reward? Reinforcement Learning for Coding Agents Beyond Correctness](https://arxiv.org/abs/2612.16829) (2026-12-10); [RLVR$^{2}$: Reinforcement Learning with Verifiable Rubric-based Ranking](https://arxiv.org/abs/2609.23457) (modified 2026-11-24); [How the Claude Code team thinks about verification](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification) (2026-11-16); [Mastering Agentic Techniques: AI Agent Reinforcement Learning](https://developer.nvidia.com/blog/mastering-agentic-techniques-ai-agent-reinforcement-learning) (2026-07-01); [Define success criteria and build evaluations](https://platform.claude.com/docs/en/test-and-evaluate/define-success) (date not shown).
+
 - **Critic Dataset Collection:** Gather examples of good vs. bad code patches, labeled along each subcriterion.
 - **Critic Training:** Fine-tune a small LLM (e.g., 1–2 B parameters) to produce sub-scores and CoT justifications.
 - **Integration into RL Loop:** Replace or augment the existing binary "tests-passed" reward with `inference_healed_reward(patch)`.
@@ -10360,6 +10424,7 @@ return final_score, subscores, comments
 - **Cons/Considerations:**
   - **Compute Overhead:** Each reward invocation may involve running tests, linters, benchmarks, and a static analysis, adding latency.
   - **Critic Maintenance:** As coding standards or security rules evolve, retrain or update the critic models and rubrics.
+  - **Reward Hacking and Over-Shaping:** A shaped reward with many sub-scores gives the policy more to game. NVIDIA's guide warns that "Too much shaping can teach the model to optimize the checklist instead of the task." A preprint of 2026 on verifiable rubric-based ranking says that a linear combination of criterion scores rests on assumptions that are unreliable when the criteria are semantically heterogeneous. Anthropic's guide says to "choose the fastest, most reliable, most scalable method: Code-based grading", and tests, linters, benchmarks, and static analyzers are checks that code can run.
 
 ## References
 
@@ -10885,13 +10950,15 @@ The control points are the record schema (the attribution keys are mandatory, so
 
 ## How to use it
 
+**Currency (December 2026):** The pattern names no model, and no page that this review opened tests it on one. On a Pro, Max, Ultra, Team, or Enterprise plan, Claude Code shows usage per loop, skill, subagent, plugin, and MCP server, and its cost counter carries agent and skill attributes. Claude Code keys a loop by the prompt of its task, but the figures come from the local session history of one machine. A guide of 2026 still tells you to tag each call at the call site, a gateway of 2026 reserves budget before each request, and the price table of the reference is dated 2024-03-01. The pattern earns its cost when you need one key across harnesses and providers, or a cap that binds one intent. Sources: [Manage costs effectively](https://code.claude.com/docs/en/costs) (modified 2026-12-10); [Monitoring](https://code.claude.com/docs/en/monitoring-usage) (modified 2026-12-11); [How to track LLM costs (2026): A playbook for per-user, per-feature, and per-agent-run attribution](https://www.braintrust.dev/articles/how-to-track-llm-costs-2026) (date not shown); [Building Real-Time AI Cost Controls with agentgateway](https://www.solo.io/blog/building-real-time-ai-cost-controls-with-agentgateway) (2026-06-08).
+
 Use this pattern when:
 
 - Multiple agents, users, or intents share one model budget and someone must answer for it.
 - A budget cap exists (or should): attribution is the prerequisite for caps that bind the *right* work instead of throttling everything uniformly.
 - Cost regressions need diagnosis: after a prompt, model, or workflow change, per-intent deltas localize the regression instead of forcing a fleet-wide bisect.
 
-Prerequisites: every model call site must be able to name its intent and project — attribution keys must be threaded through the orchestration layer at call time, which is a real (and one-time) instrumentation cost. Implementation considerations: price tables must stay current with model pricing changes; atomic writes or an append-only log matter once more than one agent writes concurrently.
+Start with the attribution that your harness and your gateway provide. On a Pro, Max, Ultra, Team, or Enterprise plan, `/usage` in Claude Code shows usage per loop, skill, subagent, plugin, and MCP server, and its OpenTelemetry cost counter carries the attributes `agent.name`, `skill.name`, and `plugin.name`. A gateway can attribute spend per user or per key, and can reject a call when a budget is spent. Prerequisites: every model call site must be able to name its intent and project — attribution keys must be threaded through the orchestration layer at call time, which is a real (and one-time) instrumentation cost. Implementation considerations: price tables must stay current with model pricing changes; atomic writes or an append-only log matter once more than one agent writes concurrently.
 
 ## Trade-offs
 
@@ -11198,6 +11265,8 @@ flowchart TD
 -   "Use 3 parallel agents to brainstorm ideas for how to clean up `@services/aggregator/feed_service.cpp`." (from Claude Code examples)
 
 ## How to use it
+
+**Currency (December 2026):** The documentation of Claude Code gives the example of three teammates that explore a problem from different angles, and the lead session synthesizes the findings. Agent teams are disabled by default, and they use significantly more tokens than a single session. A study of 2026 on up to 12 frontier models finds that the gain from parallel sampling decreases with the model release date. The documentation of Claude Code says that the same task handed to a subagent does not make the answer better. The pattern earns its cost when the task has no single correct answer, each agent gets a different perspective, and a coordinator or a human synthesizes the outputs. Sources: [Orchestrate teams of Claude Code sessions](https://code.claude.com/docs/en/agent-teams) (modified 2026-12-14); [How Inference Compute Shapes Frontier LLM Evaluation](https://arxiv.org/html/2606.17930v1) (2026-06-16); [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-11).
 
 - Use this when you need diverse perspectives or want to avoid local optimum trapping.
 - Assign distinct roles or perspectives to each agent (e.g., critic, optimist, technical realist).
@@ -11550,14 +11619,16 @@ await enqueueCommandInLane(sessionLane, () =>
 - `hook-dispatch`: External hook agent-run dispatch, in its own lane rather than the cron budget
 - `background`, `active-memory`, `nested`: Housekeeping work that must not block user lanes
 - `subagent:<session>`: Per-session spawned-agent queues (default 8 per spawning session); `subagent:swarm:<group>` collectors default to 32
-- `session:<key>`: Per-session serial queues shared by CLI, embedded, and CLI-backend runs
+- `session:<key>`: Per-session serial queues shared by CLI, embedded, and Codex runs
 
 ## How to use it
+
+**Currency (December 2026):** The queue documentation of OpenClaw at release v2026.12.11 confirms each concurrency default of this pattern. Its specification changed: the queue has a priority with a bounded head start, shared capacity groups, and a lane `restart-recovery`, and the runs of Codex enter the same session mailbox. Other harnesses of 2026 reach the same isolation in their own way: the app server of Codex runs one core session per thread, and Inngest offers a singleton concurrency key per session. A preprint of 2026 says in its abstract that locks and optimistic concurrency fit LLM agents poorly for writes to shared state across agents, and it tests no session lane. The pattern earns its cost when one process serves several sessions or channels and the output of concurrent turns must not interleave. Sources: [Command queue](https://docs.openclaw.ai/concepts/queue) (date not shown); [Unlocking the Codex harness: how we built the App Server](https://openai.com/index/unlocking-the-codex-harness) (2026-02-04); [CoAgent: Concurrency Control for Multi-Agent Systems](https://arxiv.org/abs/2606.15376) (2026-06-13).
 
 1. **Identify isolation boundaries**: Group operations that must not interleave (e.g., per-user, per-channel).
 2. **Define lane names**: Use a hierarchy (e.g., `session:telegram:user123`) for scoping.
 3. **Set concurrency limits**: Serial lanes use `maxConcurrent=1`; parallel lanes use higher values.
-4. **Queue tasks**: Call `enqueueCommandInLane(lane, task)` to schedule work.
+4. **Queue tasks**: Call `enqueueCommandInLane(lane, task, opts)` to schedule work. The third parameter holds admission options, such as a `priority` of `foreground` or `background`. Foreground work can overtake older work for a bounded time only.
 5. **Compose hierarchically**: When a queued task must spawn work in another lane, await the inner enqueue from the outer task.
 
 **Observability**: Track per-lane metrics (queue depth, active count, wait times) to detect backpressure and starvation. Key signals include `queue_size_per_lane`, `active_tasks_per_lane`, and `wait_time_p95`.
@@ -11582,7 +11653,7 @@ await enqueueCommandInLane(sessionLane, () =>
 
 - **Memory overhead**: Each lane maintains a queue; thousands of idle lanes may waste memory.
 - **Tuning required**: Concurrency limits need calibration based on workload characteristics.
-- **Not a general scheduler**: No priority queues, deadlines, or work stealing. Use a proper scheduler for complex needs.
+- **Not a general scheduler**: The queue has a bounded priority only, and it has no deadline scheduling and no work stealing. Use a proper scheduler for complex needs.
 
 ## References
 
@@ -11947,6 +12018,8 @@ flowchart LR
 
 ## How to use it
 
+**Currency (December 2026):** The primary source is from 2025, and its description of the pattern names no model. No page of 2026 that the review read measures this pattern on a current frontier model. A guide of Microsoft still names the isolation of untrusted content in quarantined inference environments as a control, and OpenAI designs its agents so that the impact of manipulation is constrained. The structured outputs of Anthropic guarantee a response that conforms to the schema, so a map worker can return a typed value that code parses without a retry. The pattern earns its cost when many untrusted items are independent, each item needs only a typed answer, and the decision needs no context across items. Sources: [Defend against indirect prompt injection attacks](https://learn.microsoft.com/en-us/security/zero-trust/sfi/defend-indirect-prompt-injection) (modified 2026-11-04); [Designing AI agents to resist prompt injection](https://openai.com/index/designing-agents-to-resist-prompt-injection/) (2026-03-11); [Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) (date not shown).
+
 File triage, document summarization, resume filters, code migration verification—any N-to-1 decision where each item's influence should stay local.
 
 Best fit when: N ≥ 10 items, processing time > 30s/item, items are independent, and aggregation is needed. These thresholds are practitioner heuristics for when the orchestration overhead pays off, not guidance from the source paper.
@@ -12125,6 +12198,8 @@ The idea has since been embodied in ecosystem conventions: AGENTS.md gives agent
 
 ## How to use it
 
+**Currency (December 2026):** What an agent reads still changes the result on five models of OpenAI: a preprint of 2026 says that error messages written for developers hurt capable agents most. The loss grew from 18 points for GPT-5.5 to 69 for GPT-6 Astra; on expired credentials, a step that names a server tool raised recovery to 84%. On the other side, five models called a complex CLI with flat arguments correctly in 5 of 5 runs, so no rewrite for agents was needed. A paper of ETH Zurich says that AGENTS.md files may often hinder coding agents. The pattern earns its cost on what the agent reads, such as errors, names, descriptions, and versions, and not on a separate interface for agents. Sources: [MCP Error Messages Written for Developers Hurt the Most Capable Agents Most](https://arxiv.org/abs/2609.35381) (2026-09-28); [Don’t rewrite your CLI for agents](https://developer.microsoft.com/blog/dont-rewrite-your-cli-for-agents) (2026-07-07); [New Research Reassesses the Value of AGENTS.md Files for AI Coding](https://www.infoq.com/news/2026/03/agents-context-file-value-review/) (2026-03-06); [How Next.js supports AI coding agents](https://nextjs.org/docs/app/guides/ai-agents) (modified 2026-12-15).
+
 - Use this when agent success depends on reliable tool invocation and environment setup.
 - Start with a narrow tool surface and explicit parameter validation.
 - Publish machine-readable API context (OpenAPI schemas, an AGENTS.md file, or llms.txt) so agents resolve the right version and endpoint from the interface itself instead of guessing.
@@ -12133,6 +12208,7 @@ The idea has since been embodied in ecosystem conventions: AGENTS.md gives agent
 
 * **Pros:** Improves execution success and lowers tool-call failure rates.
 * **Cons:** Introduces integration coupling and environment-specific upkeep.
+* **Counter-evidence (2026):** Microsoft measured five models on a complex CLI, among them Claude Sonnet 5, Claude Haiku 4.5, and GPT-5.3-Codex. Flat arguments gave a correct deployment in 5 of 5 runs for each model, and a single JSON payload for agents cost 4x to 11x more per task. A paper of ETH Zurich that InfoQ reports says that AGENTS.md files may often hinder coding agents. On these models, a rewrite of an interface only for agents does not pay.
 
 ## References
 
@@ -12142,7 +12218,7 @@ The idea has since been embodied in ecosystem conventions: AGENTS.md gives agent
 
 - ReAct: Synergizing Reasoning and Acting in Language Models (Yao et al., ICLR 2023): https://arxiv.org/abs/2210.03629
 
-- Gorilla: Fine-tuned LLMs for API Calls (Berkeley, 2023): https://arxiv.org/abs/2305.15334
+- Gorilla: Large Language Model Connected with Massive APIs (Berkeley, 2023): https://arxiv.org/abs/2305.15334
 
 - Model Context Protocol (Anthropic): Standardized tool schemas for LLM consumption: https://modelcontextprotocol.io
 
@@ -12299,7 +12375,7 @@ Treat the polis (Greek *πόλις*, "the body politic") as a folder of markdown
 
 Two governance affordances on top:
 
-- **Chavruta review** (paired review for high-stakes contracts) — any contract with `risk: high` gets a second citizen assigned as reviewer before settlement.
+- **Chavruta review** (paired review for high-stakes contracts) — any contract with `stakes: high` gets a second citizen from a different vendor as reviewer before execution.
 - **Amendments** — citizens propose changes to the constitution itself; ratified amendments are appended (never overwritten) and update the rules of routing or review.
 
 ```mermaid
@@ -12323,6 +12399,8 @@ graph TD
 
 ## How to use it
 
+**Currency (December 2026):** No page that this review read tests the polis on a current frontier model, and its worked example names `claude-opus-4-7`, `gpt-5`, and `gemini-2.5-pro`. The benchmark of the author is a modeled run on synthetic tasks: learned routing beats random and round-robin routing there, but accurate static self-ratings stay competitive on quality. A benchmark of 2026 on the routing of requests to models finds that many routing methods perform alike, and that several fail to beat a simple baseline. Anthropic still names shared state as one of five coordination patterns, and one team built a C compiler with 16 agents that coordinated through files and no orchestrator. The pattern earns its cost when a team mixes vendors with different strengths, the stream of contracts lets history replace self-ratings, and each routing decision has an explanation. Sources: [GitHub - ymxlx/polis-protocol: Markdown protocol for multi-vendor AI agent teams — capability cards, bandit routing, and lessons that compound. · GitHub](https://github.com/ymxlx/polis-protocol) (date not shown); [LLMRouterBench: A Massive Benchmark and Unified Framework for LLM Routing](https://arxiv.org/abs/2601.07206) (2026-01-12); [Multi-agent coordination patterns: Five approaches and when to use them](https://claude.com/resources/articles/multi-agent-coordination-patterns) (2026-04-10).
+
 Use when:
 
 - You have ≥ 3 long-running agent sessions touching the same codebase or knowledge base.
@@ -12340,6 +12418,7 @@ Implementation outline:
 
 - **Pros:** Vendor-agnostic — works across any tool that reads markdown. Audit trail is git-native. Routing improves with use. Governance changes (amendments) are first-class, not retrofitted comments. Low operational overhead — no daemon, no database.
 - **Cons:** Markdown-only loop has higher latency than direct RPC. Bandit routing under low contract volume is noisy. The amendment process is overkill for small teams. Trust model assumes citizens don't lie about their own capability cards — fine for cooperating-vendor teams, weaker for adversarial settings.
+- **Counter-evidence on learned routing:** The benchmark of the author is a modeled run on synthetic tasks. It reports that learned routing beats random and round-robin routing, and that accurate static self-ratings stay competitive on quality. A benchmark of 2026 on the routing of requests to models finds that many routing methods perform alike, and that several of them fail to beat a simple baseline.
 
 ## References
 
@@ -12999,6 +13078,8 @@ for M in milestones:
 
 ## How to use it
 
+**Currency (December 2026):** The pattern names no model, and no page that this review opened measures it on one. A draft standard of 2026 and one escrow service give a job an escrowed budget that only an evaluator or the buyer releases, with a refund when the work is rejected or late. On one platform of a vendor, the default failure mode of a grader that runs in its own context window is that it approves everything. The reference implementation is a small crowdfunding skill with an unaudited contract, where the funder signs each release. The pattern earns its cost when each milestone has criteria that code or a separate grader can check, the release authority stays outside the paid team, and every state has a timeout. Sources: [ERC-8183: Agentic Commerce](https://eips.ethereum.org/EIPS/eip-8183) (2026-02-25); [Escrow vs x402: How AI Agents Should Pay Each Other](https://openclawcash.com/blog/escrow-vs-x402-agent-payments) (2026-09-27); [Outcomes: agents that verify their own work](https://platform.claude.com/cookbook/managed-agents-cma-verify-with-outcome-grader) (2026-05-03).
+
 - Use only for work that can be partitioned into auditable milestones.
 - Keep milestones small and objective.
 - Publish clear proof formats in advance (logs, checkpoints, outputs, receipts).
@@ -13161,6 +13242,8 @@ search_all() {
 
 ## How to use it
 
+**Currency (December 2026):** The adapters are now connectors of the platform. The Model Context Protocol (MCP) server of Slack is a plugin of Claude Code with a tool to search messages and files, and the Gmail connector of Claude searches emails. The connectors of claude.ai are available in Claude Code automatically when you sign in with a claude.ai account. Enterprise Search (Team and Enterprise plans) makes Claude search across the connected tools and synthesize a unified response, so the model does the merge. This review recommends a custom aggregator only for a platform without a connector, such as Apple Messages, and for a merge that an audit must reproduce. Sources: [Connect Claude Code to tools via MCP](https://code.claude.com/docs/en/mcp) (modified 2026-12-14); [Overview | Slack Developer Docs guide](https://docs.slack.dev/ai/slack-mcp-server/) (date not shown); [Connect to Claude | Slack Developer Docs guide](https://docs.slack.dev/ai/slack-mcp-server/connect-to-claude) (date not shown); [Use Google Workspace connectors | Claude Help Center](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors) (date not shown); [Enterprise search · Claude 101 · Claude Academy](https://academy.claude.com/courses/claude-101/enterprise-search) (date not shown).
+
 **When to apply:**
 
 - User asks "where did someone mention X"
@@ -13170,7 +13253,7 @@ search_all() {
 
 **Implementation steps:**
 
-1. Create CLI wrappers for each platform with consistent output format (JSON)
+1. Use a connector or an MCP server for each platform that has one, such as the Slack MCP server and the Gmail connector in Claude Code. Write a CLI wrapper with JSON output only for a platform without a connector.
 2. Define a common schema: `{platform, sender, timestamp, content, url}`
 3. Build parallel dispatch mechanism (bash background jobs, sub-agents, or async)
 4. Implement result ranking (by recency, relevance, or platform priority)
@@ -13215,7 +13298,7 @@ Results presented in unified table, grouped by platform.
 
 * Sub-Agent Spawning pattern for parallel execution
 * LLM Map-Reduce pattern for result aggregation
-* **Academic**: Shokouhi, M. (2013). *Federated Search*. Foundations and Trends in Information Retrieval 6(4-5) - the standard survey of federated search; the earlier "Callan (2020)" citation in this file could not be found in any index and has been removed
+* **Academic**: Shokouhi, M., & Si, L. (2011). *Federated Search*. Foundations and Trends in Information Retrieval 5(1), 1-102 - the standard survey of federated search; the earlier "Callan (2020)" citation in this file could not be found in any index and has been removed
 * Practitioner-contributed: the aggregation design and the `/search-all` skill example come from the author's personal Claude Code skill setup; Anthropic documents no such built-in skill, and the source repository below is the CLI the skill runs in, not a description of this pattern
 
 - Primary source: https://github.com/anthropics/claude-code
@@ -13270,6 +13353,8 @@ Platform Event → Webhook → Agent Trigger → Workflow Execution
 ```
 
 ## How to use it
+
+**Currency (December 2026):** The platforms now give the most common triggers. Claude Code scheduled tasks run on a schedule, on a web request to the task endpoint, or on GitHub events, and channels push chat messages and webhooks into a session (both in research preview). On the Slack side, Anthropic retired its Slack integration for Claude Code and points to Claude Tag in its place for Team and Enterprise plans. GitHub Agentic Workflows start workflows on issues, labels, and schedules. Build a custom trigger only for a platform or a nuance that these do not cover, such as a Slack reacji or a status filter on a Notion database. Sources: [Automate work with scheduled tasks](https://code.claude.com/docs/en/routines) (modified 2026-12-14); [Push events into a running session with channels](https://code.claude.com/docs/en/channels) (modified 2026-12-11); [Claude Code in Slack](https://code.claude.com/docs/en/slack) (modified 2026-11-25); [GitHub Agentic Workflows](https://github.github.com/gh-aw/) (date not shown).
 
 **Implementation considerations:**
 
@@ -13340,9 +13425,9 @@ scheduled_triggers:
     via: "github_actions"
 ```
 
-**Why not Zapier/n8n?**
+**Platform triggers, Zapier or n8n, or a custom build?**
 
-The author chose custom implementation over existing automation platforms:
+Check the triggers of your agent platform first, before you build a custom trigger. For the rest, the author chose a custom implementation over existing automation platforms:
 
 - **Full control**: Quality details facilitate adoption better than generic integration constraints
 - **Nuanced behavior**: Custom handling of entity resolution, error cases
@@ -13658,6 +13743,8 @@ Agreement with another model measures consistency, not ground-truth correctness.
 
 ## How to use it
 
+**Currency (December 2026):** The judgment model is now a platform API: OpenAI made its Decisions API generally available on GPT-6 Luna on 2026-10-22, with no charge for output tokens. An independent pilot of 2026-10-08 found no quality winner between that interface and Structured Outputs on GPT-6 Luna, and found that interface about 11.3 times faster at the median. The agreement study of the pattern stays first-party: one reference model, `claude-opus-5`, one provider, one day, and one decision type below the majority class. The pattern earns its cost in loops that repeat one kind of typed decision, when you measure agreement per decision type and keep the LLM path as the fallback. Sources: [Build more responsive apps with the Decisions API | OpenAI](https://openai.com/index/decisions-api) (2026-10-22); [Jev Is Taking the AI World by Storm. We Put It to the Test for Our AI-Native Marketing Agent. | Attentive Tech Blog Articles](https://tech.attentive.com/articles/jev-is-taking-the-ai-world-by-storm) (2026-10-08); [jev-use/bench/RESULTS.md at main · shitianfang/jev-use · GitHub](https://github.com/shitianfang/jev-use/blob/main/bench/RESULTS.md) (date not shown).
+
 - **Inventory before you build.** Take a real trace from your own loop and label each step by whether its output must be text. If the decision-only steps are a thin minority, stop here — there is nothing to route.
 - **Start with the highest-frequency decision.** The economics come from repetition, so the first candidate is whatever the loop asks on every iteration: a completion check, a candidate selection, a keep/drop filter.
 - **Declare the answer space in the call, not in the prompt.** The point is that "outside the set" is unrepresentable, rather than discouraged.
@@ -13670,6 +13757,8 @@ Agreement with another model measures consistency, not ground-truth correctness.
 
 ### Known implementations
 
+- [Decisions API of OpenAI](https://developers.openai.com/api/docs/guides/decisions) -- a generally available endpoint on GPT-6 Luna for typed questions that return a probability, a choice, or a score. The application routes, filters, or reviews an answer by a threshold that you set.
+- [Decision models of the Strands Agents SDK](https://strandsagents.com/docs/user-guide/sdk/decision-models) -- a decision model with one `ask` method. The result holds a typed `Uncertain` answer, so the code handles an unsure judge as its own case.
 - [jev-use](https://github.com/shitianfang/jev-use) -- a coding-agent plugin and MCP server that routes non-text agent steps to a judgment model with a typed escalation contract. Disclosed: authored by the contributor of this pattern, listed as an example rather than a recommendation.
 
 ## Trade-offs
@@ -14024,7 +14113,7 @@ Treat "writing correct sub-agent prompts" as a skill to benchmark on its own, se
 1. Define the ground-truth information fragments required for the task and the role that legitimately needs each fragment.
 2. Ask the orchestrator LLM to decompose the task and write the actual prompt text for every sub-agent role in that topology.
 3. Score each generated sub-agent prompt against the ground truth: did it receive every fragment its role needs (recall), does it withhold fragments that role should not see (leakage), and is each fragment routed to the correct role rather than a neighboring one (assignment accuracy)?
-4. Aggregate scores per topology to see where orchestration quality degrades — chain and star topologies typically stress this less than deeper tree or mesh topologies with many-to-many hand-offs.
+4. Aggregate scores per topology and per number of roles to see where orchestration quality degrades. In the paper of the benchmark, scenarios with more roles tend to be harder; measure your own topologies before you rank them.
 
 ```mermaid
 graph TD
@@ -14048,6 +14137,8 @@ This is deliberately orthogonal to [Workflow Evals with Mocked Tools](workflow-e
 
 ## How to use it
 
+**Currency (December 2026):** No page that the review read reports a run of this benchmark on a frontier model of December 2026. Version 2 of the paper (2026-07-12) scores 33 commercial models: GPT-5.5 leads with 62.0%, gpt-5.6-terra and gpt-5.6-sol follow at 42.7% and 35.7%, and the average is 17.2%. The paper reports that scenarios with more roles tend to be harder, and it scores the text of the sub-agent prompts, not the behavior of the sub-agents. Evaluation frameworks such as OpenCompass and EvalScope merged the tasks, but the review found no independent rerun of the numbers, so run the benchmark on your own orchestrator model before you cite a score. Sources: [PerspectiveGap: A Benchmark for Multi-Agent Orchestration Prompting](https://arxiv.org/abs/2606.08878) (2026-07-12); [WhymustIhaveaname/PerspectiveGap: The first benchmark for multi-agent orchestration prompt writing.](https://github.com/WhymustIhaveaname/PerspectiveGap) (date not shown).
+
 - Use when you are building or hardening a multi-agent system and want a regression suite for the orchestrator's *delegation quality*, not just final output quality.
 - Write a handful of scenarios per topology you actually use (chain, star, tree, fan-out/fan-in, debate, mesh); you do not need every topology to get value.
 - Score three things per generated sub-agent prompt: required-fragment recall, forbidden-fragment leakage, and role-assignment accuracy.
@@ -14059,7 +14150,7 @@ This is deliberately orthogonal to [Workflow Evals with Mocked Tools](workflow-e
 **Pros:**
 
 - Isolates delegation-quality bugs that end-to-end evals otherwise blame on the wrong sub-agent.
-- Topology-indexed scoring shows exactly where orchestration degrades as systems scale past simple chains/stars.
+- Topology-indexed scoring shows where orchestration degrades; in the paper of the benchmark, scenarios with more roles tend to be harder.
 - Cheap to extend: new scenarios are just (topology, fragments, ground-truth assignment) tuples.
 
 **Cons:**
@@ -14446,6 +14537,8 @@ This classification prevents race conditions while maximizing parallelism for sa
 Unlike explicit programming, the parallelization emerges from exploration, from optional reward shaping (slight bonuses for faster completion), from light efficiency pressure on token usage, and from the reinforcement of the parallel patterns that succeed.
 
 ## How to use it
+
+**Currency (December 2026):** A current frontier model makes parallel tool calls without training: the documentation of Anthropic says that Claude 4 and later models make parallel tool calls by default. The same page says that Claude Fable 5.1 may issue fewer parallel tool calls in long agent loops, and it points to a batching instruction for that case. The documentation of OpenAI says that models from GPT-5 can call functions in parallel, and a preprint of February 2026 obtains 62.2% on BrowseComp with GPT-5-Medium and its intrinsic parallel tool calling. The page of OpenAI on model optimization says that eligible existing customers can create new training jobs until December 15, 2026. In the case of Cognition, a fine-tuned model needed 4 rounds where the base model needed 8 to 10, so the pattern earns its cost for a model that you host and train. Sources: [Parallel tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use) (date not shown); [Function calling](https://developers.openai.com/api/docs/guides/function-calling) (date not shown); [W&D:Scaling Parallel Tool Calling for Efficient Deep Research Agents](https://arxiv.org/abs/2602.07359) (2026-02-07); [Model optimization](https://developers.openai.com/api/docs/guides/fine-tuning) (date not shown); [Build Hour: Agent RFT](https://www.youtube.com/watch?v=1s_7RMG4O4U) (date not shown).
 
 **Prerequisites:**
 
@@ -15213,6 +15306,10 @@ A parser alone does not establish which tests execute a symbol. Attach coverage 
 
 ## How to use it
 
+**Currency (December 2026):** Claude Code now ships a tool for the Language Server Protocol (LSP): a code intelligence plugin connects a language server, and the tool finds definitions, references, implementations, and call hierarchies by symbol. The tool came out on 2025-12-19, stays inactive until you install a plugin, and does not start in cloud sessions; the list of the tool names no reverse-impact, path, or test-coverage lookup. A preprint of 2026 reports 83% answer quality for a tree-sitter graph against 92% for a file-exploration agent, with ten times fewer tokens. A tool paper of 2026 reports 70% fewer regressions with a source-to-test map on two open-weight models. The pattern earns its cost for the questions that the language server does not answer, and not as a way to save tokens. Sources: [Tools reference](https://code.claude.com/docs/en/tools-reference) (modified 2026-12-14); [Codebase-Memory: Tree-Sitter-Based Knowledge Graphs for LLM Code Exploration via MCP](https://arxiv.org/abs/2603.27277) (2026-03-28); [TDAD: Test-Driven Agentic Development - Reducing Code Regressions in AI Coding Agents via Graph-Based Impact Analysis](https://arxiv.org/abs/2603.17973) (2026-03-18).
+
+- **Use the code intelligence of the harness first.** When the harness has a language server tool, the agent gets definitions, references, and call hierarchies by symbol without a graph that you build. Install the plugin for your language before you design nodes and edges.
+- **Build the graph for what the language server does not answer.** The LSP tool of Claude Code lists no lookup for reverse impact, a path between two symbols, or the tests that cover a symbol. The implementation that this pattern discloses answers a change plan in one call, with callers, blast radius, and the tests to run.
 - **Start with the verbs, not the schema.** Write down the five questions your agents actually ask before designing nodes and edges; a graph that cannot answer them in one call will be bypassed for grep.
 - **Pick a parser you can run everywhere.** Tree-sitter grammars are the low-friction option (no build system, no compile step); an LSP/SCIP index is more precise where you already have one.
 - **Keep the store local and inspectable.** Plain files that diff cleanly let a human check what the agent was told. A network service reintroduces the staleness and access problems the index was meant to remove.
@@ -15412,6 +15509,8 @@ graph TD
 User acceptance of proactive activation depends on relevance (contextually appropriate), timing (not interrupting flow), and transparency (explaining why the action was taken).
 
 ## How to use it
+
+**Currency (December 2026):** On Claude models in Claude Code, the skill name is a deterministic command, the description drives the invocation by the model, and `disable-model-invocation: true` turns that invocation off. The Agent Skills standard has no trigger field: it asks for specific keywords in the description. Claude Code has a `when_to_use` field for trigger phrases and example requests, and it adds that text to the description. No source of 2026 that the review read measures a trigger list against description routing on a named model. The pattern earns its cost for predictable commands, for skills that must wait for a request, and for trigger words in the description. Sources: [Extend Claude with skills - Claude Code Docs](https://code.claude.com/docs/en/skills) (modified 2026-12-14); [Specification - Agent Skills](https://agentskills.io/specification) (modified 2026-08-04); [How to write better agent skills](https://www.skillfully.sh/blog/how-to-write-better-agent-skills) (2026-04-25).
 
 **Skill documentation format:**
 
@@ -17026,7 +17125,7 @@ Native server-side schema enforcement has become the default for major providers
 
 ### 1. Multi-attempt retry with detailed feedback
 
-Industry practice uses 2-3 retry attempts. The Self-Refine line of work (Madaan et al., ICLR 2024) shows that iterative refinement with feedback improves output quality, without quantifying a percentage.
+Industry practice uses 2-3 retry attempts. The Self-Refine line of work (Madaan et al., ICLR 2024) shows that iterative refinement with feedback improves output quality. Its abstract reports a gain of about 20% absolute on average across 7 tasks, on GPT-3.5, ChatGPT, and GPT-4.
 
 ```typescript
 async function invokeWithRetry<T>(
@@ -17115,6 +17214,8 @@ sequenceDiagram
 
 ## How to use it
 
+**Currency (December 2026):** Two large vendors enforce the schema on the server: the page of Anthropic on structured outputs says that no retries are needed for schema violations, and its beta headers are no longer required. The page of OpenAI says that your application still needs to handle refusals and incomplete responses and to validate any business rules that the schema does not express. A preprint of June 2026 finds that a strict template-driven control method that nearly eliminates syntax errors leaves substantial structural and semantic errors. The pattern earns its cost when the provider does not enforce the schema, or when you validate rules that a JSON Schema cannot express, such as business rules. Sources: [Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) (date not shown); [Structured model outputs](https://developers.openai.com/api/docs/guides/structured-outputs) (date not shown); [Empirical Study for Structured Output Control in LLMs for Software Engineering](https://arxiv.org/abs/2606.09395) (2026-06-08).
+
 ### 1. Define strict schemas
 
 Use strict schemas with clear error messages:
@@ -17183,7 +17284,7 @@ const context: AgentContext = {
 
 - [HyperAgent GitHub Repository](https://github.com/hyperbrowserai/HyperAgent) - Original implementation (see `src/agent/tools/agent.ts` lines 424-509)
 - [Zod Validation Documentation](https://zod.dev/) - Schema validation library
-- [Self-Refine: Iterative Refinement with Self-Feedback](https://arxiv.org/abs/2303.17651) - Madaan et al., ICLR 2024 (iterative refinement with feedback; no percentage claim)
+- [Self-Refine: Iterative Refinement with Self-Feedback](https://arxiv.org/abs/2303.17651) - Madaan et al., ICLR 2024 (iterative refinement with feedback; the abstract reports ~20% absolute gain on average across 7 tasks, on GPT-3.5, ChatGPT, and GPT-4)
 - [OpenAI Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs) - server-side schema enforcement that removes the syntactic half of this pattern's job
 - [Anthropic Structured Outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) - JSON outputs plus strict tool use, generally available after a 2025-11-13 beta
 - Distinct from [Structured Output Specification](structured-output-specification.md): that pattern constrains output format at generation time, while this pattern retries validation failures and accumulates errors across steps when enforcement is unavailable or insufficient
@@ -17377,10 +17478,12 @@ flowchart TD
 
 ## How to use it
 
-- Make background output land in durable artifacts (branch, draft PR, written summary) so a takeover never depends on the agent still running.
-- Keep tool parity between background and foreground: the user who takes over should work in the same repo, terminal, and agent features the background run used.
-- Show progress while the agent works, so the user can decide early whether to wait or take over.
-- On takeover, load the agent's summary and diff into the foreground session before editing, so the finishing work starts from the agent's context.
+**Currency (December 2026):** The handoff is now a feature of the harnesses. Claude Code moves a cloud session into your terminal with `claude --teleport` or `/teleport`, and loads the conversation into your terminal; from the command line the handoff is one-way. Cursor Cloud Agents, formerly Background Agents, work on a separate branch and push the changes to your repository for handoff. A long session can be compacted before the handoff, and the foreground session then continues from the summary, so keep the decisions that the finishing work needs in durable files. The pattern earns its cost when you build your own background agent: land the output in a branch, a draft pull request, and a summary, and keep tool parity. Sources: [Use Claude Code in the cloud](https://code.claude.com/docs/en/claude-code-on-the-web) (modified 2026-12-15); [Cloud Agents](https://cursor.com/docs/cloud-agent) (modified 2026-12-09).
+
+- Check the harness before you build. Claude Code moves a cloud session into your terminal with `claude --teleport <session-id>` or `/teleport`, and loads the conversation into your terminal. From the command line, the handoff is one-way: you can pull a cloud session into your terminal, but you cannot push a terminal session to the cloud. Cloud sessions persist even if you close your laptop, and you can monitor them from anywhere.
+- Cursor Cloud Agents, formerly Background Agents, clone your repository, work on a separate branch, and push the changes to your repository for handoff. The takeover then starts from the branch and the pull request.
+- A long session can be compacted before the handoff. After compaction, the earlier messages are not copied, and the foreground session continues from the summary. Put the decisions that the finishing work needs in files that the pull request carries.
+- Build your own only for a harness without such a feature. Then make the background output land in durable artifacts (branch, draft pull request, written summary), keep tool parity between background and foreground, and show progress while the agent works, so that the user can decide early whether to wait or take over.
 
 ## Trade-offs
 
@@ -17395,7 +17498,7 @@ flowchart TD
 
 - Allen, J. R., & Guinn, C. I. (2000). Mixed-Initiative Systems: A Survey and Framework. AI Magazine. (Foundational theory for control transfer)
 
-- Zou, H. P., Huang, W.-C., Wu, Y., et al. (2025). A Survey on Large Language Model based Human-Agent Systems. arXiv:2505.00753 (Validates human-in-the-loop as primary paradigm over full autonomy)
+- Zou, H. P., Huang, W.-C., Wu, Y., et al. (2025). LLM-Based Human-Agent Collaboration and Interaction Systems: A Survey. arXiv:2505.00753 (Validates human-in-the-loop as primary paradigm over full autonomy)
 
 - Cursor's background agents are now documented as [Cloud Agents](https://cursor.com/docs/cloud-agent), the current product name for this background-to-foreground workflow.
 
@@ -18298,6 +18401,8 @@ The agent has full autonomy within the workflow scope but cannot exceed it — a
 
 ## How to use it
 
+**Currency (December 2026):** The trigger layer of this pattern is now part of the agent platform. Claude Code scheduled tasks run on a schedule, on a web request to the task endpoint, or on GitHub events, and channels push webhooks into a session (research preview). GitHub Agentic Workflows run on schedules and repository events, with filters on labels and a one-shot label command. The pages put the threshold in the caller: a monitoring tool calls the task endpoint when an error threshold is crossed. So the rule layer of this pattern (thresholds and cooldowns) stays with the caller, before the endpoint of the trigger. Sources: [Automate work with scheduled tasks](https://code.claude.com/docs/en/routines) (modified 2026-12-14); [Push events into a running session with channels](https://code.claude.com/docs/en/channels) (modified 2026-12-11); [LabelOps | GitHub Agentic Workflows](https://github.github.com/gh-aw/patterns/label-ops) (date not shown).
+
 **Start with one signal source and one workflow.** Example use cases:
 
 - **DevOps**: Monitor deployment logs → detect anomalies → trigger rollback investigation
@@ -18306,9 +18411,10 @@ The agent has full autonomy within the workflow scope but cannot exceed it — a
 - **Finance**: Monitor price feeds → detect threshold crossings → execute hedging strategy
 
 **Prerequisites:**
-- A CLI-first skill set (see: CLI-First Skill Design)
+- A trigger on your agent platform for each signal source, or a small router before the platform endpoint that holds your rules
+- A CLI-first skill set (see: CLI-Native Agent Orchestration)
 - At least one structured signal source
-- Defined activation thresholds per signal type
+- Defined activation thresholds and cooldowns per signal type, in the monitoring tool or in the router
 
 **Key considerations:**
 - Start with high-confidence signals (low false-positive rate) to build trust
@@ -18339,7 +18445,7 @@ The agent has full autonomy within the workflow scope but cannot exceed it — a
 ## References
 
 - [Triggers for Agents — Will Larson, Irrational Exuberance (December 2025)](https://lethain.com/agents-triggers/) — primary source. Documents event-initiated triggers (webhooks, Slack messages and reacji, scheduled events) for starting agent workflows in a production internal agent. It covers trigger mechanics and adoption, not the declarative threshold/cooldown rule layer described here.
-- [Event-Driven Architecture (Martin Fowler)](https://martinfowler.com/articles/201701-event-driven.html)
+- [What do you mean by “Event-Driven”? (Martin Fowler)](https://martinfowler.com/articles/201701-event-driven.html)
 - [SOAR Playbook Activation (Gartner)](https://www.gartner.com/en/information-technology/glossary/security-orchestration-automation-response-soar)
 - [Dual-Use Tool Design (this catalogue)](dual-use-tool-design.md)
 - [CLI-Native Agent Orchestration (this catalogue)](cli-native-agent-orchestration.md)
@@ -18686,7 +18792,7 @@ graph TD
 
 - **Evidence Grade:** `low`
 - **Most Valuable Findings:** Non-transferable credentials prevent credential theft and impersonation; hash-based state commitments enable verifiable continuity checks without requiring identity disclosure.
-- **Unverified / Unclear:** The only public implementation we could verify (Chitin) is launch-stage — registration is free for the first 10,000 agents, its contracts repository is young, and its MCP server npm package has a single early release. Long-term operational costs and scalability across large agent fleets are unproven.
+- **Unverified / Unclear:** The public implementations are at an early stage. Chitin: registration is free for the first 10,000 agents, its contracts repository has 3 stars and 1 commit, and its MCP server npm package has one release (0.2.0, published 2026-02-09). RNWY (Soulbound Robots) runs another soulbound identity registry on Base, with a draft specification of February 2026 for robots ([specification](https://soulboundrobots.ai/specification)). Long-term operational costs and scalability across large agent fleets are unproven.
 
 ## When to use
 
@@ -18695,6 +18801,8 @@ graph TD
 - For compliance workflows requiring auditable agent-state continuity.
 
 ## How to use it
+
+**Currency (December 2026):** The pattern names no model, and no page that the review read tests a non-transferable credential for agents in deployment. A preprint of 2026-11-17 tests the inner steps in a simulation on five models, with an approved prompt hash in the identity token and a signed hash-chained log. Its check of the running prompt stops prompt tampering in every trial, but it runs once at the entry of a request, not on every hop. The public registries are at an early stage, ERC-8004 is still a Draft with a transferable identity, and NIST has a concept paper and a summary of comments on agent identity, and no draft. The pattern earns its cost when a verifier outside the operator's trust domain must check a committed configuration, and a registry and a log exist. Sources: [Agent Trust Infrastructure (ATI): A Federated Identity, Trust, Attestation, and Accountability Architecture for Cross-Organization Autonomous AI Agents](https://arxiv.org/html/2611.23202v1) (2026-11-17); [ERC-8004: Trustless Agents](https://eips.ethereum.org/EIPS/eip-8004) (2025-08-13); [Comments on Software and Agentic AI Identity Concept Paper](https://www.nist.gov/news-events/news/2026/09/comments-software-and-agentic-ai-identity-concept-paper) (2026-09-29).
 
 - Hash the normalized system prompt and configuration at registration, and commit the hash with the identity credential.
 - Issue the non-transferable credential to the agent's own address so it cannot be reassigned.
@@ -18780,6 +18888,8 @@ The source article describes TASK DELTA as a human-driven loop: a person re-deri
 - **Unverified:** An earlier claim of production use at Anthropic, OpenAI, and LangChain misattributed training-time and model-eval techniques to this CI pattern and has been removed.
 
 ## How to use it
+
+**Currency (December 2026):** A controlled benchmark of 2026 ran 50 Python tickets with `claude-sonnet-5` in each of its five arms. A spec paid for itself on feature and data-pipeline tickets and did not pay for itself on bug-fix, refactor, or test-writing tickets, and the gains showed on tickets that touch three or more files. The merged code did not match its own spec in 7.9% of the merged tickets with a spec, and the spec phase used 35.1% of the tokens. A preprint of 2026 reports more reliable agent behavior with specs and greater planning and review costs, and it finds that practitioners describe spec-code checks mainly when a change is complete rather than over time. The pattern earns its cost on feature work that touches three or more files, with a spec that a person reviews before the build. Sources: [Spec-Driven Development Benchmark 2026: Spec Kit vs Kiro vs BMAD vs OpenSpec vs No Spec on 50 Production Python Tickets](https://uvik.net/blog/spec-driven-development-benchmark) (modified 2026-12-13); [Spec-Driven Development as Prescribed and as Practiced](https://arxiv.org/abs/2608.25202) (2026-08-25).
 
 Write specifications first (Markdown files in git), then let agents scaffold from them. Documentation IS the spec: write it before code.
 
@@ -19687,7 +19797,9 @@ flowchart LR
 
 ## How to use it
 
-**Before invoking Task tool**, verify the subject meets all criteria:
+**Currency (December 2026):** The harness of Claude Code does the baseline: its documentation says that the transcript shows each delegation as a tool call row with the subagent name and a short task description. Claude uses the description of each subagent to decide when to delegate, and with agent teams enabled the model can pass a name on its own, which makes the subagent addressable. No page that the review read measures the effect of the subject on the result, and the guidance names no model. The best practices page says that handing the same task to a subagent does not make the answer any better, so the convention earns its cost only for parallel delegations that a person reviews later. Sources: [Create custom subagents](https://code.claude.com/docs/en/sub-agents) (modified 2026-12-11); [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-11).
+
+In Claude Code, the model writes the subject when it calls the Agent tool. The transcript shows each delegation as a tool call row with the subagent name and a short task description. With agent teams enabled, the model can also pass a `name` parameter on its own, which makes the subagent addressable after it finishes. Your part is the convention. Write a clear and brief description for each subagent definition, because Claude uses it to decide when to delegate. State the convention for subjects in the instructions when a person must review parallel delegations later. Check each subject in the transcript after the call, with these criteria:
 
 1. **Length check**: Minimum 3-4 words
 2. **Action check**: Starts with verb (Explore, Analyze, Search, Find)
@@ -19718,7 +19830,7 @@ From the author's nibzard-web session with 4 parallel subagents (self-reported; 
 - agent-a03b9c9: "Search implementation research"
 - agent-b84c3d1: "Log page analysis"
 
-Clear subjects let the main agent synthesize findings from each subagent. The general practice matches Anthropic's subagent guidance, which tells agents to write specific, task-scoped descriptions when delegating. No independent cross-tool validation exists: treat this as practical guidance, not a measured result.
+Clear subjects let the main agent synthesize findings from each subagent. The guidance of Claude Code tells you to write a clear description for each subagent definition, because Claude uses it to decide when to delegate, and the transcript shows each delegation as the subagent name followed by a short task description. No independent cross-tool validation exists: treat this as practical guidance, not a measured result.
 
 ## Trade-offs
 
@@ -20423,7 +20535,9 @@ surface_or_queue_for_approval(finding, tier)
 
 ## How to use it
 
-Worth adopting anywhere a system proposes changes to its own configuration or code and some of those changes should ship without a human in the loop. Build the table before the auto-apply logic. Enumerate the specific path-pattern-and-change-kind combinations you are actually willing to trust unattended, and default everything else to the human tier. An incomplete table should fail closed, not open. Add the provenance gate early if any finding can originate from fetched or externally sourced content; that is the path an attacker would use first. Keep a rate limit on top of the tiering, a fixed cap on auto-applies per run, so a classification bug cannot cascade into a large unattended diff.
+**Currency (December 2026):** Claude Code now makes this decision in its permission system: allow, ask, and deny rules match the tool and the path pattern of the real call. An action that matches no rule goes by default to a classifier model in auto mode, the starting mode of interactive sessions, and not to a person. The dontAsk mode denies each call that would prompt, and headless runs in Manual mode deny calls that need approval. The cap on auto-applies per run and the checks before each write are on no page of Claude Code or Codex, and the classifier covers the risk of provenance in part only. Build the table as permission rules, keep the gate and the cap in the agent, and run with dontAsk mode when an unmatched change must stop. Sources: [Choose a permission mode](https://code.claude.com/docs/en/permission-modes) (modified 2026-12-15); [Configure permissions](https://code.claude.com/docs/en/permissions) (modified 2026-12-14); [How we built Claude Code auto mode](https://www.anthropic.com/research/claude-code-auto-mode) (2026-03-25).
+
+Worth adopting anywhere a system proposes changes to its own configuration or code and some of those changes should ship without a human in the loop. Build the table before the auto-apply logic. In a harness that has permission rules, write each row of the table as an allow rule that matches the tool and the path pattern. Write an ask rule or a deny rule for the protected paths. Put the checks before each write in a PreToolUse hook. Derive the tier from the staged diff, not from the text of the finding. Run the agent in a mode that denies a call which needs approval, such as dontAsk mode or Manual mode without a prompt tool, so that an unmatched change stops. Auto mode does not give this line: by default it sends an action that matches no rule to a classifier model, and not to a person. It resumes the prompts only after repeated blocks. Add the provenance gate early if any finding can originate from fetched or externally sourced content; that is the path an attacker would use first. The classifier reads neither the tool results nor the text of the agent, so it covers this risk in part only. Keep a rate limit on top of the tiering, a fixed cap on auto-applies per run, so a classification bug cannot cascade into a large unattended diff.
 
 ## Trade-offs
 
@@ -20567,6 +20681,8 @@ trajectory.append((state, action, tool_output, local_reward))
 ```
 
 ## How to use it
+
+**Currency (December 2026):** No page that the review read tests per-tool reward shaping on a current frontier model. Sources of 2026 support dense rewards for models that you train: a preprint finds that smaller models benefit from staged rewards, and a report scores a 122B terminal agent by its passing assertions. The results that report numbers take their signal from execution or from the probability of the right answer, not from a hand-tuned reward for each tool. A guide of July 2026 gives shaped tool rewards only as an example and warns that too much shaping teaches the model to optimize the checklist instead of the task. The pattern earns its cost when you train a model that you host and each intermediate signal measures real progress. Sources: [Demystifying Reinforcement Learning for Long-Horizon Tool-Using Agents: A Comprehensive Recipe](https://arxiv.org/abs/2603.21972) (2026-03-23); [T1: Terminal Agent Reinforcement Learning for Long-Horizon Tasks](https://jyyang26.github.io/t1) (2026-09-08); [Mastering Agentic Techniques: AI Agent Reinforcement Learning](https://developer.nvidia.com/blog/mastering-agentic-techniques-ai-agent-reinforcement-learning) (2026-07-01); [Information Gain-based Policy Optimization: A Simple and Effective Approach for Multi-Turn Search Agents](https://arxiv.org/abs/2510.14967) (2025-10-16).
 
 - **Instrumentation:** Wrap tool calls (e.g., `compile()`, `run_linter()`, `pytest`) with functions that return a binary or graded success signal.
 - **Hyperparameter Tuning:** Adjust reward magnitudes so that the agent does not "overfit" to one tool (e.g., getting lint rewards repeatedly without actual functionality).
@@ -20825,7 +20941,7 @@ on turn_end(item):
 - **Evidence Grade:** `medium`
 - **Most Valuable Findings:**
   - The write-back half is already normative guidance for a major tracker vendor. Linear instructs agent developers: "If your agent is delegated by a human to work on an issue that is not in a `started`, `completed`, or `canceled` status type, move the issue to the first status in `started` when your agent begins work."
-  - The tracker item as the unit of agent dispatch is shipping at scale: GitHub's coding agent works from an assigned issue and "can open exactly one pull request to address each task it is assigned" — a per-item idempotency bound, which is the same constraint this pattern enforces with a claim.
+  - The tracker item as the unit of agent dispatch is shipping at scale: GitHub's coding agent works from an assigned issue and "can open one pull request per task" — a per-item idempotency bound, which is the same constraint this pattern enforces with a claim.
   - The level-triggered principle itself is load-bearing and long-validated in control planes outside agent systems, stated explicitly in the Kubernetes architecture design proposals and implemented by every Kubernetes controller.
 - **Unverified / Unclear:**
   - No published longitudinal comparison of edge-triggered versus level-triggered agent dispatch (lost-task rate, duplicate rate, mean recovery time). The reliability argument here is structural, not measured.
@@ -21073,10 +21189,12 @@ The key difference from PGP's web of trust: vouch chains carry semantic weight (
 ## Evidence
 
 - **Evidence Grade:** `low`
-- **Most Valuable Findings:** The isnad (chain of transmission) methodology has been used for over a millennium in hadith scholarship to evaluate reliability of transmitted information through narrator chains. The same structural principle — trust derived through verified intermediaries — applies to agent networks. Early implementations show the model works for small networks (tens of agents).
+- **Most Valuable Findings:** The isnad (chain of transmission) methodology has been used for over a millennium in hadith scholarship to evaluate reliability of transmitted information through narrator chains. The same structural principle — trust derived through verified intermediaries — applies to agent networks. The live network of one implementation has 89 registrations and 98 active vouches (2026-12-15). No page reports that the model works.
 - **Unverified / Unclear:** Scalability beyond small networks is untested. Sybil resistance depends on the cost of creating identities. Trust decay parameters need empirical tuning across different use cases.
 
 ## How to use it
+
+**Currency (December 2026):** The pattern names no model, and no page that the review read evaluates a vouch chain with decay on agents of any generation. The implementations are small: the live service of AIP reports 89 registrations and 98 active vouches on 2026-12-15, Forge has 0 stars, and the OpenA2A draft is an individual Internet-Draft. One registry design of 2026 accepts one-hop vouches and weights each by the trust and the tenure of the attester, with no decay along a chain. A preprint of 2026-11-17 builds cross-organization trust on a federation of certificate authorities instead of a vouch graph. The pattern earns its cost when identities have a cost, the network is small, and the decision is about reputation and not about permission. Sources: [Agent Trust Infrastructure (ATI): A Federated Identity, Trust, Attestation, and Accountability Architecture for Cross-Organization Autonomous AI Agents](https://arxiv.org/html/2611.23202v1) (2026-11-17); [OpenA2A Agent Identity Protocol (AIP)](https://datatracker.ietf.org/doc/draft-fane-opena2a-aip/) (2026-10-06); [AIR: A Neutral Trust & Verification Architecture for AI Agents](https://agentidentityregistry.org/whitepaper/air-trust-architecture-v1.pdf) (2026-07-11).
 
 **When to apply:**
 - Multi-agent systems where agents from different organizations or operators need to collaborate.
@@ -22412,11 +22530,13 @@ graph TD
 
 ## How to use it
 
+**Currency (December 2026):** The integration surface of this pattern is now a default of the two workspace platforms that the review read, and the vendor of the example implementation hosts its own MCP (Model Context Protocol) server. Google Workspace made its hosted MCP servers generally available on 2026-11-24, and from 2027-02-01 agents must reach Workspace data through them or through the Workspace CLI. Microsoft writes that MCP is the default way agents reach tools and data, and that this reach is the attack surface; Google puts policy checks and human confirmation in the request path. No page that the review read measures this pattern on a named model, and the example page of the vendor gives no result on a named model. The pattern earns its cost when the team accepts the coupling to one platform, starts with one agent and one use-case, and keeps the controls of the platform on every agent call. Sources: [Simplifying agent access while keeping organizations in control: MCP servers, CLI, standardized usage tiers, and admin policies](https://workspaceupdates.googleblog.com/2026/11/mcp-servers-cli-standardized-usage-tiers-now-available.html) (2026-11-24); [Built for trust and control: Powering the next wave of AI agents across Google Workspace and Google Cloud](https://cloud.google.com/blog/products/identity-security/deploying-agents-safely-in-your-enterprise) (2026-11-25); [The state of MCP security in 2026](https://techcommunity.microsoft.com/blog/microsoft-security-blog/the-state-of-mcp-security-in-2026/4531327) (2026-06-26).
+
 - Start with one use-case, then scale to more complex agent handoffs.
 - Define a clear contract per agent (scope, outputs, allowed tools).
 - Use shared memory sources and update them programmatically when workflows complete.
 - Keep trigger graph small at first; expand to chained agents only where dependencies are clear.
-- Prefer protocol-based integrations so alternate agent runtimes can consume the same workspace actions.
+- Use the protocol servers that the workspace platform hosts, so alternate agent runtimes consume the same workspace actions without custom integration code. Turn on the admin policies, the confirmations for sensitive actions, and the audit logs of the platform for that traffic.
 
 ## Trade-offs
 
@@ -22456,7 +22576,7 @@ An agent can be tricked into making an outbound request that looks fine at the n
 
 ## Solution
 
-Put a verification layer in front of every outbound request. Before the call leaves, the agent's claims about it get checked against a source of truth, and a zero-knowledge proof confirms the claims hold without revealing the underlying data. The call only goes out if the proof verifies.
+Put a verification layer on each outbound request. The layer blocks a destination that is not on the allow-list before the call. After the call, it checks the claims of the agent about the call against a source of truth in a backend, and a proof from that backend confirms that the claims match the record. A zero-knowledge proof that hides the source of truth from the verifier is the design goal of the pattern; the only implementation does not show it.
 
 The layer wraps the agent's HTTP path and MCP handoffs:
 
@@ -22487,6 +22607,8 @@ This is complementary to [Egress Lockdown (No-Exfiltration Channel)](egress-lock
 - **Adoption caveat:** the only known implementation is from the pattern author's own company; no third-party deployment, adoption, or independent writeup exists yet.
 
 ## How to use it
+
+**Currency (December 2026):** The pattern names no model, and the only implementation is the SDK of the author of the pattern. Its README describes an allow-list that blocks untrusted destinations before the call, a record of each request and response, and a check of the claims of the agent after the call. The paper of the verifiable database behind the SDK describes its proofs as a construction on bilinear pairings, and no page of the vendor that describes the SDK calls them zero-knowledge. A benchmark of the vendor (2026-08-11) on 15 models, with no feedback to the model, reports that the SDK detects each covered deterministic error. The pattern earns its cost when the claims of the agent about its calls must match a source of truth that someone maintains, and a backend can hold it. Sources: [ProvablyAI/sourcerykit](https://github.com/ProvablyAI/sourcerykit) (date not shown); [Provably](https://provably.ai) (date not shown); [The Agent Was Right. The Evidence Wasn’t.](https://provably.ai/blogs/The-Agent-Was-Right-The-Evidence-Wasnt) (2026-08-11); [qedb: Expressive and Modular Verifiable Databases (without SNARKs)](https://eprint.iacr.org/2025/1408) (2025-08-02).
 
 - Wrap any agent framework that makes outbound HTTP or MCP tool calls (LangChain, CrewAI, MCP servers, custom SDKs) so every outbound request passes through the verification layer.
 - Define the source of truth for the flows that matter (approved recipients, order details, policy limits) and a trusted-endpoint allow-list.
@@ -22557,12 +22679,14 @@ sequenceDiagram
 - **Most Valuable Findings:**
   - Workload identity at scale is proven infrastructure: SPIFFE/SPIRE joined CNCF in 2018, moved to incubating on 2020-06-22, and graduated on 2022-08-23 — but for service meshes and general workloads, not yet for production agent meshes
   - The underlying primitives are standardized: NIST SP 800-207 defines per-request verification, and Ed25519 signatures are cheap enough for per-hop verification
-  - Inter-agent protocol support is arriving but incomplete: A2A (26k+ stars) still lists authorization schemes as future work
+  - Inter-agent protocol support has shipped: A2A specification 1.0.0 gives the AgentCard security schemes and JSON Web Signatures, and the server must authenticate every incoming request
 - **Unverified / Unclear:** Native zero-trust support in major agent frameworks remains adapter-based, not first-class; no published benchmark measures the verification overhead of full identity-plus-delegation checks per inter-agent hop
 
 
 
 ## How to use it
+
+**Currency (December 2026):** The pattern names no model, and the protocols now require authentication of each request: A2A specification 1.0.0 makes the server authenticate every incoming request, and the MCP revision of 2026-07-28 requires OAuth 2.1. A preprint of 2026-11-17 measures about 174 microseconds per request for identity, trust, attestation, and policy checks in one process, on five models. It does not test delegation tokens, key rotation, or a network, and no page that the review read measures the checks on every hop. Inside one deployment, every agent is trusted by default and the checks add no value. The pattern earns its cost when agents of different owners exchange requests and the operator can run key rotation and a verifier. Sources: [Agent2Agent (A2A) Protocol Specification](https://a2a-protocol.org/latest/specification/) (date not shown); [Authorization - Model Context Protocol](https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization) (2026-07-28); [Agent Trust Infrastructure (ATI): A Federated Identity, Trust, Attestation, and Accountability Architecture for Cross-Organization Autonomous AI Agents](https://arxiv.org/html/2611.23202v1) (2026-11-17); [How to secure AI agent delegation and multi-agent communication](https://workos.com/blog/ai-agent-delegation-multi-agent-security) (2026-05-27).
 
 - Enable trust checks for every inter-agent request, not just sensitive ones.
 - Keep delegation scopes narrowly scoped and short-lived.
@@ -22582,7 +22706,7 @@ sequenceDiagram
 - Beurer-Kellner et al. (2025). "Design Patterns for Securing LLM Agents against Prompt Injections" [arXiv:2506.08837](https://doi.org/10.48550/arXiv.2506.08837)
 - Greshake et al. (2023). "Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications" [arXiv:2302.12173](https://doi.org/10.48550/arXiv.2302.12173)
 - [SPIFFE/SPIRE](https://spiffe.io/) and the [CNCF project page](https://www.cncf.io/projects/spiffe/) — graduated 2022-08-23
-- [Microsoft Agent Governance Toolkit](https://github.com/microsoft/agent-governance-toolkit) — includes the AgentMesh component as one part of a broader governance toolkit (Public Preview)
+- [Microsoft Agent Governance Toolkit](https://github.com/microsoft/agent-governance-toolkit) — includes the AgentMesh component as one part of a broader governance toolkit
 - [A2A Protocol](https://github.com/a2aproject/A2A) — inter-agent protocol; formalizing authorization schemes in the AgentCard is on its roadmap, not shipped
 - Adjacent pattern: [Transitive Vouch-Chain Trust](transitive-vouch-chain-trust.md) — derives trust from signed vouches between peers rather than verifying a cryptographic identity on every request
 - Adjacent pattern: [Soulbound Identity Verification](soulbound-identity-verification.md) — binds identity to a non-transferable credential for continuity, complementing per-request verification here
