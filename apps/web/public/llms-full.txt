@@ -5227,13 +5227,15 @@ The governance layer operates as middleware that wraps the agent tool-calling in
 
 - **Evidence Grade:** medium
 - **Most Valuable Findings:**
-  - SCITT architecture (IETF RFC 9334) validates the append-only signed receipt pattern for supply chain integrity
+  - SCITT architecture (IETF RFC 9943, June 2026) defines signed statements in an append-only transparency ledger for supply chain integrity; RFC 9334 is the remote attestation (RATS) architecture, and Internet-Drafts of 2026 profile SCITT for AI-agent action receipts
   - OWASP's Agentic AI Threats and Mitigations guide (February 2025) covers logging and traceability as part of agent security hygiene, though neither it nor the OWASP Top 10 for Agentic Applications (ASI01-ASI10) lists lack of an audit trail as a named top vulnerability
 - **Unverified / Unclear:** Long-term storage and verification overhead at scale needs more production data
 
 ## How to use it
 
-- Apply to any agent framework that supports tool-calling middleware (LangChain, CrewAI, MCP, etc.)
+**Currency (December 2026):** The pattern names no model, and its mechanism does not depend on one. The reference SDK signs cloud receipts on its server and local receipts with Ed25519 or ES256, and says that only 8 of its 29 integrations can stop an action: the others sign after the fact. Tracekit signs each call, decision, and result through a signer that the agent cannot reach, and says that a verified run proves that the record is intact, not that a result is true. An Internet-Draft of August 2026 profiles SCITT for AI-agent action receipts and makes the same narrow claim. The pattern earns its cost when a party outside your team must verify what an agent did, the signer runs outside the agent's reach, and the integration can block a call before it runs. Sources: [jagmarques/asqav-sdk](https://github.com/jagmarques/asqav-sdk) (date not shown); [Cygnux-Labs/Tracekit](https://github.com/Cygnux-Labs/Tracekit) (date not shown); [A SCITT Profile for AI-Agent Action Receipts](https://datatracker.ietf.org/doc/html/draft-noa-scitt-ai-agent-receipt-01) (date not shown).
+
+- Apply the middleware only to an integration whose hook can block a call before it runs. The reference SDK rates each integration by coverage: a hook of the harness such as Claude Code can block, a callback of CrewAI blocks with `fail_closed` on, and a callback of LangChain or LlamaIndex only observes, so the SDK signs after the fact
 - Define policies in YAML specifying which tools are allowed, rate limits, and data access rules
 - Store signed receipts locally or export to a compliance system
 - Use for EU AI Act Article 12 (record-keeping) and SOC2 audit evidence
@@ -22515,7 +22517,7 @@ An agent can be tricked into making an outbound request that looks fine at the n
 
 ## Solution
 
-Put a verification layer in front of every outbound request. Before the call leaves, the agent's claims about it get checked against a source of truth, and a zero-knowledge proof confirms the claims hold without revealing the underlying data. The call only goes out if the proof verifies.
+Put a verification layer on each outbound request. The layer blocks a destination that is not on the allow-list before the call. After the call, it checks the claims of the agent about the call against a source of truth in a backend, and a proof from that backend confirms that the claims match the record. A zero-knowledge proof that hides the source of truth from the verifier is the design goal of the pattern; the only implementation does not show it.
 
 The layer wraps the agent's HTTP path and MCP handoffs:
 
@@ -22546,6 +22548,8 @@ This is complementary to [Egress Lockdown (No-Exfiltration Channel)](egress-lock
 - **Adoption caveat:** the only known implementation is from the pattern author's own company; no third-party deployment, adoption, or independent writeup exists yet.
 
 ## How to use it
+
+**Currency (December 2026):** The pattern names no model, and the only implementation is the SDK of the author of the pattern. Its README describes an allow-list that blocks untrusted destinations before the call, a record of each request and response, and a check of the claims of the agent after the call. The paper of the verifiable database behind the SDK describes its proofs as a construction on bilinear pairings, and no page of the vendor that describes the SDK calls them zero-knowledge. A benchmark of the vendor (2026-08-11) on 15 models, with no feedback to the model, reports that the SDK detects each covered deterministic error. The pattern earns its cost when the claims of the agent about its calls must match a source of truth that someone maintains, and a backend can hold it. Sources: [ProvablyAI/sourcerykit](https://github.com/ProvablyAI/sourcerykit) (date not shown); [Provably](https://provably.ai) (date not shown); [The Agent Was Right. The Evidence Wasn’t.](https://provably.ai/blogs/The-Agent-Was-Right-The-Evidence-Wasnt) (2026-08-11); [qedb: Expressive and Modular Verifiable Databases (without SNARKs)](https://eprint.iacr.org/2025/1408) (2025-08-02).
 
 - Wrap any agent framework that makes outbound HTTP or MCP tool calls (LangChain, CrewAI, MCP servers, custom SDKs) so every outbound request passes through the verification layer.
 - Define the source of truth for the flows that matter (approved recipients, order details, policy limits) and a trusted-endpoint allow-list.
