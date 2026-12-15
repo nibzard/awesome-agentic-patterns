@@ -64,13 +64,18 @@
     "summary": "Shows reviewers pseudocode, intent summaries, and logical diffs of code changes, with drill-down to the real code to confirm the mapping",
     "signals": [
       "Reviewers spend too long reading AI-generated code line by line",
-      "Reviewers care more about why code changed than how"
+      "Reviewers care more about why code changed than how",
+      "Every abstracted item links to its line ranges in the real code, so reviewers can drill down and sample the mapping",
+      "A tool derives the logical diff from the syntax tree, so moved code and formatting changes drop out by construction"
     ],
     "anti_signals": [
       "No reliable way to confirm the abstraction matches the actual code",
-      "Changes are small enough to review directly"
+      "Changes are small enough to review directly",
+      "Reviewers need the literal lines, such as comment placement or execution order, which a syntax-tree diff can hide"
     ],
-    "updated_at": "2026-10-13",
+    "updated_at": "2026-12-15",
+    "last_reviewed": "2026-12-15",
+    "review_verdict": "scoped",
     "excerpt": "\n## Problem\nReviewing AI-generated code line-by-line is time-intensive and cognitively demanding. Research shows developers prefer understanding *why* changes were made over *how* they were implemented—intent-level review is faster and more effective than syntax-level verification."
   },
   {
@@ -655,14 +660,17 @@
     "signals": [
       "Codebase changes often or has local uncommitted changes",
       "Team has no dedicated vector infrastructure",
-      "Security-sensitive deployment needs fewer dependencies"
+      "Security-sensitive deployment needs fewer dependencies",
+      "The corpus is code or structured files with exact identifiers, and the token budget allows several search turns per question"
     ],
     "anti_signals": [
-      "Codebase has millions of files",
-      "Queries need semantic matching across different terms",
+      "Latency or the token budget cannot cover several search turns per question",
+      "Queries need semantic matching across different terms, or the corpus is a large set of documents",
       "Model is not capable enough to search iteratively"
     ],
-    "updated_at": "2026-01-05",
+    "updated_at": "2026-12-15",
+    "last_reviewed": "2026-12-15",
+    "review_verdict": "scoped",
     "excerpt": "\n## Problem\nVector embeddings for code search require:\n\n- Continuous re-indexing as code changes\n- Handling local uncommitted changes\n- Additional security surface area for enterprise deployments\n- Infrastructure overhead (embedding models, vector databases)\n- Stale indices when developers work on multiple branches\n\nTraditional RAG approaches add complexity that may not be necessary with modern capable LLMs."
   },
   {
@@ -5832,7 +5840,9 @@
       "curated-code-context-window",
       "agent-powered-codebase-qa-onboarding"
     ],
-    "updated_at": "2026-09-26",
+    "updated_at": "2026-12-15",
+    "last_reviewed": "2026-12-15",
+    "review_verdict": "changed",
     "excerpt": "\n## Problem\nA coding agent asked \"who calls `chargeInvoice`?\" or \"what breaks if I change this signature?\" typically answers by searching: grep a name, read the hits, grep the callers of the callers, read again. Every hop is a tool round-trip whose result the model must interpret, and the chain has three failure modes:\n\n- **It is not reproducible.** The same question asked twice takes different paths and can produce different answers, because the model chooses the next search.\n- **It stops early.** Search returns the first plausible matches; the agent decides it has enough and edits code whose second-order callers it never saw.\n- **Impact questions are not search questions.** \"What breaks if I change this\" is a reverse traversal over a call/import graph. Text search can approximate it for unique names and fails silently for common ones.\n\nThe usual alternatives trade one problem for another. Embedding indexes ([agentic-search-over-vector-embeddings](agentic-search-over-vector-embeddings.md) documents why teams abandon them) add infrastructure and go stale against uncommitted work. Search subagents ([curated-code-context-window](curated-code-context-window.md)) spend an LLM call per question and inherit the model's non-determinism."
   },
   {

@@ -7,6 +7,22 @@
         <lastBuildDate>Tue, 15 Dec 2026 00:00:00 GMT</lastBuildDate>
         <atom:link href="https://agentic-patterns.com/rss.xml" rel="self" type="application/rss+xml"/>
         <item>
+            <title><![CDATA[Abstracted Code Representation for Review]]></title>
+            <description><![CDATA[Shows reviewers pseudocode, intent summaries, and logical diffs of code changes, with drill-down to the real code to confirm the mapping]]></description>
+            <link>https://agentic-patterns.com/patterns/abstracted-code-representation-for-review</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/abstracted-code-representation-for-review</guid>
+            <category><![CDATA[UX & Collaboration]]></category>
+            <category><![CDATA[code-review]]></category>
+            <category><![CDATA[verification]]></category>
+            <category><![CDATA[abstraction]]></category>
+            <category><![CDATA[pseudocode]]></category>
+            <category><![CDATA[intent-based-review]]></category>
+            <category><![CDATA[explainability]]></category>
+            <category><![CDATA[software-quality]]></category>
+            <category><![CDATA[human-ai-interface]]></category>
+            <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
             <title><![CDATA[Agent Modes by Model Personality]]></title>
             <description><![CDATA[Offers separate working modes, each with its own prompts, tools, UI, and expectations, tuned to one model's working style]]></description>
             <link>https://agentic-patterns.com/patterns/agent-modes-by-model-personality</link>
@@ -19,6 +35,21 @@
             <category><![CDATA[agent-behavior]]></category>
             <category><![CDATA[opus]]></category>
             <category><![CDATA[gpt-52]]></category>
+            <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Agentic Search Over Vector Embeddings]]></title>
+            <description><![CDATA[Replaces vector indexes with agent-driven grep, find, and file traversal that searches current file state on demand and refines iteratively]]></description>
+            <link>https://agentic-patterns.com/patterns/agentic-search-over-vector-embeddings</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/agentic-search-over-vector-embeddings</guid>
+            <category><![CDATA[Tool Use & Environment]]></category>
+            <category><![CDATA[search]]></category>
+            <category><![CDATA[vector-embeddings]]></category>
+            <category><![CDATA[bash]]></category>
+            <category><![CDATA[grep]]></category>
+            <category><![CDATA[RAG]]></category>
+            <category><![CDATA[agentic-RAG]]></category>
+            <category><![CDATA[maintenance]]></category>
             <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
         </item>
         <item>
@@ -268,36 +299,6 @@
             <category><![CDATA[fault-detection]]></category>
             <category><![CDATA[human-in-the-loop]]></category>
             <category><![CDATA[distributed-systems]]></category>
-            <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Dual-Speed Realtime Architecture (Talker-Reasoner)]]></title>
-            <description><![CDATA[Splits an agent into a fast Talker that owns the live conversation and a slow Reasoner that plans and calls tools in the background, with a shared belief state as their only coupling, so that the user gets a reply at once while the deep work runs]]></description>
-            <link>https://agentic-patterns.com/patterns/dual-speed-talker-reasoner-architecture</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/dual-speed-talker-reasoner-architecture</guid>
-            <category><![CDATA[Orchestration & Control]]></category>
-            <category><![CDATA[talker-reasoner]]></category>
-            <category><![CDATA[dual-process]]></category>
-            <category><![CDATA[realtime]]></category>
-            <category><![CDATA[background-reasoning]]></category>
-            <category><![CDATA[shared-belief-state]]></category>
-            <category><![CDATA[latency]]></category>
-            <category><![CDATA[asynchronous-agents]]></category>
-            <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Evidence Questions, Not Verdict Questions]]></title>
-            <description><![CDATA[Never ask the model for allow/ask/block. Ask it narrow, typed, observational questions and let code reduce the answers to the verdict, because the collapsed question is the low-confidence one.]]></description>
-            <link>https://agentic-patterns.com/patterns/evidence-questions-not-verdict-questions</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/evidence-questions-not-verdict-questions</guid>
-            <category><![CDATA[Security & Safety]]></category>
-            <category><![CDATA[policy-authoring]]></category>
-            <category><![CDATA[admission-control]]></category>
-            <category><![CDATA[decomposition]]></category>
-            <category><![CDATA[calibration]]></category>
-            <category><![CDATA[confidence]]></category>
-            <category><![CDATA[guard-rails]]></category>
-            <category><![CDATA[determinism]]></category>
             <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
         </item>
     </channel>
