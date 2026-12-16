@@ -11,7 +11,7 @@ signals: ["Users re-explain preferences and goals every session, and the host ha
 anti_signals: ["The host already saves notes on the user across sessions, as auto memory does in Claude Code", "Agent must stay general rather than specialize to one user", "No lifecycle hook infrastructure, or the profile exceeds the 10,000-character cap on `additionalContext` in Claude Code"]
 evidence_grade: medium
 evidence_snapshot: "Practitioner pattern; Reflexion shows 91% vs 80% HumanEval via reflection; overlaps shipped auto-memory features"
-updated_at: "2026-12-12"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-12"
 review_verdict: "scoped"
 ---
@@ -33,7 +33,7 @@ Implement **dual-hook architecture** for self-identity accumulation:
 
 1. **SessionStart Hook**: Inject accumulated identity/profile at session start
 2. **Refinement hook (Stop or PostCompact)**: Extract new insights and refine the profile as the session runs
-3. **Identity Document**: A persistent file (e.g., WHO_AM_I.md, SOUL.md) that evolves over time
+3. **Identity Document**: A persistent file (for example, WHO_AM_I.md, SOUL.md) that evolves over time
 
 Before building this, check what your harness already automates: Claude Code's auto memory has the agent save typed learning notes (`user`, `feedback`, `project`, `reference`) that load at the start of each session with auto memory on, and the Claude API memory tool offers the same store-and-retrieve loop for applications. An explicit identity document is worth keeping when you want one curated, user-editable profile rather than the harness's accumulating notes.
 

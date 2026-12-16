@@ -9,7 +9,7 @@ tags: [multi-agent, coordination, long-running, hierarchical, parallelism]
 summary: "Splits agents into planners that create tasks, workers that complete them in isolation, and a judge that decides each cycle whether to continue"
 signals: ["Many agents work in parallel on one large codebase for days or weeks", "Flat peer agents conflict, duplicate work, or wait on locks", "No agent owns hard problems or overall project direction"]
 anti_signals: ["Small task that one agent can finish in a single session", "No budget to run many concurrent agents", "No orchestration infrastructure for roles and task distribution"]
-updated_at: "2026-12-14"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-12"
 review_verdict: "contested"
 ---
@@ -31,7 +31,7 @@ Separate agent roles into a hierarchical planner-worker structure:
 - **Workers**: Pick up tasks and focus entirely on completing them. They don't coordinate with other workers or worry about the big picture. They grind on their assigned task until done, then push changes.
 - **Judge**: At the end of each cycle, determines whether to continue or if the goal is achieved.
 
-This creates an iterative cycle where each iteration starts fresh, combating drift and tunnel vision.
+This creates an iterative cycle. Cursor started each iteration fresh to combat drift and tunnel vision (January 2026).
 
 ## Evidence
 
@@ -96,7 +96,7 @@ graph TD
 - **Clear ownership**: Planners own the big picture; workers own task completion
 - **Parallel planning**: Planning itself scales through sub-planner spawning
 - **Reduced coordination overhead**: Workers don't need to coordinate with each other
-- **Combats tunnel vision**: Iterative cycles with fresh starts prevent drift
+- **Combats tunnel vision**: Iterative cycles with fresh starts prevented drift for Cursor (January 2026)
 
 **Cons:**
 

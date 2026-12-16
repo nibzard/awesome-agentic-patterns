@@ -9,7 +9,7 @@ tags: [model-personality, interaction-modes, multi-model, ux-design, agent-behav
 summary: "Offers separate working modes, each with its own prompts, tools, UI, and expectations, tuned to one model's working style"
 signals: ["Product uses several models with different working styles", "Some tasks need fast interaction and others need long autonomous research"]
 anti_signals: ["Product uses one model for all tasks", "Users only want to pick the best model", "Team cannot test and maintain several modes"]
-updated_at: "2026-12-15"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-15"
 review_verdict: "changed"
 ---
@@ -61,7 +61,7 @@ graph LR
 
 2. **Tool configuration**
    - Smart mode: Tools optimized for rapid execution
-   - Deep mode: Tools optimized for thorough research (e.g., no user feedback question tools)
+   - Deep mode: Tools optimized for thorough research (for example, no user feedback question tools)
 
 3. **Expectation setting**
    - Smart mode: "Watch the agent work"

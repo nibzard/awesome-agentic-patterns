@@ -11,7 +11,7 @@ signals: ["A claim names a metric, period and unit from a table", "A calculation
 anti_signals: ["The task only needs a document summary", "The source has lost the headers or layout needed to identify a cell reliably", "You need a measured gain on a current frontier model: the results of the README are on DeepSeek-V4-Flash and DeepSeek-V4.1-Flash only"]
 evidence_grade: low
 evidence_snapshot: "One contributor-owned implementation has a reproducible wrong-year example on a synthetic filing. Independent replication of the full loop is still needed."
-updated_at: "2026-12-14"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-14"
 review_verdict: "scoped"
 ---
@@ -51,6 +51,7 @@ Reading headers and following notes takes extra calls. It lets the agent explain
 - **Flattened headers.** Text extraction can shift a value into the adjacent year. Preserve column geometry or read the rendered table. If the column remains ambiguous, leave the input unresolved.
 - **Unsupported constants.** A formula can reproduce the proposed result using an invented input. Require evidence for every business figure and allow conventional conversion factors only in their defined operation.
 - **Missing or cyclic notes.** A note may point back to the same page, or be absent from the document. Track visited references and return the outstanding dependency once the read budget is spent.
+- **Alternative fix for the same failure class.** Researchers who reviewed 5,000 annual reports from 2014 through 2023 found that the overall error rate of AI fell to 9.19% when it worked from XBRL context, compared with 15.75% for HTML.
 
 ## References
 

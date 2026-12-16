@@ -9,7 +9,7 @@ tags: [zero-trust, identity, delegation, multi-agent, cryptography, ed25519, gov
 summary: "Gives each agent a cryptographic identity and verifies identity, signed delegation tokens, and chain depth on every inter-agent request"
 signals: ["Agents of different owners exchange requests over a network, as with A2A or MCP", "Risk of agent impersonation or privilege confusion", "Delegation chains must be auditable"]
 anti_signals: ["All agents run under one operator in one deployment, where every agent is trusted by default", "Single agent with no inter-agent calls", "Team cannot operate key rotation and revocation"]
-updated_at: "2026-12-15"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-15"
 review_verdict: "scoped"
 ---
@@ -73,11 +73,11 @@ sequenceDiagram
 
 ## References
 
-- [NIST SP 800-207: Zero Trust Architecture](https://csrc.nist.gov/publications/detail/sp/800-207/final)
+- [NIST SP 800-207: Zero Trust Architecture](https://csrc.nist.gov/pubs/sp/800/207/final)
 - Beurer-Kellner et al. (2025). "Design Patterns for Securing LLM Agents against Prompt Injections" [arXiv:2506.08837](https://doi.org/10.48550/arXiv.2506.08837)
 - Greshake et al. (2023). "Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications" [arXiv:2302.12173](https://doi.org/10.48550/arXiv.2302.12173)
 - [SPIFFE/SPIRE](https://spiffe.io/) and the [CNCF project page](https://www.cncf.io/projects/spiffe/) — graduated 2022-08-23
 - [Microsoft Agent Governance Toolkit](https://github.com/microsoft/agent-governance-toolkit) — includes the AgentMesh component as one part of a broader governance toolkit
-- [A2A Protocol](https://github.com/a2aproject/A2A) — inter-agent protocol; formalizing authorization schemes in the AgentCard is on its roadmap, not shipped
+- [A2A Protocol](https://a2a-protocol.org/latest/specification/) — inter-agent protocol; specification 1.0.0 defines the security schemes, the security requirements, and the signatures of the AgentCard
 - Adjacent pattern: [Transitive Vouch-Chain Trust](transitive-vouch-chain-trust.md) — derives trust from signed vouches between peers rather than verifying a cryptographic identity on every request
 - Adjacent pattern: [Soulbound Identity Verification](soulbound-identity-verification.md) — binds identity to a non-transferable credential for continuity, complementing per-request verification here

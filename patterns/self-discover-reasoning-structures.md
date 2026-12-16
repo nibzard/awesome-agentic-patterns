@@ -8,8 +8,8 @@ source: "https://arxiv.org/abs/2402.03620"
 tags: [reasoning, self-improvement, meta-learning, problem-solving, task-specific, optimization]
 summary: "Has the LLM select, adapt, and compose reasoning modules into a task-specific reasoning structure, then solve the task by following that structure"
 signals: ["Complex reasoning tasks need different strategies per problem", "Performance gains justify extra LLM calls", "Interpretability of the reasoning approach is valuable"]
-anti_signals: ["Simple problems that single-pass Chain-of-Thought handles well", "Budget cannot cover about 2-3x the cost of Chain-of-Thought"]
-updated_at: "2026-12-14"
+anti_signals: ["Simple problems that single-pass Chain-of-Thought handles well", "Budget cannot cover three extra inference steps for each task"]
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-14"
 review_verdict: "unverified"
 ---
@@ -150,7 +150,7 @@ flowchart TD
 
 **Cons:**
 
-- Computational overhead: approximately 2-3x the cost of single-pass Chain-of-Thought due to multiple LLM calls
+- Computational overhead: the paper adds three inference steps for each task and reuses the structure for each instance; the code example on this page runs the three steps for each problem
 - Requires a diverse module library (the paper uses 39 reasoning modules adopted from Fernando et al. 2023, Promptbreeder)
 - May over-engineer simple problems
 - Structure quality depends on task analysis accuracy

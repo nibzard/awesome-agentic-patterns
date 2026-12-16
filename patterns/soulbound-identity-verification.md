@@ -2,21 +2,21 @@
 title: Soulbound Identity Verification
 status: proposed
 authors: ["Eiji Motomura (@EijiAC24)"]
-based_on: ["Chitin (launch-stage implementation)", "ERC-5192", "ERC-8004"]
+based_on: ["Chitin (launch-stage implementation by @EijiAC24, contributor-owned, disclosed)", "ERC-5192", "ERC-8004"]
 category: Security & Safety
 source: "https://chitin.id"
 tags: [identity, verification, trust, soulbound-token, blockchain, agent-identity]
 summary: "Binds agent identity to a non-transferable credential with a committed state hash and logs signed state changes so verifiers can check continuity"
 signals: ["A verifier outside the operator's own trust domain must check that an agent runs an approved configuration before it trusts the output", "Compliance requires auditable agent-state continuity", "Agent marketplaces need to detect impersonation or a changed prompt"]
 anti_signals: ["No external registry or append-only log infrastructure", "All agents run under one operator, which trusts its own agents by default", "Semantic correctness of agent behavior matters more than state integrity"]
-updated_at: "2026-12-15"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-15"
 review_verdict: "scoped"
 ---
 
 ## Problem
 
-As autonomous agents interact across networks, verifying identity and detecting prompt/operator drift becomes difficult. Without durable identity and an immutable change history, agents can impersonate others or silently diverge from authorized configurations. Standardization is nascent: ERC-8004 ("Trustless Agents", Draft since August 2025) proposes on-chain identity, reputation, and validation registries for agents, but no widely deployed neutral standard exists yet.
+As autonomous agents interact across networks, verifying identity and detecting prompt/operator drift becomes difficult. Without durable identity and an immutable change history, agents can impersonate others or silently diverge from authorized configurations. Standardization is nascent: ERC-8004 ("Trustless Agents", Draft since August 2025) proposes on-chain identity, reputation, and validation registries for agents, but the standard is still a Draft.
 
 ## Solution
 
@@ -69,6 +69,7 @@ graph TD
 - [Chitin](https://chitin.id) — on-chain agent identity on Base L2: EIP-5192 soulbound tokens, Merkle-proof selective disclosure, and a Chronicle log on Arweave; ERC-8004 passport compatible; launch-stage.
 - [Chitin MCP Server](https://www.npmjs.com/package/chitin-mcp-server)
 - [Chitin Contracts](https://github.com/chitin-id/chitin-contracts)
+- [Soulbound Robots, SBR Protocol](https://soulboundrobots.ai/specification) — ERC-5192 identity for the AI that operates a robot, bound to hardware attestation; specification v0.1 Draft, February 2026.
 
 ## References
 

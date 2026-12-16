@@ -9,7 +9,7 @@ tags: [multi-agent, conflict-resolution, policy-as-code, governance, orchestrati
 summary: "A coordination layer that cross-references recommendations from independent domain agents, detects conflicts on shared resources, and resolves them through policy-as-code."
 signals: ["Several domain agents assess or act on the same resources", "Conflicting recommendations have financial, operational, or compliance cost", "You need an auditable record of why one recommendation won", "The rule that decides each conflict is deterministic, so you can write it as policy code"]
 anti_signals: ["Only one agent acts on the resources", "Agents do not share a common resource identifier scheme", "A partition of the resources at design time keeps the agents apart, so no conflict can arise"]
-updated_at: '2026-12-15'
+updated_at: '2026-12-16'
 last_reviewed: '2026-12-15'
 review_verdict: 'scoped'
 ---
@@ -17,15 +17,15 @@ review_verdict: 'scoped'
 ## Problem
 
 Teams increasingly run several independent, domain-specific agents against the
-same environment or dataset — e.g., a cost-optimization agent, a reliability
-agent, a compliance agent, and a performance agent all assessing the same
-cloud infrastructure. Each agent is individually competent within its domain,
-but none of them are aware the others exist.
+same environment or dataset — for example, a cost-optimization agent, a
+reliability agent, a compliance agent, and a performance agent all assessing the
+same cloud infrastructure. Each agent is individually competent within its
+domain, but none of them are aware the others exist.
 
 This produces silent, unresolved conflicts: one agent recommends deallocating
 an idle resource to save cost, while another recommends adding redundancy to
 the same resource for reliability, and a third recommends scaling it up for
-performance. If recommendations are acted on independently (e.g., via
+performance. If recommendations are acted on independently (for example, via
 auto-remediation), the result is thrashing, wasted work, or actively harmful
 changes — with no record of *why* the conflict happened or *which*
 recommendation should have won.
@@ -40,7 +40,7 @@ does the domain-specific assessment itself, but instead:
 2. **Cross-references** recommendations by resource ID to detect conflicts
    (a "mesh" evaluation step) and computes a composite priority score per
    recommendation.
-3. **Resolves** conflicts through policy-as-code (e.g., OPA/Rego, or an
+3. **Resolves** conflicts through policy-as-code (for example, OPA/Rego, or an
    embedded rule engine) rather than hardcoded if/else logic, so
    organizational governance rules (which domain wins, under which
    conditions) are explicit, versioned, and auditable — falling back to a
@@ -95,7 +95,7 @@ graph TD
 - Recommendations need a common resource identifier scheme across all domain
   agents — without it, conflict detection can't match records at all.
 - Start with a small number of explicit policies covering your highest-risk
-  conflicts (e.g., "reliability protections override cost optimizations for
+  conflicts (for example, "reliability protections override cost optimizations for
   production resources") before trying to cover every case.
 - Keep a fallback resolution path (priority ladder, human escalation, or
   LLM-assisted arbitration) for conflicts no policy anticipated — don't let

@@ -9,7 +9,7 @@ tags: [security, deterministic, build-loop, backpressure, static-analysis, suppl
 summary: "Adds SAST, SCA, and secret scanners to the build target that the agent must run after each change, so scanner failures force the agent to fix the code"
 signals: ["Coding agents generate code that must meet security rules", "Prompt rules or MCP security tools are the only security control", "You already have security scanning tools for CI"]
 anti_signals: ["Security scanners are too slow for a per-change inner loop", "No capacity to review false positives from scanners"]
-updated_at: "2026-12-15"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-15"
 review_verdict: "changed"
 ---
@@ -46,7 +46,6 @@ security-scan:
     bandit -r src/
     trivy fs .
     gitleaks detect --source .
-    @exit $?
 ```
 
 Configure agent instructions to require the build. Note that harnesses treat such instructions as advisory: a model can skip them, so they are a request rather than a guarantee. State the rule plainly and give the reason. Emphasis words such as MUST and IMPORTANT do not make the rule hold, and on newer models they are a secondary, uncalibrated effort signal.
@@ -114,7 +113,7 @@ graph TD
 **Pros:** 
 - Leverages deterministic, battle-tested security tools
 - Reuses existing security infrastructure and rules
-- Works with any coding agent/harness
+- Works with any harness that runs the build target; the `Stop` hook is of Claude Code
 - Provides consistent security validation
 
 **Cons:** 

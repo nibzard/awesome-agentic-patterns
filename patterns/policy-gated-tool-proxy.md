@@ -22,7 +22,7 @@ summary: >-
   immutable audit trail of all decisions.
 signals: ["Several agents or clients need one policy and one audit trail for the same tool servers", "Regulated environment needs an audit trail of tool calls", "Some tool calls need human sign-off before they run", "Every tool call passes through an interceptable protocol such as MCP and the agent has no other path to the tool"]
 anti_signals: ["Governance rules cannot be defined in advance", "Violations only show up across sequences of tool calls", "One user of one harness that already enforces tool rules and approvals needs no shared audit trail"]
-updated_at: "2026-12-14"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-14"
 review_verdict: "scoped"
 ---
@@ -31,7 +31,7 @@ review_verdict: "scoped"
 
 AI agents call external tools (databases, APIs, file systems) through protocols like MCP. Without rules on the client or on the server, the agent can invoke any tool of a tool server with any arguments. One harness can enforce rules for one user. A shared policy needs an enforcement layer between "the agent decided to call this tool" and "the tool executed." This creates three gaps:
 
-1. **No access control** -- agents can call tools they shouldn't (e.g., production DB delete when only reads are authorized).
+1. **No access control** -- agents can call tools they shouldn't (for example, production DB delete when only reads are authorized).
 2. **No audit trail** -- when something goes wrong, there's no record of what tool calls were made, by which agent, with what arguments.
 3. **No policy enforcement** -- compliance rules (data residency, PII handling, rate limits) can't be enforced at the tool-call boundary.
 
@@ -41,7 +41,7 @@ Place a transparent proxy between the agent and the tool server. The proxy inter
 
 **Core components:**
 
-- **Proxy layer**: sits between agent and tool server, speaks the same protocol on both sides (e.g., MCP in, MCP out). The agent doesn't know it's talking to a proxy.
+- **Proxy layer**: sits between agent and tool server, speaks the same protocol on both sides (for example, MCP in, MCP out). The agent doesn't know it's talking to a proxy.
 - **Policy engine**: evaluates each tool call against declarative rules. Rules can match on tool name, argument values, caller identity, time of day, rate limits, or custom predicates.
 - **Decision outcomes**: allow, deny, require-approval (routes to human), transform (modify arguments before forwarding).
 - **Audit log**: append-only record of every tool call, policy evaluation result, and execution outcome. Ideally hash-chained for tamper evidence.
@@ -132,7 +132,7 @@ rules:
 - Adds latency to every tool call (policy evaluation + logging)
 - Policy rules require maintenance as tools and requirements evolve
 - Human approval flows introduce blocking waits and availability dependencies
-- Cannot catch policy violations that span multiple tool calls (need higher-level orchestration for that)
+- Cannot catch policy violations that span multiple tool calls (need higher-level orchestration for that). One vendor lists rules on sequences of tool calls. No page that the review read tests them.
 - Proxy must be as available as the tool servers it fronts
 
 ## References

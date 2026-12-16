@@ -6,8 +6,7 @@ based_on: ["jevc (https://github.com/doronp/jevc)", "Beurer-Kellner et al., Desi
 category: "Security & Safety"
 source: "https://github.com/doronp/jevc"
 tags: [policy-authoring, admission-control, decomposition, calibration, confidence, guard-rails, determinism]
-summary: "Never ask the model for allow/ask/block. Ask it narrow, typed, observational questions and let code reduce the answers to the verdict, because the collapsed question is the low-confidence one."
-maturity: "early"
+summary: "Never ask the model for allow/ask/block. Ask it narrow, typed, observational questions and let code reduce the answers to the verdict, because, on borderline inputs, the collapsed question is the low-confidence one."
 complexity: "low"
 effort: "days"
 impact: "high"
@@ -16,7 +15,7 @@ anti_signals: ["The decision genuinely needs open-ended judgement that cannot be
 prerequisites: ["An enumerable set of observable features the decision depends on", "The ability to record and replay model calls so thresholds can be measured"]
 related: ["policy-gated-tool-proxy", "consequence-family-coverage-audit", "deterministic-grader-in-the-loop", "hook-based-safety-guard-rails"]
 domains: ["security", "ops", "coding"]
-updated_at: "2026-12-15"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-15"
 review_verdict: "scoped"
 ---

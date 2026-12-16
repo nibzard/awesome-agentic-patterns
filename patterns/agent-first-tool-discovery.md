@@ -10,7 +10,7 @@ slug: "agent-first-tool-discovery"
 summary: "Indexes tools and agents across MCP registries, A2A cards, OpenAPI specs, and custom directories into one normalized search surface ranked by agent-relevant signals"
 signals: ["Agent must find and acquire new tools at runtime without human help", "Orchestrator routes tasks to tools by capability match", "No single registry covers every protocol your platform uses"]
 anti_signals: ["Tool set is fixed and known in advance", "Needed tools are private and not in any index", "You need protocol-specific metadata that normalization would drop"]
-updated_at: "2026-12-15"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-15"
 review_verdict: "unverified"
 ---
@@ -108,7 +108,7 @@ The workflow replaces the human loop of "search Google, read docs, evaluate, int
 
 - [The MCP Registry](https://modelcontextprotocol.io/registry/about) — primary source: the official centralized metadata repository for public MCP servers, backed by Anthropic, GitHub, Microsoft, and PulseMCP. Provides `server.json` metadata, namespace verification, and a REST API for clients and aggregators (in preview).
 - [MCP Registry repository](https://github.com/modelcontextprotocol/registry) — the official community-driven registry for MCP servers, in preview since September 2025, with its API in a v0.1 freeze since October 2025
-- [Smithery](https://smithery.ai) — production registry that indexes MCP servers with structured metadata (descriptions, tools, auth, pricing); an example of the aggregator role the MCP Registry documentation describes
+- [Smithery](https://smithery.ai) — production registry that indexes MCP servers with structured metadata (descriptions, tools, auth, pricing); now part of Arcade. Its MCP Proxy and managed identity shut down on October 31 (the page shows no year). A former example of the aggregator role the MCP Registry documentation describes
 - [agents.txt](https://agents-txt.com) — the agents.txt convention: a well-known file that advertises supported agent protocols (MCP, A2A, payments, and others) with an `agents.json` machine-readable companion. It documents one discovery layer this pattern aggregates, not the aggregation itself
 - [A2A Protocol](https://github.com/a2aproject/A2A) — open agent-to-agent protocol repository, an open-source project under the Linux Foundation (contributed by Google)
 - [Introducing the Agents API (OpenAI, September 2026)](https://openai.com/index/introducing-the-agents-api) — adjacent 2026 evidence: a managed service whose built-in tool search loads relevant tool definitions as needed at runtime. It manages definitions within one provider rather than cross-registry discovery.

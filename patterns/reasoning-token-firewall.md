@@ -2,9 +2,9 @@
 title: "Reasoning-Token Firewall"
 status: proposed
 authors: ["aaronjmars (@aaronjmars)"]
-based_on: ["Aeon harness-adapter (aeonfun/aeon)"]
+based_on: ["Aeon harness-adapter (aeonfun/diel-cloud)"]
 category: "Reliability & Eval"
-source: "https://github.com/aeonfun/aeon/tree/main/harness-adapter"
+source: "https://github.com/aeonfun/diel-cloud/tree/main/harness-adapter"
 tags: [reasoning, chain-of-thought, streaming, output-hygiene, safety, harness]
 summary: "Assemble an agent's result only from answer-typed stream events, never by string-stripping interleaved reasoning tokens."
 complexity: "low"
@@ -13,7 +13,7 @@ impact: "high"
 signals: ["The harness streams reasoning and answer tokens in one response", "The agent's output is committed, stored in memory, or forwarded to users or other agents"]
 anti_signals: ["The model returns a single non-streamed answer with no separate reasoning channel", "The provider does not label reasoning and answer chunks reliably"]
 related: ["chain-of-thought-monitoring-interruption", "verbose-reasoning-transparency", "structured-output-specification"]
-updated_at: "2026-12-14"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-14"
 review_verdict: "changed"
 ---
@@ -54,7 +54,7 @@ graph LR
 
 - **Evidence Grade:** medium
 - **Most valuable findings:**
-  - In a public multi-harness adapter (`aeonfun/aeon`), the xAI path builds `.result` only from `type=="text"` chunks and never reads `type=="thought"`; the Mistral-Vibe path takes the assistant `content` and never `reasoning_content`; the Codex path takes the final `agent_message`, not reasoning. One firewall contract across ten coding-agent harnesses; the repo documents six of them round-tripped on real CLIs.
+  - In a public multi-harness adapter (`aeonfun/diel-cloud`), the xAI path builds `.result` only from `type=="text"` chunks and never reads `type=="thought"`; the Mistral-Vibe path takes the assistant `content` and never `reasoning_content`; the Codex path takes the final `agent_message`, not reasoning. One firewall contract across ten coding-agent harnesses; the repo documents six of them round-tripped on real CLIs.
   - That project's run history leaked chain-of-thought precisely when the result was built from the whole stream. Switching to structural answer-only selection removed the leak as a class rather than case by case.
 - **Unverified / Unclear:** prevalence of this leak across other frameworks, and whether every provider guarantees a clean type label in every mode (streaming vs non-streaming, tool calls, refusals).
 
@@ -74,7 +74,7 @@ graph LR
 
 - **Pros:**
   - Eliminates a whole class of chain-of-thought-leak bugs instead of patching leaks one at a time.
-  - Robust to model and version changes, because it relies on the provider's event type rather than fragile reasoning delimiters.
+  - Resilient to model and version changes, because it relies on the provider's event type rather than fragile reasoning delimiters.
   - Single point of enforcement; keeps memory and artifacts clean and smaller.
 - **Cons:**
   - Depends on the provider labeling channels correctly; a mislabeled chunk defeats it.
@@ -85,5 +85,5 @@ graph LR
 
 - Aeon harness-adapter, a ten-harness implementation of the firewall: https://github.com/aeonfun/diel-cloud/tree/main/harness-adapter
 - DeepSeek Thinking Mode, which returns `reasoning_content` separately from `content`: https://api-docs.deepseek.com/guides/thinking_mode
-- Anthropic extended thinking, where thinking blocks are a distinct block type from text blocks: https://platform.claude.com/docs/en/build-with-claude/extended-thinking
+- Anthropic thinking, where thinking blocks are a distinct block type from text blocks: https://platform.claude.com/docs/en/build-with-claude/thinking
 - Related and complementary: `chain-of-thought-monitoring-interruption` (watches CoT for safety mid-run; different intent, same channel).

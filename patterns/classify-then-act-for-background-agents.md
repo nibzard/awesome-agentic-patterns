@@ -10,7 +10,7 @@ summary: "Sorts each task into has-default, needs-intent, or out-of-scope, build
 signals: ["Tasks reach a background agent from an explicit human-delegated queue, and the mandate is unambiguous", "The same task shapes recur, so a rejection log pays off", "Full autonomy is too risky but asking about everything stalls work"]
 anti_signals: ["The agent must discover its own tasks or infer intent from text written for a person", "No one reads the review queue on their normal path"]
 related: ["human-in-loop-approval-framework", "custom-sandboxed-background-agent"]
-updated_at: "2026-12-15"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-15"
 review_verdict: "scoped"
 ---
@@ -60,7 +60,7 @@ Worth adopting once a background or scheduled agent handles more than a handful 
 
 ## References
 
-- [PATTERNS.md #2 (agent-workspace-architecture)](https://github.com/jimy-r/agent-workspace-architecture/blob/main/PATTERNS.md#2-classify-then-act-not-ask-then-wait). The pattern as originally stated.
+- [PATTERNS.md #2 (agent-workspace-architecture)](https://github.com/jimy-r/agent-workspace-architecture/blob/main/PATTERNS.md#2-classify-then-act-not-ask-then-wait). The pattern as originally stated. The source marks it superseded in that workspace since August 2026.
 - [PATTERNS.md #14 (agent-workspace-architecture)](https://github.com/jimy-r/agent-workspace-architecture/blob/main/PATTERNS.md#14-delegation-is-a-queue-you-fill-not-work-the-agent-finds). The successor pattern, and the retrospective on what specifically failed and what carried forward.
 - [CHANGELOG.md, 2026-08-08 (agent-workspace-architecture)](https://github.com/jimy-r/agent-workspace-architecture/blob/main/CHANGELOG.md#2026-08-08). The dated record of the retirement, and the note that the classifier and rejection log "still hold."
 - [Software Engineering at Google, ch. 22: Large-Scale Changes](https://abseil.io/resources/swe-book/html/ch22.html). Long-standing industry precedent for the lodge-for-human-review half of this pattern: machine-generated changes split into shards that are tested, reviewed, and submitted independently, with humans verifying some classes of changes.

@@ -7,17 +7,16 @@ category: "Reliability & Eval"
 source: "https://github.com/Continuum-AI-Corp/OrcaReplay"
 tags: [record-replay, determinism, regression-testing, http-boundary, offline, instrumentation-free]
 summary: "Capture an agent run at the model-provider HTTP boundary from outside the process, then serve those bytes back so the agent re-executes its own logic with no provider call."
-maturity: "maturing"
 complexity: "medium"
 effort: "hours"
 impact: "high"
 signals: ["The agent is expensive or slow to re-run", "A bug reproduces only in a full session, not in a unit test", "The framework changes faster than any instrumentation you could write for it"]
-anti_signals: ["You need the agent to reach a *live* model, e.g. to test prompt changes", "The run's tool calls are destructive and you have no sandbox", "Your provider traffic never leaves the process (a model compiled in, or an in-process stub)"]
+anti_signals: ["You need the agent to reach a *live* model, for example to test prompt changes", "The run's tool calls are destructive and you have no sandbox", "Your provider traffic never leaves the process (a model compiled in, or an in-process stub)"]
 prerequisites: ["The client reads its origin from configuration or the environment", "A place to store verbatim request/response bytes"]
 related: ["action-caching-replay", "workflow-evals-with-mocked-tools"]
 tools: ["proxy", "test-harness"]
 domains: ["coding", "ops"]
-updated_at: "2026-10-13"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-15"
 review_verdict: "confirmed"
 ---
@@ -132,9 +131,8 @@ run in CI, or a bug report that reproduces on a machine with no API key.
 
 ## References
 
-- [VCR](https://github.com/vcr/vcr) — the original record/replay HTTP fixture library.
-- [Polly.JS](https://github.com/Netflix/pollyjs) — the same idea for JavaScript, with request matching rules.
-- [Docker Cagent](https://github.com/docker/cagent) — a proxy-and-cassette model for deterministic agent testing.
+- [VCR](https://github.com/vcr/vcr) — records the HTTP interactions of a test suite and replays them in later test runs.
+- [Polly.JS](https://github.com/Netflix/pollyjs) — a standalone, framework-agnostic JavaScript library that records, replays, and stubs HTTP interactions.
 - [OrcaReplay](https://github.com/Continuum-AI-Corp/OrcaReplay) — an implementation at the agent's provider boundary, including the divergence verdict described above; maintained by this pattern’s author. Beyond the plain HTTP proxy, it now captures through a PATH shim for shell tool calls, a shadow git index for per-turn workspace state, and an opt-in `--tls-intercept` mode for agents whose origin cannot be redirected.
 - [Deterministic Replay for AI Agent Systems](https://arxiv.org/abs/2607.16200) (arXiv, 2026) — independent academic treatment of replaying agent executions via their external interactions.
 - [culpa](https://github.com/AnshKanyadi/culpa) — an independent record/replay implementation for agent traffic.

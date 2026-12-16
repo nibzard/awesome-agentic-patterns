@@ -22,7 +22,7 @@ prerequisites:
   - "An init system with templated units (systemd, or an equivalent supervisor)"
   - "Root on the host to create users and install units"
 related: ["local-first-credential-broker", "custom-sandboxed-background-agent", "isolated-vm-per-rl-rollout"]
-updated_at: "2026-10-13"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-12"
 review_verdict: "confirmed"
 ---
@@ -144,6 +144,9 @@ fleet on your own hardware, not untrusted tenant code.
   are restrictive; shared-group files cannot. Root-owned configuration and mediated commands
   are options for higher-privilege secrets, not guarantees that an agent cannot read its own tokens.
 - **Root compromise is fleet-wide.** There is one kernel and one root.
+- **A group gives back part of the separation.** One guide of 2026 advises no supplementary group
+  for an agent. Grant one project with a bind mount or an ACL in the place of a group that owns
+  every project.
 - **Host-bound.** Scaling past one machine needs machinery this pattern does not provide.
 - **Cross-user writes need the whole chain composed.** Group membership is necessary and not
   sufficient: a directory's setgid bit, the parent directories' traversal bits, and hardening

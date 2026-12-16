@@ -9,7 +9,7 @@ tags: [orchestration, multi-agent, parallel-execution, deterministic, test-drive
 summary: "A deterministic code orchestrator splits goals, runs parallel coding agents, verifies with tests, and commits, spending LLM tokens only on the one-time goal decomposition"
 signals: ["The workflow has a known structure, and rules can assign and order each task", "Each task has clear acceptance criteria and a check that verifies it, such as tests", "The tasks are independent, and parallel agents earn their cost"]
 anti_signals: ["One agent loop can finish the work in a handful of tool calls", "The goal is ambiguous or exploratory, and the plan must change during the run", "Routing needs a semantic judgment that rules cannot write"]
-updated_at: "2026-12-14"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-12"
 review_verdict: "scoped"
 ---
@@ -61,6 +61,7 @@ Key implementation choices:
 - **Test-driven verification** — a janitor process runs tests after each agent completes
 - **Git worktree isolation** — each agent works in its own worktree, no conflicts
 - **Circuit breaker** — halt on test regression, no silent failures
+- **Failed tasks go back to the queue** — a janitor checks tests, files, lint, and types, and a task with broken tests returns to the queue
 
 ## Trade-offs
 

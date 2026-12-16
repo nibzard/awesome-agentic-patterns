@@ -9,20 +9,20 @@ tags: [coherence, long-running tasks, agent capability, llm, complex projects]
 summary: "Combines models with long coherence windows with context compaction, prompt caching, and persisted state so agents stay on task for hours"
 signals: ["Tasks take hours, such as multi-hour coding or research sessions", "Agent output degrades with goal drift, contradictions, or loops in long sessions", "You can add context management and state persistence"]
 anti_signals: ["Short tasks that finish in a few turns", "No prompt caching, so long sessions become too expensive", "No infrastructure for context compaction or state persistence"]
-updated_at: "2026-12-15"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-15"
 review_verdict: "changed"
 ---
 
 ## Problem
 
-Early AI agents and models often suffered from a short "coherence window," meaning they could only maintain focus and context for a few minutes before their performance degraded significantly (e.g., losing track of instructions, generating irrelevant output). This limited their utility for complex, multi-stage tasks that require sustained effort over hours.
+Early AI agents and models often suffered from a short "coherence window," meaning they could only maintain focus and context for a few minutes before their performance degraded significantly (for example, losing track of instructions, generating irrelevant output). This limited their utility for complex, multi-stage tasks that require sustained effort over hours.
 
 ## Solution
 
 Utilize AI models and agent architectures that maintain coherence over extended periods (hours rather than minutes). This involves:
 
-- **Model Selection**: METR measures the time horizon of autonomous task completion doubling roughly every 7 months since 2019 (arXiv:2503.14499); the Time Horizon 1.1 methodology (January 2026) and 2026 results refine that estimate, and some analyses now report faster growth.
+- **Model Selection**: METR, the organization that measures the time horizons of models, reports that the time horizon of autonomous task completion doubles roughly every 7 months since 2019 (arXiv:2503.14499); the Time Horizon 1.1 methodology (January 2026) and 2026 results refine that estimate, and some analyses now report faster growth.
 - **Context Management**: Larger context windows alone don't guarantee coherence—combine with auto-compaction, prompt caching, and curated context to mitigate the "lost in the middle" effect where models struggle with information in middle positions (Liu et al., 2023).
 - **Complementary Patterns**: Works synergistically with context auto-compaction, episodic memory, filesystem-based state, and planner-worker separation.
 
@@ -45,6 +45,8 @@ gantt
     section Future Trend
     All-day coherence :future, 10800, 86400
 ```
+
+METR notes that "Measurements above 16 hrs are unreliable with our current task suite" and that the 50%-time horizon is "a measure of the difficulty of a task, rather than the time an AI spends to complete the task."
 
 ## How to use it
 

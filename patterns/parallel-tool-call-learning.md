@@ -19,7 +19,7 @@ id: parallel-tool-call-learning
 summary: "Uses agent reinforcement fine-tuning to teach the model to issue independent tool calls in parallel, which cuts sequential rounds and latency"
 signals: ["You train a model that you host, and its base version issues independent tool calls one at a time", "Tool execution is faster than inference", "Agent RFT training and concurrent tool infrastructure are available"]
 anti_signals: ["Each tool result decides the next call", "Tools are slow or rate-limited", "The model already makes parallel tool calls by default, as Claude 4 and later models do"]
-updated_at: '2026-12-15'
+updated_at: '2026-12-16'
 last_reviewed: '2026-12-15'
 review_verdict: 'scoped'
 ---
@@ -31,7 +31,7 @@ Agents often execute tool calls sequentially even when they could run in paralle
 - **Unnecessary latency**: Sequential calls add up when tool execution time dominates inference time
 - **Inefficient exploration**: Agent waits for one result before deciding the next action
 - **Poor tool utilization**: Multiple independent information needs handled one-by-one
-- **Suboptimal learned behavior**: Base models may not naturally parallelize without training signal
+- **Suboptimal learned behavior**: Some base models, such as Mistral 7B, may not naturally parallelize without training signal
 
 Cognition observed this with Devon: the baseline model would make 8-10 sequential tool calls during file planning, taking significant time even though many calls could have run in parallel.
 
@@ -72,6 +72,8 @@ class ParallelToolExecutor:
 ```
 
 No special training configuration is needed; parallelization emerges naturally from a standard Agent RFT job (tools, grader, hyperparameters). The Cognition case study fine-tuned GPT-5-family models.
+
+After December 15, 2026, the hosted path of the vendor accepts no new training job: the page on model optimization says that "Eligible existing customers can create new training jobs until December 15, 2026, provided the base model is still available". The API reference still documents the method; in that case, run the pattern in an open framework on a model that you host.
 
 **Optional: explicit latency rewards.**
 
@@ -180,7 +182,7 @@ def analyze_parallelization(tool_trace):
 - [ ] Tool infrastructure supports concurrent requests (async, multiple workers)
 - [ ] Each tool can handle being called multiple times in parallel safely
 - [ ] Monitoring tracks parallelization metrics (calls per batch, rounds per rollout)
-- [ ] Reward function doesn't penalize parallelization (e.g., per-tool-call costs)
+- [ ] Reward function doesn't penalize parallelization (for example, per-tool-call costs)
 - [ ] Training data has variance in tool call patterns
 - [ ] Optional: Latency-aware reward shaping to encourage parallelization
 - [ ] Load testing confirms infrastructure can handle burst parallelism

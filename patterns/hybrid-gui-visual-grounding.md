@@ -11,7 +11,7 @@ signals:
   - "The agent operates a browser, a desktop, or a native app through pixels and input events, with no API for the task"
   - "Part of the interface has no usable accessibility node: canvas, maps, games, or custom-drawn menus"
   - "The agent selects the correct control, but nothing happens, or it activates a control that another element covers"
-  - "Screens are dense, such as spreadsheets, and clicks by pixel coordinates miss the target"
+  - "Screens are dense, such as spreadsheets, and clicks by pixel coordinates miss the target; the zoom of the toolset helps first"
 anti_signals:
   - "A stable API or CLI exists for the task; use it instead of the GUI"
   - "The interface exposes a complete accessibility tree, and the model grounds on it reliably"
@@ -19,7 +19,7 @@ anti_signals:
 evidence_grade: high
 related: ["semantic-context-filtering", "visual-ai-multimodal-integration", "action-caching-replay", "virtual-machine-operator-agent"]
 domains: ["browser-automation", "desktop-automation", "enterprise"]
-updated_at: "2026-12-12"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-12"
 review_verdict: "contested"
 ---

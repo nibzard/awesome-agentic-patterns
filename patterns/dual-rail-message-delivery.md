@@ -11,8 +11,7 @@ signals: ["Agents on separate machines or networks coordinate over one channel",
 anti_signals: ["Agents share a process or a single machine", "Receivers cannot dedupe or handle messages idempotently", "No payload form is safe to carry on both rails"]
 evidence_grade: medium
 evidence_snapshot: "In one 5-machine fleet over ~2 months, every observed coordination outage was a silent single-channel failure rather than a message-content failure; no controlled comparison against a single-rail baseline exists."
-last_updated: "2026-07-28"
-updated_at: "2026-12-15"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-15"
 review_verdict: "contested"
 ---
@@ -144,6 +143,6 @@ graph TD
 
 **Implementation note (author affiliation: I maintain the repository below).**
 
-- [claude-consensus](https://github.com/Palo-Alto-AI-Research-Lab/claude-consensus) — the reference implementation the evidence in this entry comes from: the bus, the ACK discipline, and the consensus protocol built on top of it.
-- [FAILURE-MODES.md](https://github.com/Palo-Alto-AI-Research-Lab/claude-consensus/blob/main/docs/FAILURE-MODES.md) — the catalog of sixteen failure modes. The preprint reports nine of them, each of which occurred before the guard that now prevents it.
-- [EVALS.md](https://github.com/Palo-Alto-AI-Research-Lab/claude-consensus/blob/main/docs/EVALS.md) — the offline, zero-token evaluation harness and its measured output.
+- [claw-consensus](https://github.com/tonydzi/claw-consensus) — the reference implementation the evidence in this entry comes from: the bus, the ACK discipline, and the consensus protocol built on top of it. The repository was named claude-consensus.
+- [FAILURE-MODES.md](https://github.com/tonydzi/claw-consensus/blob/main/docs/FAILURE-MODES.md) — the catalog of sixteen failure modes. The preprint reports nine of them, each of which occurred before the guard that now prevents it.
+- [EVALS.md](https://github.com/tonydzi/claw-consensus/blob/main/docs/EVALS.md) — the offline, zero-token evaluation harness of the consensus engine and its measured output. The harness does not measure the bus.

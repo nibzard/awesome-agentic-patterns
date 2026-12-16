@@ -11,7 +11,7 @@ effort: "hours"
 impact: "medium"
 signals: ["The agent must judge a quality attribute of its own output before shipping it", "You want the same input to always produce the same verdict", "You want the verdict to be assertable in a test or CI gate"]
 anti_signals: ["The quality attribute genuinely requires semantic judgement (factual correctness, tone-for-this-audience)", "You have no way to enumerate observable features of 'good'"]
-updated_at: "2026-12-14"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-12"
 review_verdict: "contested"
 ---
@@ -45,7 +45,7 @@ The agent loop becomes a hill-climb with an actual gradient:
 draft = generate()
 loop until score >= threshold or budget exhausted:
     report = score(draft)          // deterministic, decomposed
-    worst  = argmax(report.counts) // e.g. {"hype": 5, "em_dash": 9, "specifics": 0}
+    worst  = argmax(report.counts) // for example {"hype": 5, "em_dash": 9, "specifics": 0}
     draft  = revise(draft, target=worst)
 ```
 
@@ -68,7 +68,7 @@ This is the same shape a coding agent already gets for free from a linter, a typ
 - **Evidence Grade:** `low`
 - **Most Valuable Findings:**
   - Applying one such scorer to a corpus of 239 real product landing pages produced a stable distribution (median 79/100) and surfaced a counter-intuitive dominant feature: **82% (195/239) of hero sections contain no concrete number at all** — while the widely assumed "hype words" tell fired on only 7%, and em-dash density on a similarly small slice. A decomposed scorer finds this; a single opaque probability cannot. Open dataset and method: <https://gist.github.com/parweb/5ed569ba76c365f7b789a979ad6090e7>
-  - The same corpus shows why the *style, not authorship* framing is load-bearing: `stripe.com` scores 61 and was plainly written by professionals. A low score means *reads generic*, never *was generated*.
+  - The same corpus shows why the *style, not authorship* framing matters: `stripe.com` scores 61 and was plainly written by professionals. A low score means *reads generic*, never *was generated*.
 - **Unverified / Unclear:** whether closing this loop measurably improves human-judged output quality, or mostly teaches the agent to satisfy the metric (see Goodhart risk below). No controlled comparison against an LLM-judge loop has been run.
 
 ## How to use it

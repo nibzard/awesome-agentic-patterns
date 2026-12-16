@@ -9,7 +9,7 @@ tags: [recursion, best-of-n, parallel-sandboxes, judge, delegation, rlms, select
 summary: "Runs several parallel candidate workers per subtask in a recursive agent tree, scores them with tests and a judge, and promotes the best result upward"
 signals: ["Subtasks are shardable but each shard can be tricky", "Outputs can be scored cheaply with tests, type checks, or lint", "One wrong subtask result is costly, as in migrations or large refactors", "A gain that you measured on your own tasks: on up to 12 frontier models of 2026, the value of parallel attempts varies by benchmark"]
 anti_signals: ["No objective checks exist and judge quality is weak", "Cost or latency budget cannot cover multiple attempts per subtask", "The subtasks depend on each other: one worker can pass its own tests and break the merged result"]
-updated_at: "2026-12-12"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-12"
 review_verdict: "scoped"
 ---
@@ -85,7 +85,7 @@ Practical defaults:
 
 **Pros:**
 
-- Much more robust than single-recursion: local uncertainty gets extra shots
+- Much more resilient than single-recursion: local uncertainty gets extra shots
 - Compute is targeted: you spend K where it matters, not globally
 - Works naturally with sandboxed execution and patch-based workflows
 

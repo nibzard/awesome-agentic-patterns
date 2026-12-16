@@ -9,7 +9,7 @@ tags: [constitution, alignment, governance, signed-commits, policy, rlaif, criti
 summary: "Stores the agent constitution in a signed Git repository where the agent can only propose changes and reviewers or CI gates merge them"
 signals: ["Agents can propose changes to their own policy or constitution", "Team must prove who changed a safety rule and why", "Need rollback of bad policy changes"]
 anti_signals: ["Policy is fixed and never changes", "Team needs fast policy iteration without review gates"]
-updated_at: "2026-11-25"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-14"
 review_verdict: "confirmed"
 ---
@@ -23,7 +23,7 @@ When agents can modify policy/constitution text, safety regressions can be intro
 Store the constitution in a **version-controlled, signed repository**:
 
 - YAML/TOML rules live in Git for automated rule enforcement; natural language principles guide LLM-based evaluation.
-- Each commit is signed (e.g., Sigstore); CI runs automated policy checks.
+- Each commit is signed (for example, Sigstore); CI runs automated policy checks.
 - Only commits signed by approved reviewers or automated tests are merged.
 - The agent can *propose* changes, but a gatekeeper merges them.
 - Use semantic versioning: MAJOR for core safety principle changes, MINOR for additions, PATCH for clarifications.

@@ -9,7 +9,7 @@ tags: [meta-prompting, self-improvement, system-prompt, reflection]
 summary: "Has the agent reflect after each episode, draft edits to its own system prompt, validate them through guardrails, and save the new version"
 signals: ["Low-risk, high-volume, well-defined workflows such as formatting or style", "Static system prompts go stale as new edge cases appear", "Version control and rollback for prompts are in place, and a gate on evidence from outside the agent approves each change"]
 anti_signals: ["Safety-critical or regulated domain without human approval gates", "No gate on evidence from outside the agent, and no guardrail that stops drift, prompt bloat, or jailbreaks"]
-updated_at: "2026-12-14"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-12"
 review_verdict: "contested"
 ---
@@ -47,7 +47,7 @@ if passes_guardrails(delta):
 
 **Currency (December 2026):** Anthropic reports that Claude Opus 5.5 and Claude Sonnet 5.5 closed the loop on one benchmark task, CL-Bench 1.0, with Claude Managed Agents: they capture validated rules in memory. The same report says that a wrong or drifted note can be trusted later, and that a fixed rule on what to write reduced the gain for Claude Opus 5 and Claude Opus 4.7. Updates with no gate lowered the average math accuracy on the old domain from 83.9% to 81.6% in one study, and a gate on evidence kept it at 83.3%. Anthropic removed over 80% of the system prompt of Claude Code for Claude Opus 5 and Claude Fable 5 with no measurable loss on coding evaluations. The loop earns its cost for a repeated, low-risk task when a gate on evidence from outside the agent approves each change. Sources: [The components of agent memory](https://www.anthropic.com/research/components-of-agent-memory) (2026-11-06); [Does Recursive Self-Improvement Make AI Agents Forget?](https://dream.ischool.illinois.edu/blogs/recursive_self_improvement_agents_forget.html) (2026-10-14); [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (2026-12-08).
 
-- Best for low-risk domains with high-volume, well-defined workflows (e.g., formatting, style)
+- Best for low-risk domains with high-volume, well-defined workflows (for example, formatting, style)
 - Requires strong guardrails: structural validation, intent preservation checks, change magnitude limits
 - Include version control integration and rollback capability
 - Consider dual-agent architecture (executor + critic) for safer delta generation

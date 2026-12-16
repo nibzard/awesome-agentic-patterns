@@ -9,7 +9,7 @@ tags: [spec-first, scaffolding, contract, requirements, validation, drift-detect
 summary: "Makes a version-controlled spec the agent's main input, scaffolds code from it, and regenerates executable tests from it on every commit to catch drift"
 signals: ["Loose prompts cause agents to drift from stakeholder intent", "The change is a feature or a data pipeline that touches three or more files, where a spec paid off in a benchmark of 2026", "Team needs audit trails from code back to requirements", "Spec and code change often and drift apart"]
 anti_signals: ["Requirements are too coarse or unknown to specify", "Bug fixes, refactors, test-writing tasks, and tickets of one or two files, where a spec did not pay for itself or showed little advantage in a benchmark of 2026", "CI capacity cannot run generated tests on each commit"]
-updated_at: "2026-12-15"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-15"
 review_verdict: "scoped"
 ---
@@ -22,7 +22,7 @@ A spec fixes that at the start, but it introduces a second problem. Even in spec
 
 ## Solution
 
-Adopt a **spec-first workflow** in which a formal specification file (e.g., Markdown, OpenAPI, JSON Schema) is the agent's *primary* input and source of truth, and then keep that spec executable for the life of the project.
+Adopt a **spec-first workflow** in which a formal specification file (for example, Markdown, OpenAPI, JSON Schema) is the agent's *primary* input and source of truth, and then keep that spec executable for the life of the project.
 
 - **Parse spec** → agent builds an explicit task graph.
 - **Scaffold** project structure & stub code straight from the spec.
@@ -43,7 +43,7 @@ if new_feature_requested:
 - **EXPOSURE**: What customers experience; spec is permanent, code is temporary
 - **TASK DELTA**: Continuous loop evaluating SPEC ↔ PRODUCT to identify gaps
 
-The source article describes TASK DELTA as a human-driven loop: a person re-derives the checks after each spec change. Coding agents make the loop practical to automate, which turns the spec from a one-shot scaffolding input into a continuous feedback mechanism.
+The source article describes TASK DELTA as a loop that a person runs: someone must be able to use the specification to judge the product. Coding agents make the loop practical to automate, which turns the spec from a one-shot scaffolding input into a continuous feedback mechanism.
 
 **Spec-to-test feedback loop:**
 
@@ -56,7 +56,7 @@ The source article describes TASK DELTA as a human-driven loop: a person re-deri
 
 ## Evidence
 
-- **Evidence Grade:** `low`
+- **Evidence Grade:** `low`. No page measures the mechanism; one controlled benchmark of 2026 supports the spec-first workflow on feature tickets that touch three or more files (see How to use it).
 - **Most Valuable Findings:**
 
   - Academic foundations in QuickCheck (property-based testing) and Design by Contract
@@ -99,7 +99,7 @@ Pitfalls: coarse or under-specified requirements still propagate errors, and amb
 
 ## References
 
-- Primary source: [The AI Engineer Spec](https://jorypestorious.com/blog/ai-engineer-spec/) - Jory Pestorious (AI Engineer World's Fair 2025), describes the SPEC / EXPOSURE / TASK DELTA loop as a human-driven verification process
+- Primary source: [The AI Engineer Spec](https://jorypestorious.com/blog/ai-engineer-spec/) - Jory Pestorious (AI Engineer World's Fair 2025), describes the SPEC / EXPOSURE / TASK DELTA loop as a process that a person runs: someone must be able to use the specification to judge the product
 - Anthropic Engineering: [Effective Harnesses for Long-Running Agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)
 - [GitHub Spec Kit](https://github.com/github/spec-kit) - spec-driven development toolkit (`/speckit-specify`, `/speckit-plan`, `/speckit-tasks`, `/speckit-implement`, `/speckit-converge`), launched September 2025
 - AWS Kiro (spec-driven agentic development): https://kiro.dev

@@ -9,7 +9,7 @@ tags: [fan-out, adaptive, parallel-sandboxes, early-stopping, controller, varian
 summary: "Starts a small batch of parallel sandboxes, then scales up, stops early, or refines the prompt based on early success, variance, and error signals"
 signals: ["Running best-of-N code generation in parallel sandboxes on a small or open model, where adaptive stopping has a measured gain", "One success is enough, as the metric pass@k measures", "Cheap objective checks such as unit tests exist", "A fixed N wastes cost and latency"]
 anti_signals: ["No objective check or reliable scoring function for results", "One run per task is enough", "You cannot measure the gain on your own tasks: on up to 12 frontier models of 2026, the value of parallel attempts varies by benchmark"]
-updated_at: "2026-12-14"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-12"
 review_verdict: "scoped"
 ---
@@ -33,7 +33,7 @@ Add a controller that *adapts fan-out in real time* based on observed signals fr
 
 **Core loop:**
 
-1. **Start small:** Launch a small batch (e.g., N=3-5) in parallel
+1. **Start small:** Launch a small batch (for example, N=3-5) in parallel
 2. **Early signal sampling:** As soon as the first X runs finish (or after T seconds), compute:
 
    - success rate (exit code / test pass)
@@ -50,7 +50,7 @@ Add a controller that *adapts fan-out in real time* based on observed signals fr
 
 4. **Budget guardrails:** Enforce max sandboxes, max runtime, and "no-progress" stop conditions
 
-5. **Hysteresis for stability:** Use different thresholds for scale-up vs. stop (e.g., scale up if confidence < 0.65, stop only if > 0.75) to prevent oscillation
+5. **Hysteresis for stability:** Use different thresholds for scale-up vs. stop (for example, scale up if confidence < 0.65, stop only if > 0.75) to prevent oscillation
 
 ```mermaid
 flowchart TD
@@ -82,7 +82,7 @@ Concrete heuristics (example):
 - If >=2 succeed but disagree and judge confidence < 0.65 -> add +3 more
 - If 0 succeed and top error signature covers >70% runs -> run a "spec clarifier" step, then restart
 - **Hysteresis:** Stop only if confidence > 0.75 (higher threshold than scale-up) to prevent thrash
-- Hard cap: N_max (e.g., 50), runtime cap, and "two refinement attempts then decompose"
+- Hard cap: N_max (for example, 50), runtime cap, and "two refinement attempts then decompose"
 
 ## Trade-offs
 

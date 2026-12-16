@@ -16,10 +16,10 @@ tags:
   - error-recovery
 slug: autonomous-workflow-agent-architecture
 id: autonomous-workflow-agent-architecture
-summary: "Runs multi-step engineering workflows in containers with tmux sessions, sleep-based monitoring, checkpoints, and context-aware error recovery"
+summary: "Runs multi-step engineering workflows in sandboxed environments with session persistence, a wait strategy, checkpoints, and context-aware error recovery"
 signals: ["Long-running engineering workflows such as training pipelines or deployments", "Workflows fail at intermediate steps and need manual restart", "Engineers spend much time on monitoring and operational overhead"]
 anti_signals: ["Critical workflow needs human validation at each step", "Workflow is too long for the agent context window", "Short one-off task that does not justify container and monitoring setup"]
-updated_at: '2026-12-15'
+updated_at: '2026-12-16'
 last_reviewed: '2026-12-15'
 review_verdict: 'changed'
 ---
@@ -45,7 +45,7 @@ Autonomous Workflow Agent Architecture creates AI agents with sophisticated work
 - **Containerized Execution Environments**: Isolated, reproducible environments for safe workflow execution
 - **Session Management**: tmux-based parallel process coordination
 - **Sleep-Based Monitoring**: The agent sleeps while a process runs instead of polling it (the source describes fully adaptive monitoring as future work, not a shipped component)
-- **Error Recovery**: Robust error handling with context-aware retry strategies
+- **Error Recovery**: Error handling with context-aware retry strategies
 - **Documentation Integration**: Comprehensive logging and workflow documentation
 
 **Architecture Pattern:**
@@ -123,7 +123,7 @@ Traditional workflow automation follows a pre-defined script; autonomous agents 
 3. **Choose the Wait Mechanism**: Use the wait primitives of the harness before you add your own. In Claude Code, use scheduled tasks to poll on an interval, or ask for a dynamic /loop schedule, which uses the Monitor tool where it is available. Use channels, which are in research preview, to push events into the open session. Use tmux sessions with sleep-based monitoring when the workflow must survive a restart of the agent session and a cloud scheduled task is not an option
 4. **Add Monitoring Hooks**: Insert checkpoints and progress indicators throughout workflow
 5. **Design Recovery Strategies**: Plan fallback approaches for common failure modes (transient errors → adaptive retry; permanent errors → alternative path)
-6. **Test and Iterate**: Run workflows with increasing complexity to validate robustness
+6. **Test and Iterate**: Run workflows with increasing complexity to validate the recovery paths
 
 **Example Implementation:**
 
@@ -176,5 +176,5 @@ class WorkflowAgent:
 * [AI Agents to Automate Complex Engineering Tasks - Together AI Blog](https://www.together.ai/blog/ai-agents-to-automate-complex-engineering-tasks) (August 2025; the 1.22x-1.37x number in this post measures the trained speculator's inference speedup, not agent workflow gains)
 * [Building Effective Agents - Anthropic Engineering](https://www.anthropic.com/engineering/building-effective-agents) (2024)
 * [Deep Research Agents: A Systematic Examination And Roadmap - arXiv 2506.18096v1](https://arxiv.org/html/2506.18096v1) (2025)
-* [OpenHands Agent Framework](https://github.com/All-Hands-AI/OpenHands)
-* [Claude Code Documentation](https://docs.anthropic.com/en/docs/claude-code)
+* [OpenHands Agent Framework](https://github.com/OpenHands/OpenHands)
+* [Claude Code Documentation](https://code.claude.com/docs/en/overview)
