@@ -7419,7 +7419,7 @@
     "id": "subject-hygiene-for-task-delegation",
     "summary": "Requires a specific action-plus-target subject on every subagent task so each delegated job stays traceable and easy to reference",
     "signals": [
-      "Main agent delegates work to subagents via a Task tool",
+      "Main agent delegates work to subagents via the Agent tool",
       "Several subagents run in parallel",
       "Users or the main agent must review subagent output later"
     ],
@@ -7427,10 +7427,10 @@
       "No subagent delegation in the workflow",
       "Single short delegation that nobody will reference again"
     ],
-    "updated_at": "2026-12-15",
+    "updated_at": "2026-12-16",
     "last_reviewed": "2026-12-15",
     "review_verdict": "changed",
-    "excerpt": "\n## Problem\nWhen delegating work to subagents via the Task tool, empty or generic task subjects make conversations:\n\n- **Untraceable**: Cannot identify what a subagent was working on\n- **Unreferencable**: Cannot discuss specific subagent work later\n- **Confusing**: Multiple subagents with empty subjects are indistinguishable\n\nFrom 48 Task invocations across 88 sessions, empty task subjects were identified as a major pain point (the author's own session analysis; the repository that hosted it is no longer online, so treat the counts as anecdotal). This pattern has strong academic foundations in multi-agent communication standards (FIPA ACL, KQML) and distributed systems naming principles (REST, MapReduce)."
+    "excerpt": "\n## Problem\nWhen delegating work to subagents via the Agent tool, empty or generic task subjects make conversations:\n\n- **Untraceable**: Cannot identify what a subagent was working on\n- **Unreferencable**: Cannot discuss specific subagent work later\n- **Confusing**: Multiple subagents with empty subjects are indistinguishable\n\nFrom 48 Task invocations across 88 sessions, empty task subjects were identified as a major pain point (the author's own session analysis; the repository that hosted it is no longer online, so treat the counts as anecdotal). This pattern has strong academic foundations in multi-agent communication standards (FIPA ACL, KQML) and distributed systems naming principles (REST, MapReduce)."
   },
   {
     "title": "Surface-Scoped System Prompt",

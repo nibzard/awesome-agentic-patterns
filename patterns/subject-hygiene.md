@@ -7,16 +7,16 @@ category: Orchestration & Control
 source: "https://code.claude.com/docs/en/sub-agents"
 tags: [subagents, delegation, traceability, naming, clarity, anti-pattern]
 summary: "Requires a specific action-plus-target subject on every subagent task so each delegated job stays traceable and easy to reference"
-signals: ["Main agent delegates work to subagents via a Task tool", "Several subagents run in parallel", "Users or the main agent must review subagent output later"]
+signals: ["Main agent delegates work to subagents via the Agent tool", "Several subagents run in parallel", "Users or the main agent must review subagent output later"]
 anti_signals: ["No subagent delegation in the workflow", "Single short delegation that nobody will reference again"]
-updated_at: "2026-12-15"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-15"
 review_verdict: "changed"
 ---
 
 ## Problem
 
-When delegating work to subagents via the Task tool, empty or generic task subjects make conversations:
+When delegating work to subagents via the Agent tool, empty or generic task subjects make conversations:
 
 - **Untraceable**: Cannot identify what a subagent was working on
 - **Unreferencable**: Cannot discuss specific subagent work later
@@ -26,7 +26,7 @@ From 48 Task invocations across 88 sessions, empty task subjects were identified
 
 ## Solution
 
-Enforce clear, specific task subjects for every Task tool invocation. This is a **meta-pattern** that enables the effectiveness of all sub-agent delegation patterns (parallel spawning, factory over assistant, planner-worker). A good subject should:
+Enforce clear, specific task subjects for every Agent tool invocation. This is a **meta-pattern** that enables the effectiveness of all sub-agent delegation patterns (parallel spawning, factory over assistant, planner-worker). A good subject should:
 
 1. **Not be empty** (baseline requirement)
 2. **Be specific and descriptive** (what is being done)
@@ -53,7 +53,7 @@ flowchart LR
     B -->|No| C[Define specific subject]
     C --> D[Action verb + target]
     D --> E[Reference-able description]
-    E --> F[Invoke Task tool]
+    E --> F[Invoke Agent tool]
     B -->|Yes| F
 
     F --> G[Subagent with clear identity]
