@@ -19,6 +19,7 @@ An AI agent did the research and wrote this report (Claude Code, model `glm-5.4`
 11. Wave 3 reviewed 70 patterns on 2026-12-12 and 2026-12-14. The verdicts are `scoped` 33, `changed` 10, `contested` 16, `superseded` 0, `unverified` 2, and `confirmed` 9. Table 11 holds the results. The table holds all the patterns of the wave. The section after it holds the numbers of the wave, what wave 3 checked, the decisions on the proposals of the wave, and the lessons of the wave.
 12. Wave 4 reviewed 67 patterns on 2026-12-15. The verdicts are `scoped` 25, `changed` 23, `contested` 5, `superseded` 0, `unverified` 2, and `confirmed` 12. Table 14 holds the results. The table holds all the patterns of the wave. The section after it holds the numbers of the wave, what wave 4 checked, the decisions on the proposals of the wave, and the lessons of the wave.
 13. On 2026-12-16, the maintainer approved the proposals of wave 3 and wave 4 with the message *agree with all do it*. The agent examined each point again. It changed the text of 104 pattern files, and it left the points of Tables 18 and 20 for the maintainer. The catalogue has 200 patterns. The section on the decisions of 2026-12-16 holds each change with its reason, and it holds Tables 17 to 20.
+14. On 2026-12-16, the maintainer approved the recommendations on the open points with the message *agree with all*. The agent merged the pull request `#216`, and the catalogue has 201 patterns. It posted a review on the issue `#205`. It applied the nine proposals of Table 20 and seven points of Table 18. It changed 18 pattern files, and one of them has a new name. The section on the second approval holds each change with its reason, and it holds Tables 21 to 25.
 
 ## Method
 
@@ -1913,6 +1914,111 @@ Wave 4:
 - The three patterns with more than 220 lines keep their length.
 - The deprecated fields. The agent removed `maturity` from 15 files and `last_updated` from 4 files. The point of wave 4 names one file for each field, so the removal goes further than its letter. The rule on the deprecated fields, above, gives the reason. One word of the maintainer puts a field back in the other 17 files.
 - The message of `3655b1e` keeps its defect.
+
+### Decisions on the open points (2026-12-16, second approval)
+
+**The second approval.** The section above leaves these points with the maintainer: the points of Table 18, the proposals of Table 20, and the deprecated fields. At 18:32 UTC on 2026-12-16, the agent put them in a report to the maintainer, with three items of the pass and with one recommendation on each line. That report holds six decisions and five smaller items. At 18:51 UTC, the maintainer answered with the words *agree with all*. The agent read the answer as an approval of each recommendation as written. Tables 21 and 22 give the outcome of each line. Tables 23 and 24 give each change with its source. Table 25 gives the lines that keep their text. The last list of the section above gives the state before the second approval. The last list of this section replaces it.
+
+Table 21. The six decisions of the report of 18:32 UTC and their outcome.
+
+| Decision | Outcome |
+|---|---|
+| 1. The pull request `#216` | Done. The agent pushed the repair commit `b2e576f` to the branch of the contributor, and it merged the pull request. The squash commit is `d85ed9b`, on `main` at 18:55 UTC. The check `build` passes on that commit. The deployment to production is a success. |
+| 2. The pull request `#195` | The date stands: 2026-12-22. No scheduled task exists. The agent closes the pull request in its first session on or after that date, if the pull request has no change then. On 2026-12-16, its head is `ee9de8d`, and the author of the pull request wrote no comment. The agent closes only when the head, the description, and the comments have no change from that state. The comment of the closing says that the contributor can reopen the pull request. |
+| 3. The issue `#205` | Done. The review is a comment on the issue, posted on 2026-12-16. It asks for five changes: the status `proposed`, the statement of the affiliation, a comparison with the two closest patterns, the words of the page for two claims, and a pull request with one pattern file. The issue stays open. |
+| 4. Table 20 | Applied in the commit `efa6aed`, after a new check of each page. Table 23 lists the nine proposals. For `schema-guided-graph-retrieval`, the bullet says `filtering in the knowledge tree`. |
+| 5. Table 18 and two points of other tables | Seven lines change a pattern, in the commit `699d2e4`. Nine lines keep their text. Tables 24 and 25 list them. |
+| 6. The deprecated fields | No change. No file gets the field `maturity` or the field `last_updated` back. |
+
+The table of the report on the points of Table 18 has 16 lines. Fourteen lines name the 16 patterns of Table 18, with the three patterns of one point in one line. The other two lines name a point of another table. The report calls them two points of Table 19. That name holds for one line: `output-verification-loop` is in Table 19. The other line is in Table 16 and in Table 17: `board-mediated-inter-agent-coordination`.
+
+Table 22. The five smaller items of the same report and their outcome.
+
+| Item | Outcome |
+|---|---|
+| The rule of style outside waves 3 and 4 | A second pull request applies the rule to the 25 files with 46 lines. It starts from `main` after the merge of the first pull request, because each merge changes the file `apps/web/public/rss.xml`. Its record is an addition to this section. |
+| The name of the tool in `subject-hygiene` | Done in the commit `6de656e`. Four lines say `the Agent tool`. |
+| The length of three patterns | No change. The validator warns, and it does not fail. |
+| Vercel | The task stays with the maintainer: the authorization of the two contributors of `#209` and `#216` on the account. The deployment of `d85ed9b` to production is a success, so the merge of `#216` did not wait for it. |
+| The remote branch `feat/unhobbling-agent-harnesses` | Deleted on 2026-12-16. The local branch stays. |
+
+**The two pull requests.** The first holds the content. Its four commits are on the branch `review/decisions-1216b`, which starts from `d85ed9b`. The first commit holds the nine proposals of Table 20: 8 pattern files, with 14 lines added and 12 lines removed. The second holds the seven points that change a pattern: 9 pattern files, with 21 lines added and 19 lines removed. It also holds the new name of one file, the two links to it, and the redirects in `vercel.json`. The third holds the four lines of `subject-hygiene`: 1 pattern file, with 5 lines added and 5 lines removed. The fourth holds this record. Each of the first three commits holds the output of the data pipeline. The second pull request holds the rule of style for the files outside waves 3 and 4. It starts from `main` after the merge of the first.
+
+**The new check of each page.** The recommendation on Table 20 asks for a new check of each page before the apply. On 2026-12-16, the agent read each cited page on its saved copy and on the live page. A phrase passes when the two copies hold it the same number of times. The checker of this section verifies 38 phrases on 17 pages: 31 checks that a page holds a phrase, and 7 checks that a page has no occurrence of a phrase. Two limits came with the live pages. Two addresses answer with a redirect now: the page of the action cache (S457) ends at `https://www.hyperbrowser.ai/docs/hyperagent/action-cache`, and the page of the security practices of MCP (S991) ends at `https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices`. The list of sources keeps the old addresses, because they still open the pages. The live page of the captions of the talk (S516) holds no text of the captions for a script, so its check of absence is weak. The count on that source rests on the saved transcript.
+
+Table 23. The nine proposals of Table 20 and their source.
+
+| Pattern | Change and source |
+|---|---|
+| `action-caching-replay` | Two proposals. One new bullet under `Cons` warns that a replay repeats the side effects of the recorded actions. It says: do not blindly replay an action whose effect is uncertain. Two labels of the diagram of Solution now read `Cache Entry #1 recorded` and `Cache Entry #2 recorded`. The page of the provider says `Never blindly replay partial output or uncertain actions` (S72). The documentation of the library says `Every page.ai() call automatically returns an actionCache` (S457), so the recording needs no step that builds an entry. |
+| `agent-circuit-breaker` | One new bullet in How to use it names the place of the breaker in Claude Code: a `PreToolUse` hook can block a tool call, and it can show Claude the reason. The hooks reference says that `blocks the tool call` (S134), and it names `permissionDecisionReason` (S134). It says `shows Claude the reason` (S134), and it holds 0 occurrences of `show Claude the reason`. The bullet says `show`, because the word follows `can`. |
+| `distributed-execution-cloud-workers` | Two lines of the list of prerequisites change. One names the flag `--worktree`, with which Claude Code creates a worktree for each session. The other names the cloud sessions of Claude Code with the command `claude --cloud` (S404). The CLI reference says `Start Claude in an isolated git worktree` (S161) and `Claude Code generates one` (S161). It holds 0 occurrences of `each session`: those two words are the words of the proposal. |
+| `feature-list-as-immutable-contract` | The line of References on Kiro has a new link text and a new description. The link text is the title of the page: `Kiro: Ship quality software` (S647). The description calls Kiro a platform of AWS that is built around specs. The page says `Built and run by AWS` (S647) and `Specs capture what you meant before code is written and verify results after` (S647). It holds 0 occurrences of `sequenced`. |
+| `graph-of-thoughts` | The fourth item of `signals` names the four tasks of the paper: sorting, keyword counting, set operations, and document merging. The list `anti_signals` does not change, because the paper gives no task to avoid. The full text of the paper says `We illustrate several use cases for GoT` (S633). |
+| `schema-guided-graph-retrieval` | One bullet of Evidence says `filtering in the knowledge tree` in the place of `schema-type-aware retrieval`. That is the second of the two options of the proposal, and the recommendation names it. The paper holds 0 occurrences of `schema-type`. Its abstract speaks of `top-down filtering` (S418) in a `knowledge tree` (S418). |
+| `tool-capability-compartmentalization` | The line of References on the security practices of MCP gets a new description: official guidance of the protocol on attacks and on least privilege. The page has a part on `Attacks and Mitigations` (S991), and its rule on the proxy speaks of `least privilege` (S991). The page holds 0 occurrences of `tool design`. |
+| `working-memory-via-todos` | One bullet of Solution changes. `Essential for complex multi-step tasks` becomes `Helpful for complex multi-step tasks on a model that needs a written plan`. The page of the tooling note says that newer models track multi-step work `without a written todo list` (S338). |
+
+Table 24. The seven lines that change a pattern, and their source.
+
+| Pattern | Change and source |
+|---|---|
+| `mcp-pattern-server-for-coding-assistants` | The title is `MCP Pattern Server for Coding Assistants`, and the file has the new name `mcp-pattern-server-for-coding-assistants.md`. Its old name was `mcp-pattern-injection.md`. Two sibling patterns hold the new name in their links: `session-scoped-context-runtime-for-agent-tools` and `skill-library-evolution`. The file `vercel.json` holds five redirects from the old addresses: the path, the path with a slash, the two files `.md` and `.json`, and the file under `/data/patterns/`. The form is the form of the other groups of a rename. The file now holds 115 redirects. The tag `tool-injection` and the words on injection in the body stay, because the approved text names the title and the name of the file. |
+| `zero-knowledge-verified-agent-egress` | The title is `Verified Agent Egress`. The summary and six lines of the body say that the check runs after the call, and that a result with a proof that fails gets a rejection. The six lines are step 2 and step 3 of Solution, the pseudo-code, the paragraph after it, one bullet of How to use it, and the line of the Pros. The file keeps its name, and the tag `zero-knowledge-proof` stays, because the approved text names the title and the six lines only. The README of the SDK says `blocks requests to untrusted destinations at the source` (S783) and `check the verdict before you trust its claims` (S783). The file of the SDK names `claimed output against the raw data actually fetched` (S787). Two adaptations are in the pseudo-code. The new line `call(req)` makes the order explicit. The test that moved after the call returns `REJECT`, and not `BLOCK`. |
+| `autonomous-workflow-agent-architecture` | One paragraph at the start of Solution names the primitives of the harness: a sandboxed environment, a session that persists, a wait strategy, checkpoints, and a recovery from errors. It presents the two tools of the source as their implementations. The page of the source speaks of `containerized environments` (S679), and it says that `sessions persist across agent restarts` (S679). It names `tmux` (S679), `sleep` (S679), and `checkpoint` (S679). |
+| `tier-auto-apply-by-mechanical-impact` | One sentence at the end of the paragraph of How to use it names the textual heuristic. It says that the source keeps the heuristic for a change that a row of the table leaves ambiguous, and that the table wins when the two disagree. The file of the audit agent names a `Backup sanity check` (S867) for a row that is `genuinely ambiguous` (S867), and it says that `the table wins` (S867). |
+| `agent-modes-by-model-personality` | The bullet on the temperature leaves Solution. No other line changes. The two quotations of the captions stay, because the check against the audio is open. The saved transcript of the captions holds 0 occurrences of `temperature`. |
+| `commitment-ledger-reality-gated-credit` | The field `impact` is `medium`. No measured result supports the value `high`. |
+| `evidence-layered-evaluation-for-interactive-agents` | The entry `BrowserGym contributors` leaves the field `based_on`. The entry `WebArena contributors` stays, and the line of References on BrowserGym stays. The README of ClawBench holds 0 occurrences of `BrowserGym`, and it holds `WebArena` (S863) two times. |
+
+**Where the applied text is not the letter of a proposal.** The next four bullets name the places where the text goes beyond a proposal, or stops before it. The maintainer approved each recommendation as written, so each bullet is also a point to look at.
+
+- `zero-knowledge-verified-agent-egress`. The proposal names the six lines. In the pseudo-code, the agent adds the line `call(req)`, and the test that moved returns `REJECT`. The comment `# zero-knowledge` leaves the pseudo-code. The name of the file does not change.
+- `mcp-pattern-injection`. The tag `tool-injection` and the words on injection in the body stay.
+- `graph-of-thoughts`. The proposal speaks of two lists. Only `signals` changes, because the paper gives no task to avoid.
+- `subject-hygiene`. No parenthesis names the old name of the tool. The first signal says `the Agent tool`, with the definite article.
+
+Table 25. The nine lines that keep their text.
+
+| Pattern | Decision and what stays open |
+|---|---|
+| `agent-friendly-workflow-design`, `asynchronous-coding-agent-pipeline`, `codebase-optimization-for-agents` | The three patterns keep their quotations of the talks. Each quotation is a cleaned copy of automatic captions, or it is on no page that the review read. A check of each quotation against the audio stays open. |
+| `elapsed-time-signals` | The field `evidence_grade` stays `low`. A new grade follows a reading of the two preprints. |
+| `incident-to-eval-synthesis` | The grade `low` stays on the line of the body. A new grade is a decision of the maintainer. |
+| `session-scoped-context-runtime-for-agent-tools` | The link stays in `source`, and the field `based_on` keeps the disclosure. The title keeps `Session-Scoped`. A new title needs the agreement of the author. |
+| `board-mediated-inter-agent-coordination` | The reference stays, with its note on the affiliate links of the README. The decision under the policy on promotional content stays with the maintainer. |
+| `output-verification-loop` | No change. The agent found no affiliation between the author of the pattern and the vendor that the field `based_on` names. |
+| `dead-mans-switch-for-scheduled-agent-jobs` | No merge with the sibling `classify-then-act-for-background-agents`. The source retired its heartbeat in August 2026, and the two patterns stay. |
+| `design-time-file-partition` | No change. An alignment with the design record (S414) is a rewrite. |
+| `surface-scoped-system-prompt` | No change. The evidence needs a new capture of the print prompt. |
+
+**The name of the tool in `subject-hygiene`.** The page of the sub-agents says that `the Task tool was renamed to Agent` (S243), and that the old references `still work as aliases` (S243). Four lines change. The first signal, the first sentence of Problem, the first sentence of Solution, and one label of the diagram say `the Agent tool` now. The line that reports 48 invocations keeps the old name, because it reports an analysis of its time. No parenthesis names the old name.
+
+**The dates.** 7 files get `updated_at` 2026-12-16: 3 in the first commit, 3 in the second, and 1 in the third. The other 11 changed files hold that date from the step before. The field `last_reviewed` and the field `review_verdict` change in no file. Of the 18 changed files, 13 change in the body and 5 change in the front matter only.
+
+**One defect in the messages of the branch.** The message of `699d2e4` says that 10 pattern files change, with 88 lines added and 86 lines removed. The correct count is 9 pattern files, with 21 lines added and 19 lines removed. The script that fills a message of a commit ran without the detection of renames, so the renamed file counted as one file removed and one file added. The commit stays as it is, because the pass creates a new commit and never amends. The message of the squash commit on `main` holds the correct count.
+
+**How the agent checked the decisions.**
+
+1. The edits files. The agent wrote 19 edits files with 39 pairs of an old text and a new text: 18 for pattern files and one for `vercel.json`. A dry run of each file came before the apply. The applier stops when an old text does not occur one time. One change came by hand: the first signal of `subject-hygiene` says `the Agent tool`.
+2. The pages. The phrases of this section come from 17 pages. Each phrase is on the saved page and on the live page of 2026-12-16, with the same count. The checker verifies 38 phrases: 31 checks that a page holds a phrase, and 7 checks that a page has no occurrence of a phrase. The limits of the live pages are above, under the new check of each page.
+3. The data pipeline. `bun run build:data` ran in the checkout before each of the first three commits, and each commit holds its output. The run on the copy of the checkout gives 0 lines of difference under `apps/web/public`.
+4. The validators. `bun run validate:patterns` and `bun run validate:patterns:content` end with exit 0 after each commit. The second gives 3 warnings on length, one for each of the three patterns with more than 220 lines.
+5. The tests and the build. `bun run test` passes 171 tests and fails 0. The full build on the copy ends with exit 0 and indexes 215 pages.
+6. The audit of all citations and links. The run on 2026-12-16 scanned 201 patterns and found 0 errors, 0 warnings, and 15 notes. Of the 911 addresses, it checked 908, and 12 of them did not open or answered with a status of 400 or more. The audit is live, so its counts change with each run.
+7. The rule of style. The scan of style gives the same 51 lines before the first commit and after the third. The new lines add none.
+
+**What stays open after the second approval.**
+
+- The rule of style outside waves 3 and 4. 25 files hold 46 lines. The second pull request applies the rule to them, and it decides each line inside a block of code one by one.
+- A check of the quotations against the audio. The three patterns of Table 25 keep their quotations. The other patterns are in the list above.
+- The title of `session-scoped-context-runtime-for-agent-tools`. A new title needs the agreement of the author.
+- The name of the file of `zero-knowledge-verified-agent-egress`. The title is `Verified Agent Egress` now, and the name of the file keeps the old words. On the word of the maintainer, the agent renames the file to `verified-agent-egress.md` and adds a redirect.
+- The evidence grade of `elapsed-time-signals` and of `incident-to-eval-synthesis`. Both stay `low`.
+- A merge of `dead-mans-switch-for-scheduled-agent-jobs` with its sibling, an alignment of `design-time-file-partition` with its design record (S414), and a new capture of two prompts for `surface-scoped-system-prompt`.
+- The pull request `#195` on 2026-12-22, and the authorization on Vercel.
+- The three patterns with more than 220 lines keep their length.
+- The message of `3655b1e` keeps its defect. The message of `699d2e4` holds a wrong count.
 
 ## Trade-offs and limits
 
