@@ -15,7 +15,7 @@ anti_signals:
   - "Purely offline libraries or internal CLI tools with no web traffic or search exposure"
   - "Environments where production metrics cannot leave a closed network boundary even in read-only summary form"
 related: ["rich-feedback-loops", "incident-to-eval-synthesis", "llm-observability", "deterministic-grader-in-the-loop"]
-updated_at: "2026-12-12"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-11"
 evidence_grade: low
 evidence_snapshot: "Observed in production web deployments using read-only MCP telemetry paired with offline static repository scanners; controlled multi-team benchmarks against manual triage workflows are not yet published."
@@ -35,7 +35,7 @@ When engineers manually copy screenshots or ad-hoc excerpts from dashboards into
 Split the feedback loop into two strictly bounded layers—**offline static repository inspection** and **read-only, injection-framed production telemetry**—connected through a human-confirmed patch cycle:
 
 1. **Offline Static Pre-Check (Zero Network / Zero Secrets)**: Run deterministic, read-only static scanners against the local repository to surface structural defects (`robots.txt` search-vs-training crawler blocks, duplicate tracking tags, PII keys passed into event payloads, missing canonicals/redirects).
-2. **Scoped Read-Only Production Telemetry**: Expose live metrics (traffic deltas with same-day-of-week baselines, edge `4xx`/`5xx` paths, search opportunity radars, crawler logs, attributed revenue) through a read-only default scope (e.g., `stats:read` over MCP or a static Markdown telemetry packet). Keep state-mutating or cost-incurring actions behind explicit opt-in scopes and pre-flight cost checks.
+2. **Scoped Read-Only Production Telemetry**: Expose live metrics (traffic deltas with same-day-of-week baselines, edge `4xx`/`5xx` paths, search opportunity radars, crawler logs, attributed revenue) through a read-only default scope (for example, `stats:read` over MCP or a static Markdown telemetry packet). Keep state-mutating or cost-incurring actions behind explicit opt-in scopes and pre-flight cost checks.
 3. **Untrusted-Data Framing**: Quote, length-cap, and explicitly frame all visitor-controlled strings (paths, queries, referrers, bot names) as untrusted data so telemetry values can never escalate authorization or issue instructions.
 4. **Cross-Correlation & Human-Gated Remediation**: Correlate live anomalies with local source findings (for example, an edge `404` path still receiving search clicks mapped against `git log --diff-filter=R` and `next.config` redirects), rank fixes by impact vs. effort, apply only user-approved diffs, and re-run the offline scanner plus build checks.
 
@@ -62,7 +62,7 @@ Distinct from [Rich Feedback Loops > Perfect Prompts](rich-feedback-loops.md) (i
 ## How to use it
 
 1. **Start with deterministic local checks**: Add zero-dependency read-only scripts that audit analytics mounts, PII keys, `robots.txt` policies, and `llms.txt` hygiene locally before touching production credentials.
-2. **Connect read-only telemetry with day-of-week baselines**: Compare against the same day of the previous week (e.g., `compare: "dow"`) rather than raw yesterday-vs-today checks to avoid false alarms from weekday seasonality.
+2. **Connect read-only telemetry with day-of-week baselines**: Compare against the same day of the previous week (for example, `compare: "dow"`) rather than raw yesterday-vs-today checks to avoid false alarms from weekday seasonality.
 3. **Require confirmation at the patch boundary**: Present metric evidence (date range + baseline), affected repository paths, and minimal diffs before editing routes, redirects, or instrumentation.
 4. **Verify after changes**: Re-run static scanners and project builds locally, then track the specific target URLs or status codes over the next 7–14 days.
 

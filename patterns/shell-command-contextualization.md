@@ -10,22 +10,22 @@ summary: "Lets the user run a shell command with a prefix such as ! and injects 
 signals: ["Agent works in a local development environment", "Users paste command output into prompts by hand", "Agent needs linter, git, or file listing output to reason"]
 anti_signals: ["Agent has no local shell access", "Commands produce large output that inflates token costs"]
 related: ["dynamic-context-injection", "intelligent-bash-tool-execution", "context-budget-as-a-governed-resource"]
-updated_at: "2026-12-12"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-11"
 review_verdict: "changed"
 ---
 
 ## Problem
 
-When an AI agent interacts with a local development environment, it often needs to execute shell commands (e.g., run linters, check git status, list files) and then use the output of these commands as context for its subsequent reasoning or actions. Manually copying and pasting command output into the prompt is tedious and error-prone.
+When an AI agent interacts with a local development environment, it often needs to execute shell commands (for example, run linters, check git status, list files) and then use the output of these commands as context for its subsequent reasoning or actions. Manually copying and pasting command output into the prompt is tedious and error-prone.
 
 ## Solution
 
-Provide a dedicated mechanism within the agent's interface (e.g., a special prefix like `!` or a specific command mode) that allows the user to directly issue a shell command to be executed in the local environment. Crucially, both the command itself and its full output (stdout and stderr) are automatically captured and injected into the agent's current conversational or working context.
+Provide a dedicated mechanism within the agent's interface (for example, a special prefix like `!` or a specific command mode) that allows the user to directly issue a shell command to be executed in the local environment. Crucially, both the command itself and its full output (stdout and stderr) are automatically captured and injected into the agent's current conversational or working context.
 
 The `!` prefix syntax originates from IPython (2001). Claude Code documents it as shell mode. The Gemini CLI (command-line interface) documents the same prefix, and the page of the Cursor CLI shows `! shell`. The examples below list the mechanism of Claude Code and those of other platforms.
 
-This ensures that the agent is immediately aware of the command that was run and its results, allowing it to seamlessly incorporate this information into its ongoing tasks without requiring manual data transfer by the user.
+This ensures that the agent is immediately aware of the command that was run and its results, allowing it to incorporate this information into its ongoing tasks without requiring manual data transfer by the user.
 
 ## Example (shell integration flow)
 
@@ -64,7 +64,7 @@ sequenceDiagram
 
 ## Trade-offs
 
-* **Pros:** Eliminates manual copy-paste workflow; enables seamless context injection; a documented first-party implementation (Claude Code shell mode) with a long IPython lineage; related tool-use foundations (ToolFormer, ReAct).
+* **Pros:** Eliminates manual copy-paste workflow; enables direct context injection; a documented first-party implementation (Claude Code shell mode) with a long IPython lineage; related tool-use foundations (ToolFormer, ReAct).
 * **Cons:** Introduces integration coupling and environment-specific upkeep; requires security considerations (validation, sandboxing); output size can impact token costs.
 
 ## References

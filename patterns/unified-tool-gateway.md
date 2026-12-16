@@ -40,7 +40,7 @@ Place a single gateway between the agent and all external tool providers. The ga
 
 The pattern works through four layers:
 
-1. **Discovery layer**: A unified registry where agents query available tools and their capabilities via a single endpoint or protocol (e.g., MCP `tools/list`).
+1. **Discovery layer**: A unified registry where agents query available tools and their capabilities via a single endpoint or protocol (for example, MCP `tools/list`).
 2. **Authentication layer**: The gateway holds provider credentials on behalf of the agent. The agent authenticates once to the gateway; the gateway handles per-provider auth.
 3. **Routing layer**: Incoming tool calls are routed to the correct provider, with schema translation if needed. Long-running tools are dispatched to async workers.
 4. **Metering layer**: Every call is logged, metered, and billed through a single system, enabling budget caps and usage visibility.

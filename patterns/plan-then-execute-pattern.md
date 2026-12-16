@@ -10,7 +10,7 @@ summary: "Has the LLM fix the full sequence of tool calls before it reads untrus
 signals: ["Tool outputs contain untrusted content that can carry prompt injections", "The set of actions is known up front but parameters vary", "The order or the completeness of the steps matters, or a person must approve the plan before the work starts"]
 anti_signals: ["The next action depends on what earlier tool results reveal", "Poisoned output content, such as a bad email body, is the main risk", "A capable model plans the task internally, and no step needs the approval of a person"]
 related: ["action-selector-pattern", "code-then-execute-pattern", "dual-llm-pattern", "context-minimization-pattern", "discrete-phase-separation"]
-updated_at: "2026-12-12"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-10"
 review_verdict: "scoped"
 ---
@@ -47,7 +47,7 @@ Great for email-and-calendar bots, SQL assistants, code-review helpers—any tas
 
 Claude Code offers the workflow form of this pattern through "plan mode": Claude researches and writes a plan, a person approves the plan, and Claude then runs the normal agent loop. Plan mode does not fix the sequence of tool calls, so it does not give the protection of a fixed list of tool calls against prompt injection in tool outputs:
 
-1. **User shifts to plan mode**: Explicitly request planning (e.g., shift+tab in Claude Code CLI)
+1. **User shifts to plan mode**: Explicitly request planning (for example, shift+tab in Claude Code CLI)
 2. **Agent generates detailed plan**: Writes a step-by-step plan. Edits through the file tools of Claude are usually blocked until you approve the edit or the plan, but a shell command that runs during planning can change files
 3. **Human reviews and approves**: Can modify plan before execution
 4. **Execution phase**: Agent follows the approved plan
@@ -73,7 +73,7 @@ The archived `langchain.experimental.plan_and_execute` package has been supersed
 ## Trade-offs
 
 * **Pros:** Strong control-flow integrity; moderate flexibility.
-* **Cons:** Content of outputs can still be poisoned (e.g., bad email body).
+* **Cons:** Content of outputs can still be poisoned (for example, bad email body).
 
 ## References
 

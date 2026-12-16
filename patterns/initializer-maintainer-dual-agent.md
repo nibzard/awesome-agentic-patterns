@@ -9,7 +9,7 @@ tags: [long-running-agents, session-handoff, lifecycle-specialization, project-b
 summary: "Uses a one-time initializer agent to create the feature list, progress files, and bootstrap script, then a coding agent that builds the features from that plan, in one continuous session or in several sessions"
 signals: ["Projects need many agent sessions over days or weeks", "Applications have many discrete features to track", "Context loss between sessions is costly"]
 anti_signals: ["Small, single-session tasks", "Exploratory or research projects with no clear feature list up front"]
-updated_at: "2026-12-12"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-10"
 review_verdict: "changed"
 ---
@@ -30,8 +30,8 @@ Implement a two-agent architecture with lifecycle-specialized responsibilities. 
 **1. Initializer Agent** (runs once at project start):
 
 - Creates the immutable feature list with all requirements (the artifact and its enforcement rules are covered in [Feature List as Immutable Contract](feature-list-as-immutable-contract.md))
-- Establishes progress tracking artifacts (e.g., `progress.txt`)
-- Sets up environment bootstrap scripts (e.g., `init.sh`)
+- Establishes progress tracking artifacts (for example, `progress.txt`)
+- Sets up environment bootstrap scripts (for example, `init.sh`)
 - Configures testing infrastructure
 - Makes first git commit with foundational structure
 

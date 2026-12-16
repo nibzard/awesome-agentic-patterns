@@ -29,7 +29,7 @@ summary: "Builds each tool or skill as one CLI interface that both humans and ag
 signals: ["You maintain separate tools for humans and agents", "Human and agent capabilities drift apart over time", "Tools have interactive prompts or output that agents cannot parse", "Skills must compose with Unix tools and scripts"]
 anti_signals: ["A tool is only ever used by one audience", "A separate specialized tool gives clearly better results for agents or humans", "Calls exceed about 100 per second or need complex object graphs and streaming"]
 related: ["agent-first-tooling-and-logging", "code-over-api-pattern", "cli-native-agent-orchestration", "llm-friendly-api-design", "skill-library-evolution"]
-updated_at: "2026-12-12"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-11"
 review_verdict: "changed"
 ---
@@ -117,7 +117,7 @@ trello.sh cards abc123 | jq '.[0].name'
 
 1. **Start with human ergonomics**: If it makes sense to humans, it usually makes sense to agents
 2. **Make everything scriptable**: What humans can click, agents should be able to call
-3. **Shared state visibility**: Both see the same terminal output, file changes, etc.
+3. **Shared state visibility**: Both see the same terminal output, file changes, and so on.
 4. **Consistent permissions**: Same security rules apply to both
 5. **Unified logging**: Single structured log stream (JSONL) that both can parse
 

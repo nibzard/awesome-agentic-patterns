@@ -22,7 +22,7 @@ id: compounding-engineering-pattern
 summary: "After each feature, codifies agent mistakes and learnings into rules with their reasons, skills, hooks, tests, and auto memory, so the next feature is easier to build"
 signals: ["The agent repeats the same mistakes across features", "Onboarding people or agents to the codebase is slow", "Your agent system supports skills, hooks, memory, or subagents"]
 anti_signals: ["The team cannot spend time documenting after each feature", "System prompts are already bloated with too many rules"]
-updated_at: '2026-12-12'
+updated_at: '2026-12-16'
 last_reviewed: '2026-12-10'
 review_verdict: 'changed'
 ---
@@ -45,8 +45,8 @@ Flip the equation: make each feature **compound** by codifying all learnings int
 Then embed these insights into:
 
 - **Claude MD / system prompts**: Global coding standards
-- **Slash commands**: Repeatable workflows (e.g., `/test-with-validation`)
-- **Subagents**: Specialized validators (e.g., security review agent)
+- **Slash commands**: Repeatable workflows (for example, `/test-with-validation`)
+- **Subagents**: Specialized validators (for example, security review agent)
 - **Hooks**: Automated checks that prevent regressions
 
 **Result**: Each feature makes the next easier because the codebase becomes increasingly "self-teaching." Distinct from [Iterative Prompt & Skill Refinement](iterative-prompt-skill-refinement.md), which is the organizational loop of monitoring and editing prompts/skills between runs, and from [Skill Library Evolution](skill-library-evolution.md), which accumulates executable skills: this pattern is the broader engineering habit of codifying every feature's learnings back into agent instructions.
@@ -104,7 +104,7 @@ This allows non-experts to be productive immediately:
 - **Upfront time investment**: Requires discipline to document after each feature
 - **Maintenance overhead**: Prompts and commands need updates as patterns change
 - **Over-specification risk**: Too many rules can make agents inflexible
-- **Requires tooling**: Needs extensible agent system (slash commands, hooks, etc.)
+- **Requires tooling**: Needs extensible agent system (slash commands, hooks, and so on)
 - **Prompt bloat**: System prompts can grow large over time
 
 **Where each lesson goes (December 2026):** The originator and the vendors name different destinations. The guide of Every says: "Update the system. Add new patterns into CLAUDE.md, the file the agent reads at the start of every session". Will Larson expects that "many of the practices in compound engineering will get absorbed into the Claude Code and Cursor harnesses". The steps above follow the vendors: `CLAUDE.md` holds a rule with its reason, and a skill, a hook, a test, or auto memory holds the rest.

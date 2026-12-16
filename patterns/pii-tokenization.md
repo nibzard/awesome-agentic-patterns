@@ -19,7 +19,7 @@ summary: "Replaces PII in tool results with placeholder tokens before the model 
 signals: ["Compliance rules such as GDPR, HIPAA, or CCPA apply to customer, HR, or medical records that reach the model context", "A later tool call needs the real value, and the agent routes the data without reading it"]
 anti_signals: ["Agent must reason over the actual content of the sensitive values", "Data contains no PII, or the model does not need the value and no tool call writes it back, so hard redaction is enough", "Tokenization would replace access controls and encryption instead of adding to them"]
 related: ["context-minimization-pattern", "lethal-trifecta-threat-model", "local-first-credential-broker", "policy-gated-tool-proxy", "sandboxed-tool-authorization"]
-updated_at: '2026-12-12'
+updated_at: '2026-12-16'
 last_reviewed: '2026-12-10'
 review_verdict: 'scoped'
 ---
@@ -134,7 +134,7 @@ Most effective when implemented in the MCP client layer, so it's transparent to 
 
 - Doesn't prevent the model from learning patterns about PII structure
 - Won't catch domain-specific sensitive data without custom rules
-- Contextual PII (e.g., "my address is...") may leak before tokenization
+- Contextual PII (for example, "my address is...") may leak before tokenization
 - Not a substitute for proper access controls and encryption
 - Tokenization is pseudonymization, not anonymization—under GDPR Article 4(5), tokenized data remains personal data
 - Multiple tokenized fields can be combined to reveal identities (composition effects)

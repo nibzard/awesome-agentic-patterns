@@ -31,7 +31,7 @@ Treat the response as **typed events and select, do not strip**. The provider al
 ```pseudo
 result = ""
 for event in stream:
-    if event.type == ANSWER:      # e.g. "text" / content / text-block
+    if event.type == ANSWER:      # for example, "text" / content / text-block
         result += event.data
     # reasoning events ("thought" / reasoning_content) are never read here
 emit(result)

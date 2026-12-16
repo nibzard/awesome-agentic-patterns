@@ -10,7 +10,7 @@ summary: "Compacts a session when the tokens cross a threshold, with capped rese
 signals: ["Long sessions fail with context_length_exceeded errors", "Operators truncate transcripts by hand", "Agent supports multiple model providers with different transcript rules"]
 anti_signals: ["Short sessions that never approach the context limit", "Summary detail loss is not acceptable and manual curation is required"]
 related: ["prompt-caching-via-exact-prefix-preservation", "context-budget-as-a-governed-resource", "extended-coherence-work-sessions", "filesystem-based-agent-state", "curated-code-context-window", "elapsed-time-signals"]
-updated_at: "2026-12-12"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-10"
 review_verdict: "changed"
 ---
@@ -31,7 +31,7 @@ Automatic session compaction at a token trigger, with capped reserve tokens and 
 
 **Core concepts:**
 
-- **Overflow detection**: Catches API errors indicating context length exceeded (`context_length_exceeded`, `prompt is too long`, etc.).
+- **Overflow detection**: Catches API errors indicating context length exceeded (`context_length_exceeded`, `prompt is too long`, and so on).
 - **Auto-retry with compaction**: On overflow, the session is compacted and the request is retried automatically.
 - **Reserve headroom cap**: Post-compaction reserve tokens are capped at 25% of the context budget, so prompts retain at least three quarters of the model window.
 - **Lane-aware compaction**: Uses hierarchical lane queuing (session → global) to prevent deadlocks during compaction.

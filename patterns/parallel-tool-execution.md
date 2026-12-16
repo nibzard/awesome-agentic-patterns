@@ -10,22 +10,22 @@ summary: "Runs a batch of tool calls in parallel when all are read-only and in s
 signals: ["Agent often requests several tools in one step", "Most tool calls only read files or state", "Each tool can declare whether it is read-only"]
 anti_signals: ["Most batches include state-modifying tools", "Tools cannot be classified reliably"]
 related: ["parallel-tool-call-learning", "tool-capability-compartmentalization", "code-over-api-pattern", "sub-agent-spawning", "sandboxed-tool-authorization"]
-updated_at: "2026-12-12"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-11"
 review_verdict: "changed"
 ---
 
 ## Problem
 
-When an AI agent decides to use multiple tools in a single reasoning step, executing them strictly sequentially can lead to significant delays, especially if many tools are read-only and could be run concurrently. Conversely, executing all tools in parallel without consideration can cause race conditions, data corruption, or unpredictable behavior if some tools modify state (e.g., write to files, change system settings).
+When an AI agent decides to use multiple tools in a single reasoning step, executing them strictly sequentially can lead to significant delays, especially if many tools are read-only and could be run concurrently. Conversely, executing all tools in parallel without consideration can cause race conditions, data corruption, or unpredictable behavior if some tools modify state (for example, write to files, change system settings).
 
 ## Solution
 
 Implement a conditional execution strategy for batches of tools based on their operational nature:
 
 1.  **Tool Classification**: Each tool available to the agent must declare whether it is:
-    *   **Read-Only**: The tool only inspects data or system state without making changes (e.g., `FileRead`, `GrepTool`, `GlobTool`).
-    *   **State-Modifying (Write)**: The tool makes changes to files, system state, or has other side effects (e.g., `FileEditTool`, `FileWriteTool`, `BashTool` for certain commands).
+    *   **Read-Only**: The tool only inspects data or system state without making changes (for example, `FileRead`, `GrepTool`, `GlobTool`).
+    *   **State-Modifying (Write)**: The tool makes changes to files, system state, or has other side effects (for example, `FileEditTool`, `FileWriteTool`, `BashTool` for certain commands).
 
 2.  **Execution Orchestration**: When the agent requests a batch of tools to be executed:
     *   The orchestrator inspects the classification of all tools in the current batch.

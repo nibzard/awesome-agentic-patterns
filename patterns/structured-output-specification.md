@@ -23,7 +23,7 @@ summary: >-
 signals: ["Agent output feeds databases, APIs, or other agents", "Classification or data extraction tasks", "Framework supports schema-constrained output"]
 anti_signals: ["Task needs open-ended free-form text", "Output shape changes too often to keep a schema"]
 related: ["action-selector-pattern", "llm-map-reduce-pattern", "discrete-phase-separation", "reasoning-token-firewall", "subagent-compilation-checker"]
-updated_at: '2026-12-12'
+updated_at: '2026-12-16'
 last_reviewed: '2026-12-11'
 review_verdict: 'confirmed'
 ---
@@ -179,7 +179,7 @@ else:
 
 - **Reliability:** Structured outputs are parseable in most cases and remove most parsing errors
 - **Type safety:** Compile-time checking in typed languages
-- **Integration:** Seamless connection to databases, APIs, workflows
+- **Integration:** Direct connection to databases, APIs, workflows
 - **Validation:** The grammar enforces the types and the required fields; the SDK moves numerical and string constraints to the descriptions of the fields, so validate them in code
 - **Security (limited):** Output schemas constrain format, not content; they do not stop prompt injection carried inside field values
 - **Maintainability:** Explicit contracts between system components

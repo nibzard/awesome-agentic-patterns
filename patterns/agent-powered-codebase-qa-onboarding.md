@@ -10,7 +10,7 @@ summary: "Agent indexes the codebase with embeddings and code graphs and answers
 signals: ["An organization already runs a code search or retrieval index over a large repository, and the agent queries it", "Developers onboard to a large or unfamiliar codebase and ask where code is and how it behaves", "The harness supplies a prebuilt index as its search tool, as the codebase indexing of Roo Code does"]
 anti_signals: ["A current Claude model in Claude Code answers the questions with its own search tools and the built-in Explore agent, so there is no index to build", "Codebase is small enough to read directly", "Team cannot keep indexes current as code changes"]
 related: ["precomputed-code-graph-lookup", "agentic-search-over-vector-embeddings", "curated-code-context-window", "dynamic-context-injection"]
-updated_at: "2026-12-12"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-11"
 review_verdict: "scoped"
 ---
@@ -23,7 +23,7 @@ Understanding a large or unfamiliar codebase can be a significant challenge for 
 
 Leverage an AI agent with retrieval, search, and question-answering capabilities to assist developers in understanding a codebase. The agent can:
 
-- **Index the codebase** using semantic embeddings, AST parsing (e.g., Tree-sitter), and code graphs that capture symbol relationships
+- **Index the codebase** using semantic embeddings, AST parsing (for example, Tree-sitter), and code graphs that capture symbol relationships
 - **Respond to natural language queries** about code behavior, location of features, and component interactions
 - **Support multiple query types**: location ("Where is X implemented?"), behavioral ("What happens when Y?"), impact ("What modules are affected?"), and relationship queries
 - **Generate documentation** and summaries automatically from code analysis
@@ -50,7 +50,7 @@ sequenceDiagram
 **Currency (December 2026):** In Claude Code on current Claude models, a question about a codebase needs no index that you build. Claude delegates broad searches to its built-in Explore agent, and the recipe for a new codebase is a plain prompt in a fresh session. Cursor, whose site now shows the name Grok Build, also gives fewer details up front and lets the agent pull context with tools such as grep and semantic search. The pattern is valid when your organization already runs a code search or retrieval index over a large repository, or when your harness supplies that index as a search tool. Sources: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-11); [Common workflows](https://code.claude.com/docs/en/common-workflows) (modified 2026-12-08); [Create custom subagents](https://code.claude.com/docs/en/sub-agents) (modified 2026-12-11); [Set up Claude Code in a monorepo or large codebase](https://code.claude.com/docs/en/large-codebases) (modified 2026-12-08); [Codebase Indexing](https://roocodeinc.github.io/Roo-Code/features/codebase-indexing) (modified 2026-05-15); [Dynamic context discovery](https://cursor.com/blog/dynamic-context-discovery) (2026-01-06).
 
 - Use for onboarding to new codebases, exploring legacy systems, and answering repository-wide questions
-- Provide configuration files (e.g., CLAUDE.md) with project-specific instructions to guide agent behavior
+- Provide configuration files (for example, CLAUDE.md) with project-specific instructions to guide agent behavior
 - Consider MCP (Model Context Protocol) integration for standardized tool and data source connectivity
 - Combine single-agent approaches (simpler, lower cost) with multi-agent systems for specialized roles (navigation, QA, documentation)
 

@@ -10,7 +10,7 @@ summary: "Agent generates initial files, boilerplate, and directory structure fr
 signals: ["Starting a new feature, module, or greenfield project", "Standardized framework with repetitive boilerplate", "You want to review or fix the file structure before the core logic is written"]
 anti_signals: ["Integration with an old legacy codebase", "Complex business logic that needs deep domain expertise", "Highly regulated environment with strict compliance"]
 related: ["specification-driven-agent-development", "progressive-autonomy-with-model-evolution", "skill-library-evolution", "agent-friendly-workflow-design"]
-updated_at: "2026-12-11"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-11"
 review_verdict: "scoped"
 ---
@@ -56,7 +56,7 @@ flowchart TD
 
 -   New feature or module development
 -   Greenfield projects and prototyping
--   Standardized frameworks (React, Express, etc.)
+-   Standardized frameworks (React, Express, and so on)
 -   Repetitive boilerplate generation
 
 **Less effective for:**

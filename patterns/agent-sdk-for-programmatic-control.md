@@ -10,20 +10,20 @@ summary: "Exposes agent functions through an SDK and CLI so code can run the age
 signals: ["Agent must run in CI/CD pipelines or scheduled jobs", "Batch processing across many files or projects", "Building custom apps or UIs on an agent backend"]
 anti_signals: ["Microservices architecture that prefers REST or gRPC APIs", "High-frequency calls", "Task needs conversational clarification"]
 related: ["cli-native-agent-orchestration", "surface-scoped-system-prompt", "failover-aware-model-fallback", "sandboxed-tool-authorization", "llm-observability"]
-updated_at: "2026-12-12"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-11"
 review_verdict: "confirmed"
 ---
 
 ## Problem
 
-Interactive terminal or chat interfaces are suitable for many agent tasks, but not for all. Integrating agent capabilities into automated workflows (e.g., CI/CD pipelines, scheduled jobs, batch processing) or building more complex applications on top of core agent functionalities requires a programmatic interface.
+Interactive terminal or chat interfaces are suitable for many agent tasks, but not for all. Integrating agent capabilities into automated workflows (for example, CI/CD pipelines, scheduled jobs, batch processing) or building more complex applications on top of core agent functionalities requires a programmatic interface.
 
 ## Solution
 
 Provide a Software Development Kit (SDK) that exposes the agent's core functionalities for programmatic access. This SDK allows developers to:
 
--   Invoke agent actions (e.g., process a prompt, use a tool, access memory) from code (e.g., Python, TypeScript).
+-   Invoke agent actions (for example, process a prompt, use a tool, access memory) from code (for example, Python, TypeScript).
 -   Configure agent behavior and tool access in a non-interactive manner.
 -   Integrate agent logic into larger software systems.
 -   Automate repetitive tasks that involve the agent.

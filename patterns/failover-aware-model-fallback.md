@@ -10,7 +10,7 @@ summary: "Classifies each model failure by reason, falls back along a model chai
 signals: ["The agent calls models from multiple providers or models", "Timeouts and rate limits interrupt requests", "Retries on the same credential waste calls on auth or billing errors"]
 anti_signals: ["A single model with no alternative provider", "Downstream parsing cannot handle output differences between models", "Extra latency and API charges from failed attempts are not acceptable"]
 related: ["agent-circuit-breaker", "budget-aware-model-routing-with-hard-cost-caps", "agent-sdk-for-programmatic-control", "extended-coherence-work-sessions"]
-updated_at: "2026-12-12"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-11"
 review_verdict: "changed"
 ---
@@ -103,7 +103,7 @@ function classifyFailoverReason(err: unknown): FailoverReason | null {
 ```typescript
 function isUserAbort(err: unknown): boolean {
   // Only treat explicit AbortError names as user aborts
-  // Message-based checks (e.g., "aborted") can mask timeouts
+  // Message-based checks (for example, "aborted") can mask timeouts
   if (!err || typeof err !== "object") return false;
   const name = "name" in err ? String(err.name) : "";
   return name === "AbortError" && !isTimeoutError(err);
