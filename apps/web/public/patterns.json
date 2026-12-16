@@ -3189,13 +3189,14 @@
     "related": [
       "feature-list-as-immutable-contract",
       "deterministic-zero-llm-orchestration",
-      "specification-driven-agent-development"
+      "specification-driven-agent-development",
+      "stop-hook-auto-continue-pattern"
     ],
     "domains": [
       "coding"
     ],
-    "updated_at": "2026-12-12",
-    "last_reviewed": "2026-12-12",
+    "updated_at": "2026-12-16",
+    "last_reviewed": "2026-12-16",
     "excerpt": "\n## Problem\nThe party that does the work is also the party that says the work is done. A coding agent ends its turn with a claim, and the human inherits the verification: read the result against their own words, re-run things, find the missing half, send it back. Three failures recur.\n\n- **Early finish.** The agent reports done while part of the ask is missing, or a check was weakened until it passed.\n- **Words that move.** The ask lives in the chat, so every session reads it its own way.\n- **Finish without evidence.** \"Tested\" leaves nothing a third party can re-run.\n\nA checklist or a self-critique loop helps, but the verifier sits in the same context as the worker: the agent grades its own homework."
   },
   {

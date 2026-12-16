@@ -9,15 +9,15 @@ tags: [verification, acceptance-criteria, task-completion, agent-oversight, dete
 summary: "Moves the right to declare a task finished out of the agent: a state machine outside the conversation runs the agent's declared checks itself, and only its verdict stands"
 signals: ["An agent announces done while part of the ask is missing or a check was weakened to pass", "The work has outcomes a command can check byte for byte: code, configs, generated documents", "One human runs several agent sessions and cannot re-check every result", "A finish has to be re-provable later, in CI or on another machine"]
 anti_signals: ["The outcome has no machine-checkable form, such as open-ended writing or design judgement", "A one-line answer or a throwaway script", "Nobody will read the declared checks before trusting a verdict"]
-related: ["feature-list-as-immutable-contract", "deterministic-zero-llm-orchestration", "specification-driven-agent-development"]
+related: ["feature-list-as-immutable-contract", "deterministic-zero-llm-orchestration", "specification-driven-agent-development", "stop-hook-auto-continue-pattern"]
 domains: ["coding"]
 complexity: medium
 effort: days
 impact: medium
 evidence_grade: "low"
-evidence_snapshot: "One contributor-run field series on a single model family: an outside verifier stepped in far less often with the arbiter. No independent replication"
-updated_at: "2026-12-12"
-last_reviewed: "2026-12-12"
+evidence_snapshot: "One contributor-run field series on a single model family: an outside verifier, a model (GLM-5.3) and not a person, stepped in far less often with the arbiter. No independent replication"
+updated_at: "2026-12-16"
+last_reviewed: "2026-12-16"
 ---
 
 ## Problem
@@ -59,7 +59,7 @@ The agent's whole interface is one call with no arguments. Every answer is one l
 ## Evidence
 
 - **Evidence Grade:** `low`
-- **Most Valuable Findings:** In one contributor-run field battery (25 tasks, one model family) an outside verifier asked agents working under the arbiter for proof 2 times, against 32 for agents working alone. Blind judges saw no quality gap between the two camps.
+- **Most Valuable Findings:** In one contributor-run field battery (25 tasks, one model family) an outside verifier, a model (GLM-5.3) and not a person, asked agents working under the arbiter for proof 2 times, against 32 for agents working alone. Blind judges saw no quality gap between the two camps.
 - **Unverified / Unclear:** Not yet shown: independent replication, results on other model families, what happens when the agent writes weak checks and nobody reads them.
 
 ## How to use it

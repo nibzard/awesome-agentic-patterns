@@ -4,8 +4,21 @@
         <description><![CDATA[New and updated AI agent design patterns.]]></description>
         <link>https://agentic-patterns.com</link>
         <generator>RSS for Node</generator>
-        <lastBuildDate>Sat, 12 Dec 2026 00:00:00 GMT</lastBuildDate>
+        <lastBuildDate>Wed, 16 Dec 2026 00:00:00 GMT</lastBuildDate>
         <atom:link href="https://agentic-patterns.com/rss.xml" rel="self" type="application/rss+xml"/>
+        <item>
+            <title><![CDATA[External Completion Arbiter]]></title>
+            <description><![CDATA[Moves the right to declare a task finished out of the agent: a state machine outside the conversation runs the agent's declared checks itself, and only its verdict stands]]></description>
+            <link>https://agentic-patterns.com/patterns/external-completion-arbiter</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/external-completion-arbiter</guid>
+            <category><![CDATA[Orchestration & Control]]></category>
+            <category><![CDATA[verification]]></category>
+            <category><![CDATA[acceptance-criteria]]></category>
+            <category><![CDATA[task-completion]]></category>
+            <category><![CDATA[agent-oversight]]></category>
+            <category><![CDATA[deterministic-checks]]></category>
+            <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
         <item>
             <title><![CDATA[Agent SDK for Programmatic Control]]></title>
             <description><![CDATA[Exposes agent functions through an SDK and CLI so code can run the agent headless with set tools, permissions, and resource limits]]></description>
@@ -289,18 +302,6 @@
             <category><![CDATA[slash commands]]></category>
             <category><![CDATA[at-mention]]></category>
             <category><![CDATA[interactive context]]></category>
-            <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Egress Lockdown (No-Exfiltration Channel)]]></title>
-            <description><![CDATA[Starts from the sandbox of the harness and allowlists each outbound destination, so stolen data has no outbound channel on the paths that the control governs]]></description>
-            <link>https://agentic-patterns.com/patterns/egress-lockdown-no-exfiltration-channel</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/egress-lockdown-no-exfiltration-channel</guid>
-            <category><![CDATA[Security & Safety]]></category>
-            <category><![CDATA[network-sandbox]]></category>
-            <category><![CDATA[exfiltration]]></category>
-            <category><![CDATA[outbound-controls]]></category>
-            <category><![CDATA[security]]></category>
             <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
         </item>
     </channel>
