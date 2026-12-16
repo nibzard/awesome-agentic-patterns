@@ -19,7 +19,7 @@ An AI agent did the research and wrote this report (Claude Code, model `glm-5.4`
 11. Wave 3 reviewed 70 patterns on 2026-12-12 and 2026-12-14. The verdicts are `scoped` 33, `changed` 10, `contested` 16, `superseded` 0, `unverified` 2, and `confirmed` 9. Table 11 holds the results. The table holds all the patterns of the wave. The section after it holds the numbers of the wave, what wave 3 checked, the decisions on the proposals of the wave, and the lessons of the wave.
 12. Wave 4 reviewed 67 patterns on 2026-12-15. The verdicts are `scoped` 25, `changed` 23, `contested` 5, `superseded` 0, `unverified` 2, and `confirmed` 12. Table 14 holds the results. The table holds all the patterns of the wave. The section after it holds the numbers of the wave, what wave 4 checked, the decisions on the proposals of the wave, and the lessons of the wave.
 13. On 2026-12-16, the maintainer approved the proposals of wave 3 and wave 4 with the message *agree with all do it*. The agent examined each point again. It changed the text of 104 pattern files, and it left the points of Tables 18 and 20 for the maintainer. The catalogue has 200 patterns. The section on the decisions of 2026-12-16 holds each change with its reason, and it holds Tables 17 to 20.
-14. On 2026-12-16, the maintainer approved the recommendations on the open points with the message *agree with all*. The agent merged the pull request `#216`, and the catalogue has 201 patterns. It posted a review on the issue `#205`. It applied the nine proposals of Table 20 and seven points of Table 18. It changed 18 pattern files, and one of them has a new name. The section on the second approval holds each change with its reason, and it holds Tables 21 to 25.
+14. On 2026-12-16, the maintainer approved the recommendations on the open points with the message *agree with all*. The agent merged the pull request `#216`, and the catalogue has 201 patterns. It posted a review on the issue `#205`. It applied the nine proposals of Table 20 and seven points of Table 18. It changed 18 pattern files, and one of them has a new name. A second pull request, `#221`, applies the rule of style to the other lines: 50 lines in 29 files. The section on the second approval holds each change with its reason, and it holds Tables 21 to 26.
 
 ## Method
 
@@ -1917,7 +1917,7 @@ Wave 4:
 
 ### Decisions on the open points (2026-12-16, second approval)
 
-**The second approval.** The section above leaves these points with the maintainer: the points of Table 18, the proposals of Table 20, and the deprecated fields. At 18:32 UTC on 2026-12-16, the agent put them in a report to the maintainer, with three items of the pass and with one recommendation on each line. That report holds six decisions and five smaller items. At 18:51 UTC, the maintainer answered with the words *agree with all*. The agent read the answer as an approval of each recommendation as written. Tables 21 and 22 give the outcome of each line. Tables 23 and 24 give each change with its source. Table 25 gives the lines that keep their text. The last list of the section above gives the state before the second approval. The last list of this section replaces it.
+**The second approval.** The section above leaves these points with the maintainer: the points of Table 18, the proposals of Table 20, and the deprecated fields. At 18:32 UTC on 2026-12-16, the agent put them in a report to the maintainer, with three items of the pass and with one recommendation on each line. That report holds six decisions and five smaller items. At 18:51 UTC, the maintainer answered with the words *agree with all*. The agent read the answer as an approval of each recommendation as written. Tables 21 and 22 give the outcome of each line. Tables 23 and 24 give each change with its source. Table 25 gives the lines that keep their text. Table 26 gives each line of the second pull request. The last list of the section above gives the state before the second approval. The last list of this section replaces it.
 
 Table 21. The six decisions of the report of 18:32 UTC and their outcome.
 
@@ -1936,13 +1936,13 @@ Table 22. The five smaller items of the same report and their outcome.
 
 | Item | Outcome |
 |---|---|
-| The rule of style outside waves 3 and 4 | A second pull request applies the rule to the 25 files with 46 lines. It starts from `main` after the merge of the first pull request, because each merge changes the file `apps/web/public/rss.xml`. Its record is an addition to this section. |
+| The rule of style outside waves 3 and 4 | A second pull request applies the rule to the 25 files with 46 lines. It starts from `main` after the merge of the first pull request, because each merge changes the file `apps/web/public/rss.xml`. That pull request is `#221`. It also applies the rule to the 6 lines inside blocks of code that the recommendation names. Its record is below, with Table 26. |
 | The name of the tool in `subject-hygiene` | Done in the commit `6de656e`. Four lines say `the Agent tool`. |
 | The length of three patterns | No change. The validator warns, and it does not fail. |
 | Vercel | The task stays with the maintainer: the authorization of the two contributors of `#209` and `#216` on the account. The deployment of `d85ed9b` to production is a success, so the merge of `#216` did not wait for it. |
 | The remote branch `feat/unhobbling-agent-harnesses` | Deleted on 2026-12-16. The local branch stays. |
 
-**The two pull requests.** The first holds the content. Its four commits are on the branch `review/decisions-1216b`, which starts from `d85ed9b`. The first commit holds the nine proposals of Table 20: 8 pattern files, with 14 lines added and 12 lines removed. The second holds the seven points that change a pattern: 9 pattern files, with 21 lines added and 19 lines removed. It also holds the new name of one file, the two links to it, and the redirects in `vercel.json`. The third holds the four lines of `subject-hygiene`: 1 pattern file, with 5 lines added and 5 lines removed. The fourth holds this record. Each of the first three commits holds the output of the data pipeline. The second pull request holds the rule of style for the files outside waves 3 and 4. It starts from `main` after the merge of the first.
+**The two pull requests.** The first holds the content. Its four commits are on the branch `review/decisions-1216b`, which starts from `d85ed9b`. The first commit holds the nine proposals of Table 20: 8 pattern files, with 14 lines added and 12 lines removed. The second holds the seven points that change a pattern: 9 pattern files, with 21 lines added and 19 lines removed. It also holds the new name of one file, the two links to it, and the redirects in `vercel.json`. The third holds the four lines of `subject-hygiene`: 1 pattern file, with 5 lines added and 5 lines removed. The fourth holds this record. Each of the first three commits holds the output of the data pipeline. The second pull request holds the rule of style in the other lines. It starts from `main` after the merge of the first, and the branch is `review/style-1216c`. Its first commit, `dc5b8c1`, changes 29 pattern files, with 76 lines added and 76 lines removed. Its second commit holds the record of that pull request.
 
 **The new check of each page.** The recommendation on Table 20 asks for a new check of each page before the apply. On 2026-12-16, the agent read each cited page on its saved copy and on the live page. A phrase passes when the two copies hold it the same number of times. The checker of this section verifies 38 phrases on 17 pages: 31 checks that a page holds a phrase, and 7 checks that a page has no occurrence of a phrase. Two limits came with the live pages. Two addresses answer with a redirect now: the page of the action cache (S457) ends at `https://www.hyperbrowser.ai/docs/hyperagent/action-cache`, and the page of the security practices of MCP (S991) ends at `https://modelcontextprotocol.io/docs/2026-07-28/tutorials/security/security_best_practices`. The list of sources keeps the old addresses, because they still open the pages. The live page of the captions of the talk (S516) holds no text of the captions for a script, so its check of absence is weak. The count on that source rests on the saved transcript.
 
@@ -2006,11 +2006,55 @@ Table 25. The nine lines that keep their text.
 4. The validators. `bun run validate:patterns` and `bun run validate:patterns:content` end with exit 0 after each commit. The second gives 3 warnings on length, one for each of the three patterns with more than 220 lines.
 5. The tests and the build. `bun run test` passes 171 tests and fails 0. The full build on the copy ends with exit 0 and indexes 215 pages.
 6. The audit of all citations and links. The run on 2026-12-16 scanned 201 patterns and found 0 errors, 0 warnings, and 15 notes. Of the 911 addresses, it checked 908, and 12 of them did not open or answered with a status of 400 or more. The audit is live, so its counts change with each run.
-7. The rule of style. The scan of style gives the same 51 lines before the first commit and after the third. The new lines add none.
+7. The rule of style. The scan of style gives the same 51 lines before the first commit and after the third. The new lines add none. The second pull request, below, applies the rule to 44 of the 51 lines. The other 7 lines keep their text. It also changes the 6 lines inside fenced blocks, which the scan does not read.
+
+**The second pull request: the rule of style in the other lines.** The pull request `#221` applies the rule of style to the lines that the third commit of the earlier step (`4b1ad79`) did not read. Its branch `review/style-1216c` starts from `41d0f95`. The scan before the edits finds 46 lines in 25 files outside waves 3 and 4. A second count finds 6 lines inside fenced blocks: 4 in 4 files of wave 3, which that commit kept, and 2 in 2 files outside the two waves. The recommendation of the agent names the two groups, and the maintainer approved it. The first commit, `dc5b8c1`, changes 50 lines in 29 files, with 76 lines added and 76 lines removed under `patterns/`. The commit also holds the output of the data pipeline: 63 generated files. Table 26 gives one row for each of the 30 patterns: the 29 patterns that change, and `sub-agent-spawning`, which keeps its text. The point on the rule of style leaves the list of what stays open.
+
+- **The 39 lines with a Latin abbreviation outside the two waves.** The abbreviation becomes `for example,` on 30 lines and `and so on` on 9 lines. The period stays when the abbreviation ended a sentence: 4 lines. Line 26 of `agent-sdk-for-programmatic-control` holds two abbreviations, and both change.
+- **The 6 lines inside fenced blocks.** The scan of the pass reads no line inside a block of code, so the earlier step kept the 4 lines of wave 3. The approved recommendation names the 6 lines, and the agent decides each one. Each line is a comment or a line of prose in a block of code, and no identifier and no command changes. For that reason, the 6 lines change: `for example` on 5 lines and `and so on` on 1 line.
+- **The 5 lines with a word that the rules of the pass ban.** Three lines get a new word: `reliable` on 1 line, and `direct` on 2 lines. Two lines lose the adverb. The sense of each line stays.
+- **The 2 lines that keep their text.** The link text of one line is the title of a sibling pattern, as in the earlier step. The occurrence of the other line is inside a quotation.
+- **The dates.** 26 files get `updated_at` 2026-12-16. The other 3 changed files hold that date already. The earlier step set the date in the same way: 19 files in the commit `4b1ad79`. No other field of the front matter changes.
+- **The scan after the edits.** It finds 7 lines: the 2 lines that keep their text here, and the 5 lines with a title that the earlier step kept. It finds 0 lines inside a fenced block.
+- **The checks on `dc5b8c1`.** `bun run build:data` ran in the checkout before the commit, and the run on the copy of the checkout gives 0 lines of difference under `apps/web/public`. The two validators end with exit 0, with 3 warnings on length. `bun run test` passes 171 tests and fails 0. The full build on the copy indexes 215 pages. The audit of all citations and links scanned 201 patterns and found 0 errors, 0 warnings, and 14 notes. Of the 911 addresses, it checked 908, and 11 did not open or answered with a status of 400 or more.
+
+Table 26. The rule of style in the other lines: each pattern and its change.
+
+| Pattern | Change |
+|---|---|
+| `action-caching-replay` | Line 40, a comment of a block of TypeScript, spells out the abbreviation with `and so on`. The file holds the date 2026-12-16 already. |
+| `agent-assisted-scaffolding` | Line 59 spells the Latin abbreviation with `and so on`. The date of `updated_at` changes. |
+| `agent-powered-codebase-qa-onboarding` | Lines 26 and 53 spell the Latin abbreviation with `for example`. The date of `updated_at` changes. |
+| `agent-sdk-for-programmatic-control` | Line 26 spells out two Latin abbreviations with `for example`. Line 20 spells the Latin abbreviation with `for example`. The date of `updated_at` changes. |
+| `background-agent-ci` | Line 71 gets the word `reliable` in the place of a word that the rules of the pass ban. The date of `updated_at` changes. |
+| `codebase-optimization-for-agents` | Line 91, a line of prose in an example in YAML, spells out the abbreviation with `for example`. The date of `updated_at` changes. |
+| `compounding-engineering-pattern` | Lines 48, 49, and 107 spell the Latin abbreviation with `for example` on 2 lines and `and so on` on 1 line. The date of `updated_at` changes. |
+| `context-window-auto-compaction` | Line 34 spells the Latin abbreviation with `and so on`. The date of `updated_at` changes. |
+| `continuous-autonomous-task-loop-pattern` | Line 69 spells the Latin abbreviation with `and so on`. The date of `updated_at` changes. |
+| `curated-code-context-window` | Lines 30, 34, and 62 spell the Latin abbreviation with `for example`. The date of `updated_at` changes. |
+| `dual-use-tool-design` | Line 120 spells the Latin abbreviation with `and so on`. The date of `updated_at` changes. |
+| `dynamic-context-injection` | Line 20 spells the Latin abbreviation with `for example`. The date of `updated_at` changes. |
+| `egress-lockdown-no-exfiltration-channel` | Line 28 spells the Latin abbreviation with `for example`. The date of `updated_at` changes. |
+| `failover-aware-model-fallback` | Line 106, a comment of a block of TypeScript, spells out the abbreviation with `for example`. The date of `updated_at` changes. |
+| `fleet-cost-simulation-before-dispatch` | Line 43, a comment of a block of pseudo-code, spells out the abbreviation with `for example`. The date of `updated_at` changes. |
+| `hook-based-safety-guard-rails` | Lines 30 and 62 spell the Latin abbreviation with `for example` on 1 line and `and so on` on 1 line. The date of `updated_at` changes. |
+| `initializer-maintainer-dual-agent` | Lines 33 and 34 spell the Latin abbreviation with `for example`. The date of `updated_at` changes. |
+| `layered-configuration-context` | Line 24 spells the Latin abbreviation with `for example`. The date of `updated_at` changes. |
+| `llm-observability` | Lines 37 and 72 spell the Latin abbreviation with `and so on`. The date of `updated_at` changes. |
+| `parallel-tool-execution` | Lines 20, 27, and 28 spell the Latin abbreviation with `for example`. The date of `updated_at` changes. |
+| `pii-tokenization` | Line 137 spells the Latin abbreviation with `for example`. The date of `updated_at` changes. |
+| `plan-then-execute-pattern` | Lines 50 and 76 spell the Latin abbreviation with `for example`. The date of `updated_at` changes. |
+| `production-telemetry-feedback-loop` | Lines 38 and 65 spell the Latin abbreviation with `for example`. The date of `updated_at` changes. |
+| `reasoning-token-firewall` | Line 34, a comment of a block of pseudo-code, spells out the abbreviation with `for example`. The file holds the date 2026-12-16 already. |
+| `shell-command-contextualization` | Lines 20 and 24 spell the Latin abbreviation with `for example`. The adverb leaves line 28. Line 67 gets the word `direct` in the place of a word that the rules of the pass ban. The date of `updated_at` changes. |
+| `spectrum-of-control-blended-initiative` | Lines 27 and 28 spell the Latin abbreviation with `for example`. The adverb leaves line 31. Line 33 keeps its text: its link text is the title of a sibling pattern. The date of `updated_at` changes. |
+| `structured-output-specification` | Line 182 gets the word `Direct` in the place of a word that the rules of the pass ban. The date of `updated_at` changes. |
+| `sub-agent-spawning` | Line 186 keeps its text: the occurrence is inside a quotation. No line changes. |
+| `swarm-migration-pattern` | Lines 38, 41, and 115 spell the Latin abbreviation with `for example` on 2 lines and `and so on` on 1 line. Line 86, a line of prose in a block of pseudo-code, spells out the abbreviation with `for example`. The date of `updated_at` changes. |
+| `unified-tool-gateway` | Line 43 spells the Latin abbreviation with `for example`. The file holds the date 2026-12-16 already. |
 
 **What stays open after the second approval.**
 
-- The rule of style outside waves 3 and 4. 25 files hold 46 lines. The second pull request applies the rule to them, and it decides each line inside a block of code one by one.
 - A check of the quotations against the audio. The three patterns of Table 25 keep their quotations. The other patterns are in the list above.
 - The title of `session-scoped-context-runtime-for-agent-tools`. A new title needs the agreement of the author.
 - The name of the file of `zero-knowledge-verified-agent-egress`. The title is `Verified Agent Egress` now, and the name of the file keeps the old words. On the word of the maintainer, the agent renames the file to `verified-agent-egress.md` and adds a redirect.
