@@ -7,7 +7,6 @@ category: "Orchestration & Control"
 source: "https://github.com/ymxlx/polis-protocol"
 tags: [multi-agent, coordination, markdown, bandit-routing, governance, vendor-agnostic]
 summary: "Coordinates agents from different vendors through versioned markdown files: capability cards, work contracts, and bandit routing that learns from settled work"
-maturity: maturing
 complexity: medium
 effort: days
 impact: high
@@ -16,14 +15,14 @@ anti_signals: ["Single-agent solo session", "Pure RPC between two agents with no
 prerequisites: ["A shared filesystem (git repo, shared drive) all agents can read and write", "Each agent can read structured markdown with YAML frontmatter"]
 related: [board-mediated-inter-agent-coordination, versioned-constitution-governance]
 domains: ["coding", "research", "ops", "documentation"]
-updated_at: "2026-12-15"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-15"
 review_verdict: "contested"
 ---
 
 ## Problem
 
-When agents from different vendors (Claude Code, Codex, Gemini CLI, Cursor, local Ollama, etc.) work on the same long-lived project, they have no native channel for "who's good at what," "what did we already try," or "what does this team consider done." Each session starts cold. Hardcoded handoff prompts grow stale. The cheap-but-fragile alternative — declarative `AGENTS.md` rules — captures intent but never learns from outcomes. That alternative got stronger while this pattern was idle: [AGENTS.md](https://agents.md) is now a vendor-neutral instruction-file standard stewarded by the Agentic AI Foundation under the Linux Foundation and supported by dozens of tools, so bridge files are a reliable entry point even though they still do not learn.
+When agents from different vendors (Claude Code, Codex, Gemini CLI, Cursor, local Ollama, and so on) work on the same long-lived project, they have no native channel for "who's good at what," "what did we already try," or "what does this team consider done." Each session starts cold. Hardcoded handoff prompts grow stale. The cheap-but-fragile alternative — declarative `AGENTS.md` rules — captures intent but never learns from outcomes. That alternative got stronger while this pattern was idle: [AGENTS.md](https://agents.md) is now a vendor-neutral instruction-file standard stewarded by the Agentic AI Foundation under the Linux Foundation and read by more than twenty coding agents and tools, so bridge files are a reliable entry point even though they still do not learn.
 
 ## Solution
 
@@ -54,7 +53,7 @@ graph TD
 ## Evidence
 
 - **Evidence Grade:** `low` (one open-source reference implementation with minimal external adoption so far)
-- **Most Valuable Findings:** A worked example with three citizens, a real routing leader-shift after a lesson, and a ratified amendment is published at `examples/research-team/` in the reference repo. Settlement-driven routing learning is the smallest unit of compounding the pattern produces — capability cards alone aren't enough.
+- **Most Valuable Findings:** A frozen snapshot of a three-citizen polis from a real-shape project, with a routing leader-shift after a lesson and a ratified amendment, is published at `examples/research-team/` in the reference repo. Settlement-driven routing learning is the smallest unit of compounding the pattern produces — capability cards alone aren't enough.
 - **Unverified / Unclear:** Whether the amendment-vote mechanism scales past ~10 active citizens; whether bandit routing's exploration rate (default 15%) is right for low-volume contract streams.
 
 ## How to use it
@@ -70,7 +69,7 @@ Use when:
 Implementation outline:
 
 1. Add a `_polis/` directory to your project root with `CONSTITUTION.md`, `citizens/`, `contracts/open/`, `contracts/settled/`, `lessons/`, `routing_stats.yml`, `amendments/`, and `chronicle.md`.
-2. Each agent reads its own citizen card on session start, scans `contracts/open/`, and routes via the router (or runs the supplied `route_contract.py --explain` for an audit-trail decision).
+2. Each agent reads its own citizen card on session start, scans `contracts/open/`, and routes via the router (or runs the supplied `polis route --contract <file> --explain` for an audit-trail decision).
 3. After completing a contract, the agent writes a settlement note + a lesson with `quality_impact: <int>` so the next reconcile shifts routing scores.
 4. Bridge files (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md`) point each vendor's native pre-prompt to the polis, keeping the protocol vendor-agnostic.
 

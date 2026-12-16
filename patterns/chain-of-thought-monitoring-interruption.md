@@ -18,7 +18,7 @@ id: chain-of-thought-monitoring-interruption
 summary: "Streams agent reasoning and tool calls in real time so a human can interrupt and redirect early when the approach is wrong"
 signals: ["Complex refactoring where wrong file choices are costly", "High-stakes operations such as database migrations or API changes", "Requirements are ambiguous and the agent may misread them"]
 anti_signals: ["Agent runs fully unattended with no human watching", "Routine tasks where monitoring adds more load than it saves"]
-updated_at: '2026-12-15'
+updated_at: '2026-12-16'
 last_reviewed: '2026-12-15'
 review_verdict: 'changed'
 ---
@@ -89,7 +89,7 @@ sequenceDiagram
 
 **Framework-level:**
 
-- **LangGraph:** `interrupt()` function with checkpointing via `MemorySaver`; supports static breakpoints (`interrupt_before`/`interrupt_after`) and dynamic event-driven interruption
+- **LangGraph:** `interrupt()` function with checkpointing via `MemorySaver`; supports static breakpoints (`interrupt_before`/`interrupt_after`) and dynamic event-driven interruption; the documentation of December 2026 recommends `interrupt()` over the static breakpoints
 - **LlamaIndex:** Event logging with `AgentRunStepStartEvent`/`AgentRunStepEndEvent` for step boundaries
 - **AgentScope:** Safe interruption with context preservation and graceful cancellation
 
@@ -136,7 +136,7 @@ Agent harnesses build in mid-run steering, which absorbs most of the advice abov
 - May create dependency on human oversight for routine tasks
 - Adds cognitive load to monitor agent reasoning
 - Risk of over-correcting and preventing valid creative approaches
-- **Low faithfulness:** Current models' CoT frequently doesn't reflect true reasoning (Claude 3.7: ~25%, DeepSeek R1: ~39%, per Chen et al., [Reasoning Models Don't Always Say What They Think](https://arxiv.org/abs/2505.05410))
+- **Low faithfulness:** Current models' chain of thought (CoT) frequently doesn't reflect true reasoning (Claude 3.7: ~25%, DeepSeek R1: ~39%, per Chen et al., [Reasoning Models Don't Always Say What They Think](https://arxiv.org/abs/2505.05410))
 
 ## References
 

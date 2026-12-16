@@ -7,7 +7,6 @@ category: "Reliability & Eval"
 source: "https://arxiv.org/abs/2606.08878"
 tags: [multi-agent, orchestration, benchmark, evaluation, prompt-engineering, role-assignment, communication-topology, sub-agent-prompting]
 summary: "Scores an orchestrator on whether its sub-agent prompts give the right information fragments to the right roles, separate from end-task success"
-maturity: "early"
 complexity: "medium"
 effort: days
 impact: "medium"
@@ -15,7 +14,7 @@ signals: ["Building a multi-agent system with a fixed communication topology, wh
 anti_signals: ["Single-agent system with no delegation", "Topology is trivial (one sub-agent, one round-trip)", "You want to score the behavior or the output of the sub-agents, not the text of the prompts that they receive"]
 related: ["declarative-multi-agent-topology-definition", "subject-hygiene", "workflow-evals-with-mocked-tools", "sub-agent-spawning"]
 domains: ["multi-agent-systems", "evaluation", "orchestration"]
-updated_at: "2026-12-15"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-15"
 review_verdict: "scoped"
 ---

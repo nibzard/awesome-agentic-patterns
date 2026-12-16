@@ -20,7 +20,7 @@ anti_signals:
 prerequisites:
   - "Local OS keychain or filesystem with permission to store an encrypted vault"
   - "Agent runtime that can route outbound HTTPS through a loopback proxy"
-updated_at: "2026-12-14"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-12"
 review_verdict: "scoped"
 ---
@@ -102,7 +102,7 @@ The agent only needs to know that its `HTTPS_PROXY` (or equivalent client config
 3. **Pick first-login flow per provider.** OAuth2 providers: browser PKCE for desktop, device code for headless. API-key providers: one-shot bridge page the user pastes the key into. Never ask the user to paste secrets into the agent chat.
 4. **Run the broker as a long-lived local process.** The refresh daemon needs to be alive to refresh tokens before they expire.
 5. **Configure the agent to use the loopback proxy.** Set `HTTPS_PROXY=https://127.0.0.1:<port>` (or framework-specific config) and install the broker's local CA so the agent's HTTPS client trusts it.
-6. **Audit the seam.** Log every credential injection (provider, request path, time) inside the broker; never log the credential value. Surface those logs to the user, not the agent.
+6. **Audit the proxy.** Log every credential injection (provider, request path, time) inside the broker; never log the credential value. Surface those logs to the user, not the agent.
 
 **Pitfalls to avoid:**
 
@@ -126,6 +126,7 @@ The agent only needs to know that its `HTTPS_PROXY` (or equivalent client config
 - Multi-user hosts need careful vault permissions; not a fit for shared-developer-machine scenarios.
 - The agent's HTTP client must respect the proxy config; some SDKs hardcode their own client and need adapters.
 - For multi-tenant agent fleets (one machine serving many users), a hosted gateway is a better fit; this pattern is single-user by design.
+- **Full scope of the credential.** The broker injects the credential that you stored, with its full scope. Give the broker credentials with the smallest scope. An MCP server of the revision of 2026-07-28 must also check that the token was issued for it, and a proxy cannot add that property.
 
 ## References
 

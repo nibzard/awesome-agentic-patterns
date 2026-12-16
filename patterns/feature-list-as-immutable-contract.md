@@ -19,7 +19,7 @@ id: feature-list-as-immutable-contract
 summary: "Defines every feature up front in a JSON list with acceptance steps; the agent may only flip a feature to passing after it verifies it"
 signals: ["Long-running agents build complete applications with known requirements", "Agents declare done early or delete tests to pass", "Work spans many sessions and progress must stay measurable"]
 anti_signals: ["Exploratory prototyping or research with unclear scope", "Small, single-session tasks", "Requirements change rapidly during implementation"]
-updated_at: '2026-12-14'
+updated_at: '2026-12-16'
 last_reviewed: '2026-12-12'
 review_verdict: 'contested'
 ---
@@ -176,7 +176,7 @@ The list is the acceptance contract for the project, so its content stays as wri
 ## References
 
 * [Anthropic Engineering: Effective Harnesses for Long-Running Agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)
-* [GitHub Spec Kit](https://github.com/github/spec-kit) - spec-driven development toolkit that mainstreamed spec-as-contract for coding agents (specify, plan, tasks, implement)
+* [GitHub - github/spec-kit](https://github.com/github/spec-kit) - a toolkit that gives coding agents structured processes and documented outcomes. Its specification is carried through planning, implementation, and convergence
 * [Kiro](https://kiro.dev/) - AWS agentic development platform built around specs turned into requirements, designs, and sequenced tasks
 * [Claude Code hooks reference](https://code.claude.com/docs/en/hooks) - a PreToolUse hook runs before the tool call, and exit code 2 blocks the call
 * Lance Martin (Anthropic), [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (December 8, 2026) — on newer models, emphasis words such as IMPORTANT, MUST, and CRITICAL are a secondary, uncalibrated effort signal

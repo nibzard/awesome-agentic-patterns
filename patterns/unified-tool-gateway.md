@@ -8,7 +8,6 @@ source: "https://microservices.io/patterns/apigateway.html"
 tags: [tool-gateway, mcp, tool-aggregation, agent-tooling, api-gateway, tool-routing]
 summary: "Route all agent tool calls through a single gateway that handles discovery, authentication, billing, and execution across many heterogeneous providers."
 slug: "unified-tool-gateway"
-maturity: "maturing"
 complexity: "medium"
 effort: days
 impact: "high"
@@ -19,7 +18,7 @@ related: ["progressive-tool-discovery", "tool-capability-compartmentalization"]
 anti_patterns: ["direct-api-integration-per-tool"]
 tools: ["mcp-servers", "api-gateway", "tool-registry"]
 domains: ["tool-use", "infrastructure", "ops"]
-updated_at: "2026-12-12"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-10"
 review_verdict: "changed"
 ---

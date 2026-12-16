@@ -9,7 +9,7 @@ tags: [api-design, llm-interaction, tool-use, system-design, code-structure, age
 summary: "Designs APIs with visible versions, self-descriptive names and schemas, simple calls, actionable errors, and few indirection levels so LLMs call them correctly"
 signals: ["Agents call internal APIs or libraries as tools", "LLM often calls an API with the wrong version or parameters", "Error responses do not help the agent self-correct"]
 anti_signals: ["API is consumed only by humans", "Agent already uses a small, stable tool surface without errors"]
-updated_at: "2026-12-15"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-15"
 review_verdict: "contested"
 ---
@@ -28,7 +28,7 @@ Design or adapt software APIs (including internal libraries and modules) with ex
 -   **Clear Error Messaging:** Designing error responses that are informative and actionable for an LLM, helping it to self-correct or understand why a call failed.
 -   **Reduced Indirection:** Structuring code and libraries to minimize layers of indirection (target: 2 levels instead of n-levels), making it easier for the model to reason about the codebase.
 
-The aim is to create interfaces that are robust and intuitive for LLMs to interact with, thereby improving the reliability and effectiveness of agent tool use.
+The aim is to create interfaces that are reliable and intuitive for LLMs to interact with, thereby improving the reliability and effectiveness of agent tool use.
 
 The idea has since been embodied in ecosystem conventions: AGENTS.md gives agents a standard, visible entry point per repository (now stewarded by the Linux Foundation's Agentic AI Foundation), and llms.txt does the same for websites. Both exist because agents resolve versions and endpoints from what the interface itself exposes.
 

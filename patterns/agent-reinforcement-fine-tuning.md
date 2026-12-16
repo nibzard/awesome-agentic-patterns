@@ -20,7 +20,7 @@ id: agent-reinforcement-fine-tuning-agent-rft
 summary: "Trains model weights with reinforcement learning on real tool calls and custom graders to improve domain-specific tool use and multi-step reasoning"
 signals: ["Agent still underperforms on domain tasks after prompt optimization", "Agent makes too many or wrong tool calls", "Task has agreed correct answers and non-zero baseline performance", "You train an open or small model that you host, with a framework such as verl, TRL, or Agent Lightning"]
 anti_signals: ["Base model never solves the task, or no consensus on what a correct answer is", "Team cannot host tool and grader endpoints that mirror production", "You use a closed frontier model through an API that offers no reinforcement learning with tool calls"]
-updated_at: '2026-12-14'
+updated_at: '2026-12-16'
 last_reviewed: '2026-12-14'
 review_verdict: 'scoped'
 ---
@@ -32,7 +32,7 @@ After optimizing prompts and task design, agents may still underperform on your 
 - **Domain shift**: Your tools and business context differ from what the base model was trained on
 - **Inefficient tool use**: Agents make too many tool calls or use wrong tools, leading to high latency
 - **Suboptimal reasoning**: The model doesn't reason well across your specific tool outputs
-- **Sample scarcity**: Some domains (e.g., new GPU hardware, specialized finance) lack training data
+- **Sample scarcity**: Some domains (for example, new GPU hardware, specialized finance) lack training data
 
 Traditional fine-tuning approaches don't work well because they can't train the agent end-to-end on multi-step tool interactions with your environment.
 
@@ -59,7 +59,7 @@ This is the umbrella pattern for the loop; see the distinct-from note under Refe
 
 - **Use gradient rewards**: Provide 0-1 floating point scores rather than binary 0/1 for clearer learning signals
 - **Prevent reward hacking**: Evaluate reasoning process, not just final answers; detect "lucky guesses"
-- **Align with domain knowledge**: Measure grader-human consistency (e.g., Cohen's Kappa) before training
+- **Align with domain knowledge**: Measure grader-human consistency (for example, Cohen's Kappa) before training
 - **Multi-dimensional evaluation**: Consider correctness, format compliance, efficiency, and safety
 
 Illustrative job setup (OpenAI demo path; see the provider status note above):
@@ -120,7 +120,7 @@ graph TD
 **Training process:**
 
 1. **Baseline evaluation**: Run your base model multiple times per sample to measure variance
-2. **Host tools**: Deploy tool endpoints (FastAPI, Modal, etc.) that handle bursty traffic
+2. **Host tools**: Deploy tool endpoints (FastAPI, Modal, and so on) that handle bursty traffic
 3. **Design grader**: Create reward function that's hard to game, provides gradient (not just binary)
 4. **Monitor training**: Watch reward curves, tool call distributions, and reasoning token counts
 5. **Evaluate results**: Compare fine-tuned model on validation set for accuracy and latency
@@ -156,7 +156,7 @@ graph TD
 
 **Cons:**
 
-- **Infrastructure complexity**: Must host robust tool and grader endpoints
+- **Infrastructure complexity**: Must host reliable tool and grader endpoints
 - **Bursty traffic**: Training sends 100s of simultaneous requests at training step boundaries
 - **Grader design effort**: Requires careful reward engineering to avoid gaming
 - **Training cost**: More expensive than supervised fine-tuning due to exploration

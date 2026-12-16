@@ -9,7 +9,7 @@ tags: [human-agent collaboration, workflow design, agent autonomy, task decompos
 summary: "Gives agents clear high-level goals, room for implementation choices, structured I/O, and plan review before execution"
 signals: ["Humans micromanage the agent's technical decisions", "Humans and agents share work across handoffs", "Rigid step-by-step workflows reduce agent output quality"]
 anti_signals: ["Task needs exact prescribed steps with no agent choice", "Team cannot invest in explicit process design"]
-updated_at: "2026-12-15"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-15"
 review_verdict: "contested"
 ---
@@ -59,7 +59,7 @@ flowchart TD
 - Use this when humans and agents share ownership of work across handoffs.
 - Start with clear interaction contracts for approvals, overrides, and escalation.
 - Capture user feedback in structured form so prompts and workflows can improve.
-- **Start simple:** Begin with a single agent and limited scope; complexity increases exponentially, not linearly, as agents are added.
+- **Start simple:** Begin with a single agent and limited scope; cost grows with each agent that you add: multi-agent systems typically consume 3 to 10 times more tokens than single-agent approaches for equivalent tasks.
 - **Design observability from day one:** Complete tracing is mandatory for debugging multi-step agent execution.
 - **Deploy to observe:** Use production as the learning environment—iterate in days rather than perfecting for months before launch.
 

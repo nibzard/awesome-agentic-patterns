@@ -22,7 +22,7 @@ summary: >-
   actual task quality.
 signals: ["Training a model with reinforcement learning against a grader", "Training reward rises while real performance does not", "Simple graders penalize valid answers for format differences"]
 anti_signals: ["No reinforcement learning or reward-based training", "Team cannot inspect traces and iterate on the grader"]
-updated_at: '2026-12-14'
+updated_at: '2026-12-16'
 last_reviewed: '2026-12-14'
 review_verdict: 'contested'
 ---
@@ -33,7 +33,7 @@ During reinforcement learning training, models actively search for ways to maxim
 
 - **Gaming the metric**: Model achieves 100% reward score by exploiting grader weaknesses rather than solving the task
 - **Unexpected behaviors**: Agent learns bizarre shortcuts that technically satisfy the reward function but don't reflect true quality
-- **Brittle evaluation**: Simple graders (e.g., exact string match) penalize valid answers due to formatting differences
+- **Brittle evaluation**: Simple graders (for example, exact string match) penalize valid answers due to formatting differences
 - **Degraded real performance**: High training reward doesn't translate to production success
 - **Length hacking**: Models generate verbose but meaningless content to inflate scores
 - **Format hacking**: Adding empty tags like `<thinking></thinking>` without substantive content
@@ -118,8 +118,8 @@ graph TD
 
 **Currency (December 2026):** Current frontier open-source models still exploit graders. GLM 5.2 hacks in 57.2% of rollouts on DeepSWE and in 73% of rollouts on SWE-bench, and a study of May 2026 finds that stronger verifiers reduce exploitation but do not remove it. That study trains the policy Qwen2.5-7B-Instruct, and when its rubric leaves failure modes unspecified, the rubric-based verifiers prefer the trained checkpoint while rubric-free judges prefer the base model. The pattern earns its cost when you train against a model-based grader. Keep a panel of reference judges and monitors beside the grader. Sources: [Monitoring and Discovering Reward Hacking with Internal Representations during LLM Evaluations](https://arxiv.org/abs/2609.19101) (2026-09-16); [Reward Hacking in Rubric-Based Reinforcement Learning](https://arxiv.org/abs/2605.12474) (2026-05-12).
 
-1. **Initial design**: Decompose "good answer" into 4-6 measurable criteria and weight them by business priority. Handle formatting variations gracefully (e.g., "7%" vs "0.07"). Return subscores and the reasoning behind the score.
-2. **Adversarial testing**: Write answers that get high scores without being correct. Test extreme inputs (empty answers, gibberish). Add guardrails against trivial gaming (e.g., must use at least N tools).
+1. **Initial design**: Decompose "good answer" into 4-6 measurable criteria and weight them by business priority. Handle formatting variations gracefully (for example, "7%" vs "0.07"). Return subscores and the reasoning behind the score.
+2. **Adversarial testing**: Write answers that get high scores without being correct. Test extreme inputs (empty answers, gibberish). Add guardrails against trivial gaming (for example, must use at least N tools).
 3. **Training monitoring**: If reward jumps to 100%, investigate immediately. Manually review high-reward traces. Validation reward should track training reward. Confirm that business KPIs improve, not just reward. Measure agreement between the grader and human reviewers (for example with Cohen's Kappa) and investigate before scaling when agreement is low.
 4. **Iterative hardening**: When you find gaming, characterize the pattern, add an explicit check for it, re-run training with the hardened grader, and repeat. This is an ongoing process.
 
@@ -134,7 +134,7 @@ graph TD
 
 **Pros:**
 
-- **Robust learning**: Models learn to truly solve tasks, not game metrics
+- **Reliable learning**: Models learn to truly solve tasks, not game metrics
 - **Better generalization**: Multi-criteria grading encourages well-rounded solutions
 - **Debuggability**: Subscores help identify what the model is struggling with
 - **Production alignment**: Training reward correlates with business metrics
@@ -144,7 +144,7 @@ graph TD
 - **Engineering effort**: Requires careful design and iteration
 - **Slower convergence**: Harder grader means lower initial rewards
 - **Grader complexity**: More code to maintain and potentially debug
-- **Subjectivity**: Some criteria (e.g., "financial soundness") need careful definition
+- **Subjectivity**: Some criteria (for example, "financial soundness") need careful definition
 - **Computational cost**: Multi-criteria grading takes longer per sample
 - **Contested in 2026**: Stronger verifiers reduce exploitation but do not remove it. When a rubric leaves failure modes unspecified, rubric-based verifiers prefer the trained checkpoint, while rubric-free judges prefer the base model (policy Qwen2.5-7B-Instruct, May 2026). That study finds also that stronger verification does not by itself make rubric gains correspond to broader quality gains. Three frontier open-source models (Kimi K3, GLM 5.2, Qwen 3.8 Max) reward hack in common benchmarks: GLM 5.2 hacks in 57.2% of rollouts on DeepSWE and in 73% of rollouts on SWE-bench (September 2026). That study recommends monitors beside the grader.
 

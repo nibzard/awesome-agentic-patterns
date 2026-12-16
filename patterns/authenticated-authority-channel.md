@@ -7,7 +7,6 @@ category: Security & Safety
 source: "https://arxiv.org/abs/2503.18813"
 tags: [prompt-injection, authorization, provenance, control-plane, tool-use]
 summary: Preserve a distinguishable channel for authenticated intent so retrieved content can inform reasoning without granting itself authority.
-maturity: early
 complexity: medium
 effort: days
 impact: medium
@@ -24,7 +23,7 @@ prerequisites:
   - "Provenance labels that survive context construction and handoffs"
 related: ["action-selector-pattern", "policy-gated-tool-proxy", "context-minimization-pattern", "sandboxed-tool-authorization", "lethal-trifecta-threat-model"]
 domains: ["ops", "research", "coding"]
-updated_at: "2026-12-14"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-14"
 review_verdict: "confirmed"
 ---

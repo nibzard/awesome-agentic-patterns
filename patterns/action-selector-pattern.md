@@ -9,7 +9,7 @@ tags: [prompt-injection, control-flow, safety, tool-use]
 summary: "LLM maps user intent to a pre-approved action ID with schema-validated parameters, and tool outputs never return to the selector"
 signals: ["Agent processes untrusted data such as emails, web pages, or API responses", "Allowed actions are finite and auditable", "Prompt injection must not change which action runs"]
 anti_signals: ["Tasks need open-ended tool use or frequent new capabilities", "Main risk is poisoned parameters passed to approved tools"]
-updated_at: "2026-12-14"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-12"
 review_verdict: "contested"
 ---
@@ -49,7 +49,7 @@ execute(action)
 
 **Currency (December 2026):** Among the sources below, no test of 2026 measures this pattern on a named model. Anthropic writes that Claude Opus 5.5 resists indirect prompt injection better than any earlier Opus model, and that you must treat its tags for pasted text as one guardrail beside other prompt-injection defenses. The Cloud Security Alliance wrote in April 2026 that indirect prompt injection has crossed the line from proof-of-concept to live exploitation. Guidance that Microsoft updated on 2026-11-04 still recommends an allowlist of tools and a deterministic check of the parameters before execution. The pattern earns its cost when an allowed action can cause damage that a wrong answer cannot undo, and when the guarantee must come from the design and not from the model. Sources: [Prompting Claude Opus 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5) (date not shown); [Indirect Prompt Injection Goes Operational](https://labs.cloudsecurityalliance.org/research/csa-research-note-indirect-prompt-injection-in-the-wild-2026) (2026-04-26); [Reduce autonomous agentic AI risk](https://learn.microsoft.com/en-us/security/zero-trust/sfi/manage-agentic-risk) (modified 2026-11-04).
 
-Provide a hard allowlist of actions (API calls, SQL templates, page links) and version it like an API contract. Use strict schema validation (e.g., Pydantic, JSON Schema) for all parameters. Use it for customer-service bots, routing assistants, kiosk flows, and approval systems where allowed actions are finite and auditable.
+Provide a hard allowlist of actions (API calls, SQL templates, page links) and version it like an API contract. Use strict schema validation (for example, Pydantic, JSON Schema) for all parameters. Use it for customer-service bots, routing assistants, kiosk flows, and approval systems where allowed actions are finite and auditable.
 
 ## Trade-offs
 

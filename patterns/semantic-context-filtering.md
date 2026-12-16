@@ -9,7 +9,7 @@ tags: [context-filtering, token-optimization, semantic-extraction, noise-reducti
 summary: "Extracts only the semantic or interactive parts of raw data, such as accessibility trees or relevant fields, before sending it to the LLM"
 signals: ["Raw HTML, API responses, or documents exceed context or cost budgets", "Boilerplate and noise confuse the model's reasoning", "Agent acts on elements that must map back to the original source"]
 anti_signals: ["Source data is already compact and relevant", "Hidden or dynamic content that filters can remove is essential to the task"]
-updated_at: "2026-12-14"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-14"
 review_verdict: "contested"
 ---
@@ -61,6 +61,8 @@ The accessibility tree keeps the interactive elements and a locator for each (10
   ]
 }
 ```
+
+The `page.accessibility.snapshot` call is in Puppeteer 26.1.0. Playwright removed `page.accessibility` from its API in version 1.57.
 
 ```typescript
 // snapshot() already filters aria-hidden, display:none, ad and tracking iframes, and non-semantic divs

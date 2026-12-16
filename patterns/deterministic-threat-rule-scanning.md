@@ -12,7 +12,7 @@ summary: >-
 signals: ["Agent consumes tool descriptions, responses, or skill files from external MCP servers", "You scan tool definitions before deployment against the static indicators of entry MCP03 of the OWASP MCP Top 10", "You want a first pass on known signatures that reserves LLM security review for ambiguous cases"]
 anti_signals: ["You need detection of novel attacks without rule updates", "You need the rules alone to catch behavioral injection or obfuscated payloads: add a model-based layer behind the rules", "No one can maintain the rule library as threats change"]
 evidence_grade: medium
-updated_at: "2026-12-15"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-15"
 review_verdict: "scoped"
 ---
@@ -28,7 +28,7 @@ LLM-based detection alone is unreliable for these threats: adversaries can craft
 Maintain a library of deterministic regex-based rules, each targeting a specific threat pattern observed in real-world agent attacks. These rules run against tool descriptions, tool call arguments, tool responses, and skill definition files before the agent processes them.
 
 Each rule specifies:
-- A threat category (e.g., prompt injection, data exfiltration, privilege escalation)
+- A threat category (for example, prompt injection, data exfiltration, privilege escalation)
 - One or more regex patterns matching known attack signatures
 - Severity level and recommended action (block, warn, log)
 - Test cases for both true positives and false positives
@@ -78,11 +78,11 @@ The key insight is layered defense: deterministic rules catch known patterns che
 - **Evidence Grade:** `medium`
 - **Most Valuable Findings:**
   - An open-source rule library of this shape exists and is maintained (29 YAML rules across 9 attack categories at the time of writing), so the approach is concretely implementable and testable.
-  - Layering deterministic scanning before LLM-based review reduces cost and latency: regex runs in microseconds per rule, reserving expensive LLM calls for ambiguous cases only.
+  - Layering deterministic scanning before LLM-based review reduces cost and latency, reserving expensive LLM calls for ambiguous cases only.
 - **Unverified / Unclear:**
   - No public benchmark evaluation of recall or precision for this rule set exists; an earlier revision of this file cited PINT benchmark numbers that do not trace to any published source, and they have been removed.
   - Recall on novel attack patterns not yet captured by rules is unknown.
-  - Effectiveness against adversarial evasion techniques (e.g., encoding variations, Unicode obfuscation) has not been systematically benchmarked.
+  - Effectiveness against adversarial evasion techniques (for example, encoding variations, Unicode obfuscation) has not been systematically benchmarked.
 
 ## How to use it
 
@@ -121,7 +121,7 @@ The key insight is layered defense: deterministic rules catch known patterns che
   - Recall is inherently limited by the rule library's coverage
   - May produce false positives on legitimate content that resembles attack patterns
   - Requires ongoing maintenance as the threat landscape evolves
-  - Pattern matching cannot understand semantic intent (e.g., distinguishing a legitimate base64 string from an exfiltration payload)
+  - Pattern matching cannot understand semantic intent (for example, distinguishing a legitimate base64 string from an exfiltration payload)
 
 ## References
 

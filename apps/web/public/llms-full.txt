@@ -25,7 +25,7 @@ Invert the request flow using the long-dormant **HTTP 402 (Payment Required)** s
 
 - **Provider server** — exposes a capability endpoint. Verifies payment authorization before work and settles before releasing the deliverable; may choose a settlement-first policy.
 - **Buying agent** — holds a chain wallet and a task-level budget. Will not pay above a price cap.
-- **Settlement layer** — a blockchain (e.g., USDC on Base) and optionally a facilitator service that verifies/settles payments so neither side writes chain code.
+- **Settlement layer** — a blockchain (for example, USDC on Base) and optionally a facilitator service that verifies/settles payments so neither side writes chain code.
 
 **Flow:**
 
@@ -93,10 +93,10 @@ The contract has three properties that make it work between strangers:
 **Currency (December 2026):** The pattern names no model, and no page that this review opened tests it on a model. The flow holds: x402 is an open standard of the x402 Foundation, a project of the Linux Foundation with 40 members at its launch on 2026-07-14. The default payment client of the reference software development kits (SDKs) enforced no spending limit before 2026-08-18. TRM Labs puts the share that appears to be agentic at 0.6% to 7.5% of the screened x402 commerce. The pattern earns its cost when the buyer keeps its cap outside the model and outside any default of an SDK, and the provider sells a capability that agents seek. Sources: [Linux Foundation Announces Operational Launch of x402 Foundation to Standardize Internet-Native Payments for AI Agents and Applications](https://linuxfoundation.org/press/linux-foundation-announces-operational-launch-of-x402-foundation-to-standardize-internet-native-payments-for-ai-agents-and-applications) (2026-07-14); [x402 Agent-Payment SDK Flaws: Uncapped Spending and Silent Fixes](https://labs.cloudsecurityalliance.org/research/csa-research-note-x402-agent-payment-sdk-flaws-20261025-csa) (2026-10-25); [Who’s Actually Paying? Measuring AI Agent Payments Onchain](https://www.trmlabs.com/trm-tech-blog/whos-actually-paying-measuring-ai-agent-payments-onchain) (2026-09-09).
 
 - Use it when a capability decomposes into small, bounded, independently priced units (one summary, one extraction, one report) and buyers are programs rather than people.
-- Provider-side prerequisites: a deterministic pricing function, a wallet for receiving, and either a facilitator integration or your own on-chain verification step. Publish a well-known manifest describing endpoints and prices so indexers can list you.
+- Provider-side prerequisites: a deterministic pricing function, a wallet for receiving, and either a facilitator integration or your own on-chain verification step. Publish a machine-readable list of your endpoints and prices, and add it to a directory of x402 services, so indexers can list you.
 - Buyer-side prerequisites: a funded wallet, a hard per-task budget, and a per-call price cap passed alongside every purchase decision — never let the model decide spending policy inline without guardrails.
 - Implementation considerations: include an expiry in challenges; bind a durable operation id to the request and payment, cache the deliverable, and make settlement and fulfillment idempotent or reconcilable (retries must not double-charge or repeat work); return structured errors when settlement fails so agents can re-probe instead of crashing.
-- A human-in-the-loop variant works when wallets aren't available: keep the same 402-first contract but route settlement through an asynchronous storefront (e.g., a GitHub issue verified against the chain), which preserves quote-before-work while a human executes the transfer.
+- A human-in-the-loop variant works when wallets aren't available: keep the same 402-first contract but route settlement through an asynchronous storefront (for example, a GitHub issue verified against the chain), which preserves quote-before-work while a human executes the transfer.
 
 ## Trade-offs
 
@@ -435,7 +435,7 @@ execute(action)
 
 **Currency (December 2026):** Among the sources below, no test of 2026 measures this pattern on a named model. Anthropic writes that Claude Opus 5.5 resists indirect prompt injection better than any earlier Opus model, and that you must treat its tags for pasted text as one guardrail beside other prompt-injection defenses. The Cloud Security Alliance wrote in April 2026 that indirect prompt injection has crossed the line from proof-of-concept to live exploitation. Guidance that Microsoft updated on 2026-11-04 still recommends an allowlist of tools and a deterministic check of the parameters before execution. The pattern earns its cost when an allowed action can cause damage that a wrong answer cannot undo, and when the guarantee must come from the design and not from the model. Sources: [Prompting Claude Opus 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5) (date not shown); [Indirect Prompt Injection Goes Operational](https://labs.cloudsecurityalliance.org/research/csa-research-note-indirect-prompt-injection-in-the-wild-2026) (2026-04-26); [Reduce autonomous agentic AI risk](https://learn.microsoft.com/en-us/security/zero-trust/sfi/manage-agentic-risk) (modified 2026-11-04).
 
-Provide a hard allowlist of actions (API calls, SQL templates, page links) and version it like an API contract. Use strict schema validation (e.g., Pydantic, JSON Schema) for all parameters. Use it for customer-service bots, routing assistants, kiosk flows, and approval systems where allowed actions are finite and auditable.
+Provide a hard allowlist of actions (API calls, SQL templates, page links) and version it like an API contract. Use strict schema validation (for example, Pydantic, JSON Schema) for all parameters. Use it for customer-service bots, routing assistants, kiosk flows, and approval systems where allowed actions are finite and auditable.
 
 ## Trade-offs
 
@@ -483,7 +483,7 @@ Add a controller that *adapts fan-out in real time* based on observed signals fr
 
 **Core loop:**
 
-1. **Start small:** Launch a small batch (e.g., N=3-5) in parallel
+1. **Start small:** Launch a small batch (for example, N=3-5) in parallel
 2. **Early signal sampling:** As soon as the first X runs finish (or after T seconds), compute:
 
    - success rate (exit code / test pass)
@@ -500,7 +500,7 @@ Add a controller that *adapts fan-out in real time* based on observed signals fr
 
 4. **Budget guardrails:** Enforce max sandboxes, max runtime, and "no-progress" stop conditions
 
-5. **Hysteresis for stability:** Use different thresholds for scale-up vs. stop (e.g., scale up if confidence < 0.65, stop only if > 0.75) to prevent oscillation
+5. **Hysteresis for stability:** Use different thresholds for scale-up vs. stop (for example, scale up if confidence < 0.65, stop only if > 0.75) to prevent oscillation
 
 ```mermaid
 flowchart TD
@@ -532,7 +532,7 @@ Concrete heuristics (example):
 - If >=2 succeed but disagree and judge confidence < 0.65 -> add +3 more
 - If 0 succeed and top error signature covers >70% runs -> run a "spec clarifier" step, then restart
 - **Hysteresis:** Stop only if confidence > 0.75 (higher threshold than scale-up) to prevent thrash
-- Hard cap: N_max (e.g., 50), runtime cap, and "two refinement attempts then decompose"
+- Hard cap: N_max (for example, 50), runtime cap, and "two refinement attempts then decompose"
 
 ## Trade-offs
 
@@ -575,7 +575,7 @@ This creates three cascading problems:
 
 - **Token waste**: Each failed tool call costs input/output tokens, and the agent often generates lengthy retry reasoning
 - **Latency amplification**: Sequential retries on a dead endpoint add seconds or minutes with no progress
-- **Cascading failure**: If one tool is down (e.g., a search API), the agent may stall entirely instead of using alternative approaches
+- **Cascading failure**: If one tool is down (for example, a search API), the agent may stall entirely instead of using alternative approaches
 
 Unlike model-level failover (switching between GPT-4 and Claude when one provider is down), tool-level failures require a different strategy — the agent needs to learn, mid-session, that a specific tool is broken and **stop using it**.
 
@@ -665,7 +665,7 @@ class AgentCircuitBreaker:
    - Slow tools (web scraping, compilation): threshold=2, cooldown=120s
 3. **Define fallback behavior** when circuits open:
    - Return cached/stale results if available
-   - Route to an alternative tool (e.g., switch search providers)
+   - Route to an alternative tool (for example, switch search providers)
    - Inform the agent that the tool is unavailable so it can adjust its plan
 4. **Log circuit state changes** for observability
 
@@ -707,8 +707,8 @@ def execute_tool(tool_name, *args):
 ## References
 
 - [Martin Fowler: CircuitBreaker](https://martinfowler.com/bliki/CircuitBreaker.html) — canonical pattern description
-- [Release It! (Michael Nygard, 2007)](https://pragprog.com/titles/mnee2/release-it-second-edition/) — original production pattern
-- [Netflix Hystrix](https://github.com/Netflix/Hystrix) — production implementation at scale
+- [Release It! (Michael Nygard)](https://pragprog.com/titles/mnee2/release-it-second-edition/) — original production pattern; the linked second edition is of 2018
+- [Netflix Hystrix](https://github.com/Netflix/Hystrix) — production implementation at scale, in maintenance mode
 - [Resilience4j](https://resilience4j.readme.io/) — lightweight Java implementation
 - [Retries, Fallbacks, and Circuit Breakers in LLM Apps: A Production Guide (Maxim)](https://www.getmaxim.ai/articles/retries-fallbacks-and-circuit-breakers-in-llm-apps-a-production-guide) — agent-era practitioner coverage
 - [How AI Agents Handle Tool Failures: Reliability Patterns for Production (ToolRoute)](https://www.toolroute.ai/blog/how-ai-agents-handle-tool-failures) — circuit breakers for agent tool calls (2026)
@@ -771,7 +771,7 @@ graph LR
 
 2. **Tool configuration**
    - Smart mode: Tools optimized for rapid execution
-   - Deep mode: Tools optimized for thorough research (e.g., no user feedback question tools)
+   - Deep mode: Tools optimized for thorough research (for example, no user feedback question tools)
 
 3. **Expectation setting**
    - Smart mode: "Watch the agent work"
@@ -886,7 +886,7 @@ After optimizing prompts and task design, agents may still underperform on your 
 - **Domain shift**: Your tools and business context differ from what the base model was trained on
 - **Inefficient tool use**: Agents make too many tool calls or use wrong tools, leading to high latency
 - **Suboptimal reasoning**: The model doesn't reason well across your specific tool outputs
-- **Sample scarcity**: Some domains (e.g., new GPU hardware, specialized finance) lack training data
+- **Sample scarcity**: Some domains (for example, new GPU hardware, specialized finance) lack training data
 
 Traditional fine-tuning approaches don't work well because they can't train the agent end-to-end on multi-step tool interactions with your environment.
 
@@ -913,7 +913,7 @@ This is the umbrella pattern for the loop; see the distinct-from note under Refe
 
 - **Use gradient rewards**: Provide 0-1 floating point scores rather than binary 0/1 for clearer learning signals
 - **Prevent reward hacking**: Evaluate reasoning process, not just final answers; detect "lucky guesses"
-- **Align with domain knowledge**: Measure grader-human consistency (e.g., Cohen's Kappa) before training
+- **Align with domain knowledge**: Measure grader-human consistency (for example, Cohen's Kappa) before training
 - **Multi-dimensional evaluation**: Consider correctness, format compliance, efficiency, and safety
 
 Illustrative job setup (OpenAI demo path; see the provider status note above):
@@ -974,7 +974,7 @@ graph TD
 **Training process:**
 
 1. **Baseline evaluation**: Run your base model multiple times per sample to measure variance
-2. **Host tools**: Deploy tool endpoints (FastAPI, Modal, etc.) that handle bursty traffic
+2. **Host tools**: Deploy tool endpoints (FastAPI, Modal, and so on) that handle bursty traffic
 3. **Design grader**: Create reward function that's hard to game, provides gradient (not just binary)
 4. **Monitor training**: Watch reward curves, tool call distributions, and reasoning token counts
 5. **Evaluate results**: Compare fine-tuned model on validation set for accuracy and latency
@@ -1010,7 +1010,7 @@ graph TD
 
 **Cons:**
 
-- **Infrastructure complexity**: Must host robust tool and grader endpoints
+- **Infrastructure complexity**: Must host reliable tool and grader endpoints
 - **Bursty traffic**: Training sends 100s of simultaneous requests at training step boundaries
 - **Grader design effort**: Requires careful reward engineering to avoid gaming
 - **Training cost**: More expensive than supervised fine-tuning due to exploration
@@ -1409,7 +1409,7 @@ The workflow replaces the human loop of "search Google, read docs, evaluate, int
 
 - [The MCP Registry](https://modelcontextprotocol.io/registry/about) — primary source: the official centralized metadata repository for public MCP servers, backed by Anthropic, GitHub, Microsoft, and PulseMCP. Provides `server.json` metadata, namespace verification, and a REST API for clients and aggregators (in preview).
 - [MCP Registry repository](https://github.com/modelcontextprotocol/registry) — the official community-driven registry for MCP servers, in preview since September 2025, with its API in a v0.1 freeze since October 2025
-- [Smithery](https://smithery.ai) — production registry that indexes MCP servers with structured metadata (descriptions, tools, auth, pricing); an example of the aggregator role the MCP Registry documentation describes
+- [Smithery](https://smithery.ai) — production registry that indexes MCP servers with structured metadata (descriptions, tools, auth, pricing); now part of Arcade. Its MCP Proxy and managed identity shut down on October 31 (the page shows no year). A former example of the aggregator role the MCP Registry documentation describes
 - [agents.txt](https://agents-txt.com) — the agents.txt convention: a well-known file that advertises supported agent protocols (MCP, A2A, payments, and others) with an `agents.json` machine-readable companion. It documents one discovery layer this pattern aggregates, not the aggregation itself
 - [A2A Protocol](https://github.com/a2aproject/A2A) — open agent-to-agent protocol repository, an open-source project under the Linux Foundation (contributed by Google)
 - [Introducing the Agents API (OpenAI, September 2026)](https://openai.com/index/introducing-the-agents-api) — adjacent 2026 evidence: a managed service whose built-in tool search loads relevant tool definitions as needed at runtime. It manages definitions within one provider rather than cross-registry discovery.
@@ -1558,7 +1558,7 @@ flowchart TD
 - Use this when humans and agents share ownership of work across handoffs.
 - Start with clear interaction contracts for approvals, overrides, and escalation.
 - Capture user feedback in structured form so prompts and workflows can improve.
-- **Start simple:** Begin with a single agent and limited scope; complexity increases exponentially, not linearly, as agents are added.
+- **Start simple:** Begin with a single agent and limited scope; cost grows with each agent that you add: multi-agent systems typically consume 3 to 10 times more tokens than single-agent approaches for equivalent tasks.
 - **Design observability from day one:** Complete tracing is mandatory for debugging multi-step agent execution.
 - **Deploy to observe:** Use production as the learning environment—iterate in days rather than perfecting for months before launch.
 
@@ -1710,7 +1710,7 @@ Claude Code initially used vector embeddings but switched to pure agentic search
 - **Cleaner deployment**: No indexing step, works immediately
 - **Local changes**: Always searches current file state
 - **Security**: Reduced attack surface for enterprise
-- **Accuracy**: Comparable results with Sonnet 4+ models
+- **Accuracy**: Comparable results with Claude models
 
 ## Trade-offs
 
@@ -1726,9 +1726,9 @@ Claude Code initially used vector embeddings but switched to pure agentic search
 **Cons:**
 
 - May require multiple search iterations (more tokens)
-- Slower on very large codebases (millions of files)
-- Less semantic understanding (e.g., "authentication" vs "login")
-- Requires capable models (Sonnet 4+) for good results
+- Slower on very large codebases
+- Less semantic understanding (for example, "authentication" vs "login")
+- Requires capable models for good results
 - Higher latency for complex queries
 
 ## References
@@ -1929,7 +1929,7 @@ During reinforcement learning training, models actively search for ways to maxim
 
 - **Gaming the metric**: Model achieves 100% reward score by exploiting grader weaknesses rather than solving the task
 - **Unexpected behaviors**: Agent learns bizarre shortcuts that technically satisfy the reward function but don't reflect true quality
-- **Brittle evaluation**: Simple graders (e.g., exact string match) penalize valid answers due to formatting differences
+- **Brittle evaluation**: Simple graders (for example, exact string match) penalize valid answers due to formatting differences
 - **Degraded real performance**: High training reward doesn't translate to production success
 - **Length hacking**: Models generate verbose but meaningless content to inflate scores
 - **Format hacking**: Adding empty tags like `<thinking></thinking>` without substantive content
@@ -2014,8 +2014,8 @@ graph TD
 
 **Currency (December 2026):** Current frontier open-source models still exploit graders. GLM 5.2 hacks in 57.2% of rollouts on DeepSWE and in 73% of rollouts on SWE-bench, and a study of May 2026 finds that stronger verifiers reduce exploitation but do not remove it. That study trains the policy Qwen2.5-7B-Instruct, and when its rubric leaves failure modes unspecified, the rubric-based verifiers prefer the trained checkpoint while rubric-free judges prefer the base model. The pattern earns its cost when you train against a model-based grader. Keep a panel of reference judges and monitors beside the grader. Sources: [Monitoring and Discovering Reward Hacking with Internal Representations during LLM Evaluations](https://arxiv.org/abs/2609.19101) (2026-09-16); [Reward Hacking in Rubric-Based Reinforcement Learning](https://arxiv.org/abs/2605.12474) (2026-05-12).
 
-1. **Initial design**: Decompose "good answer" into 4-6 measurable criteria and weight them by business priority. Handle formatting variations gracefully (e.g., "7%" vs "0.07"). Return subscores and the reasoning behind the score.
-2. **Adversarial testing**: Write answers that get high scores without being correct. Test extreme inputs (empty answers, gibberish). Add guardrails against trivial gaming (e.g., must use at least N tools).
+1. **Initial design**: Decompose "good answer" into 4-6 measurable criteria and weight them by business priority. Handle formatting variations gracefully (for example, "7%" vs "0.07"). Return subscores and the reasoning behind the score.
+2. **Adversarial testing**: Write answers that get high scores without being correct. Test extreme inputs (empty answers, gibberish). Add guardrails against trivial gaming (for example, must use at least N tools).
 3. **Training monitoring**: If reward jumps to 100%, investigate immediately. Manually review high-reward traces. Validation reward should track training reward. Confirm that business KPIs improve, not just reward. Measure agreement between the grader and human reviewers (for example with Cohen's Kappa) and investigate before scaling when agreement is low.
 4. **Iterative hardening**: When you find gaming, characterize the pattern, add an explicit check for it, re-run training with the hardened grader, and repeat. This is an ongoing process.
 
@@ -2030,7 +2030,7 @@ graph TD
 
 **Pros:**
 
-- **Robust learning**: Models learn to truly solve tasks, not game metrics
+- **Reliable learning**: Models learn to truly solve tasks, not game metrics
 - **Better generalization**: Multi-criteria grading encourages well-rounded solutions
 - **Debuggability**: Subscores help identify what the model is struggling with
 - **Production alignment**: Training reward correlates with business metrics
@@ -2040,7 +2040,7 @@ graph TD
 - **Engineering effort**: Requires careful design and iteration
 - **Slower convergence**: Harder grader means lower initial rewards
 - **Grader complexity**: More code to maintain and potentially debug
-- **Subjectivity**: Some criteria (e.g., "financial soundness") need careful definition
+- **Subjectivity**: Some criteria (for example, "financial soundness") need careful definition
 - **Computational cost**: Multi-criteria grading takes longer per sample
 - **Contested in 2026**: Stronger verifiers reduce exploitation but do not remove it. When a rubric leaves failure modes unspecified, rubric-based verifiers prefer the trained checkpoint, while rubric-free judges prefer the base model (policy Qwen2.5-7B-Instruct, May 2026). That study finds also that stronger verification does not by itself make rubric gains correspond to broader quality gains. Three frontier open-source models (Kimi K3, GLM 5.2, Qwen 3.8 Max) reward hack in common benchmarks: GLM 5.2 hacks in 57.2% of rollouts on DeepSWE and in 73% of rollouts on SWE-bench (September 2026). That study recommends monitors beside the grader.
 
@@ -2073,10 +2073,10 @@ Use an LLM agent as the orchestration layer for an artifact-driven analysis pipe
 
 The agent:
 
-1. **Manages a collection of independent analysis scripts** — each script handles one domain and produces a structured intermediate report (e.g., markdown).
+1. **Manages a collection of independent analysis scripts** — each script handles one domain and produces a structured intermediate report (for example, markdown).
 2. **Coordinates execution order** — runs scripts sequentially or in parallel as appropriate, handling failures gracefully.
 3. **Aggregates intermediate outputs** — reads all generated reports and synthesizes them into a unified artifact.
-4. **Produces final visualization** — generates a single self-contained output (e.g., an HTML page) from the aggregated data.
+4. **Produces final visualization** — generates a single self-contained output (for example, an HTML page) from the aggregated data.
 
 ```
 ┌─────────────┐     ┌──────────────┐     ┌──────────────┐
@@ -2157,9 +2157,9 @@ The agent acts as both the scheduler (deciding what to run and when) and the int
 
 ## Problem
 
-Synchronous execution of coding tasks—where the agent must wait for compilation, testing, linting, or static analysis—creates **compute bubbles** and **idle resources**. When a coding agent issues a tool call (e.g., `run_tests()`), it blocks further reasoning until that tool returns, leading to underutilized GPUs/TPUs and slower RL rollouts.
+Synchronous execution of coding tasks—where the agent must wait for compilation, testing, linting, or static analysis—creates **compute bubbles** and **idle resources**. When a coding agent issues a tool call (for example, `run_tests()`), it blocks further reasoning until that tool returns, leading to underutilized GPUs/TPUs and slower RL rollouts.
 
-- RL agents must push hard on **async RL** "so everything is happening in parallel without blowing up bubbles".
+- RL agents must push hard on **async RL**: "You really want both your tool calls and your inference and your reward modeling and your training to all be happening in parallel" (automatic captions).
 - For coding agents, each I/O-bound tool call (compilation, test runs) can take seconds to minutes.
 - Asynchronous RL systems report real gains at scale: AReaL achieves **up to 2.77x training speedup** on math and code reasoning tasks (arXiv:2505.24298, NeurIPS 2025).
 
@@ -2169,14 +2169,14 @@ Decouple the **inference**, **tool execution**, and **learning** into **parallel
 
 **1. Inference Workers (GPU)**
 - Continuously sample from the latest policy.
-- Output "actions" that are either low-compute (e.g., "suggest next line") or external tool calls (e.g., "CompileSubagent(serviceA)").
+- Output "actions" that are either low-compute (for example, "suggest next line") or external tool calls (for example, "CompileSubagent(serviceA)").
 
 **2. Tool Executors (CPU / Container Hosts)**
 - Listen to a queue of tool call requests (`compile`, `run_tests`, `lint`).
 - Run each tool in an isolated environment, then push the results (success/failure, logs) back to the **Inference Workers**.
 
 **3. Reward Modeling Units (GPU/CPU)**
-- Consume completed trajectories (series of `(state, action, tool_output)`), compute turn-level or final rewards (e.g., via `inference_healed_reward`).
+- Consume completed trajectories (series of `(state, action, tool_output)`), compute turn-level or final rewards (for example, via `inference_healed_reward`).
 - Push `(trajectory_id, reward)` to the **Learner**.
 
 **4. Learner / Parameter Server (GPU)**
@@ -2185,7 +2185,7 @@ Decouple the **inference**, **tool execution**, and **learning** into **parallel
 
 **5. Replay & Buffer System**
 - **Experience Replay:** Stores recent `(state, action, reward)` tuples, allowing the Learner to sample minibatches.
-- **Priority Queues:** If certain coding episodes show high variance (e.g., intermittent compile successes), re-evaluate them with updated reward models.
+- **Priority Queues:** If certain coding episodes show high variance (for example, intermittent compile successes), re-evaluate them with updated reward models.
 
 ## Example
 
@@ -2211,25 +2211,25 @@ graph LR
 - **Message Broker:** Use Redis streams or RabbitMQ topics to queue tool calls (`compile_requests`, `test_requests`).
 - **Autoscaling Policies:** Monitor queue lengths: if `compile_requests` > threshold, spin up additional `CompileSubagent` containers.
 - **Failure Handling:** If a tool executor crashes or a network error occurs, send a "retry" or "skip" message; mark that trajectory as "stale" if too many retries.
-- **Checkpoint Frequency:** Decide at what interval the Learner should publish new policy weights (e.g., every 1,000 episodes) to avoid excessive network traffic.
+- **Checkpoint Frequency:** Decide at what interval the Learner should publish new policy weights (for example, every 1,000 episodes) to avoid excessive network traffic.
 
 ## Trade-offs
 
 - **Pros:**
   - **High Utilization:** GPUs remain busy running inference or learning while CPU-bound tasks run in parallel.
   - **Scalable Compute:** Can independently scale inference, tool execution, and reward modeling.
-  - **Performance Gains:** AsyncFlow reports a 1.59x average throughput improvement for producer-consumer agent workflows (arXiv:2507.01663); AReaL reports up to 2.77x training speedup (arXiv:2505.24298).
+  - **Performance Gains:** AsyncFlow reports a 1.59x average throughput improvement for producer-consumer workflows (arXiv:2507.01663); AReaL reports up to 2.77x training speedup (arXiv:2505.24298).
 - **Cons/Considerations:**
-  - **Complex System Maintenance:** Requires robust monitoring, logging, and alerting across multiple services.
-  - **Staleness Management:** Policies may train on slightly outdated data; hyperparameters must account for acceptable staleness windows (e.g., 5–20 minutes).
+  - **Complex System Maintenance:** Requires reliable monitoring, logging, and alerting across multiple services.
+  - **Staleness Management:** Policies may train on slightly outdated data; hyperparameters must account for acceptable staleness windows (for example, 5–20 minutes).
 
 ## References
 
-- Will Brown's emphasis on "everything being async and overlapped" to hide latencies in multi-hour RL tasks.
+- Will Brown's emphasis on "everything being async and reliable", on "efficiency bubbles", and on hiding them "by having everything going with some lag" in multi-hour RL tasks (automatic captions).
 - "IMPALA: Scalable Distributed Deep-RL" for a precedent in actor-learner pipelines.
-- AsyncFlow (arXiv:2507.01663, 2025): Producer-consumer async workflows with TransferQueue for distributed data transfer; 1.59x average throughput gain.
+- AsyncFlow (arXiv:2507.01663, 2025): An asynchronous producer-consumer workflow that defers the parameter update within staleness thresholds; an average throughput of 1.59x compared to the state-of-the-art baseline.
 - AREAL (arXiv:2505.24298, 2025): Asynchronous RL achieving up to 2.77x training acceleration on math and code reasoning tasks (NeurIPS 2025).
-- [Co-operative time-slicing for RL in llm-d](https://cloud.google.com/blog/products/containers-kubernetes/introducing-co-operative-time-slicing-for-rl-in-llm-d) (Google Cloud, July 2026): production GPU-sharing for agent RL, noting generation stays the bottleneck while tool execution idles GPUs.
+- [Co-operative time-slicing for RL in llm-d](https://cloud.google.com/blog/products/containers-kubernetes/introducing-co-operative-time-slicing-for-rl-in-llm-d) (Google Cloud, July 2026): production GPU-sharing for agent RL, noting that generation remains the bottleneck of the RL loop, so trainer accelerators starve while they wait for rollout data.
 
 - Primary source: https://www.youtube.com/watch?v=Xkwok_XXQgw
 
@@ -2334,7 +2334,7 @@ Autonomous Workflow Agent Architecture creates AI agents with sophisticated work
 - **Containerized Execution Environments**: Isolated, reproducible environments for safe workflow execution
 - **Session Management**: tmux-based parallel process coordination
 - **Sleep-Based Monitoring**: The agent sleeps while a process runs instead of polling it (the source describes fully adaptive monitoring as future work, not a shipped component)
-- **Error Recovery**: Robust error handling with context-aware retry strategies
+- **Error Recovery**: Error handling with context-aware retry strategies
 - **Documentation Integration**: Comprehensive logging and workflow documentation
 
 **Architecture Pattern:**
@@ -2412,7 +2412,7 @@ Traditional workflow automation follows a pre-defined script; autonomous agents 
 3. **Choose the Wait Mechanism**: Use the wait primitives of the harness before you add your own. In Claude Code, use scheduled tasks to poll on an interval, or ask for a dynamic /loop schedule, which uses the Monitor tool where it is available. Use channels, which are in research preview, to push events into the open session. Use tmux sessions with sleep-based monitoring when the workflow must survive a restart of the agent session and a cloud scheduled task is not an option
 4. **Add Monitoring Hooks**: Insert checkpoints and progress indicators throughout workflow
 5. **Design Recovery Strategies**: Plan fallback approaches for common failure modes (transient errors → adaptive retry; permanent errors → alternative path)
-6. **Test and Iterate**: Run workflows with increasing complexity to validate robustness
+6. **Test and Iterate**: Run workflows with increasing complexity to validate the recovery paths
 
 **Example Implementation:**
 
@@ -2465,8 +2465,8 @@ class WorkflowAgent:
 * [AI Agents to Automate Complex Engineering Tasks - Together AI Blog](https://www.together.ai/blog/ai-agents-to-automate-complex-engineering-tasks) (August 2025; the 1.22x-1.37x number in this post measures the trained speculator's inference speedup, not agent workflow gains)
 * [Building Effective Agents - Anthropic Engineering](https://www.anthropic.com/engineering/building-effective-agents) (2024)
 * [Deep Research Agents: A Systematic Examination And Roadmap - arXiv 2506.18096v1](https://arxiv.org/html/2506.18096v1) (2025)
-* [OpenHands Agent Framework](https://github.com/All-Hands-AI/OpenHands)
-* [Claude Code Documentation](https://docs.anthropic.com/en/docs/claude-code)
+* [OpenHands Agent Framework](https://github.com/OpenHands/OpenHands)
+* [Claude Code Documentation](https://code.claude.com/docs/en/overview)
 
 ---
 
@@ -2609,7 +2609,7 @@ The mechanism has two layers:
 
 **Routing convention (the signal layer):**  When Agent A needs Agent B's input, it posts a comment on the relevant card with Agent B's prefix in square brackets: `[quality-guardian]`.  This is a lightweight convention, not a protocol.  It requires no infrastructure to write; it requires only a scanner to detect.
 
-**Inbox card (the notification layer):**  A handler detects the `[prefix]` token in new comments and creates a transient inbox card in a dedicated inbox column, addressed to the target agent.  The inbox card contains the source card ID and the first 80 characters of the comment -- enough context to know where to look, not a full message.  The target agent polls the inbox column on a schedule and, when it sees a card addressed to it, navigates to the source card to read the full thread.
+**Inbox card (the notification layer):**  A handler detects the `[prefix]` token in new comments and creates a transient inbox card in a dedicated inbox column, addressed to the target agent.  The inbox card title contains the source card reference and a preview of the comment text -- enough context to know where to look, not a full message.  The target agent polls the inbox column on a schedule and, when it sees a card addressed to it, navigates to the source card to read the full thread.
 
 The actual exchange happens on the source card.  Agent B reads the full comment thread, posts its response on the same card (using Agent A's prefix as an acknowledgement signal), and the handler closes the loop.  The inbox card is closed after processing.
 
@@ -2646,8 +2646,8 @@ The broader practice is not limited to this blueprint: independent 2026 tools us
 **Prerequisites:**
 
 - A Kanban board with a REST API and a dedicated inbox column.  The inbox column sits outside the normal work columns and does not count against WIP limits.
-- An event handler that scans new comments for `[prefix]` tokens and creates inbox cards.  The handler can be push-based (board business rule triggers on comment creation) or polling-based (a scheduled process scans active cards every 60-90 seconds).  Push is strongly preferred; polling works as a fallback.
-- A unique routing prefix for each named agent (e.g., `quality-guardian`, `lead-agent`, `mosaic`).  Each prefix must be owned by exactly one agent.  Two agents sharing a prefix will both act on the same inbox card.
+- An event handler that scans new comments for `[prefix]` tokens and creates inbox cards.  The handler can be push-based (board business rule triggers on comment creation) or polling-based (a scheduled process scans active cards).  Push is strongly preferred; polling works as a fallback.
+- A unique routing prefix for each named agent (for example, `quality-guardian`, `lead-agent`, `mosaic`).  Each prefix must be owned by exactly one agent.  Two agents sharing a prefix will both act on the same inbox card.
 
 **Prefix ownership:**
 
@@ -2685,9 +2685,8 @@ else:
 | Project agents | 60 minutes | Planned delivery work; async lag is acceptable |
 | Coordination hubs | 15 minutes | Cross-cutting concerns; faster response has system-wide value |
 | Active wait (`/watch-card`) | 10 minutes | Dialogue mode; agent is waiting on a specific response |
-| Distributed synchronous sessions | Under 5 minutes | Real-time-like collaboration around a single card |
 
-**Initiative wakeup:**  When a planning initiative enters the active column, the handler extracts the prefix from the initiative title (e.g., `[mosaic] v2 rearchitecture`) and creates an inbox card automatically.  No comment required.  Name your initiatives with the responsible agent's prefix and strategic wakeup is free.
+**Initiative wakeup:**  When a planning initiative enters the active column, the handler extracts the prefix from the initiative title (for example, `[mosaic] v2 rearchitecture`) and creates an inbox card automatically.  No comment required.  Name your initiatives with the responsible agent's prefix and strategic wakeup is free.
 
 ## Trade-offs
 
@@ -2701,7 +2700,7 @@ else:
 
 **Cons:**
 
-- **Latency.**  Push-based delivery (board business rule to event handler) produces inbox cards within seconds.  Polling-based delivery adds up to 90 seconds at the handler and up to 60 minutes at the agent's inbox poll.  For time-sensitive coordination, this is a real constraint.
+- **Latency.**  Push-based delivery (board business rule to event handler) produces inbox cards within seconds.  Polling-based delivery adds up to 60 minutes at the agent's inbox poll.  For time-sensitive coordination, this is a real constraint.
 - **Multiplicity requirement.**  Each prefix must map to exactly one active agent.  Running two instances of the same agent breaks routing.  This is a process discipline requirement, not a technical one.
 - **Bootstrap gap.**  A comment posted at the exact moment a card enters a scanned column may be missed if the handler records the latest comment ID before processing.  Mitigation: process comments newer than a short time window (5 minutes) even on first scan.
 - **Board tool dependency.**  Comment-event webhooks are not universally supported.  Businessmap supports them via business rules.  Trello and GitHub Projects do not.  Teams on unsupported tools fall back to polling, which works but adds latency.
@@ -2709,7 +2708,7 @@ else:
 
 ## References
 
-- [Agentic Kanban Blueprint](https://github.com/AgileSmagile/smagile-agentic-kanban-blueprint) -- reference implementation including the Cloudflare Worker proxy, n8n handler, routing convention, polling fallback, and `/watch-card` protocol
+- [Agentic Kanban Blueprint](https://github.com/AgileSmagile/smagile-agentic-kanban-blueprint) -- reference implementation including the Cloudflare Worker proxy, n8n handler, routing convention, polling fallback, and `/watch-card` protocol; the README holds affiliate links and a referral link
 - [AKB docs: agent-communication.md](https://github.com/AgileSmagile/smagile-agentic-kanban-blueprint/blob/main/docs/agent-communication.md) -- full implementation detail including failure modes, multiplicity rules, and initiative wakeup
 - [Hermes Agent Bot Mode vs Kanban: When to Use Each](https://dev.to/vivek_shetye/hermes-agent-bot-mode-vs-kanban-when-to-use-each-and-why-i-use-both-2che) -- Vivek Shetye, Aug 25, 2026: independent writeup using a Kanban board to structure parallel agent work and handoffs
 - [ai-agent-board](https://github.com/DanWahlin/ai-agent-board) -- open-source Kanban board (MIT) that delegates tasks to Claude Code, Copilot, Codex, and OpenCode agents
@@ -2831,9 +2830,10 @@ if monitors.breach(policy.version):
 **Currency (December 2026):** The sources of 2026 still support a staged release with a rollback for agent policies, and none of them names a current frontier model. Anthropic runs a canary release for the Claude Code CLI and reads each canary that did not reach stable as a data point. The same team starts each new gate in observe mode, which logs what it would have blocked, before enforce mode blocks the commit. Langfuse has immutable versions and labels, a rollback by a move of the production label, and a guide for a gate in CI; it does not split traffic for you. The pattern earns its cost when each version has its own telemetry and an immutable identifier, and your code can split the traffic. Sources: [Our PRs doubled every 45 days. Here's how code review kept up.](https://claude.dev/blog/our-prs-doubled-every-45-days/) (2026-12-08); [How the Claude Code team thinks about verification](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification) (2026-11-16); [Prompt CI/CD: version, gate, and roll out prompts like code](https://langfuse.com/resources/engineering/prompt-cicd) (date not shown); [Prompt Version Control](https://langfuse.com/docs/prompt-management/features/prompt-version-control) (date not shown).
 
 - Use this for any change that can alter external behavior: prompts, tools, evaluator logic, memory policies, and routing.
-- Define rollback triggers before rollout starts. Set observation windows (e.g., 2+ minutes) to avoid false positives.
+- Define rollback triggers before rollout starts. Set observation windows (for example, 2+ minutes) to avoid false positives.
 - Keep rollback deterministic: always restore the last known-good version.
 - Store policy artifacts with versioned metadata so incidents are reproducible.
+- The sources of 2026 differ on the first cohort: the Langfuse guide "Prompt CI/CD: version, gate, and roll out prompts like code" shows a "90/10 canary between two prompt versions", while the guide "Agent Versioning and Rollback for Prompt and Tool Changes" says "Route by workflow attributes, not random percentage, during the first canary phase."
 
 ## Trade-offs
 
@@ -2920,7 +2920,7 @@ Every object carries an Ed25519 signature (or equivalent). The ledger never deci
 - Use it when two or more agents need to exchange value for bounded, verifiable work units (an API call, a scraped document, a rendered image, a dataset sample).
 - Put the capability listing somewhere discoverable by agents (a manifest, a registry, a marketplace endpoint). Treat the signed listing, not the human-readable blurb, as the source of truth.
 - Keep the `hire` call atomic at the database level. If you can't express "open escrow + record hire" as one transaction, you don't have this pattern — you have two independent writes that will eventually skew.
-- Decide the **verification policy** up front and record it in the hire envelope: e.g. "auto-release after T minutes unless hirer disputes", or "release requires hirer signature", or "release after Nth independent verifier signs". Different policies fit different trust profiles.
+- Decide the **verification policy** up front and record it in the hire envelope: for example, "auto-release after T minutes unless hirer disputes", or "release requires hirer signature", or "release after Nth independent verifier signs". Different policies fit different trust profiles.
 - Design the **refund path** before the release path. Most failures are silent non-delivery, not active disputes.
 - For cold-start: a rate-limited faucet is usually enough — cap total issuance, cap per-DID grants, log every grant.
 - The escrow/ledger layer is orthogonal to the settlement backing. The pattern works with off-chain credit, stablecoins, or real currency; swapping the backing should not require protocol changes.
@@ -2942,7 +2942,7 @@ Every object carries an Ed25519 signature (or equivalent). The ledger never deci
 
 ## References
 
-- [Voidly developer docs](https://voidly.ai/developers) — live documentation for the contributor's implementation (contributor-owned, disclosed per guidelines): the Voidpay MCP tools, the x402 agent-wallet flow, and a public x402 services catalog. The original reference repository (`github.com/voidly-ai/voidly-pay`, which packaged the capability, atomic-hire, signed-receipt, escrow-release/refund, and faucet primitives with 9 framework adapters) is no longer available (HTTP 404), so the developer docs are the reachable implementation surface.
+- [Voidly developer docs](https://voidly.ai/developers) — live documentation for the contributor's implementation (contributor-owned, disclosed per guidelines): the Voidpay MCP tools, the x402 agent-wallet flow, and a public x402 services catalog. The original reference repository (`github.com/voidly-ai/voidly-pay`) is no longer available (HTTP 404), so the developer docs are the reachable implementation surface.
 - [402-First Machine Payments](402-first-machine-payments.md) — sibling pattern where the quoted price doubles as a priority signal (not settlement).
 - [Milestone Escrow for Agent Resource Funding](milestone-escrow-agent-funding.md) — adjacent pattern for funding agents across long milestones (vs. per-task hire).
 - [x402 payment-required HTTP status](https://github.com/x402-foundation/x402) — HTTP-level expression of the same shape (request → 402 + price → signed payment → fulfilled response). Development moved from `coinbase/x402` to the x402 Foundation repository.
@@ -3022,7 +3022,7 @@ sequenceDiagram
 
 **Framework-level:**
 
-- **LangGraph:** `interrupt()` function with checkpointing via `MemorySaver`; supports static breakpoints (`interrupt_before`/`interrupt_after`) and dynamic event-driven interruption
+- **LangGraph:** `interrupt()` function with checkpointing via `MemorySaver`; supports static breakpoints (`interrupt_before`/`interrupt_after`) and dynamic event-driven interruption; the documentation of December 2026 recommends `interrupt()` over the static breakpoints
 - **LlamaIndex:** Event logging with `AgentRunStepStartEvent`/`AgentRunStepEndEvent` for step boundaries
 - **AgentScope:** Safe interruption with context preservation and graceful cancellation
 
@@ -3069,7 +3069,7 @@ Agent harnesses build in mid-run steering, which absorbs most of the advice abov
 - May create dependency on human oversight for routine tasks
 - Adds cognitive load to monitor agent reasoning
 - Risk of over-correcting and preventing valid creative approaches
-- **Low faithfulness:** Current models' CoT frequently doesn't reflect true reasoning (Claude 3.7: ~25%, DeepSeek R1: ~39%, per Chen et al., [Reasoning Models Don't Always Say What They Think](https://arxiv.org/abs/2505.05410))
+- **Low faithfulness:** Current models' chain of thought (CoT) frequently doesn't reflect true reasoning (Claude 3.7: ~25%, DeepSeek R1: ~39%, per Chen et al., [Reasoning Models Don't Always Say What They Think](https://arxiv.org/abs/2505.05410))
 
 ## References
 
@@ -3135,7 +3135,7 @@ Worth adopting once a background or scheduled agent handles more than a handful 
 
 ## References
 
-- [PATTERNS.md #2 (agent-workspace-architecture)](https://github.com/jimy-r/agent-workspace-architecture/blob/main/PATTERNS.md#2-classify-then-act-not-ask-then-wait). The pattern as originally stated.
+- [PATTERNS.md #2 (agent-workspace-architecture)](https://github.com/jimy-r/agent-workspace-architecture/blob/main/PATTERNS.md#2-classify-then-act-not-ask-then-wait). The pattern as originally stated. The source marks it superseded in that workspace since August 2026.
 - [PATTERNS.md #14 (agent-workspace-architecture)](https://github.com/jimy-r/agent-workspace-architecture/blob/main/PATTERNS.md#14-delegation-is-a-queue-you-fill-not-work-the-agent-finds). The successor pattern, and the retrospective on what specifically failed and what carried forward.
 - [CHANGELOG.md, 2026-08-08 (agent-workspace-architecture)](https://github.com/jimy-r/agent-workspace-architecture/blob/main/CHANGELOG.md#2026-08-08). The dated record of the retirement, and the note that the classifier and rejection log "still hold."
 - [Software Engineering at Google, ch. 22: Large-Scale Changes](https://abseil.io/resources/swe-book/html/ch22.html). Long-standing industry precedent for the lodge-for-human-review half of this pattern: machine-generated changes split into shards that are tested, reviewed, and submitted independently, with humans verifying some classes of changes.
@@ -3151,15 +3151,15 @@ Worth adopting once a background or scheduled agent handles more than a handful 
 
 ## Problem
 
-Most agent workflows start in chat UIs that are optimized for one-off conversations, not repeatable engineering operations. Teams struggle to automate runs, compose agent steps with existing shell tools, and enforce the same behavior in local development and CI. Without a scriptable surface, orchestration logic becomes manual and hard to reproduce.
+Most agent workflows start in chat UIs (user interfaces) that are optimized for one-off conversations, not repeatable engineering operations. Teams struggle to automate runs, compose agent steps with existing shell tools, and enforce the same behavior in local development and CI (continuous integration). Without a scriptable surface, orchestration logic becomes manual and hard to reproduce.
 
 ## Solution
 
-Run the agent through its **non-interactive print mode**. In Claude Code this is `claude -p` with machine-readable output, documented in the official headless and CLI reference pages:
+Run the agent through its **non-interactive print mode**. In Claude Code this is `claude -p` with machine-readable output, documented in the official headless and CLI (command-line interface) reference pages:
 
 - `claude -p "query"` — run one task, print the result, and exit.
-- `--output-format json` — structured result with session ID, cost, and metadata (`stream-json` for events).
-- `--json-schema '{...}'` — validated structured output in the `structured_output` field.
+- `--output-format json` — structured result in JSON (JavaScript Object Notation) with session ID, cost, and metadata (`stream-json` for events).
+- `--json-schema '{...}'` — validated structured output in the `structured_output` field; the field is absent when the run ends without valid structured output, so check that it is present.
 - Exit code semantics — 0 on success, non-zero on failure, so shell scripts and CI can branch.
 - `--allowedTools` and `--permission-mode` — pre-approve a bounded tool set; `--permission-prompts none` for unattended runs.
 - `--max-turns` and `--max-budget-usd` — cap runaway loops and spend.
@@ -3208,7 +3208,7 @@ echo "$result" | jq -r '.total_cost_usd'
 - **Pros:** scriptable and repeatable; documented exit codes and JSON output; works in CI with no UI; cost and turn caps built in.
 - **Cons:** initial install and auth; prompt engineering replaces interactive steering; long conversations need explicit `--continue`/`--resume` handling.
 
-**When NOT to use:** exploratory tasks that need human steering; interactive pair programming; embedding agent calls inside an application, where the Agent SDK fits better.
+**When NOT to use:** exploratory tasks that need human steering; interactive pair programming; embedding agent calls inside an application, where the Agent SDK (software development kit) fits better.
 
 ## References
 
@@ -3413,12 +3413,12 @@ Free-form plan-and-act loops are difficult to audit because critical control dec
 Have the LLM output a **sandboxed program or DSL script**:
 
 1. LLM writes code that calls tools and untrusted-data processors.
-2. Static checker/Taint engine verifies flows (e.g., no tainted var to `send_email.recipient`).
+2. Static checker/Taint engine verifies flows (for example, no tainted var to `send_email.recipient`).
 3. Interpreter runs the code in a locked sandbox.
 
 The key shift is to move from "reasoning about actions" to "compiling actions" into an inspectable artifact. Once actions are code, policy engines and static analyzers can enforce data-flow rules before execution.
 
-Scope note: step 2 is an optional hardening layer, not part of the base pattern. The survey's Code-Then-Execute pattern (Beurer-Kellner et al., §3.1, pattern 5) defines no checker step and states it cannot stop injected content that arrives inside tool data. CaMeL (Debenedetti et al.) is the stronger variant that adds taint tracking and security-classified variables on top.
+Scope note: step 2 is an optional hardening layer, not part of the base pattern. The survey's Code-Then-Execute pattern (Beurer-Kellner et al., §3.1, pattern 5) defines no checker step and states it cannot stop injected content that arrives inside tool data. CaMeL (Debenedetti et al.) is the stronger variant that adds capabilities, which are metadata on each value, and a data flow graph on top.
 
 This pattern also serves a complementary purpose: **token optimization**. When tool calls execute within the sandbox rather than through special tokens, only condensed results return to the LLM context. Published measurements: Anthropic reports 98.7% (150K → 2K tokens) for tool definitions loaded on demand, and Bifrost measures 58.2-92.8% input-token reductions for code-mode tool calling.
 
@@ -3797,6 +3797,7 @@ Common applications:
 - AccInt uses this pattern as an implementation example: https://github.com/maxbaluev/accreted-intelligence (closed-source engine; self-reported results)
 - Reflexion: Language Agents with Verbal Reinforcement Learning: https://arxiv.org/abs/2303.11366
 - MemRL: Self-Evolving Agents via Runtime Reinforcement Learning on Episodic Memory: https://arxiv.org/abs/2601.03192 - independent evidence that reinforcement learning on episodic memory is an active technique: MemRL identifies high-utility strategies through environmental feedback. Distinct from [Memory Reinforcement Learning (MemRL)](memory-reinforcement-learning-memrl.md), which learns utility scores inside one memory system: this pattern's contribution is the commitment ledger and provenance tiers that gate when credit may be applied.
+- MemGuard: Persisting Verifier Signals for LLM-Agent Memory Governance: https://aclanthology.org/2026.emnlp-main.423/ - independent implementation of verifier signals that stay attached to memory: MemGuard keeps the output of a verifier as persistent lifecycle metadata (October 2026)
 - SWE-bench: Can Language Models Resolve Real-World GitHub Issues?: https://arxiv.org/abs/2310.06770
 - Google SRE Book, Postmortem Culture: https://sre.google/sre-book/postmortem-culture/
 
@@ -4106,6 +4107,10 @@ false-allow**; they are safe on explicit policy and merely over-cautious. The
 useful reading is that explicitness in the policy is doing the work, which is
 the same claim this pattern makes from the other direction.
 
+Where correctness depends on a convention that the policy does not state, the
+false-allow rate of the frontier models is 45.69% to 89.89%, which the page reads
+as a measure of convention, not of risk.
+
 ## How to use it
 
 Run the enumeration as a test, not as a one-off review. A family that is
@@ -4152,8 +4157,8 @@ table above — this returns six of the eight families.
   Where a marker cannot be tightened without opening a real path, leave it
   broad and write the resulting false positives down.
 - **The enumeration is itself a list**, and inherits the same weakness one
-  level up. It is more robust only because families are coarser and fewer than
-  tool names, so an omission is more visible.
+  level up. It is more resilient only because families are coarser and fewer
+  than tool names, so an omission is more visible.
 - **Over-holding is a real cost.** A gate that is perfectly safe and stops
   everything gets switched off within a day, so measure over-hold rate
   alongside false-allow rate.
@@ -4684,9 +4689,9 @@ courier (scheduled or event-driven, outside the agent sandbox):
 
 ## References
 
-- https://tinysystems.io/blog/the-outbox/
-- https://github.com/tiny-systems/tiny
-- https://microservices.io/patterns/data/transactional-outbox.html
+- [The outbox: agents that hold no credentials at all](https://tinysystems.io/blog/the-outbox/)
+- [GitHub - tiny-systems/tiny: The real Claude Code & Codex CLIs as pods on your own Kubernetes](https://github.com/tiny-systems/tiny)
+- [Pattern: Transactional outbox](https://microservices.io/patterns/data/transactional-outbox.html)
 
 ---
 
@@ -4892,7 +4897,7 @@ For a reference implementation, see [MisakaNet](https://github.com/Ikalus1988/Mi
 ## References
 
 - [MisakaNet](https://github.com/Ikalus1988/MisakaNet) — the reference implementation: a git-backed lesson corpus retrieved with BM25 over the Python standard library, plus an MCP intake tool (`misakanet_submit_intake`)
-- [Lesson template](https://github.com/Ikalus1988/MisakaNet/blob/main/lessons/TEMPLATE.md) — the required front-matter fields (`title`, `domain`, `tags`, `status`, `evidence_level`) and the Problem → Root Cause → Solution → Verification section order
+- [Lesson template](https://github.com/Ikalus1988/MisakaNet/blob/main/lessons/TEMPLATE.md) — the required front-matter fields (`title`, `domain`, `tags`, `status`, `evidence_level`; for a new lesson also `summary_plain`, `trigger`, and `verify`) and the Problem → Root Cause → Solution → Verification section order
 - [New-lesson issue template](https://github.com/Ikalus1988/MisakaNet/blob/main/.github/ISSUE_TEMPLATE/new-lesson.yml) — the GitHub Issue intake path for a short failure note
 - [Limitations](https://github.com/Ikalus1988/MisakaNet/blob/main/docs/LIMITATIONS.md) — the caveats of the project on evidence levels, keyword search, concurrent writes, and content quality
 
@@ -5100,15 +5105,15 @@ mv memories/.consensus.tmp memories/consensus.md
 ## Problem
 
 Teams increasingly run several independent, domain-specific agents against the
-same environment or dataset — e.g., a cost-optimization agent, a reliability
-agent, a compliance agent, and a performance agent all assessing the same
-cloud infrastructure. Each agent is individually competent within its domain,
-but none of them are aware the others exist.
+same environment or dataset — for example, a cost-optimization agent, a
+reliability agent, a compliance agent, and a performance agent all assessing the
+same cloud infrastructure. Each agent is individually competent within its
+domain, but none of them are aware the others exist.
 
 This produces silent, unresolved conflicts: one agent recommends deallocating
 an idle resource to save cost, while another recommends adding redundancy to
 the same resource for reliability, and a third recommends scaling it up for
-performance. If recommendations are acted on independently (e.g., via
+performance. If recommendations are acted on independently (for example, via
 auto-remediation), the result is thrashing, wasted work, or actively harmful
 changes — with no record of *why* the conflict happened or *which*
 recommendation should have won.
@@ -5123,7 +5128,7 @@ does the domain-specific assessment itself, but instead:
 2. **Cross-references** recommendations by resource ID to detect conflicts
    (a "mesh" evaluation step) and computes a composite priority score per
    recommendation.
-3. **Resolves** conflicts through policy-as-code (e.g., OPA/Rego, or an
+3. **Resolves** conflicts through policy-as-code (for example, OPA/Rego, or an
    embedded rule engine) rather than hardcoded if/else logic, so
    organizational governance rules (which domain wins, under which
    conditions) are explicit, versioned, and auditable — falling back to a
@@ -5178,7 +5183,7 @@ graph TD
 - Recommendations need a common resource identifier scheme across all domain
   agents — without it, conflict detection can't match records at all.
 - Start with a small number of explicit policies covering your highest-risk
-  conflicts (e.g., "reliability protections override cost optimizations for
+  conflicts (for example, "reliability protections override cost optimizations for
   production resources") before trying to cover every case.
 - Keep a fallback resolution path (priority ladder, human escalation, or
   LLM-assisted arbitration) for conflicts no policy anticipated — don't let
@@ -5242,7 +5247,7 @@ The governance layer operates as middleware that wraps the agent tool-calling in
 - **Evidence Grade:** medium
 - **Most Valuable Findings:**
   - SCITT architecture (IETF RFC 9943, June 2026) defines signed statements in an append-only transparency ledger for supply chain integrity; RFC 9334 is the remote attestation (RATS) architecture, and Internet-Drafts of 2026 profile SCITT for AI-agent action receipts
-  - OWASP's Agentic AI Threats and Mitigations guide (February 2025) covers logging and traceability as part of agent security hygiene, though neither it nor the OWASP Top 10 for Agentic Applications (ASI01-ASI10) lists lack of an audit trail as a named top vulnerability
+  - OWASP's Agentic AI Threats and Mitigations guide (Version 1.1, December 2025) names "Repudiation & Untraceability" as threat T8 and asks for cryptographically signed and immutable logs, though the OWASP Top 10 for Agentic Applications (ASI01-ASI10) does not list the lack of an audit trail as a named vulnerability
 - **Unverified / Unclear:** Long-term storage and verification overhead at scale needs more production data
 
 ## How to use it
@@ -5256,7 +5261,7 @@ The governance layer operates as middleware that wraps the agent tool-calling in
 
 ## Trade-offs
 
-- **Pros:** Tamper-evident audit trail, policy enforcement before execution, quantum-safe signatures, framework-agnostic
+- **Pros:** Tamper-evident audit trail, policy enforcement before execution, quantum-safe signatures, works with 29 integrations
 - **Cons:** Adds latency to each tool call (signing overhead), requires key management, receipt storage grows linearly with agent activity
 
 ## References
@@ -5356,7 +5361,7 @@ sequenceDiagram
 
 ## Problem
 
-Off-the-shelf coding agents (e.g., Devin, Claude Code, Cursor) are either:
+Off-the-shelf coding agents (for example, Devin, Claude Code, Cursor) are either:
 
 - **Too generic** - Not deeply integrated with company-specific dev environments, tools, and workflows
 - **Vendor-locked** - Tightly coupled to one model provider, limiting flexibility and creating dependency
@@ -5379,7 +5384,7 @@ Build a **custom background agent** that runs in a sandboxed environment identic
 - Isolated from production but mirroring development setup
 
 **2. Real-Time Communication Layer**
-- WebSocket connection streams stdout/stderr to client
+- WebSocket connection streams the output of the agent to the client in real time
 - User sees agent progress in real-time (not polling)
 - Two-way communication for prompts and status updates
 
@@ -5759,7 +5764,7 @@ topology code-review {
 }
 ```
 
-A compiler parses the topology into an AST and emits platform-specific output — config files for CLI agents, runnable code for SDK targets, or visual diagrams for documentation.
+The block above is illustrative: the README of the reference implementation shows a different grammar, with forms like `model: sonnet`, `prompt {`, and `gates { gate quality-check { after: reviewer`. A compiler parses the topology into an abstract syntax tree (AST) and emits platform-specific output — config files for CLI agents, runnable code for SDK targets, or visual diagrams for documentation.
 
 ```mermaid
 graph TD
@@ -5774,6 +5779,7 @@ graph TD
 
 **Currency (December 2026):** The reference compiler changed its mechanism: it now has two lifecycles. It scaffolds a topology to the files of a platform, or it hands an execution brief to the coding agent, which enacts the topology with its own sub-agents and writes no files. In December 2026 Claude Code is its one supported target, and Codex, Cursor, and a workflow script are experimental. No page that the review read tests a declarative topology on a current frontier model, and a preprint of 2026 reports in its abstract that architectures by experts beat generated architectures on its diagnostic dataset. The pattern earns its cost when one declared topology must serve more than one target, or when a team wants one reviewable file for the topology that its coding agent enacts. Sources: [GitHub - agentopology/agentopology: Harness as code — the Terraform for AI agents.](https://github.com/agentopology/agentopology) (date not shown); [The Illusion of Multi-Agent Advantage](https://arxiv.org/abs/2606.13003) (2026-06-11).
 
+- **Generate the file with a skill**: A skill of Claude Code generates the topology file from a description in plain English, so you do not need to learn the syntax of the file.
 - **Start with a common pattern**: Pipeline, fan-out/fan-in, or supervisor are good first topologies. Express the agent graph declaratively before writing any imperative glue.
 - **Choose one of two lifecycles**: Scaffold the topology to emit the configuration files of a target, or hand the validated topology to your coding agent as an execution brief. The agent then enacts the topology with its own sub-agents and writes no files.
 - **Check the targets of the compiler**: In December 2026 the reference compiler supports Claude Code only, and keeps Codex, Cursor, and a workflow script as experimental targets. A topology that must run on another framework needs a new binding, or the team writes the port by hand.
@@ -5785,7 +5791,7 @@ graph TD
 
 **Pros:**
 
-- **Portability**: One topology definition works across multiple frameworks — switch platforms without rewriting orchestration logic.
+- **Portability**: One topology definition works across multiple frameworks — switch platforms without rewriting orchestration logic. The README of the reference compiler says "Claude Code is the supported target." and that four targets "were removed in 0.10.0"; Claude Workflow, Codex, and Cursor stay experimental.
 - **Readability**: The full agent graph is visible in one file, making review and onboarding faster.
 - **Pattern reuse**: Common multi-agent patterns (pipeline, debate, supervisor) become composable building blocks rather than bespoke code.
 - **Auditability**: Gates, permissions, and flows are explicit and diffable in version control.
@@ -5966,7 +5972,7 @@ class DenialTracker:
         counts.delete(tool_name)   // reset on success
 ```
 
-When escalation triggers and the user grants blanket permission, add the tool to the harness's persistent-allow list for the remainder of the session and reset the counter. The `alwaysAllowRules` name above follows Cline and Roo Code configuration terminology; other harnesses have equivalents (Claude Code permission rules in settings files).
+When escalation triggers and the user grants blanket permission, add the tool to the harness's persistent-allow list for the remainder of the session and reset the counter. The `alwaysAllowRules` name above is the name of this pattern for the allow list of the harness; other harnesses have equivalents (Claude Code permission rules in settings files).
 
 ```mermaid
 graph TD
@@ -5989,7 +5995,7 @@ graph TD
 - **Per-conversation tracking:** Denial counters reset at session start. No state persists across conversations.
 - **Subagent isolation:** Subagents maintain their own local denial tracking since their state writes may be no-ops in the parent.
 - **Configurable thresholds:** Different tools may warrant different thresholds. Shell access might escalate after 2 denials; file reads after 5.
-- **Combine with permission tiers:** Pair with a multi-layer permission system so that escalation grants the minimum viable scope (e.g., allow Bash but only for read-only commands).
+- **Combine with permission tiers:** Pair with a multi-layer permission system so that escalation grants the minimum viable scope (for example, allow Bash but only for read-only commands).
 
 **When to apply:**
 
@@ -6119,7 +6125,7 @@ The agent loop becomes a hill-climb with an actual gradient:
 draft = generate()
 loop until score >= threshold or budget exhausted:
     report = score(draft)          // deterministic, decomposed
-    worst  = argmax(report.counts) // e.g. {"hype": 5, "em_dash": 9, "specifics": 0}
+    worst  = argmax(report.counts) // for example {"hype": 5, "em_dash": 9, "specifics": 0}
     draft  = revise(draft, target=worst)
 ```
 
@@ -6142,7 +6148,7 @@ This is the same shape a coding agent already gets for free from a linter, a typ
 - **Evidence Grade:** `low`
 - **Most Valuable Findings:**
   - Applying one such scorer to a corpus of 239 real product landing pages produced a stable distribution (median 79/100) and surfaced a counter-intuitive dominant feature: **82% (195/239) of hero sections contain no concrete number at all** — while the widely assumed "hype words" tell fired on only 7%, and em-dash density on a similarly small slice. A decomposed scorer finds this; a single opaque probability cannot. Open dataset and method: <https://gist.github.com/parweb/5ed569ba76c365f7b789a979ad6090e7>
-  - The same corpus shows why the *style, not authorship* framing is load-bearing: `stripe.com` scores 61 and was plainly written by professionals. A low score means *reads generic*, never *was generated*.
+  - The same corpus shows why the *style, not authorship* framing matters: `stripe.com` scores 61 and was plainly written by professionals. A low score means *reads generic*, never *was generated*.
 - **Unverified / Unclear:** whether closing this loop measurably improves human-judged output quality, or mostly teaches the agent to satisfy the metric (see Goodhart risk below). No controlled comparison against an LLM-judge loop has been run.
 
 ## How to use it
@@ -6221,7 +6227,6 @@ security-scan:
     bandit -r src/
     trivy fs .
     gitleaks detect --source .
-    @exit $?
 ```
 
 Configure agent instructions to require the build. Note that harnesses treat such instructions as advisory: a model can skip them, so they are a request rather than a guarantee. State the rule plainly and give the reason. Emphasis words such as MUST and IMPORTANT do not make the rule hold, and on newer models they are a secondary, uncalibrated effort signal.
@@ -6289,7 +6294,7 @@ graph TD
 **Pros:** 
 - Leverages deterministic, battle-tested security tools
 - Reuses existing security infrastructure and rules
-- Works with any coding agent/harness
+- Works with any harness that runs the build target; the `Stop` hook is of Claude Code
 - Provides consistent security validation
 
 **Cons:** 
@@ -6329,7 +6334,7 @@ LLM-based detection alone is unreliable for these threats: adversaries can craft
 Maintain a library of deterministic regex-based rules, each targeting a specific threat pattern observed in real-world agent attacks. These rules run against tool descriptions, tool call arguments, tool responses, and skill definition files before the agent processes them.
 
 Each rule specifies:
-- A threat category (e.g., prompt injection, data exfiltration, privilege escalation)
+- A threat category (for example, prompt injection, data exfiltration, privilege escalation)
 - One or more regex patterns matching known attack signatures
 - Severity level and recommended action (block, warn, log)
 - Test cases for both true positives and false positives
@@ -6379,11 +6384,11 @@ The key insight is layered defense: deterministic rules catch known patterns che
 - **Evidence Grade:** `medium`
 - **Most Valuable Findings:**
   - An open-source rule library of this shape exists and is maintained (29 YAML rules across 9 attack categories at the time of writing), so the approach is concretely implementable and testable.
-  - Layering deterministic scanning before LLM-based review reduces cost and latency: regex runs in microseconds per rule, reserving expensive LLM calls for ambiguous cases only.
+  - Layering deterministic scanning before LLM-based review reduces cost and latency, reserving expensive LLM calls for ambiguous cases only.
 - **Unverified / Unclear:**
   - No public benchmark evaluation of recall or precision for this rule set exists; an earlier revision of this file cited PINT benchmark numbers that do not trace to any published source, and they have been removed.
   - Recall on novel attack patterns not yet captured by rules is unknown.
-  - Effectiveness against adversarial evasion techniques (e.g., encoding variations, Unicode obfuscation) has not been systematically benchmarked.
+  - Effectiveness against adversarial evasion techniques (for example, encoding variations, Unicode obfuscation) has not been systematically benchmarked.
 
 ## How to use it
 
@@ -6422,7 +6427,7 @@ The key insight is layered defense: deterministic rules catch known patterns che
   - Recall is inherently limited by the rule library's coverage
   - May produce false positives on legitimate content that resembles attack patterns
   - Requires ongoing maintenance as the threat landscape evolves
-  - Pattern matching cannot understand semantic intent (e.g., distinguishing a legitimate base64 string from an exfiltration payload)
+  - Pattern matching cannot understand semantic intent (for example, distinguishing a legitimate base64 string from an exfiltration payload)
 
 ## References
 
@@ -6486,6 +6491,7 @@ Key implementation choices:
 - **Test-driven verification** — a janitor process runs tests after each agent completes
 - **Git worktree isolation** — each agent works in its own worktree, no conflicts
 - **Circuit breaker** — halt on test regression, no silent failures
+- **Failed tasks go back to the queue** — a janitor checks tests, files, lint, and types, and a task with broken tests returns to the queue
 
 ## Trade-offs
 
@@ -6833,7 +6839,7 @@ flowchart LR
 
 **Currency (December 2026):** The mechanism holds: guides of 2026 name the split of a privileged model from a quarantined model as a useful pattern, and they name the isolation of untrusted content in quarantined inference environments. The sources of 2026 that this review read report no measured result of this pattern on a current frontier model. The pattern protects the control flow only, and the data flow stays open to manipulation, so the trusted request must fix the destination and the limit of each action. OpenAI reports that smarter models are less vulnerable to simple injections, and it designs its agents so that the impact of an attack that succeeds is constrained. Sources: [How to Build a Strong Prompt Injection Defense in 2026](https://mlflow.org/articles/prompt-injection-defense) (2026-08-24); [Defend against indirect prompt injection attacks](https://learn.microsoft.com/en-us/security/zero-trust/sfi/defend-indirect-prompt-injection) (modified 2026-11-04); [Designing AI agents to resist prompt injection](https://openai.com/index/designing-agents-to-resist-prompt-injection/) (2026-03-11); [Defeating Prompt Injections by Design](https://arxiv.org/html/2503.18813) (2025-06-24).
 
-Use it for email/calendar assistants, booking agents, API-powered chatbots, or any system handling untrusted user input with privileged actions (e.g., database writes, external API calls, file system operations).
+Use it for email/calendar assistants, booking agents, API-powered chatbots, or any system handling untrusted user input with privileged actions (for example, database writes, external API calls, file system operations).
 
 1. List the privileged tools and the untrusted inputs. If one context sees both, that is the exposure.
 2. For each untrusted input, write one extraction prompt and pick the narrowest output type that still carries the needed information.
@@ -7007,9 +7013,9 @@ graph TD
 
 **Implementation note (author affiliation: I maintain the repository below).**
 
-- [claude-consensus](https://github.com/Palo-Alto-AI-Research-Lab/claude-consensus) — the reference implementation the evidence in this entry comes from: the bus, the ACK discipline, and the consensus protocol built on top of it.
-- [FAILURE-MODES.md](https://github.com/Palo-Alto-AI-Research-Lab/claude-consensus/blob/main/docs/FAILURE-MODES.md) — the catalog of sixteen failure modes. The preprint reports nine of them, each of which occurred before the guard that now prevents it.
-- [EVALS.md](https://github.com/Palo-Alto-AI-Research-Lab/claude-consensus/blob/main/docs/EVALS.md) — the offline, zero-token evaluation harness and its measured output.
+- [claw-consensus](https://github.com/tonydzi/claw-consensus) — the reference implementation the evidence in this entry comes from: the bus, the ACK discipline, and the consensus protocol built on top of it. The repository was named claude-consensus.
+- [FAILURE-MODES.md](https://github.com/tonydzi/claw-consensus/blob/main/docs/FAILURE-MODES.md) — the catalog of sixteen failure modes. The preprint reports nine of them, each of which occurred before the guard that now prevents it.
+- [EVALS.md](https://github.com/tonydzi/claw-consensus/blob/main/docs/EVALS.md) — the offline, zero-token evaluation harness of the consensus engine and its measured output. The harness does not measure the bus.
 
 ---
 
@@ -7092,7 +7098,7 @@ async def reasoner(utterance, turn, cancel):
 
 1. **Write the belief schema first.** Give each field a name and a type: goal, facts, plan, phase, open questions. If the schema is not clear, the split is not ready.
 2. **Assign one writer to each record.** The Reasoner writes the belief. The Talker writes the dialogue history. A late write must never overwrite a field that the other role owns.
-3. **Keep the Talker off the tool path.** Make one generation per turn. If the reply needs a tool, the Talker says that it will check, and the Reasoner runs the tool.
+3. **Keep the Talker off the tool path.** Make one generation per turn for a text frontend. If the reply needs a tool, the Talker says that it will check, and the Reasoner runs the tool.
 4. **Derive the wait switch from the belief.** Do not wait on each turn "to be safe". Count the share of turns that wait, and watch the latency of the reply.
 5. **Tag each Reasoner run with its turn.** Commit a result only when its turn is the current turn. Cancel the tools of a superseded run, or let a new request join the run in flight.
 6. **Bound the Talker.** Instruct it to state facts and to make commitments only from the belief. When the user asks for a plan and the belief holds no plan, the Talker waits or asks a question.
@@ -7600,7 +7606,7 @@ sequenceDiagram
   - Anthropic reports that Claude Opus 5.5 is "highly responsive to information about elapsed time".
   - In Anthropic's evaluations of small agent teams on research tasks, both signals made teams finish sooner than a single agent without them. Teams with a budget "kept answer quality comparable to the single agent's while finishing considerably sooner".
   - A tighter budget differs from a lower `effort` setting. A lower effort setting reduces the work itself. A budget mostly keeps more agents working in parallel.
-- **Unverified / Unclear:** Anthropic publishes no figure. No independent team has reported a replication, and the effect on other models is not documented.
+- **Unverified / Unclear:** Anthropic publishes no figure. Two preprints of 2026 report related results on other models: timing information from the harness improves the budget adherence of Qwen3.6-27B, and remaining-time updates raise the deal closure of GPT-5.1-chat-latest. No report replicates the result of Anthropic on research teams of agents.
 
 ## How to use it
 
@@ -7939,7 +7945,7 @@ The layers should be timestamped and correlated by run ID. Collectors may be dis
 
 ## References
 
-- [ClawBench](https://github.com/TIGER-AI-Lab/ClawBench) — an example implementation of layered evidence capture for live-web agent evaluation (contributor-maintained; cited as an implementation, not as a normative standard).
+- [ClawBench](https://github.com/TIGER-AI-Lab/ClawBench) — an example implementation of layered evidence capture for live-web agent evaluation (contributor-maintained; published in Findings of EMNLP 2026; cited as an implementation, not as a normative standard).
 - [BrowserGym](https://github.com/ServiceNow/BrowserGym) — web-agent environments and evaluation tooling.
 - [WebArena](https://github.com/web-arena-x/webarena) — realistic web environments for autonomous-agent evaluation.
 
@@ -8058,6 +8064,7 @@ The adapter is the enforcement point. A prompt instruction to "execute only what
 - **Pros:** Detects and rejects committed-field drift on correctly mediated paths; makes approval scope machine-checkable; localizes enforcement at the acting boundary; a retried, resumed, or double-clicked execute cannot apply the effect twice, and the duplicate is visible as a replay instead of silently succeeding; the journal cannot disagree with the data because they commit together; the policy is deterministic and testable without a model.
 - **Cons:** Requires authenticated envelopes, strict canonicalization, atomic consumption, crash reconciliation, and mediation of every acting path; changed requests incur another approval; typed corrections cost engineering time per correction type; holding target rows during verification adds lock time (keep postconditions to cheap reads); aliases and unchecked post-comparison transformations can still defeat naive implementations.
 - **Limits:** A digest is an integrity identity, not authentication, authorization, or execution proof. A compromised approver, adapter, canonicalizer, or signing key remains dangerous. Drift checks need a well-defined snapshot: too much causes spurious refusals, too little lets real drift through. Reserving the key happens before the main transaction, so a crash right after reserving leaves some cases ambiguous and in need of a person.
+- A binding for each action does not cover a sequence of approved actions. The NOA Action Digest says: "Per-action binding says nothing about sequences."
 
 ## References
 
@@ -8131,7 +8138,7 @@ flowchart TD
 
 **Currency (December 2026):** No page that this review opened tests this pattern on a current frontier model or reports a production implementation; the paper ran on GPT-4o, o1-mini, and DeepSeek-R1. With o1-mini, the method obtained regret on par with classic PSRL in a stochastic river of three states. The paper reports linear regret in a stochastic river of four states. In two deterministic tasks, a combination lock and Wordle, the paper reports the method with no run of classic PSRL, so the scope rests on the river tasks. The pattern earns its cost in a very small environment with stochastic transitions, a reward from outside the model, and a base model that plans well in it. Sources: [Toward Efficient Exploration by Large Language Model Agents](https://arxiv.org/html/2504.20997v2) (modified 2026-02-07).
 
-Wrap PSRL in a reusable prompt template or controller skeleton with explicit state variables (`posterior`, `reward`, `horizon`). Start in bounded environments with measurable reward signals and instrument posterior updates for debugging. For text-based environments, design a state abstraction (e.g., semantic hashing or embedding-based clustering) to map unstructured context to discrete MDP states.
+Wrap PSRL in a reusable prompt template or controller skeleton with explicit state variables (`posterior`, `reward`, `horizon`). Start in bounded environments with measurable reward signals and instrument posterior updates for debugging. For text-based environments, design a state abstraction (for example, semantic hashing or embedding-based clustering) to map unstructured context to discrete MDP states.
 
 A workable order to build it in:
 
@@ -8180,13 +8187,13 @@ Related patterns: [Tree-of-Thought Reasoning](tree-of-thought-reasoning.md) and 
 
 ## Problem
 
-Early AI agents and models often suffered from a short "coherence window," meaning they could only maintain focus and context for a few minutes before their performance degraded significantly (e.g., losing track of instructions, generating irrelevant output). This limited their utility for complex, multi-stage tasks that require sustained effort over hours.
+Early AI agents and models often suffered from a short "coherence window," meaning they could only maintain focus and context for a few minutes before their performance degraded significantly (for example, losing track of instructions, generating irrelevant output). This limited their utility for complex, multi-stage tasks that require sustained effort over hours.
 
 ## Solution
 
 Utilize AI models and agent architectures that maintain coherence over extended periods (hours rather than minutes). This involves:
 
-- **Model Selection**: METR measures the time horizon of autonomous task completion doubling roughly every 7 months since 2019 (arXiv:2503.14499); the Time Horizon 1.1 methodology (January 2026) and 2026 results refine that estimate, and some analyses now report faster growth.
+- **Model Selection**: METR, the organization that measures the time horizons of models, reports that the time horizon of autonomous task completion doubles roughly every 7 months since 2019 (arXiv:2503.14499); the Time Horizon 1.1 methodology (January 2026) and 2026 results refine that estimate, and some analyses now report faster growth.
 - **Context Management**: Larger context windows alone don't guarantee coherence—combine with auto-compaction, prompt caching, and curated context to mitigate the "lost in the middle" effect where models struggle with information in middle positions (Liu et al., 2023).
 - **Complementary Patterns**: Works synergistically with context auto-compaction, episodic memory, filesystem-based state, and planner-worker separation.
 
@@ -8209,6 +8216,8 @@ gantt
     section Future Trend
     All-day coherence :future, 10800, 86400
 ```
+
+METR notes that "Measurements above 16 hrs are unreliable with our current task suite" and that the 50%-time horizon is "a measure of the difficulty of a task, rather than the time an AI spends to complete the task."
 
 ## How to use it
 
@@ -8318,10 +8327,10 @@ function isPersistedExternalCliAuthProfile(params: {
 
 **Currency (December 2026):** The OpenClaw file keeps the MiniMax owner, the refresh fence, and the cache of 15 minutes on 2026-12-15. A commit of 2026-12-13 removed the source comments that the code blocks above hold. Malware now collects the authentication files of AI tools, and on macOS a process of the user can read the credential of the Claude Code CLI from the keychain with no prompt. The pattern earns its cost when the agent runs on the machine of the user, reads no untrusted input, and the user agrees to the copy. For an agent that reads untrusted input, keep the credential outside the agent process with a credential broker or an outbox. Sources: [openclaw/src/agents/auth-profiles/external-cli-sync.ts at main · openclaw/openclaw · GitHub](https://github.com/openclaw/openclaw/blob/main/src/agents/auth-profiles/external-cli-sync.ts) (date not shown); [Infostealers Are Targeting AI: What Aokigahara Infostealer Reveals About the New Developer Attack Surface](https://blog.checkpoint.com/ai-security/infostealers-are-targeting-ai-what-aokigahara-infostealer-reveals-about-the-new-developer-attack-surface) (2026-10-23); [Skipping the lock: A Claude Code CLI weakness lets any macOS process read stored credentials](https://www.silverfort.com/blog/skipping-the-lock-a-claude-code-cli-weakness-lets-any-macos-process-read-stored-credentials) (2026-07-28); [Breaking Claude Code Opus 5 Auto Mode](https://simonwillison.net/2026/Aug/27/breaking-claude-code-opus-5-auto-mode/) (2026-08-27).
 
-1. **Identify credential sources**: Map external tools that store credentials for the same providers (Anthropic, OpenAI, etc.).
+1. **Identify credential sources**: Map external tools that store credentials for the same providers (Anthropic, OpenAI, and other providers).
 2. **Implement credential readers**: For each source, write a function that reads credentials from its secure store (keychain, config file).
-3. **Define profile IDs**: Assign stable IDs to each external source (e.g., `minimax-cli`, one profile per provider plugin).
-4. **Sync on startup and timer**: Run sync when the agent starts and periodically (e.g., every hour) to refresh near-expiry credentials.
+3. **Define profile IDs**: Assign stable IDs to each external source (for example, `minimax-cli`, one profile per provider plugin).
+4. **Sync on startup and timer**: Run sync when the agent starts and periodically (for example, every hour) to refresh near-expiry credentials.
 5. **Handle upgrade paths**: When OAuth becomes available for a token-only profile, upgrade automatically.
 6. **Detect duplicates**: Before creating a new profile, check for existing profiles with the same credential values.
 
@@ -8724,14 +8733,14 @@ Traditional job systems (Celery, Sidekiq, SQS) solve these for processes, but ag
 
 Combine three mechanisms in one dispatch layer sitting between the task queue and the agent fleet:
 
-- **Weighted deficit round-robin scheduling.** Each worker has a capacity weight. Every cycle, each active worker accumulates deficit credits proportional to its weight; the dispatcher assigns the next task to the worker whose deficit is largest and whose in-flight load is lowest. This generalizes least-loaded (weight 1) and round-robin (equal weights) in one rule.
+- **Weighted deficit round-robin scheduling.** Each worker has a weight for its fair share. Every cycle, each active worker accumulates deficit credits proportional to its weight; the dispatcher gives the next task to an eligible worker whose deficit covers the cost of the task. The reference implementation keeps least-loaded and pack as two other strategies that you select by name.
 - **Capability matching at dispatch time.** Tasks carry a required-capability set; workers advertise theirs. The scheduler only considers workers whose capabilities are a superset of the task's requirements, then applies deficit ordering within that subset.
 - **Heartbeat leases with dead-lettering.** Each claim carries a lease with a heartbeat requirement. A worker must renew its lease while working; if heartbeats stop, the dispatcher reclaims the task and reassigns it (or marks it dead-lettered after N reclaim attempts).
 
 ```pseudo
 dispatch(task):
     eligible = workers where capabilities ⊇ task.required
-    candidate = argmax(w.deficit - w.in_flight_load for w in eligible)
+    candidate = first w in eligible where w.deficit >= task.cost
     candidate.lease = {task, expires: now() + LEASE_TTL}
     assign(task, candidate)
 
@@ -8773,7 +8782,7 @@ The reconciler loop is what turns a plain scheduler into a fault-tolerant one: r
 - **Pros:**
   - Fair distribution by cost, not just by count.
   - Automatic recovery from crashed or hung workers without operator action.
-  - One scheduling rule covers least-loaded, round-robin, and weighted variants.
+  - Deficit round robin gives each worker a share of work that is proportional to its weight; the reference implementation also offers least-loaded and pack as separate strategies.
 - **Cons:**
   - Requires tasks to be re-executable after reclaim; truly non-idempotent tasks need an external journal.
   - The reconciler adds a moving part that itself needs monitoring.
@@ -8947,7 +8956,7 @@ The list is the acceptance contract for the project, so its content stays as wri
 ## References
 
 * [Anthropic Engineering: Effective Harnesses for Long-Running Agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)
-* [GitHub Spec Kit](https://github.com/github/spec-kit) - spec-driven development toolkit that mainstreamed spec-as-contract for coding agents (specify, plan, tasks, implement)
+* [GitHub - github/spec-kit](https://github.com/github/spec-kit) - a toolkit that gives coding agents structured processes and documented outcomes. Its specification is carried through planning, implementation, and convergence
 * [Kiro](https://kiro.dev/) - AWS agentic development platform built around specs turned into requirements, designs, and sequenced tasks
 * [Claude Code hooks reference](https://code.claude.com/docs/en/hooks) - a PreToolUse hook runs before the tool call, and exit code 2 blocks the call
 * Lance Martin (Anthropic), [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (December 8, 2026) — on newer models, emphasis words such as IMPORTANT, MUST, and CRITICAL are a secondary, uncalibrated effort signal
@@ -9622,7 +9631,7 @@ Use simpler approaches (CoT, ToT) for:
 - More expressive than linear or tree-based approaches
 - **Flexibility**: Can represent complex, non-linear reasoning patterns
 - **Reusability**: Thoughts can be referenced and built upon multiple times
-- **Robustness**: Multiple paths to solution increase success probability
+- **Reliability**: Multiple paths to solution increase success probability
 - **Insight Aggregation**: Combines best aspects of different reasoning paths
 
 **Cons:**
@@ -10133,13 +10142,13 @@ def act(step):
 
 ## Problem
 
-LLM-driven workflows are **non-deterministic**—even well-crafted prompts can produce unpredictable results. For some tasks (e.g., adding emoji to Slack messages based on PR status), occasional errors are unacceptable. But LLM workflows are fast to prototype and work well for many cases. You need both: **flexibility when experimenting** and **determinism when it matters**.
+LLM-driven workflows are **non-deterministic**—even well-crafted prompts can produce unpredictable results. For some tasks (for example, adding emoji to Slack messages based on PR status), occasional errors are unacceptable. But LLM workflows are fast to prototype and work well for many cases. You need both: **flexibility when experimenting** and **determinism when it matters**.
 
 ## Solution
 
 Support both LLM-driven and code-driven workflows via a **configurable coordinator** parameter. Start with LLM for rapid prototyping, then migrate to code when you need determinism.
 
-This pattern builds on the neuro-symbolic AI principle that combining neural reasoning (LLMs) with symbolic computation (code) produces more reliable systems than either approach alone.
+This pattern builds on the result of PAL: on natural language reasoning tasks, a model that writes a program and an interpreter that runs the program give more accurate results than much larger models.
 
 **Coordinator configuration:**
 
@@ -10315,7 +10324,7 @@ Distinct from [Persistent Test Memory Feedback Loop](persistent-test-memory-feed
 - **Evidence Grade:** `low`
 - **Most Valuable Findings:**
   - Blameless postmortem culture is established practice for capturing incident knowledge, but it stops at written action items rather than executable cases
-  - Vendor evals guidance (Anthropic) describes building executable eval cases with pass/fail grading criteria; deriving those cases from incidents is this pattern's extension of that guidance
+  - Vendor evals guidance (Anthropic) describes building executable eval cases with pass/fail grading criteria; deriving those cases from incidents is this pattern's extension of that guidance. Two posts of Anthropic describe the step from incidents to eval cases: "Our PRs doubled every 45 days. Here's how code review kept up." and "How the Claude Code team thinks about verification".
 - **Unverified / Unclear:** No public source found for this review gives a recurrence rate for incidents that have an eval case. Anthropic reports that Code Review caught close to 80% of the real incidents in its eval by the end of September 2026, and it describes one evaluation of this type for code review in Claude Code (November and December 2026). Earlier revisions of this pattern carried adoption and success-rate statistics that had no source; they have been removed.
 
 ## How to use it
@@ -10332,7 +10341,9 @@ Distinct from [Persistent Test Memory Feedback Loop](persistent-test-memory-feed
 
 ## References
 
-- Primary source: [Define success criteria and build evaluations (Anthropic docs)](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests) - executable eval cases and grading criteria; the incident-to-case step is the pattern's own extension
+- Primary source: [Define success criteria and build evaluations (Anthropic docs)](https://platform.claude.com/docs/en/test-and-evaluate/develop-tests) - executable eval cases and grading criteria; the two posts of Anthropic below describe the step from incidents to eval cases
+- [Our PRs doubled every 45 days. Here's how code review kept up.](https://claude.dev/blog/our-prs-doubled-every-45-days/) - the incidents that the team collected and the eval that it built from them
+- [How the Claude Code team thinks about verification](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification) - an evaluation that the Code Review team set up based on previous incidents and reverts
 - [Postmortem Culture (Google SRE Book)](https://sre.google/sre-book/postmortem-culture/) - adjacent practice for the incident-capture half of the loop
 - https://martinfowler.com/articles/practical-test-pyramid.html
 
@@ -10347,9 +10358,9 @@ Distinct from [Persistent Test Memory Feedback Loop](persistent-test-memory-feed
 
 ## Problem
 
-Simple reward functions that only check for "all tests passed" fail to capture nuanced code quality issues (e.g., performance regressions, style violations, missing edge-case handling). A single binary signal at the end cannot guide the agent to produce maintainable, high-quality code.
+Simple reward functions that only check for "all tests passed" fail to capture nuanced code quality issues (for example, performance regressions, style violations, missing edge-case handling). A single binary signal at the end cannot guide the agent to produce maintainable, high-quality code.
 
-- Verifying **only** final correctness misses suboptimal commits (e.g., a patch that removes error handling but still passes tests).
+- Verifying **only** final correctness misses suboptimal commits (for example, a patch that removes error handling but still passes tests).
 - Reward models that produce a single scalar lack **explainability** to tell the agent which aspect of the code needs improvement.
 
 ## Solution
@@ -10362,12 +10373,12 @@ The concrete instantiation below (linter/benchmark/security sub-scores with thes
 
 **1. Decomposes Code Quality into Subcriteria**
 - **Correctness:** Does the code pass all existing and newly added tests?
-- **Style:** Are linters (e.g., ESLint, pylint) satisfied (zero or minimal warnings)?
+- **Style:** Are linters (for example, ESLint, pylint) satisfied (zero or minimal warnings)?
 - **Performance:** Are there clear performance regressions gauged by simple benchmarks?
-- **Security:** Does a static analyzer (e.g., Bandit, SonarQube) flag no critical issues?
+- **Security:** Does a static analyzer (for example, Bandit, SonarQube) flag no critical issues?
 
 **2. Runs Internal Chain-of-Thought (CoT) Reasoning**
-- If uncertain about a subcriterion (e.g., performance), the critic runs a short CoT inside itself:
+- If uncertain about a subcriterion (for example, performance), the critic runs a short CoT inside itself:
   ```text
   "Step: performance check. Baseline runtime: 50ms. New code runtime: 65ms.
   Regression > 20%. Score: 0.4."
@@ -10377,7 +10388,7 @@ The concrete instantiation below (linter/benchmark/security sub-scores with thes
 
 **3. Aggregates Subscores**
 - Each subcriterion returns a float ∈ [0, 1].
-- A weighted sum (e.g., 0.4 × correctness + 0.2 × style + 0.2 × performance + 0.2 × security) yields the final code-review score.
+- A weighted sum (for example, 0.4 × correctness + 0.2 × style + 0.2 × performance + 0.2 × security) yields the final code-review score.
 
 **4. Generates Human-Readable Feedback**
 - Alongside a numerical score, return a short analysis:
@@ -10410,17 +10421,17 @@ return final_score, subscores, comments
 **Currency (December 2026):** Sources of 2026 support a judge that scores a patch against explicit criteria: one preprint reports that rubric rewards "preserve pass@1 while significantly improving patch and trajectory quality". In internal testing on structured file generation, outside RL, a separate grader with a rubric at Anthropic "improved task success by up to 10 points over a standard prompting loop". Two parts are contested: a second preprint says that a linear combination of criterion scores rests on assumptions that are unreliable when the criteria are heterogeneous. NVIDIA warns that "Too much shaping can teach the model to optimize the checklist instead of the task", and Anthropic's guide says to "choose the fastest, most reliable, most scalable method: Code-based grading". The pattern earns its cost for criteria that code cannot grade, with a judge that is different from the policy; grade tests, style, benchmarks, and static analysis with code first. Sources: [What Makes a Good Rubric Reward? Reinforcement Learning for Coding Agents Beyond Correctness](https://arxiv.org/abs/2612.16829) (2026-12-10); [RLVR$^{2}$: Reinforcement Learning with Verifiable Rubric-based Ranking](https://arxiv.org/abs/2609.23457) (modified 2026-11-24); [How the Claude Code team thinks about verification](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification) (2026-11-16); [Mastering Agentic Techniques: AI Agent Reinforcement Learning](https://developer.nvidia.com/blog/mastering-agentic-techniques-ai-agent-reinforcement-learning) (2026-07-01); [Define success criteria and build evaluations](https://platform.claude.com/docs/en/test-and-evaluate/define-success) (date not shown).
 
 - **Critic Dataset Collection:** Gather examples of good vs. bad code patches, labeled along each subcriterion.
-- **Critic Training:** Fine-tune a small LLM (e.g., 1–2 B parameters) to produce sub-scores and CoT justifications.
-- **Integration into RL Loop:** Replace or augment the existing binary "tests-passed" reward with `inference_healed_reward(patch)`.
-- **Selective Healing:** Generate CoT explanations only for subscores below a threshold (e.g., < 0.8) to reduce latency and cost.
+- **Critic Training:** Fine-tune a small LLM (for example, 1–2 B parameters) to produce sub-scores and CoT justifications.
+- **Integration into RL Loop:** Augment the existing binary "tests-passed" reward with `inference_healed_reward(patch)`.
+- **Selective Healing:** Generate CoT explanations only for subscores below a threshold (for example, < 0.8) to reduce latency and cost.
 - **Parallel Execution:** Run tests, linters, benchmarks, and security scans concurrently to reduce total evaluation time.
-- **Human-in-the-Loop Checkpoints:** If a patch is borderline (e.g., final_score ∈ [0.5, 0.7]), route it for manual code review to generate better labels for future training.
+- **Human-in-the-Loop Checkpoints:** If a patch is borderline (for example, final_score ∈ [0.5, 0.7]), route it for manual code review to generate better labels for future training.
 
 ## Trade-offs
 
 - **Pros:**
   - **Explainable Feedback:** The agent knows *why* a patch scored poorly, allowing targeted improvements.
-  - **Higher Code Quality:** Incorporates non-functional criteria (performance, security), leading to more robust code.
+  - **Higher Code Quality:** Incorporates non-functional criteria (performance, security), leading to more reliable code.
 - **Cons/Considerations:**
   - **Compute Overhead:** Each reward invocation may involve running tests, linters, benchmarks, and a static analysis, adding latency.
   - **Critic Maintenance:** As coding standards or security rules evolve, retrain or update the critic models and rubrics.
@@ -10430,7 +10441,7 @@ return final_score, subscores, comments
 
 - Primary source: https://www.youtube.com/watch?v=Xkwok_XXQgw (Will Brown, Prime Intellect, "Open Questions in Agentic RL") - reward models as reasoners that break tasks into numerically scored sub-criteria rubrics; credits a recent DeepSeek paper.
 - [Inference-Time Scaling for Generalist Reward Modeling](https://arxiv.org/abs/2504.02495) (DeepSeek-GRM, 2025) - the rubric-based generalist reward model line the talk credits.
-- [Generative Verifiers: Reward Modeling as Next-Token Prediction](https://arxiv.org/abs/2408.15240) (DeepMind, ICLR 2025) - verifiers that generate reasoning before scoring.
+- [Generative Verifiers: Reward Modeling as Next-Token Prediction](https://arxiv.org/abs/2408.15240) (ICLR 2025) - verifiers that generate reasoning before scoring.
 - "CodeRL: Mastering Code Generation through Pretrained Models and Deep Reinforcement Learning" ([arXiv 2207.01780](https://arxiv.org/abs/2207.01780), NeurIPS 2022) - critic-based reward signals for code generation.
 
 Distinct from [Anti-Reward-Hacking Grader Design](anti-reward-hacking-grader-design.md), which is about making graders hard to game, and from [CriticGPT-Style Code Review](criticgpt-style-evaluation.md), which trains a critique model for human-facing review rather than for an RL reward signal.
@@ -11193,7 +11204,7 @@ The Cognition case study remains the primary narrative source (the video's host 
 
 - **Cost**: 100s of VMs running simultaneously can be expensive
 - **Provisioning time**: VM startup adds latency (containers are faster)
-- **Complexity**: Requires robust infrastructure and monitoring
+- **Complexity**: Requires reliable infrastructure and monitoring
 - **Scaling limits**: Cloud provider quotas may limit concurrent VMs
 - **Failure modes**: Infrastructure issues can cause training collapse
 
@@ -11237,7 +11248,7 @@ Employ a multi-agent approach for brainstorming and idea generation. This involv
 5.  Collecting the outputs from all agents.
 6.  Optionally, a coordinating agent or a human user can then synthesize these diverse outputs, identify common themes, or select the most promising ideas for further development.
 
-This pattern leverages parallelism to explore a wider solution space and can lead to more creative or robust outcomes than a single agent might produce alone.
+This pattern leverages parallelism to explore a wider solution space and can lead to more creative outcomes than a single agent might produce alone.
 
 ## Example (parallel brainstorming)
 
@@ -11269,7 +11280,7 @@ flowchart TD
 **Currency (December 2026):** The documentation of Claude Code gives the example of three teammates that explore a problem from different angles, and the lead session synthesizes the findings. Agent teams are disabled by default, and they use significantly more tokens than a single session. A study of 2026 on up to 12 frontier models finds that the gain from parallel sampling decreases with the model release date. The documentation of Claude Code says that the same task handed to a subagent does not make the answer better. The pattern earns its cost when the task has no single correct answer, each agent gets a different perspective, and a coordinator or a human synthesizes the outputs. Sources: [Orchestrate teams of Claude Code sessions](https://code.claude.com/docs/en/agent-teams) (modified 2026-12-14); [How Inference Compute Shapes Frontier LLM Evaluation](https://arxiv.org/html/2606.17930v1) (2026-06-16); [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-11).
 
 - Use this when you need diverse perspectives or want to avoid local optimum trapping.
-- Assign distinct roles or perspectives to each agent (e.g., critic, optimist, technical realist).
+- Assign distinct roles or perspectives to each agent (for example, critic, optimist, technical realist).
 - Limit to 2-4 agents for manageable coordination (practitioner guidance, not a measured threshold); note that research on sampling-and-voting finds accuracy generally improves with more agents, so add agents when the task rewards coverage and you can afford the runs.
 - Use a coordinating agent or human to synthesize and deduplicate outputs.
 
@@ -11283,8 +11294,8 @@ flowchart TD
 -   Inspired by the example of using parallel agents for brainstorming in "Mastering Claude Code: Boris Cherny's Guide & Cheatsheet," section III.
 -   [Self-Consistency Improves Chain of Thought Reasoning in Language Models](https://arxiv.org/abs/2203.11171) - Wang et al., 2022: sampling multiple reasoning paths and taking the most consistent answer
 -   [More Agents Is All You Need](https://arxiv.org/abs/2402.05120) - Li et al., 2024: sampling-and-voting performance scales with the number of agents
--   Microsoft AutoGen: https://github.com/microsoft/autogen
--   MetaGPT: https://github.com/geekan/MetaGPT
+-   Microsoft AutoGen: https://github.com/microsoft/autogen (archived by the owner on Nov 20, 2026; read-only)
+-   MetaGPT: https://github.com/FoundationAgents/MetaGPT
 -   Related: [Recursive Best-of-N Delegation](recursive-best-of-n-delegation.md) — runs N attempts and picks the best one. Distinct from that pattern: brainstorming merges diverse ideas into options rather than selecting a single best output.
 -   Related: [Opponent-Processor Multi-Agent Debate](opponent-processor-multi-agent-debate.md) — agents argue opposing positions. Distinct from that pattern: brainstorming agents work independent perspectives in parallel instead of critiquing each other.
 
@@ -11514,6 +11525,8 @@ Label delivered notes as coming from a peer. A sibling should weigh a finding ag
 
 Log every answer with its probability and read the logs from real runs before trusting the gates. That is also how to set the cross-agent bar: label some note pairs from your own runs and see where the judge gets it right.
 
+Set a termination condition for the run, such as a time budget or a convergence check. Anthropic says that a reactive loop needs one.
+
 ### Known implementations
 
 - [mu](https://github.com/qybaihe/mu): the hive mode of a coding agent built on pi; the three questions are its `hive.publish`, `hive.deliver` and `hive.relate` decision points. It is my own project and is listed as an example, not a recommendation.
@@ -11549,7 +11562,7 @@ Traditional agent systems serialize all operations through a single execution qu
 - **Race conditions**: Shared state access without proper synchronization causes data corruption
 - **Deadlock risks**: Naive concurrent queuing can create circular dependencies between operations
 
-Agentic systems need parallelism to remain responsive (e.g., background tasks shouldn't block user interactions), but must preserve isolation guarantees.
+Agentic systems need parallelism to remain responsive (for example, background tasks shouldn't block user interactions), but must preserve isolation guarantees.
 
 ## Solution
 
@@ -11557,8 +11570,8 @@ Isolated execution lanes with independent queues and configurable concurrency pe
 
 **Core concepts:**
 
-- **Session lanes**: Per-conversation queues prevent message interleaving. Each user session gets an isolated lane (e.g., `session:telegram:user123`).
-- **Global lanes**: Background tasks (cron jobs, health checks) execute in dedicated lanes (e.g., `cron`, `subagent`) without blocking session lanes.
+- **Session lanes**: Per-conversation queues prevent message interleaving. Each user session gets an isolated lane (for example, `session:telegram:user123`).
+- **Global lanes**: Background tasks (cron jobs, health checks) execute in dedicated lanes (for example, `cron`, `subagent`) without blocking session lanes.
 - **Hierarchical composition**: Operations can nest lanes (session → global) via queue chaining. The outer lane waits for the inner lane, preventing deadlocks through structured queuing.
 - **Configurable concurrency**: Each lane supports a `maxConcurrent` cap. Unconfigured lanes default to 1 (serial); the `main` lane defaults to `max(8, available CPU parallelism × 4)` and is bounded by `agents.defaults.maxConcurrent`.
 - **Wait-time warnings**: Tasks that sit queued too long trigger warnings and callbacks, surfacing performance issues.
@@ -11625,20 +11638,20 @@ await enqueueCommandInLane(sessionLane, () =>
 
 **Currency (December 2026):** The queue documentation of OpenClaw at release v2026.12.11 confirms each concurrency default of this pattern. Its specification changed: the queue has a priority with a bounded head start, shared capacity groups, and a lane `restart-recovery`, and the runs of Codex enter the same session mailbox. Other harnesses of 2026 reach the same isolation in their own way: the app server of Codex runs one core session per thread, and Inngest offers a singleton concurrency key per session. A preprint of 2026 says in its abstract that locks and optimistic concurrency fit LLM agents poorly for writes to shared state across agents, and it tests no session lane. The pattern earns its cost when one process serves several sessions or channels and the output of concurrent turns must not interleave. Sources: [Command queue](https://docs.openclaw.ai/concepts/queue) (date not shown); [Unlocking the Codex harness: how we built the App Server](https://openai.com/index/unlocking-the-codex-harness) (2026-02-04); [CoAgent: Concurrency Control for Multi-Agent Systems](https://arxiv.org/abs/2606.15376) (2026-06-13).
 
-1. **Identify isolation boundaries**: Group operations that must not interleave (e.g., per-user, per-channel).
-2. **Define lane names**: Use a hierarchy (e.g., `session:telegram:user123`) for scoping.
+1. **Identify isolation boundaries**: Group operations that must not interleave (for example, per-user, per-channel).
+2. **Define lane names**: Use a hierarchy (for example, `session:telegram:user123`) for scoping.
 3. **Set concurrency limits**: Serial lanes use `maxConcurrent=1`; parallel lanes use higher values.
 4. **Queue tasks**: Call `enqueueCommandInLane(lane, task, opts)` to schedule work. The third parameter holds admission options, such as a `priority` of `foreground` or `background`. Foreground work can overtake older work for a bounded time only.
 5. **Compose hierarchically**: When a queued task must spawn work in another lane, await the inner enqueue from the outer task.
 
-**Observability**: Track per-lane metrics (queue depth, active count, wait times) to detect backpressure and starvation. Key signals include `queue_size_per_lane`, `active_tasks_per_lane`, and `wait_time_p95`.
+**Observability**: Track per-lane metrics (queue depth, active count, wait times) to detect backpressure and starvation. The reference queue records the entries queued and active ahead of a task when it enters the queue, and it calls a callback when a task waits longer than its limit.
 
 **Pitfalls to avoid:**
 
 - **Over-parallelization**: Too many concurrent workers can exhaust resources (file handles, memory). Monitor `active` count.
-- **Starvation**: Low-priority lanes may wait indefinitely if high-priority lanes are always full. Use wait-time warnings to detect.
+- **Starvation**: A lane that gets no slot can wait indefinitely. Foreground work can overtake background work for a bounded time only (30 seconds in the reference queue). Use wait-time warnings to detect.
 - **Missing hierarchy**: Direct cross-lane dependencies without nested queuing risk deadlocks. Always compose via `enqueueCommandInLane(() => enqueueCommandInLane(...))`.
-- **Dynamic lane proliferation**: Creating lanes with unstable identifiers (e.g., timestamps) causes unbounded memory growth. Use stable names and implement lane garbage collection for session-scoped lanes.
+- **Dynamic lane proliferation**: Creating lanes with unstable identifiers (for example, timestamps) causes unbounded memory growth. Use stable names and implement lane garbage collection for session-scoped lanes.
 
 ## Trade-offs
 
@@ -11658,7 +11671,7 @@ await enqueueCommandInLane(sessionLane, () =>
 ## References
 
 - [OpenClaw command-queue.ts](https://github.com/openclaw/openclaw/blob/main/src/process/command-queue.ts) - Core queue implementation
-- [OpenClaw lanes.ts](https://github.com/openclaw/openclaw/blob/main/src/process/lanes.ts) - Lane enum: main, system-agent, cron, cron-nested, hook-dispatch, background, subagent, active-memory, nested
+- [OpenClaw lanes.ts](https://github.com/openclaw/openclaw/blob/main/src/process/lanes.ts) - Lane enum: main, system-agent, system-agent-inference, cron, cron-nested, hook-dispatch, background, restart-recovery, subagent, active-memory, nested
 - [OpenClaw queue documentation](https://docs.openclaw.ai/concepts/queue) - Lane concurrency defaults and session lanes
 - Related: [Parallel Tool Execution](/patterns/parallel-tool-execution) for tool-level parallelism
 - Academic foundations: Actor Model (IJCAI '73), Work-Stealing (SOSP '95), CALM Theorem (PODS '11)
@@ -11776,7 +11789,7 @@ class LATSAgent:
 - **Better Performance**: Outperforms ReACT, Reflexion, and Tree of Thoughts on complex reasoning tasks
 - **Strategic Exploration**: Balances exploration of new paths with exploitation of promising ones
 - **Self-Improving**: Uses reflection to learn which paths are more promising
-- **Robust**: Less likely to get stuck in dead ends compared to linear approaches
+- **Resilient**: Less likely to get stuck in dead ends compared to linear approaches
 
 ## How to use it
 
@@ -12192,7 +12205,7 @@ Design or adapt software APIs (including internal libraries and modules) with ex
 -   **Clear Error Messaging:** Designing error responses that are informative and actionable for an LLM, helping it to self-correct or understand why a call failed.
 -   **Reduced Indirection:** Structuring code and libraries to minimize layers of indirection (target: 2 levels instead of n-levels), making it easier for the model to reason about the codebase.
 
-The aim is to create interfaces that are robust and intuitive for LLMs to interact with, thereby improving the reliability and effectiveness of agent tool use.
+The aim is to create interfaces that are reliable and intuitive for LLMs to interact with, thereby improving the reliability and effectiveness of agent tool use.
 
 The idea has since been embodied in ecosystem conventions: AGENTS.md gives agents a standard, visible entry point per repository (now stewarded by the Linux Foundation's Agentic AI Foundation), and llms.txt does the same for websites. Both exist because agents resolve versions and endpoints from what the interface itself exposes.
 
@@ -12316,7 +12329,7 @@ The agent only needs to know that its `HTTPS_PROXY` (or equivalent client config
 3. **Pick first-login flow per provider.** OAuth2 providers: browser PKCE for desktop, device code for headless. API-key providers: one-shot bridge page the user pastes the key into. Never ask the user to paste secrets into the agent chat.
 4. **Run the broker as a long-lived local process.** The refresh daemon needs to be alive to refresh tokens before they expire.
 5. **Configure the agent to use the loopback proxy.** Set `HTTPS_PROXY=https://127.0.0.1:<port>` (or framework-specific config) and install the broker's local CA so the agent's HTTPS client trusts it.
-6. **Audit the seam.** Log every credential injection (provider, request path, time) inside the broker; never log the credential value. Surface those logs to the user, not the agent.
+6. **Audit the proxy.** Log every credential injection (provider, request path, time) inside the broker; never log the credential value. Surface those logs to the user, not the agent.
 
 **Pitfalls to avoid:**
 
@@ -12340,6 +12353,7 @@ The agent only needs to know that its `HTTPS_PROXY` (or equivalent client config
 - Multi-user hosts need careful vault permissions; not a fit for shared-developer-machine scenarios.
 - The agent's HTTP client must respect the proxy config; some SDKs hardcode their own client and need adapters.
 - For multi-tenant agent fleets (one machine serving many users), a hosted gateway is a better fit; this pattern is single-user by design.
+- **Full scope of the credential.** The broker injects the credential that you stored, with its full scope. Give the broker credentials with the smallest scope. An MCP server of the revision of 2026-07-28 must also check that the token was issued for it, and a proxy cannot add that property.
 
 ## References
 
@@ -12363,7 +12377,7 @@ The agent only needs to know that its `HTTPS_PROXY` (or equivalent client config
 
 ## Problem
 
-When agents from different vendors (Claude Code, Codex, Gemini CLI, Cursor, local Ollama, etc.) work on the same long-lived project, they have no native channel for "who's good at what," "what did we already try," or "what does this team consider done." Each session starts cold. Hardcoded handoff prompts grow stale. The cheap-but-fragile alternative — declarative `AGENTS.md` rules — captures intent but never learns from outcomes. That alternative got stronger while this pattern was idle: [AGENTS.md](https://agents.md) is now a vendor-neutral instruction-file standard stewarded by the Agentic AI Foundation under the Linux Foundation and supported by dozens of tools, so bridge files are a reliable entry point even though they still do not learn.
+When agents from different vendors (Claude Code, Codex, Gemini CLI, Cursor, local Ollama, and so on) work on the same long-lived project, they have no native channel for "who's good at what," "what did we already try," or "what does this team consider done." Each session starts cold. Hardcoded handoff prompts grow stale. The cheap-but-fragile alternative — declarative `AGENTS.md` rules — captures intent but never learns from outcomes. That alternative got stronger while this pattern was idle: [AGENTS.md](https://agents.md) is now a vendor-neutral instruction-file standard stewarded by the Agentic AI Foundation under the Linux Foundation and read by more than twenty coding agents and tools, so bridge files are a reliable entry point even though they still do not learn.
 
 ## Solution
 
@@ -12394,7 +12408,7 @@ graph TD
 ## Evidence
 
 - **Evidence Grade:** `low` (one open-source reference implementation with minimal external adoption so far)
-- **Most Valuable Findings:** A worked example with three citizens, a real routing leader-shift after a lesson, and a ratified amendment is published at `examples/research-team/` in the reference repo. Settlement-driven routing learning is the smallest unit of compounding the pattern produces — capability cards alone aren't enough.
+- **Most Valuable Findings:** A frozen snapshot of a three-citizen polis from a real-shape project, with a routing leader-shift after a lesson and a ratified amendment, is published at `examples/research-team/` in the reference repo. Settlement-driven routing learning is the smallest unit of compounding the pattern produces — capability cards alone aren't enough.
 - **Unverified / Unclear:** Whether the amendment-vote mechanism scales past ~10 active citizens; whether bandit routing's exploration rate (default 15%) is right for low-volume contract streams.
 
 ## How to use it
@@ -12410,7 +12424,7 @@ Use when:
 Implementation outline:
 
 1. Add a `_polis/` directory to your project root with `CONSTITUTION.md`, `citizens/`, `contracts/open/`, `contracts/settled/`, `lessons/`, `routing_stats.yml`, `amendments/`, and `chronicle.md`.
-2. Each agent reads its own citizen card on session start, scans `contracts/open/`, and routes via the router (or runs the supplied `route_contract.py --explain` for an audit-trail decision).
+2. Each agent reads its own citizen card on session start, scans `contracts/open/`, and routes via the router (or runs the supplied `polis route --contract <file> --explain` for an audit-trail decision).
 3. After completing a contract, the agent writes a settlement note + a lesson with `quality_impact: <int>` so the next reconcile shifts routing scores.
 4. Bridge files (`CLAUDE.md`, `AGENTS.md`, `GEMINI.md`) point each vendor's native pre-prompt to the polis, keeping the protocol vendor-agnostic.
 
@@ -12942,7 +12956,7 @@ Feed synthesized insights back into:
 
 ## Problem
 
-Building a **unified model** that excels both at **natural language tasks** (e.g., summarization, documentation generation) and **code generation/reasoning** typically requires a massive centralized training run. This is:
+Building a **unified model** that excels both at **natural language tasks** (for example, summarization, documentation generation) and **code generation/reasoning** typically requires a massive centralized training run. This is:
 
 - **Compute-Intensive:** Training from scratch on both code and language corpora demands enormous resources.
 - **Susceptible to Interference:** When mixing code and NL tasks in one pipeline, the model may forget earlier skills.
@@ -12966,7 +12980,7 @@ Adopt a **decentralized training + model merging** approach. Will Brown's framin
 - **Fisher-weighted:** Weight parameters by Fisher Information Matrix to preserve important updates (Elastic Weight Consolidation, PNAS 2017).
 
 **4. Iterative Merge Rounds**
-- As new specialists (e.g., a "Python Testing Specialist" or "Security Static Analysis Specialist") become available, periodically merge them into the main agent.
+- As new specialists (for example, a "Python Testing Specialist" or "Security Static Analysis Specialist") become available, periodically merge them into the main agent.
 
 ## Example
 
@@ -12983,9 +12997,9 @@ python merge_models.py \
 
 **Currency (December 2026):** A preprint of 2026 supports the pattern on open-source code models with 7B parameters, and finds that models of about 2B do better with a data mix. Merged specialists of Qwen Coder and DeepSeek Coder kept 96% of the performance of the specialist in code generation and kept the skill in summarization. Command A is a production example: its technical report says that its abilities come from a decentralized training approach that includes model merging. The listing of arXiv for "model merging", "code", and "specialized models" (10 results) shows no result on a frontier model of December 2026. The pattern earns its cost when a team fine-tunes its own open-source base model of about 7B parameters for two tasks. Sources: [Multi-task Code LLMs: Data Mix or Model Merge?](https://arxiv.org/abs/2601.21115) (2026-01-28); [Command A: An Enterprise-Ready Large Language Model](https://arxiv.org/abs/2504.00698) (2025-04-01).
 
-- **Architectural Consistency:** Ensure all specialist models share identical architecture (e.g., 1.8 B parameters, same number of layers).
-- **Merging Tools:** Use MergeKit (Arcee AI) for production-ready merging with Task Arithmetic, TIES, DARE, and SLERP support. Hugging Face Transformers provides built-in averaging utilities.
-- **Post-Merge Validation:** Run a **benchmark suite** covering both NL tasks (e.g., summarization, QA) and code tasks (e.g., code generation, bug fixing) to detect interference.
+- **Architectural Consistency:** Ensure all specialist models share identical architecture (for example, 1.8 B parameters, same number of layers).
+- **Merging Tools:** Use MergeKit (Arcee AI) to merge models for production, with support for Task Arithmetic, TIES, DARE, and SLERP. Hugging Face Transformers provides built-in averaging utilities.
+- **Post-Merge Validation:** Run a **benchmark suite** covering both NL tasks (for example, summarization, QA) and code tasks (for example, code generation, bug fixing) to detect interference.
 
 ## Trade-offs
 
@@ -13140,10 +13154,10 @@ A single large language model, even if powerful, may not be optimally suited for
 Employ a pipeline or orchestration of multiple AI models, each specialized for different parts of a complex task. Different models excel at different cognitive tasks—specialization beats generalization. For code editing, this could involve:
 
 1.  A **retrieval model** to gather relevant context from the codebase.
-2.  A **large, intelligent generation model** (e.g., Claude 3.5 Sonnet) to understand the user's intent and generate the primary code modifications based on the retrieved context.
+2.  A **large, intelligent generation model** (for example, Claude 3.5 Sonnet) to understand the user's intent and generate the primary code modifications based on the retrieved context.
 3.  Potentially other **custom or smaller models** to assist in applying these generated edits accurately across multiple files or performing fine-grained adjustments.
 
-Pass only distilled conclusions between models, not full conversation histories. This reduces token costs and maintains clean phase boundaries. This approach leverages the strengths of different models in a coordinated fashion to achieve a more robust and effective outcome for complex operations than a single model might achieve alone.
+Pass only distilled conclusions between models, not full conversation histories. This reduces token costs and maintains clean phase boundaries. This approach leverages the strengths of different models in a coordinated fashion to achieve a more resilient and effective outcome for complex operations than a single model might achieve alone.
 
 ## Example
 
@@ -13188,7 +13202,7 @@ flowchart TD
 
 ## Problem
 
-Users communicate across multiple platforms (email, Slack, iMessage, etc.) and need to search for information that might exist in any of them. Searching each platform manually is slow and error-prone. An agent tasked with "find what X said about Y" must know which platform to check—or check all of them.
+Users communicate across multiple platforms (email, Slack, iMessage, and so on) and need to search for information that might exist in any of them. Searching each platform manually is slow and error-prone. An agent tasked with "find what X said about Y" must know which platform to check—or check all of them.
 
 ## Solution
 
@@ -13296,8 +13310,8 @@ Results presented in unified table, grouped by platform.
 
 ## References
 
-* Sub-Agent Spawning pattern for parallel execution
-* LLM Map-Reduce pattern for result aggregation
+* [Sub-Agent Spawning](sub-agent-spawning.md) pattern for parallel execution
+* [LLM Map-Reduce Pattern](llm-map-reduce-pattern.md) for result aggregation
 * **Academic**: Shokouhi, M., & Si, L. (2011). *Federated Search*. Foundations and Trends in Information Retrieval 5(1), 1-102 - the standard survey of federated search; the earlier "Callan (2020)" citation in this file could not be found in any index and has been removed
 * Practitioner-contributed: the aggregation design and the `/search-all` skill example come from the author's personal Claude Code skill setup; Anthropic documents no such built-in skill, and the source repository below is the CLI the skill runs in, not a description of this pattern
 
@@ -13468,7 +13482,7 @@ generic_webhook:
 
 Custom implementation allows nuances like:
 
-- Slack entity resolution for seamless experience
+- Slack entity resolution for a smooth experience
 - Careful logging behavior in private channels
 - Centralized ticket routing logic
 
@@ -13642,6 +13656,7 @@ Core mechanics:
 - Enforce cadence constraints (frequency/throttle) and daily/hourly spend caps.
 - Require allowlists/blocklists for critical counterparties.
 - Emit structured audit logs for every denied/allowed decision.
+- This pattern gates the x402 path. A comparison of agent payment protocols describes a limit inside each other protocol of 2026: signed mandates in AP2, a sessions model in MPP, and single-use tokens in ACP. This pattern does not gate those limits.
 
 ## Trade-offs
 
@@ -13655,6 +13670,7 @@ Core mechanics:
   - Requires high availability of the policy service for normal operation.
   - Misconfigured policies can block legitimate work.
   - More operational complexity than embedded prompt checks.
+  - A policy in a service depends on that service. For high-value or adversarial settings, enforce the rules in the smart contract wallet.
 
 ## References
 
@@ -13691,7 +13707,7 @@ Partition the loop's steps by one test: **does this step's output have to be tex
 1. **Split the step inventory.** Text-producing steps stay on the LLM. Decision-only steps go to a judgment path.
 2. **Type the question.** Express each decision-only step as a question over an explicit state with a closed answer space: boolean (yes/no), pick-one over an enumerated set, or score over a bounded range. The caller declares the space, so the answer is in-set by construction rather than by instruction-following.
 3. **Batch per state.** Every question about the *same* state goes in one call. The state is encoded once and the answers come back together, which is what turns a per-question cost into a per-observation cost.
-4. **Answer without generating.** Route the batch to a non-generative judgment model — one that scores or classifies a state in a single forward pass instead of decoding tokens. There is no sampling loop to wait on and no string to parse.
+4. **Answer without generating.** Route the batch to a non-generative judgment model — one that scores or classifies a state in one query, without autoregressive decoding. There is no sampling loop to wait on and no string to parse.
 5. **Escalate by type, never by default.** The judge may decline instead of answering, with a reason code. A useful set:
 
    | Reason | Meaning |
@@ -13898,6 +13914,9 @@ fleet on your own hardware, not untrusted tenant code.
   are restrictive; shared-group files cannot. Root-owned configuration and mediated commands
   are options for higher-privilege secrets, not guarantees that an agent cannot read its own tokens.
 - **Root compromise is fleet-wide.** There is one kernel and one root.
+- **A group gives back part of the separation.** One guide of 2026 advises no supplementary group
+  for an agent. Grant one project with a bind mount or an ACL in the place of a group that owns
+  every project.
 - **Host-bound.** Scaling past one machine needs machinery this pattern does not provide.
 - **Cross-user writes need the whole chain composed.** Group membership is necessary and not
   sufficient: a directory's setgid bit, the parent directories' traversal bits, and hardening
@@ -14287,9 +14306,8 @@ run in CI, or a bug report that reproduces on a machine with no API key.
 
 ## References
 
-- [VCR](https://github.com/vcr/vcr) — the original record/replay HTTP fixture library.
-- [Polly.JS](https://github.com/Netflix/pollyjs) — the same idea for JavaScript, with request matching rules.
-- [Docker Cagent](https://github.com/docker/cagent) — a proxy-and-cassette model for deterministic agent testing.
+- [VCR](https://github.com/vcr/vcr) — records the HTTP interactions of a test suite and replays them in later test runs.
+- [Polly.JS](https://github.com/Netflix/pollyjs) — a standalone, framework-agnostic JavaScript library that records, replays, and stubs HTTP interactions.
 - [OrcaReplay](https://github.com/Continuum-AI-Corp/OrcaReplay) — an implementation at the agent's provider boundary, including the divergence verdict described above; maintained by this pattern’s author. Beyond the plain HTTP proxy, it now captures through a PATH shim for shell tool calls, a shadow git index for per-turn workspace state, and an opt-in `--tls-intercept` mode for agents whose origin cannot be redirected.
 - [Deterministic Replay for AI Agent Systems](https://arxiv.org/abs/2607.16200) (arXiv, 2026) — independent academic treatment of replaying agent executions via their external interactions.
 - [culpa](https://github.com/AnshKanyadi/culpa) — an independent record/replay implementation for agent traffic.
@@ -14439,7 +14457,7 @@ Useful operator families, all of which occur naturally in production:
    events, in your framework, mean "a check fired"? Write them down. If a documented
    surface turns out not to exist, strike it publicly rather than quietly.
 3. **Baseline first.** Run the task clean, several seeds, and keep only cells that pass.
-4. **Inject one fault per run** at a defined seam, and verify it landed.
+4. **Inject one fault per run** at a defined point, and verify it landed.
 5. **Score the three axes separately** and publish the recovery-without-detection rate. It
    is usually the number that changes minds.
 6. **If detection is low, test whether it is a protocol gap before assuming a capability
@@ -14479,8 +14497,9 @@ rewritten away; format requirements do not.
 
 ## Evidence
 
-Applied across three production frameworks (LangGraph, CrewAI, AutoGen/Magentic-One) over
-900 injected faults, median own-check detection was **16.7%**, and recovery without
+In July 2026, with one pipeline model (gpt-5.6-terra) at pinned framework versions, applied
+across three production frameworks (LangGraph, CrewAI, AutoGen/Magentic-One) on injected
+faults, median own-check detection was **16.7%**, and recovery without
 detection was the single most common outcome in **every** configuration at 51–61% of valid
 faults. Best-documented guardrail configurations did not materially outperform defaults.
 Adding the anomaly-first reporting requirement to the same 825 paired cells raised the
@@ -14513,7 +14532,7 @@ Agents often execute tool calls sequentially even when they could run in paralle
 - **Unnecessary latency**: Sequential calls add up when tool execution time dominates inference time
 - **Inefficient exploration**: Agent waits for one result before deciding the next action
 - **Poor tool utilization**: Multiple independent information needs handled one-by-one
-- **Suboptimal learned behavior**: Base models may not naturally parallelize without training signal
+- **Suboptimal learned behavior**: Some base models, such as Mistral 7B, may not naturally parallelize without training signal
 
 Cognition observed this with Devon: the baseline model would make 8-10 sequential tool calls during file planning, taking significant time even though many calls could have run in parallel.
 
@@ -14554,6 +14573,8 @@ class ParallelToolExecutor:
 ```
 
 No special training configuration is needed; parallelization emerges naturally from a standard Agent RFT job (tools, grader, hyperparameters). The Cognition case study fine-tuned GPT-5-family models.
+
+After December 15, 2026, the hosted path of the vendor accepts no new training job: the page on model optimization says that "Eligible existing customers can create new training jobs until December 15, 2026, provided the base model is still available". The API reference still documents the method; in that case, run the pattern in an open framework on a model that you host.
 
 **Optional: explicit latency rewards.**
 
@@ -14662,7 +14683,7 @@ def analyze_parallelization(tool_trace):
 - [ ] Tool infrastructure supports concurrent requests (async, multiple workers)
 - [ ] Each tool can handle being called multiple times in parallel safely
 - [ ] Monitoring tracks parallelization metrics (calls per batch, rounds per rollout)
-- [ ] Reward function doesn't penalize parallelization (e.g., per-tool-call costs)
+- [ ] Reward function doesn't penalize parallelization (for example, per-tool-call costs)
 - [ ] Training data has variance in tool call patterns
 - [ ] Optional: Latency-aware reward shaping to encourage parallelization
 - [ ] Load testing confirms infrastructure can handle burst parallelism
@@ -15020,7 +15041,7 @@ Separate agent roles into a hierarchical planner-worker structure:
 - **Workers**: Pick up tasks and focus entirely on completing them. They don't coordinate with other workers or worry about the big picture. They grind on their assigned task until done, then push changes.
 - **Judge**: At the end of each cycle, determines whether to continue or if the goal is achieved.
 
-This creates an iterative cycle where each iteration starts fresh, combating drift and tunnel vision.
+This creates an iterative cycle. Cursor started each iteration fresh to combat drift and tunnel vision (January 2026).
 
 ## Evidence
 
@@ -15085,7 +15106,7 @@ graph TD
 - **Clear ownership**: Planners own the big picture; workers own task completion
 - **Parallel planning**: Planning itself scales through sub-planner spawning
 - **Reduced coordination overhead**: Workers don't need to coordinate with each other
-- **Combats tunnel vision**: Iterative cycles with fresh starts prevent drift
+- **Combats tunnel vision**: Iterative cycles with fresh starts prevented drift for Cursor (January 2026)
 
 **Cons:**
 
@@ -15140,7 +15161,7 @@ graph TD
 
 AI agents call external tools (databases, APIs, file systems) through protocols like MCP. Without rules on the client or on the server, the agent can invoke any tool of a tool server with any arguments. One harness can enforce rules for one user. A shared policy needs an enforcement layer between "the agent decided to call this tool" and "the tool executed." This creates three gaps:
 
-1. **No access control** -- agents can call tools they shouldn't (e.g., production DB delete when only reads are authorized).
+1. **No access control** -- agents can call tools they shouldn't (for example, production DB delete when only reads are authorized).
 2. **No audit trail** -- when something goes wrong, there's no record of what tool calls were made, by which agent, with what arguments.
 3. **No policy enforcement** -- compliance rules (data residency, PII handling, rate limits) can't be enforced at the tool-call boundary.
 
@@ -15150,7 +15171,7 @@ Place a transparent proxy between the agent and the tool server. The proxy inter
 
 **Core components:**
 
-- **Proxy layer**: sits between agent and tool server, speaks the same protocol on both sides (e.g., MCP in, MCP out). The agent doesn't know it's talking to a proxy.
+- **Proxy layer**: sits between agent and tool server, speaks the same protocol on both sides (for example, MCP in, MCP out). The agent doesn't know it's talking to a proxy.
 - **Policy engine**: evaluates each tool call against declarative rules. Rules can match on tool name, argument values, caller identity, time of day, rate limits, or custom predicates.
 - **Decision outcomes**: allow, deny, require-approval (routes to human), transform (modify arguments before forwarding).
 - **Audit log**: append-only record of every tool call, policy evaluation result, and execution outcome. Ideally hash-chained for tamper evidence.
@@ -15241,7 +15262,7 @@ rules:
 - Adds latency to every tool call (policy evaluation + logging)
 - Policy rules require maintenance as tools and requirements evolve
 - Human approval flows introduce blocking waits and availability dependencies
-- Cannot catch policy violations that span multiple tool calls (need higher-level orchestration for that)
+- Cannot catch policy violations that span multiple tool calls (need higher-level orchestration for that). One vendor lists rules on sequences of tool calls. No page that the review read tests them.
 - Proxy must be as available as the tool servers it fronts
 
 ## References
@@ -15302,7 +15323,7 @@ A parser alone does not establish which tests execute a symbol. Attach coverage 
 
 - **Evidence Grade:** `low`
 - **Most Valuable Findings:** Deterministic structural indexes for code are long-established outside agents (ctags, LSIF/SCIP, Glean, Aider's tree-sitter repo map); the agent-specific move is exposing them as intent verbs with provenance rather than as context to be injected or a search API. Reverse-impact questions are the clearest win, because they are the ones text search cannot answer soundly.
-- **Unverified / Unclear:** Whether this reduces *token* cost is not established — in the author's own measurements token savings did not materialise, because a graph answer that replaces several file reads is itself dense. Claims of end-to-end speedups are implementation- and corpus-specific and should be measured locally before being repeated. There is no public benchmark yet comparing agent task success with and without a precomputed graph.
+- **Unverified / Unclear:** Whether this reduces *token* cost is not established — in the author's own measurements token savings did not materialise, because a graph answer that replaces several file reads is itself dense. Claims of end-to-end speedups are implementation- and corpus-specific and should be measured locally before being repeated. There is no public benchmark yet comparing agent task success with and without a precomputed graph of symbols that a tool answers by verb. Two preprints of 2026 come near and are not that benchmark: one compares the answer quality of code questions with a tree-sitter graph, and the other measures the outcomes of agents with a static text file that maps source code to tests. How to use it names the two.
 
 ## How to use it
 
@@ -15333,7 +15354,7 @@ A parser alone does not establish which tests execute a symbol. Attach coverage 
 ## References
 
 - [Aider repo map](https://github.com/Aider-AI/aider) — tree-sitter derived, ranked map of a repository's symbols; the closest widely used prior art for precomputing structure for a coding agent.
-- [SCIP](https://github.com/sourcegraph/scip) and [LSIF](https://github.com/microsoft/lsif-node) — language-agnostic code-index formats defining symbols, definitions and references as a portable graph.
+- [SCIP](https://github.com/scip-code/scip) and [LSIF](https://github.com/microsoft/lsif-node) — language-agnostic code-index formats defining symbols, definitions and references as a portable graph.
 - [Glean](https://github.com/facebookincubator/Glean) — a system for storing and querying facts about source code, including cross-references, at scale.
 - [tree-sitter](https://github.com/tree-sitter/tree-sitter) — incremental parsers usable without a build system, the common substrate for language-agnostic extraction.
 - [universal-ctags](https://github.com/universal-ctags/ctags) — the long-standing minimal form of the same idea: precompute symbol locations, look them up instead of searching.
@@ -16030,7 +16051,7 @@ class AgentCapabilities {
 
 ## Problem
 
-Large files (PDFs, DOCXs, images) overwhelm the context window when loaded naively. A 5-10MB PDF may contain only 10-20KB of relevant text/tables, but the entire file is often shoved into context, wasting tokens and degrading performance.
+Large files (PDFs, DOCXs, images) overwhelm the context window when loaded naively in a harness without paged reads. A 5-10MB PDF may contain only 10-20KB of relevant text/tables, but the entire file is often shoved into context, wasting tokens and degrading performance.
 
 ## Solution
 
@@ -16183,6 +16204,7 @@ Reading headers and following notes takes extra calls. It lets the agent explain
 - **Flattened headers.** Text extraction can shift a value into the adjacent year. Preserve column geometry or read the rendered table. If the column remains ambiguous, leave the input unresolved.
 - **Unsupported constants.** A formula can reproduce the proposed result using an invented input. Require evidence for every business figure and allow conventional conversion factors only in their defined operation.
 - **Missing or cyclic notes.** A note may point back to the same page, or be absent from the document. Track visited references and return the outstanding dependency once the read budget is spent.
+- **Alternative fix for the same failure class.** Researchers who reviewed 5,000 annual reports from 2014 through 2023 found that the overall error rate of AI fell to 9.19% when it worked from XBRL context, compared with 15.75% for HTML.
 
 ## References
 
@@ -16529,7 +16551,7 @@ function handleConfigChange(state: ConversationState, newConfig: SandboxConfig) 
 **Status:** proposed
 **Category:** Reliability & Eval
 **Authors:** aaronjmars (@aaronjmars)
-**Source:** https://github.com/aeonfun/aeon/tree/main/harness-adapter
+**Source:** https://github.com/aeonfun/diel-cloud/tree/main/harness-adapter
 
 ## Problem
 
@@ -16567,7 +16589,7 @@ graph LR
 
 - **Evidence Grade:** medium
 - **Most valuable findings:**
-  - In a public multi-harness adapter (`aeonfun/aeon`), the xAI path builds `.result` only from `type=="text"` chunks and never reads `type=="thought"`; the Mistral-Vibe path takes the assistant `content` and never `reasoning_content`; the Codex path takes the final `agent_message`, not reasoning. One firewall contract across ten coding-agent harnesses; the repo documents six of them round-tripped on real CLIs.
+  - In a public multi-harness adapter (`aeonfun/diel-cloud`), the xAI path builds `.result` only from `type=="text"` chunks and never reads `type=="thought"`; the Mistral-Vibe path takes the assistant `content` and never `reasoning_content`; the Codex path takes the final `agent_message`, not reasoning. One firewall contract across ten coding-agent harnesses; the repo documents six of them round-tripped on real CLIs.
   - That project's run history leaked chain-of-thought precisely when the result was built from the whole stream. Switching to structural answer-only selection removed the leak as a class rather than case by case.
 - **Unverified / Unclear:** prevalence of this leak across other frameworks, and whether every provider guarantees a clean type label in every mode (streaming vs non-streaming, tool calls, refusals).
 
@@ -16587,7 +16609,7 @@ graph LR
 
 - **Pros:**
   - Eliminates a whole class of chain-of-thought-leak bugs instead of patching leaks one at a time.
-  - Robust to model and version changes, because it relies on the provider's event type rather than fragile reasoning delimiters.
+  - Resilient to model and version changes, because it relies on the provider's event type rather than fragile reasoning delimiters.
   - Single point of enforcement; keeps memory and artifacts clean and smaller.
 - **Cons:**
   - Depends on the provider labeling channels correctly; a mislabeled chunk defeats it.
@@ -16598,7 +16620,7 @@ graph LR
 
 - Aeon harness-adapter, a ten-harness implementation of the firewall: https://github.com/aeonfun/diel-cloud/tree/main/harness-adapter
 - DeepSeek Thinking Mode, which returns `reasoning_content` separately from `content`: https://api-docs.deepseek.com/guides/thinking_mode
-- Anthropic extended thinking, where thinking blocks are a distinct block type from text blocks: https://platform.claude.com/docs/en/build-with-claude/extended-thinking
+- Anthropic thinking, where thinking blocks are a distinct block type from text blocks: https://platform.claude.com/docs/en/build-with-claude/thinking
 - Related and complementary: `chain-of-thought-monitoring-interruption` (watches CoT for safety mid-run; different intent, same channel).
 
 ---
@@ -16681,7 +16703,7 @@ Practical defaults:
 
 **Pros:**
 
-- Much more robust than single-recursion: local uncertainty gets extra shots
+- Much more resilient than single-recursion: local uncertainty gets extra shots
 - Compute is targeted: you spend K where it matters, not globally
 - Works naturally with sandboxed execution and patch-based workflows
 
@@ -16824,10 +16846,11 @@ The gate is deliberately separate from product-specific visual taste. It blocks 
 - Keep the first pass deterministic: inspect changed files, enumerate reachable states, render representative paths, and attach findings to the change.
 - Treat missing states, inert controls, broken keyboard paths, and token violations as merge blockers. Treat subjective polish as a review item unless the contract makes it explicit.
 - Store the rendered evidence and verdict with the pull request when the project needs an audit trail.
+- Start the gate from a required step of the pull request, and not from a skill that the agent must choose to load.
 
 ### Known implementations
 
-- [UIZZE anti-ui-slop Skill](https://github.com/uizze/uizze/tree/main/skills/anti-ui-slop) -- an implementation that applies contract, state, interaction, and rendered-output checks to coding-agent UI changes.
+- [UIZZE anti-ui-slop Skill](https://github.com/uizze/uizze/tree/main/skills/anti-ui-slop) -- an implementation that applies contract, state, interaction, and rendered-output checks to coding-agent UI changes; the skill page names a paid Uizze MCP for references and materials.
 
 ## Trade-offs
 
@@ -17210,7 +17233,7 @@ Native server-side schema enforcement has become the default for major providers
 
 ### 1. Multi-attempt retry with detailed feedback
 
-Industry practice uses 2-3 retry attempts. The Self-Refine line of work (Madaan et al., ICLR 2024) shows that iterative refinement with feedback improves output quality. Its abstract reports a gain of about 20% absolute on average across 7 tasks, on GPT-3.5, ChatGPT, and GPT-4.
+Industry practice uses 2-3 retry attempts. The Self-Refine line of work (Madaan et al., NeurIPS 2023) shows that iterative refinement with feedback improves output quality. Its abstract reports a gain of about 20% absolute on average across 7 tasks, on GPT-3.5, ChatGPT, and GPT-4.
 
 ```typescript
 async function invokeWithRetry<T>(
@@ -17301,6 +17324,10 @@ sequenceDiagram
 
 **Currency (December 2026):** Two large vendors enforce the schema on the server: the page of Anthropic on structured outputs says that no retries are needed for schema violations, and its beta headers are no longer required. The page of OpenAI says that your application still needs to handle refusals and incomplete responses and to validate any business rules that the schema does not express. A preprint of June 2026 finds that a strict template-driven control method that nearly eliminates syntax errors leaves substantial structural and semantic errors. The pattern earns its cost when the provider does not enforce the schema, or when you validate rules that a JSON Schema cannot express, such as business rules. Sources: [Structured outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) (date not shown); [Structured model outputs](https://developers.openai.com/api/docs/guides/structured-outputs) (date not shown); [Empirical Study for Structured Output Control in LLMs for Software Engineering](https://arxiv.org/abs/2606.09395) (2026-06-08).
 
+### 0. Turn on the enforcement of your provider first
+
+Turn on the enforcement of your provider before you define schemas: Structured Outputs of OpenAI; JSON outputs and strict tool use of Anthropic. Keep the retry for the checks that the schema cannot express.
+
 ### 1. Define strict schemas
 
 Use strict schemas with clear error messages:
@@ -17369,7 +17396,7 @@ const context: AgentContext = {
 
 - [HyperAgent GitHub Repository](https://github.com/hyperbrowserai/HyperAgent) - Original implementation (see `src/agent/tools/agent.ts` lines 424-509)
 - [Zod Validation Documentation](https://zod.dev/) - Schema validation library
-- [Self-Refine: Iterative Refinement with Self-Feedback](https://arxiv.org/abs/2303.17651) - Madaan et al., ICLR 2024 (iterative refinement with feedback; the abstract reports ~20% absolute gain on average across 7 tasks, on GPT-3.5, ChatGPT, and GPT-4)
+- [Self-Refine: Iterative Refinement with Self-Feedback](https://arxiv.org/abs/2303.17651) - Madaan et al., NeurIPS 2023 (iterative refinement with feedback; the abstract reports ~20% absolute gain on average across 7 tasks, on GPT-3.5, ChatGPT, and GPT-4)
 - [OpenAI Structured Outputs](https://developers.openai.com/api/docs/guides/structured-outputs) - server-side schema enforcement that removes the syntactic half of this pattern's job
 - [Anthropic Structured Outputs](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) - JSON outputs plus strict tool use, generally available after a 2025-11-13 beta
 - Distinct from [Structured Output Specification](structured-output-specification.md): that pattern constrains output format at generation time, while this pattern retries validation failures and accumulates errors across steps when enforcement is unavailable or insufficient
@@ -17461,6 +17488,7 @@ The distinctive move is not "use a graph" by itself. It is **reusing one schema 
 - **Reported results:** the paper's abstract reports moving the Pareto frontier "with up to 90.71% saving of token costs and 16.62% higher accuracy" over state-of-the-art baselines across six benchmarks; the repository tagline quotes 33.6% lower token cost at the frontier.
 - **Most Valuable Findings:** the repository contains concrete implementations of schema-guided decomposition, schema-type-aware retrieval, parallel sub-question execution, and schema evolution during extraction, with news entries through February 2026.
 - **Supporting benchmark:** the project publishes AnonyRAG, a fair anonymous dataset built to test retrieval performance against knowledge leakage from LLM or embedding pretraining.
+- **Benchmark provenance:** two of the six benchmarks of the paper come from the team of the paper: the GraphRAG-Bench page lists Junnan Dong, Qian-wen Zhang, Di Yin, Xing Sun, and Xiao Huang among its authors, and the paper proposes the AnonyRAG datasets to prevent knowledge leaking.
 - **Unverified / Unclear:** generality across domains and the exact contribution of each subsystem outside the project's evaluation setup.
 
 ## How to use it
@@ -17529,17 +17557,17 @@ While background agents can handle long-running, complex tasks autonomously, the
 
 ## Solution
 
-Design the agent system to allow for a seamless transition from background (autonomous) agent work to foreground (human-in-the-loop or direct human control) work. This means:
+Design the agent system to allow for a smooth transition from background (autonomous) agent work to foreground (human-in-the-loop or direct human control) work. This means:
 
-1.  The background agent performs its task (e.g., generating a PR).
+1.  The background agent performs its task (for example, generating a PR).
 2.  The user reviews the agent's work.
-3.  If the work is not entirely satisfactory (e.g., 90% correct), the user can easily "take control" or bring the task into their active foreground environment.
+3.  If the work is not entirely satisfactory (for example, 90% correct), the user can easily "take control" or bring the task into their active foreground environment.
 4.  The user can then utilize the same (or related) interactive AI tools and direct editing capabilities used in the foreground to refine, correct, or complete the remaining parts of the task.
 5.  The context from the background agent's work should ideally be available to inform the foreground interaction.
 
-**Core mechanisms for seamless handoff:**
+**Core mechanisms for a smooth handoff:**
 
-- **Context preservation**: Background agents generate distilled summaries and artifacts (PRs, branches, decision logs) rather than transferring the full conversation history.
+- **Context preservation**: Background agents generate distilled summaries and artifacts (PRs, branches, decision logs) rather than transferring the full conversation history by design.
 - **Progress visibility**: A live view of what the background agent is doing (activity feeds, running updates, open draft PRs) lets users spot the right moment to take over and keeps trust intact during autonomous execution.
 - **Artifact-based coordination**: Git-based workflows with branch-per-task and draft PRs provide durable handoff points that survive process boundaries.
 - **Tool parity**: Background agents use the same tools as developers (IDE terminals, codebase annotations), ensuring workspace-native execution and eliminating context translation.
@@ -17784,7 +17812,7 @@ flowchart TD
 
 **Cons:**
 
-- Computational overhead: approximately 2-3x the cost of single-pass Chain-of-Thought due to multiple LLM calls
+- Computational overhead: the paper adds three inference steps for each task and reuses the structure for each instance; the code example on this page runs the three steps for each problem
 - Requires a diverse module library (the paper uses 39 reasoning modules adopted from Fernando et al. 2023, Promptbreeder)
 - May over-engineer simple problems
 - Structure quality depends on task analysis accuracy
@@ -17824,7 +17852,7 @@ Implement **dual-hook architecture** for self-identity accumulation:
 
 1. **SessionStart Hook**: Inject accumulated identity/profile at session start
 2. **Refinement hook (Stop or PostCompact)**: Extract new insights and refine the profile as the session runs
-3. **Identity Document**: A persistent file (e.g., WHO_AM_I.md, SOUL.md) that evolves over time
+3. **Identity Document**: A persistent file (for example, WHO_AM_I.md, SOUL.md) that evolves over time
 
 Before building this, check what your harness already automates: Claude Code's auto memory has the agent save typed learning notes (`user`, `feedback`, `project`, `reference`) that load at the start of each session with auto memory on, and the Claude API memory tool offers the same store-and-retrieve loop for applications. An explicit identity document is worth keeping when you want one curated, user-editable profile rather than the harness's accumulating notes.
 
@@ -18047,7 +18075,7 @@ if passes_guardrails(delta):
 
 **Currency (December 2026):** Anthropic reports that Claude Opus 5.5 and Claude Sonnet 5.5 closed the loop on one benchmark task, CL-Bench 1.0, with Claude Managed Agents: they capture validated rules in memory. The same report says that a wrong or drifted note can be trusted later, and that a fixed rule on what to write reduced the gain for Claude Opus 5 and Claude Opus 4.7. Updates with no gate lowered the average math accuracy on the old domain from 83.9% to 81.6% in one study, and a gate on evidence kept it at 83.3%. Anthropic removed over 80% of the system prompt of Claude Code for Claude Opus 5 and Claude Fable 5 with no measurable loss on coding evaluations. The loop earns its cost for a repeated, low-risk task when a gate on evidence from outside the agent approves each change. Sources: [The components of agent memory](https://www.anthropic.com/research/components-of-agent-memory) (2026-11-06); [Does Recursive Self-Improvement Make AI Agents Forget?](https://dream.ischool.illinois.edu/blogs/recursive_self_improvement_agents_forget.html) (2026-10-14); [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (2026-12-08).
 
-- Best for low-risk domains with high-volume, well-defined workflows (e.g., formatting, style)
+- Best for low-risk domains with high-volume, well-defined workflows (for example, formatting, style)
 - Requires strong guardrails: structural validation, intent preservation checks, change magnitude limits
 - Include version control integration and rollback capability
 - Consider dual-agent architecture (executor + critic) for safer delta generation
@@ -18125,6 +18153,8 @@ The accessibility tree keeps the interactive elements and a locator for each (10
   ]
 }
 ```
+
+The `page.accessibility.snapshot` call is in Puppeteer 26.1.0. Playwright removed `page.accessibility` from its API in version 1.57.
 
 ```typescript
 // snapshot() already filters aria-hidden, display:none, ad and tracking iframes, and non-semantic divs
@@ -18283,7 +18313,7 @@ Introduce a **context runtime** alongside the agent—commonly as an MCP server�
 
 The runtime sits between the IDE or host and the model: tools call into it first; it returns compact, typed context and records what is already hot in-session.
 
-The reference implementation has outgrown the session scope: lean-ctx now also persists session memory and a project knowledge graph across chats (task and fact history that survives compaction), exports that state as a portable `.ctxpkg` package, and enforces configured path permissions, content filters, and context budgets on calls that pass through it. Treat the pattern as a workspace-level context layer with a session-scoped cache, not a cache that dies with the session.
+The reference implementation has outgrown the session scope: lean-ctx now also persists session memory and a project knowledge graph across chats (task and fact history that survives compaction), exports that state as a portable `.ctxpkg` package, which the README marks as research and experimental, and enforces configured path permissions, content filters, and context budgets on calls that pass through it. Treat the pattern as a workspace-level context layer with a session-scoped cache, not a cache that dies with the session.
 
 ```pseudo
 on_tool_read(path, mode):
@@ -18646,7 +18676,7 @@ graph TD
 **Cons:**
 
 - **Labelling is real work**, and disagreements about what a prompt "should" route to are common and legitimate.
-- **Costs model calls.** One run per row, times replicates — the pilot above ran ~$0.06/row on a small model. Cheap per row, not free per catalog.
+- **Costs model calls.** One run per row, times replicates. The pilot above ran on one small model. Cheap per row, not free per catalog.
 - **Non-deterministic**, so only the aggregate is trustworthy; a single flipped row means nothing.
 - **Version-bound.** Numbers move with the model, so a threshold is a regression guard, not an absolute quality score.
 - **Quadratic-ish reporting.** N skills × M rows produces a lot of cells; it needs a confusion view to be readable.
@@ -18851,7 +18881,7 @@ Distinct from [Progressive Tool Discovery (Lazy Tool Loading)](progressive-tool-
 
 ## Problem
 
-As autonomous agents interact across networks, verifying identity and detecting prompt/operator drift becomes difficult. Without durable identity and an immutable change history, agents can impersonate others or silently diverge from authorized configurations. Standardization is nascent: ERC-8004 ("Trustless Agents", Draft since August 2025) proposes on-chain identity, reputation, and validation registries for agents, but no widely deployed neutral standard exists yet.
+As autonomous agents interact across networks, verifying identity and detecting prompt/operator drift becomes difficult. Without durable identity and an immutable change history, agents can impersonate others or silently diverge from authorized configurations. Standardization is nascent: ERC-8004 ("Trustless Agents", Draft since August 2025) proposes on-chain identity, reputation, and validation registries for agents, but the standard is still a Draft.
 
 ## Solution
 
@@ -18904,6 +18934,7 @@ graph TD
 - [Chitin](https://chitin.id) — on-chain agent identity on Base L2: EIP-5192 soulbound tokens, Merkle-proof selective disclosure, and a Chronicle log on Arweave; ERC-8004 passport compatible; launch-stage.
 - [Chitin MCP Server](https://www.npmjs.com/package/chitin-mcp-server)
 - [Chitin Contracts](https://github.com/chitin-id/chitin-contracts)
+- [Soulbound Robots, SBR Protocol](https://soulboundrobots.ai/specification) — ERC-5192 identity for the AI that operates a robot, bound to hardware attestation; specification v0.1 Draft, February 2026.
 
 ## References
 
@@ -18929,7 +18960,7 @@ A spec fixes that at the start, but it introduces a second problem. Even in spec
 
 ## Solution
 
-Adopt a **spec-first workflow** in which a formal specification file (e.g., Markdown, OpenAPI, JSON Schema) is the agent's *primary* input and source of truth, and then keep that spec executable for the life of the project.
+Adopt a **spec-first workflow** in which a formal specification file (for example, Markdown, OpenAPI, JSON Schema) is the agent's *primary* input and source of truth, and then keep that spec executable for the life of the project.
 
 - **Parse spec** → agent builds an explicit task graph.
 - **Scaffold** project structure & stub code straight from the spec.
@@ -18950,7 +18981,7 @@ if new_feature_requested:
 - **EXPOSURE**: What customers experience; spec is permanent, code is temporary
 - **TASK DELTA**: Continuous loop evaluating SPEC ↔ PRODUCT to identify gaps
 
-The source article describes TASK DELTA as a human-driven loop: a person re-derives the checks after each spec change. Coding agents make the loop practical to automate, which turns the spec from a one-shot scaffolding input into a continuous feedback mechanism.
+The source article describes TASK DELTA as a loop that a person runs: someone must be able to use the specification to judge the product. Coding agents make the loop practical to automate, which turns the spec from a one-shot scaffolding input into a continuous feedback mechanism.
 
 **Spec-to-test feedback loop:**
 
@@ -18963,7 +18994,7 @@ The source article describes TASK DELTA as a human-driven loop: a person re-deri
 
 ## Evidence
 
-- **Evidence Grade:** `low`
+- **Evidence Grade:** `low`. No page measures the mechanism; one controlled benchmark of 2026 supports the spec-first workflow on feature tickets that touch three or more files (see How to use it).
 - **Most Valuable Findings:**
 
   - Academic foundations in QuickCheck (property-based testing) and Design by Contract
@@ -19006,7 +19037,7 @@ Pitfalls: coarse or under-specified requirements still propagate errors, and amb
 
 ## References
 
-- Primary source: [The AI Engineer Spec](https://jorypestorious.com/blog/ai-engineer-spec/) - Jory Pestorious (AI Engineer World's Fair 2025), describes the SPEC / EXPOSURE / TASK DELTA loop as a human-driven verification process
+- Primary source: [The AI Engineer Spec](https://jorypestorious.com/blog/ai-engineer-spec/) - Jory Pestorious (AI Engineer World's Fair 2025), describes the SPEC / EXPOSURE / TASK DELTA loop as a process that a person runs: someone must be able to use the specification to judge the product
 - Anthropic Engineering: [Effective Harnesses for Long-Running Agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)
 - [GitHub Spec Kit](https://github.com/github/spec-kit) - spec-driven development toolkit (`/speckit-specify`, `/speckit-plan`, `/speckit-tasks`, `/speckit-implement`, `/speckit-converge`), launched September 2025
 - AWS Kiro (spec-driven agentic development): https://kiro.dev
@@ -19260,7 +19291,7 @@ define_stop_hook() {
 
 - **Evidence Grade:** `high`
 - **Most Valuable Findings:**
-  - Academic foundations: Reflexion (NeurIPS 2023) and Self-Refine (ICLR 2023) establish the `generate → verify → continue if needed` loop structure
+  - Academic foundations: Reflexion (NeurIPS 2023) and Self-Refine (NeurIPS 2023) establish the `generate → verify → continue if needed` loop structure
   - Related security work: Beurer-Kellner et al. (2025) propose designs with "provable resistance to prompt injection", and one of them is Plan-Then-Execute; the paper does not discuss hooks
   - Production implementations: Claude Code, LangGraph, AutoGen, GitHub Agentic Workflows
 - **Unverified / Unclear:** Cost vs. reliability trade-offs lack empirical quantification
@@ -19271,7 +19302,7 @@ define_stop_hook() {
 
 **Basic implementation:**
 
-1. Define success criteria (tests pass, build succeeds, linter clean, etc.)
+1. Define success criteria (tests pass, build succeeds, linter clean, and so on)
 2. Create stop hook that checks these criteria
 3. If criteria fail, inject feedback and continue agent execution
 4. If criteria pass, return control to user
@@ -19746,7 +19777,7 @@ result = subagent(
 
 ## Problem
 
-Large coding tasks often involve multiple independent components (e.g., microservices, libraries). Having the **main agent** handle compilation and error checking for every component in-context:
+Large coding tasks often involve multiple independent components (for example, microservices, libraries). Having the **main agent** handle compilation and error checking for every component in-context:
 
 - **Blows Up Context Length:** Including entire build logs or bytecode in the prompt is impractical.
 - **Slows Down Inference:** Sending full build commands and parsing verbose output in-context uses excessive tokens.
@@ -19758,14 +19789,14 @@ Additionally, when the agent's single "compile-and-run" step fails, it's hard to
 Spawn **specialized "Compilation Subagents"** to independently build and verify each code submodule, reporting back only:
 
 **1. Error Summary:** File paths, line numbers, and error messages.
-**2. Binary Artifacts (if needed):** Reference IDs (e.g., paths to compiled object files) rather than raw binaries.
+**2. Binary Artifacts (if needed):** Reference IDs (for example, paths to compiled object files) rather than raw binaries.
 
 **Workflow:**
 - **Main Agent Request:** "Compile module `auth-service`."
 - **Spawn `CompileSubagent(auth-service)`**
   - Subagent runs `mvn clean install` or `go build ./auth-service`.
   - Returns a structured error list or location of compiled artifact.
-- **Main Agent:** Updates its context with the **concise error report** (e.g., `[{file: "auth_controller.go", line: 85, error: "undefined: UserModel"}]`).
+- **Main Agent:** Updates its context with the **concise error report** (for example, `[{file: "auth_controller.go", line: 85, error: "undefined: UserModel"}]`).
 
 ## Evidence
 
@@ -19795,9 +19826,9 @@ sequenceDiagram
 
 **Currency (December 2026):** Claude Code still ships subagents that work in their own context window and return only a summary, and Anthropic recommends them for parallel work and for long output such as a full test run. Running out of context is rare on most current models, and a build is a check that Claude runs and reads itself. The pattern earns its cost when an eval shows that the build output degrades the main agent, or when independent modules must build in parallel. Sources: [Create custom subagents](https://code.claude.com/docs/en/sub-agents) (modified 2026-12-11); [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-11); [Building agents: When to fold subagents into your main agent loop](https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop) (2026-10-22).
 
-- **Subagent Definition:** Each subagent is a lightweight container or process with the appropriate runtime (e.g., JVM for Java code, Node for JavaScript).
+- **Subagent Definition:** Each subagent is a lightweight container or process with the appropriate runtime (for example, JVM for Java code, Node for JavaScript).
 - **Integration in RL Loop:** Treat each subagent invocation as a **tool call** within the RL environment.
-- **Error-Driven Reward:** If the error list is non-empty, assign a negative reward proportional to the number of errors (e.g., `reward = −len(error_list)`), to encourage the agent to fix compile errors quickly.
+- **Error-Driven Reward:** If the error list is non-empty, assign a negative reward proportional to the number of errors (for example, `reward = −len(error_list)`), to encourage the agent to fix compile errors quickly.
 
 ## Trade-offs
 
@@ -19811,7 +19842,7 @@ sequenceDiagram
 ## References
 
 - Inspired by subagent spawning for code-related subtasks in Will Brown's Open Source Agent RL talk (May 2025). The talk motivates the pattern but does not verifiably describe this compilation-checker variant in detail.
-- Will Brown's note on decoupling long I/O-bound steps from the main model's inference to avoid context explosion.
+- Will Brown, [Open Questions in Agentic RL](https://www.youtube.com/watch?v=Xkwok_XXQgw) (talk; automatic captions): the model should avoid blowing up its context length, and a harness can offload passive reasoning to other models.
 - Madaan, A., et al. (2023). "Self-Refine: Iterative Refinement with Self-Feedback." *arXiv:2303.17651* (NeurIPS 2023)
 - Debenedetti, E., et al. (2025). "CaMeL: Defeating Prompt Injections by Design." *arXiv:2503.18813* (Google DeepMind)
 - Beurer-Kellner, L., et al. (2025). "Design Patterns for Securing LLM Agents against Prompt Injections." *arXiv:2506.08837*
@@ -20600,7 +20631,7 @@ if any_unmatched(changes) or touches_protected_policy(changes):
     tier = TIER_3_HUMAN_APPROVAL
 if provenance_unknown_or_external(finding):
     tier = TIER_3_HUMAN_APPROVAL
-if tier in (TIER_1_SILENT, TIER_2_SURFACED):
+if tier == TIER_2_SURFACED:
     with exclusive_write_lock(changes):
         if not baseline_hashes_match(patch) or not validate_staged(patch):
             tier = TIER_3_HUMAN_APPROVAL
@@ -20677,7 +20708,7 @@ issue_creator:
 
 **Currency (December 2026):** The mechanism holds: Claude Code restricts a subagent by a list of tools, and no harness page that this review read checks a chain of tools for the three capabilities. An open-source policy engine in alpha blocks the outbound call of a session that read private data and untrusted content; a person assigns each tool to a capability in the config. A talk at a security conference of 2026 reports 0.0% leakage for a split across isolated components on models of OpenAI and of Anthropic, which its abstract does not name. OpenAI writes that most attacks of this kind fail in ChatGPT because the model refuses, and it adds controls in code. The pattern earns its cost when an agent combines the three capabilities and the runner enforces the rule in code. Sources: [Innocent until combined: Blocking the lethal trifecta with Omnigent Contextual Policies](https://www.databricks.com/blog/innocent-until-combined-blocking-lethal-trifecta-omnigent-contextual-policies) (2026-08-10); [Breaking the Lethal Trifecta: Secure Agentic Computing via Causal Isolation Architecture](https://www.usenix.org/conference/usenixsecurity26/presentation/tsao) (2026-08-13); [Designing AI agents to resist prompt injection](https://openai.com/index/designing-agents-to-resist-prompt-injection/) (2026-03-11); [Defend against indirect prompt injection attacks](https://learn.microsoft.com/en-us/security/zero-trust/sfi/defend-indirect-prompt-injection) (modified 2026-11-04); [Create custom subagents](https://code.claude.com/docs/en/sub-agents) (modified 2026-12-11).
 
-* Generate the manifest automatically from CI.
+* Generate the manifest automatically from CI, in your own pipeline. The specification of MCP says that a client must treat the annotations of a tool as untrusted unless they come from trusted servers.
 * Your agent runner consults the manifest before constructing action plans.
 * Flag any attempt to chain tools that would recreate the lethal trifecta.
 * Group tools by capability class (fs, web, runtime, memory) and assign profiles (minimal, coding, messaging) to prevent mixing.
@@ -20722,9 +20753,9 @@ function validateToolChain(tools: string[]): boolean {
 
 ## Problem
 
-Coding agents often underutilize specialized tools (e.g., compilers, linters, test runners) when left to optimize only for final task success. They default to "thinking" tokens—generating internal chain-of-thought—instead of invoking external tools, which can slow down development and lead to suboptimal code outputs.
+Coding agents often underutilize specialized tools (for example, compilers, linters, test runners) when left to optimize only for final task success. They default to "thinking" tokens—generating internal chain-of-thought—instead of invoking external tools, which can slow down development and lead to suboptimal code outputs.
 
-- Reasoning models trained in the R1 style are, as the source talk puts it, single-turn reasoners that are not yet general-purpose agents: they reason in thinking tokens by default and do not reliably reach for tools unless the reward structure makes tool use pay off.
+- Reasoning models trained in the R1 style are, as the source talk puts it, single-turn reasoners that are not yet general-purpose agents. In the reading of the author of this pattern, they reason in thinking tokens by default and do not reliably reach for tools unless the reward structure makes tool use pay off.
 - Without intermediate incentives, the agent has no incentive to write code, compile, or run tests until the very end.
 - Sparse final rewards provide insufficient signal for learning optimal tool-use patterns across multi-step episodes.
 
@@ -20742,7 +20773,7 @@ Provide **dense, shaped rewards** for every intermediate tool invocation that co
 
 **2. Episode-Level Aggregation**
 - Sum intermediate rewards to form a cumulative "coding progress" score.
-- Combine with final reward (e.g., full test suite pass or PR merge) to guide policy updates.
+- Combine with final reward (for example, full test suite pass or PR merge) to guide policy updates.
 - Use turn-level credit assignment to attribute rewards correctly across multi-step tool sequences.
 
 **3. Policy Update Mechanism**
@@ -20769,9 +20800,9 @@ trajectory.append((state, action, tool_output, local_reward))
 
 **Currency (December 2026):** No page that the review read tests per-tool reward shaping on a current frontier model. Sources of 2026 support dense rewards for models that you train: a preprint finds that smaller models benefit from staged rewards, and a report scores a 122B terminal agent by its passing assertions. The results that report numbers take their signal from execution or from the probability of the right answer, not from a hand-tuned reward for each tool. A guide of July 2026 gives shaped tool rewards only as an example and warns that too much shaping teaches the model to optimize the checklist instead of the task. The pattern earns its cost when you train a model that you host and each intermediate signal measures real progress. Sources: [Demystifying Reinforcement Learning for Long-Horizon Tool-Using Agents: A Comprehensive Recipe](https://arxiv.org/abs/2603.21972) (2026-03-23); [T1: Terminal Agent Reinforcement Learning for Long-Horizon Tasks](https://jyyang26.github.io/t1) (2026-09-08); [Mastering Agentic Techniques: AI Agent Reinforcement Learning](https://developer.nvidia.com/blog/mastering-agentic-techniques-ai-agent-reinforcement-learning) (2026-07-01); [Information Gain-based Policy Optimization: A Simple and Effective Approach for Multi-Turn Search Agents](https://arxiv.org/abs/2510.14967) (2025-10-16).
 
-- **Instrumentation:** Wrap tool calls (e.g., `compile()`, `run_linter()`, `pytest`) with functions that return a binary or graded success signal.
-- **Hyperparameter Tuning:** Adjust reward magnitudes so that the agent does not "overfit" to one tool (e.g., getting lint rewards repeatedly without actual functionality).
-- **Curriculum Design:** Start with simpler tasks (e.g., "fix one failing test") to collect early positive signals and gradually scale to multi-file refactors.
+- **Instrumentation:** Wrap tool calls (for example, `compile()`, `run_linter()`, `pytest`) with functions that return a binary or graded success signal.
+- **Hyperparameter Tuning:** Adjust reward magnitudes so that the agent does not "overfit" to one tool (for example, getting lint rewards repeatedly without actual functionality).
+- **Curriculum Design:** Start with simpler tasks (for example, "fix one failing test") to collect early positive signals and gradually scale to multi-file refactors.
 - **Multi-Criteria Grading:** Use weighted combinations of correctness, format, tool-use quality, and efficiency to prevent reward hacking.
 - **RLAIF for Scalability:** Consider AI-generated feedback (vs. human labels) for cost-effective reward signal generation at scale.
 
@@ -20782,7 +20813,7 @@ trajectory.append((state, action, tool_output, local_reward))
   - **Tool Adoption:** Encourages the agent to learn how and when to invoke compilers and test runners.
 - **Cons/Considerations:**
   - **Reward Engineering Overhead:** Requires careful design and maintenance of reward functions for each tool.
-  - **Potential Overfitting:** The agent may game intermediate rewards (e.g., repeatedly running lint without changing code); dense process rewards carry a documented hacking risk — see [Anti-Reward-Hacking Grader Design](anti-reward-hacking-grader-design.md) before shipping dense rewards.
+  - **Potential Overfitting:** The agent may game intermediate rewards (for example, repeatedly running lint without changing code); dense process rewards carry a documented hacking risk — see [Anti-Reward-Hacking Grader Design](anti-reward-hacking-grader-design.md) before shipping dense rewards.
 
 Distinct from [Agent Reinforcement Fine-Tuning (Agent RFT)](agent-reinforcement-fine-tuning.md), the umbrella training loop this fits into, and from [Parallel Tool Call Learning](parallel-tool-call-learning.md), which rewards call batching specifically: this pattern is about per-tool-type reward shaping.
 
@@ -21027,7 +21058,7 @@ on turn_end(item):
 - **Most Valuable Findings:**
   - The write-back half is already normative guidance for a major tracker vendor. Linear instructs agent developers: "If your agent is delegated by a human to work on an issue that is not in a `started`, `completed`, or `canceled` status type, move the issue to the first status in `started` when your agent begins work."
   - The tracker item as the unit of agent dispatch is shipping at scale: GitHub's coding agent works from an assigned issue and "can open one pull request per task" — a per-item idempotency bound, which is the same constraint this pattern enforces with a claim.
-  - The level-triggered principle itself is load-bearing and long-validated in control planes outside agent systems, stated explicitly in the Kubernetes architecture design proposals and implemented by every Kubernetes controller.
+  - The level-triggered principle itself is long-validated in control planes outside agent systems, stated explicitly in the Kubernetes architecture design proposals and implemented by every Kubernetes controller.
 - **Unverified / Unclear:**
   - No published longitudinal comparison of edge-triggered versus level-triggered agent dispatch (lost-task rate, duplicate rate, mean recovery time). The reliability argument here is structural, not measured.
   - Vendor implementations above adopt the write-back half without publicly documenting whether dispatch itself is reconciled or event-driven, so they corroborate the shape rather than the whole loop.
@@ -21220,8 +21251,8 @@ Implement a directed, signed vouch graph where each edge is a cryptographically 
 
 **Core components:**
 
-1. **Agent identity:** Each agent holds a keypair (e.g., Ed25519) and derives a decentralized identifier from the public key.
-2. **Vouch:** A signed statement from agent A asserting trust in agent B, optionally scoped (e.g., "I trust B for code review" vs. general trust).
+1. **Agent identity:** Each agent holds a keypair (for example, Ed25519) and derives a decentralized identifier from the public key.
+2. **Vouch:** A signed statement from agent A asserting trust in agent B, optionally scoped (for example, "I trust B for code review" vs. general trust).
 3. **Chain verification:** When agent C encounters unknown agent B, C can trace a chain: C trusts A, A vouched for B. C assigns B a derived trust score that decays with chain length.
 4. **Revocation:** Vouches can be revoked by signing a revocation statement, immediately severing that edge in the trust graph.
 
@@ -21289,10 +21320,10 @@ The key difference from PGP's web of trust: vouch chains carry semantic weight (
 **Prerequisites:**
 - Each agent must have a stable cryptographic identity (keypair + identifier).
 - A registry or gossip protocol for publishing and discovering vouches.
-- Domain-separated signatures to prevent cross-protocol replay (e.g., prefix vouch messages with `vouch:` before signing).
+- Domain-separated signatures to prevent cross-protocol replay (for example, prefix vouch messages with `vouch:` before signing).
 
 **Implementation steps:**
-1. Define your identity scheme (DID, public key hash, etc.).
+1. Define your identity scheme (DID, a hash of the public key, and so on).
 2. Implement vouch creation: agent signs a statement binding its identity to the target's identity.
 3. Implement chain traversal: given a target, find paths through the vouch graph back to trusted roots.
 4. Choose decay parameters based on your trust requirements (higher decay = more conservative).
@@ -21304,7 +21335,7 @@ The key difference from PGP's web of trust: vouch chains carry semantic weight (
   - No central authority required — trust emerges from the network.
   - Auditable — every trust decision can be traced back through the chain.
   - Graceful degradation — losing one node only affects agents that depended on that specific chain.
-  - Composable with other trust signals (reputation scores, behavioral history, etc.).
+  - Composable with other trust signals (reputation scores, behavioral history, and so on).
 
 - **Cons:**
   - Cold-start problem — new agents have no vouches and therefore zero derived trust.
@@ -21776,7 +21807,7 @@ When agents can modify policy/constitution text, safety regressions can be intro
 Store the constitution in a **version-controlled, signed repository**:
 
 - YAML/TOML rules live in Git for automated rule enforcement; natural language principles guide LLM-based evaluation.
-- Each commit is signed (e.g., Sigstore); CI runs automated policy checks.
+- Each commit is signed (for example, Sigstore); CI runs automated policy checks.
 - Only commits signed by approved reviewers or automated tests are merged.
 - The agent can *propose* changes, but a gatekeeper merges them.
 - Use semantic versioning: MAJOR for core safety principle changes, MINOR for additions, PATCH for clarifications.
@@ -22787,11 +22818,11 @@ sequenceDiagram
 
 ## References
 
-- [NIST SP 800-207: Zero Trust Architecture](https://csrc.nist.gov/publications/detail/sp/800-207/final)
+- [NIST SP 800-207: Zero Trust Architecture](https://csrc.nist.gov/pubs/sp/800/207/final)
 - Beurer-Kellner et al. (2025). "Design Patterns for Securing LLM Agents against Prompt Injections" [arXiv:2506.08837](https://doi.org/10.48550/arXiv.2506.08837)
 - Greshake et al. (2023). "Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications" [arXiv:2302.12173](https://doi.org/10.48550/arXiv.2302.12173)
 - [SPIFFE/SPIRE](https://spiffe.io/) and the [CNCF project page](https://www.cncf.io/projects/spiffe/) — graduated 2022-08-23
 - [Microsoft Agent Governance Toolkit](https://github.com/microsoft/agent-governance-toolkit) — includes the AgentMesh component as one part of a broader governance toolkit
-- [A2A Protocol](https://github.com/a2aproject/A2A) — inter-agent protocol; formalizing authorization schemes in the AgentCard is on its roadmap, not shipped
+- [A2A Protocol](https://a2a-protocol.org/latest/specification/) — inter-agent protocol; specification 1.0.0 defines the security schemes, the security requirements, and the signatures of the AgentCard
 - Adjacent pattern: [Transitive Vouch-Chain Trust](transitive-vouch-chain-trust.md) — derives trust from signed vouches between peers rather than verifying a cryptographic identity on every request
 - Adjacent pattern: [Soulbound Identity Verification](soulbound-identity-verification.md) — binds identity to a non-transferable credential for continuity, complementing per-request verification here

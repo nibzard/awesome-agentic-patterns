@@ -29,7 +29,7 @@ anti_signals:
 domains:
   - coding
   - ops
-updated_at: '2026-09-26'
+updated_at: '2026-12-16'
 last_reviewed: '2026-12-15'
 review_verdict: 'confirmed'
 ---
@@ -136,7 +136,7 @@ graph TD
 **Cons:**
 
 - **Labelling is real work**, and disagreements about what a prompt "should" route to are common and legitimate.
-- **Costs model calls.** One run per row, times replicates — the pilot above ran ~$0.06/row on a small model. Cheap per row, not free per catalog.
+- **Costs model calls.** One run per row, times replicates. The pilot above ran on one small model. Cheap per row, not free per catalog.
 - **Non-deterministic**, so only the aggregate is trustworthy; a single flipped row means nothing.
 - **Version-bound.** Numbers move with the model, so a threshold is a regression guard, not an absolute quality score.
 - **Quadratic-ish reporting.** N skills × M rows produces a lot of cells; it needs a confusion view to be readable.

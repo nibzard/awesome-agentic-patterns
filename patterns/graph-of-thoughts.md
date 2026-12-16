@@ -9,7 +9,7 @@ tags: [reasoning, graph-based, problem-solving, thought-exploration, backtrackin
 summary: "Represents reasoning as a directed graph of thoughts so the model can branch, aggregate, refine, and revisit reasoning paths"
 signals: ["Problems need several solution approaches merged into one", "Early decisions may need revision based on later insights", "Reasoning steps have interdependencies that do not fit a chain or tree", "A small, open-source, or older model does the reasoning, and a program can score and merge the partial solutions"]
 anti_signals: ["Straightforward problems with a single viable solution path, or branches that never need to recombine", "Compute is limited, since cost is much higher than linear reasoning and the gains can be unstable", "The model thinks by default, as current Claude models do: raise the effort before you add scripted reasoning"]
-updated_at: "2026-12-14"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-12"
 review_verdict: "scoped"
 ---
@@ -140,7 +140,7 @@ Use simpler approaches (CoT, ToT) for:
 - More expressive than linear or tree-based approaches
 - **Flexibility**: Can represent complex, non-linear reasoning patterns
 - **Reusability**: Thoughts can be referenced and built upon multiple times
-- **Robustness**: Multiple paths to solution increase success probability
+- **Reliability**: Multiple paths to solution increase success probability
 - **Insight Aggregation**: Combines best aspects of different reasoning paths
 
 **Cons:**

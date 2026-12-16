@@ -18,14 +18,14 @@ id: multi-platform-communication-aggregation
 summary: "Queries every communication platform in parallel through adapters that share one schema, then merges, deduplicates, and ranks the results"
 signals: ["Users search for messages without knowing which platform holds them", "A platform has no connector, so you write an adapter with search support for it", "Cross-platform audit or compliance searches, where you want a merge that you can reproduce"]
 anti_signals: ["All communication is on one platform", "Privacy rules do not allow aggregating data across platforms", "Your platforms have connectors in claude.ai, and Enterprise Search (Team and Enterprise plans) can search them for you"]
-updated_at: '2026-12-15'
+updated_at: '2026-12-16'
 last_reviewed: '2026-12-15'
 review_verdict: 'changed'
 ---
 
 ## Problem
 
-Users communicate across multiple platforms (email, Slack, iMessage, etc.) and need to search for information that might exist in any of them. Searching each platform manually is slow and error-prone. An agent tasked with "find what X said about Y" must know which platform to check—or check all of them.
+Users communicate across multiple platforms (email, Slack, iMessage, and so on) and need to search for information that might exist in any of them. Searching each platform manually is slow and error-prone. An agent tasked with "find what X said about Y" must know which platform to check—or check all of them.
 
 ## Solution
 
@@ -133,8 +133,8 @@ Results presented in unified table, grouped by platform.
 
 ## References
 
-* Sub-Agent Spawning pattern for parallel execution
-* LLM Map-Reduce pattern for result aggregation
+* [Sub-Agent Spawning](sub-agent-spawning.md) pattern for parallel execution
+* [LLM Map-Reduce Pattern](llm-map-reduce-pattern.md) for result aggregation
 * **Academic**: Shokouhi, M., & Si, L. (2011). *Federated Search*. Foundations and Trends in Information Retrieval 5(1), 1-102 - the standard survey of federated search; the earlier "Callan (2020)" citation in this file could not be found in any index and has been removed
 * Practitioner-contributed: the aggregation design and the `/search-all` skill example come from the author's personal Claude Code skill setup; Anthropic documents no such built-in skill, and the source repository below is the CLI the skill runs in, not a description of this pattern
 

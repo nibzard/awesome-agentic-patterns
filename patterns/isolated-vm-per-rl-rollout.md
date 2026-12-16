@@ -23,7 +23,7 @@ summary: >-
   access.
 signals: ["RL training runs many parallel rollouts of an agent with shell or other stateful tools", "One rollout's side effects could corrupt another rollout's reward", "Infrastructure can handle bursts of hundreds of VMs or containers"]
 anti_signals: ["Tools are read-only or stateless, so shared infrastructure is safe", "Budget or provider quotas cannot support one VM per concurrent rollout", "State can live in a database keyed by rollout ID with no filesystem tools"]
-updated_at: '2026-12-14'
+updated_at: '2026-12-16'
 last_reviewed: '2026-12-14'
 review_verdict: 'confirmed'
 ---
@@ -173,7 +173,7 @@ The Cognition case study remains the primary narrative source (the video's host 
 
 - **Cost**: 100s of VMs running simultaneously can be expensive
 - **Provisioning time**: VM startup adds latency (containers are faster)
-- **Complexity**: Requires robust infrastructure and monitoring
+- **Complexity**: Requires reliable infrastructure and monitoring
 - **Scaling limits**: Cloud provider quotas may limit concurrent VMs
 - **Failure modes**: Infrastructure issues can cause training collapse
 

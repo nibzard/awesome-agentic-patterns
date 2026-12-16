@@ -9,7 +9,7 @@ tags: [payments, micropayments, x402, http-402, agent-commerce, tool-use, budget
 summary: "Server returns an HTTP 402 price quote before doing work, and the agent pays the exact amount only if it fits its budget cap"
 signals: ["Agent buys small, bounded capabilities from unknown providers mid-task", "Buyer has a funded wallet and a hard per-task budget", "No human is available to sign up for API keys"]
 anti_signals: ["Buyers are people who can register and hold API keys", "Agent has no funded wallet", "Work needs refunds or dispute handling after settlement"]
-updated_at: "2026-12-14"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-12"
 review_verdict: "contested"
 ---
@@ -32,7 +32,7 @@ Invert the request flow using the long-dormant **HTTP 402 (Payment Required)** s
 
 - **Provider server** — exposes a capability endpoint. Verifies payment authorization before work and settles before releasing the deliverable; may choose a settlement-first policy.
 - **Buying agent** — holds a chain wallet and a task-level budget. Will not pay above a price cap.
-- **Settlement layer** — a blockchain (e.g., USDC on Base) and optionally a facilitator service that verifies/settles payments so neither side writes chain code.
+- **Settlement layer** — a blockchain (for example, USDC on Base) and optionally a facilitator service that verifies/settles payments so neither side writes chain code.
 
 **Flow:**
 
@@ -100,10 +100,10 @@ The contract has three properties that make it work between strangers:
 **Currency (December 2026):** The pattern names no model, and no page that this review opened tests it on a model. The flow holds: x402 is an open standard of the x402 Foundation, a project of the Linux Foundation with 40 members at its launch on 2026-07-14. The default payment client of the reference software development kits (SDKs) enforced no spending limit before 2026-08-18. TRM Labs puts the share that appears to be agentic at 0.6% to 7.5% of the screened x402 commerce. The pattern earns its cost when the buyer keeps its cap outside the model and outside any default of an SDK, and the provider sells a capability that agents seek. Sources: [Linux Foundation Announces Operational Launch of x402 Foundation to Standardize Internet-Native Payments for AI Agents and Applications](https://linuxfoundation.org/press/linux-foundation-announces-operational-launch-of-x402-foundation-to-standardize-internet-native-payments-for-ai-agents-and-applications) (2026-07-14); [x402 Agent-Payment SDK Flaws: Uncapped Spending and Silent Fixes](https://labs.cloudsecurityalliance.org/research/csa-research-note-x402-agent-payment-sdk-flaws-20261025-csa) (2026-10-25); [Who’s Actually Paying? Measuring AI Agent Payments Onchain](https://www.trmlabs.com/trm-tech-blog/whos-actually-paying-measuring-ai-agent-payments-onchain) (2026-09-09).
 
 - Use it when a capability decomposes into small, bounded, independently priced units (one summary, one extraction, one report) and buyers are programs rather than people.
-- Provider-side prerequisites: a deterministic pricing function, a wallet for receiving, and either a facilitator integration or your own on-chain verification step. Publish a well-known manifest describing endpoints and prices so indexers can list you.
+- Provider-side prerequisites: a deterministic pricing function, a wallet for receiving, and either a facilitator integration or your own on-chain verification step. Publish a machine-readable list of your endpoints and prices, and add it to a directory of x402 services, so indexers can list you.
 - Buyer-side prerequisites: a funded wallet, a hard per-task budget, and a per-call price cap passed alongside every purchase decision — never let the model decide spending policy inline without guardrails.
 - Implementation considerations: include an expiry in challenges; bind a durable operation id to the request and payment, cache the deliverable, and make settlement and fulfillment idempotent or reconcilable (retries must not double-charge or repeat work); return structured errors when settlement fails so agents can re-probe instead of crashing.
-- A human-in-the-loop variant works when wallets aren't available: keep the same 402-first contract but route settlement through an asynchronous storefront (e.g., a GitHub issue verified against the chain), which preserves quote-before-work while a human executes the transfer.
+- A human-in-the-loop variant works when wallets aren't available: keep the same 402-first contract but route settlement through an asynchronous storefront (for example, a GitHub issue verified against the chain), which preserves quote-before-work while a human executes the transfer.
 
 ## Trade-offs
 

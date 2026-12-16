@@ -7,7 +7,6 @@ category: "Learning & Adaptation"
 source: "https://github.com/maxbaluev/accreted-intelligence"
 tags: [commitment-ledger, outcome-feedback, agent-memory, credit-assignment, reality-gating]
 summary: "Records agent promises and credits retrieved memory only after an externally verifiable outcome settles."
-maturity: early
 complexity: medium
 effort: days
 impact: high
@@ -17,7 +16,7 @@ prerequisites: ["Persistent ledger", "Outcome verifier", "Memory retrieval prove
 related: ["episodic-memory-retrieval-injection", "memory-reinforcement-learning-memrl", "incident-to-eval-synthesis"]
 tools: ["memory-store", "verifier", "ledger"]
 domains: ["coding", "research", "operations"]
-updated_at: "2026-12-14"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-12"
 review_verdict: "scoped"
 ---
@@ -122,5 +121,6 @@ Common applications:
 - AccInt uses this pattern as an implementation example: https://github.com/maxbaluev/accreted-intelligence (closed-source engine; self-reported results)
 - Reflexion: Language Agents with Verbal Reinforcement Learning: https://arxiv.org/abs/2303.11366
 - MemRL: Self-Evolving Agents via Runtime Reinforcement Learning on Episodic Memory: https://arxiv.org/abs/2601.03192 - independent evidence that reinforcement learning on episodic memory is an active technique: MemRL identifies high-utility strategies through environmental feedback. Distinct from [Memory Reinforcement Learning (MemRL)](memory-reinforcement-learning-memrl.md), which learns utility scores inside one memory system: this pattern's contribution is the commitment ledger and provenance tiers that gate when credit may be applied.
+- MemGuard: Persisting Verifier Signals for LLM-Agent Memory Governance: https://aclanthology.org/2026.emnlp-main.423/ - independent implementation of verifier signals that stay attached to memory: MemGuard keeps the output of a verifier as persistent lifecycle metadata (October 2026)
 - SWE-bench: Can Language Models Resolve Real-World GitHub Issues?: https://arxiv.org/abs/2310.06770
 - Google SRE Book, Postmortem Culture: https://sre.google/sre-book/postmortem-culture/

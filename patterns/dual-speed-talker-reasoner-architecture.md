@@ -19,7 +19,7 @@ anti_signals:
 evidence_grade: medium
 related: ["oracle-and-worker-multi-model", "multi-model-orchestration-for-complex-edits", "budget-aware-model-routing-with-hard-cost-caps", "seamless-background-to-foreground-handoff"]
 domains: ["coaching", "customer-support", "coding"]
-updated_at: "2026-12-15"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-15"
 review_verdict: "changed"
 ---
@@ -96,7 +96,7 @@ async def reasoner(utterance, turn, cancel):
 
 1. **Write the belief schema first.** Give each field a name and a type: goal, facts, plan, phase, open questions. If the schema is not clear, the split is not ready.
 2. **Assign one writer to each record.** The Reasoner writes the belief. The Talker writes the dialogue history. A late write must never overwrite a field that the other role owns.
-3. **Keep the Talker off the tool path.** Make one generation per turn. If the reply needs a tool, the Talker says that it will check, and the Reasoner runs the tool.
+3. **Keep the Talker off the tool path.** Make one generation per turn for a text frontend. If the reply needs a tool, the Talker says that it will check, and the Reasoner runs the tool.
 4. **Derive the wait switch from the belief.** Do not wait on each turn "to be safe". Count the share of turns that wait, and watch the latency of the reply.
 5. **Tag each Reasoner run with its turn.** Commit a result only when its turn is the current turn. Cancel the tools of a superseded run, or let a new request join the run in flight.
 6. **Bound the Talker.** Instruct it to state facts and to make commitments only from the belief. When the user asks for a plan and the belief holds no plan, the Talker waits or asks a question.

@@ -12,7 +12,7 @@ anti_signals: ["The task takes one short turn", "No time limit exists and latenc
 evidence_grade: low
 evidence_snapshot: "One vendor documents the mechanism and reports that small agent teams finish sooner with comparable answer quality; no figure is published and no independent replication is documented"
 related: ["context-window-auto-compaction", "sub-agent-spawning", "progressive-autonomy-with-model-evolution"]
-updated_at: "2026-12-12"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-15"
 review_verdict: "confirmed"
 ---
@@ -65,7 +65,7 @@ sequenceDiagram
   - Anthropic reports that Claude Opus 5.5 is "highly responsive to information about elapsed time".
   - In Anthropic's evaluations of small agent teams on research tasks, both signals made teams finish sooner than a single agent without them. Teams with a budget "kept answer quality comparable to the single agent's while finishing considerably sooner".
   - A tighter budget differs from a lower `effort` setting. A lower effort setting reduces the work itself. A budget mostly keeps more agents working in parallel.
-- **Unverified / Unclear:** Anthropic publishes no figure. No independent team has reported a replication, and the effect on other models is not documented.
+- **Unverified / Unclear:** Anthropic publishes no figure. Two preprints of 2026 report related results on other models: timing information from the harness improves the budget adherence of Qwen3.6-27B, and remaining-time updates raise the deal closure of GPT-5.1-chat-latest. No report replicates the result of Anthropic on research teams of agents.
 
 ## How to use it
 

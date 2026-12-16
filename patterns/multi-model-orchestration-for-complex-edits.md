@@ -9,7 +9,7 @@ tags: [multi-model, code-generation, code-editing, retrieval, pipeline, complex-
 summary: "Splits complex code edits across specialized models: a retrieval model gathers context, a large model writes the changes, and smaller models apply them"
 signals: ["Multi-file code edits need broad context plus precise changes", "One phase needs a different model because of cost, speed, or capability, such as a small model on routine steps", "Phases can pass distilled results instead of full history"]
 anti_signals: ["One model finds the context and applies the edits well in one loop", "Team cannot afford to debug a multi-stage pipeline"]
-updated_at: "2026-12-14"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-12"
 review_verdict: "scoped"
 ---
@@ -23,10 +23,10 @@ A single large language model, even if powerful, may not be optimally suited for
 Employ a pipeline or orchestration of multiple AI models, each specialized for different parts of a complex task. Different models excel at different cognitive tasks—specialization beats generalization. For code editing, this could involve:
 
 1.  A **retrieval model** to gather relevant context from the codebase.
-2.  A **large, intelligent generation model** (e.g., Claude 3.5 Sonnet) to understand the user's intent and generate the primary code modifications based on the retrieved context.
+2.  A **large, intelligent generation model** (for example, Claude 3.5 Sonnet) to understand the user's intent and generate the primary code modifications based on the retrieved context.
 3.  Potentially other **custom or smaller models** to assist in applying these generated edits accurately across multiple files or performing fine-grained adjustments.
 
-Pass only distilled conclusions between models, not full conversation histories. This reduces token costs and maintains clean phase boundaries. This approach leverages the strengths of different models in a coordinated fashion to achieve a more robust and effective outcome for complex operations than a single model might achieve alone.
+Pass only distilled conclusions between models, not full conversation histories. This reduces token costs and maintains clean phase boundaries. This approach leverages the strengths of different models in a coordinated fashion to achieve a more resilient and effective outcome for complex operations than a single model might achieve alone.
 
 ## Example
 

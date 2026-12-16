@@ -117,7 +117,7 @@ URL: https://agentic-patterns.com/patterns/authenticated-authority-channel
 Markdown: https://agentic-patterns.com/patterns/authenticated-authority-channel.md
 
 ### autonomous-workflow-agent-architecture
-Autonomous Workflow Agent Architecture: Runs multi-step engineering workflows in containers with tmux sessions, sleep-based monitoring, checkpoints, and context-aware error recovery
+Autonomous Workflow Agent Architecture: Runs multi-step engineering workflows in sandboxed environments with session persistence, a wait strategy, checkpoints, and context-aware error recovery
 URL: https://agentic-patterns.com/patterns/autonomous-workflow-agent-architecture
 Markdown: https://agentic-patterns.com/patterns/autonomous-workflow-agent-architecture.md
 
@@ -367,7 +367,7 @@ URL: https://agentic-patterns.com/patterns/episodic-memory-retrieval-injection
 Markdown: https://agentic-patterns.com/patterns/episodic-memory-retrieval-injection.md
 
 ### evidence-questions-not-verdict-questions
-Evidence Questions, Not Verdict Questions: Never ask the model for allow/ask/block. Ask it narrow, typed, observational questions and let code reduce the answers to the verdict, because the collapsed question is the low-confidence one.
+Evidence Questions, Not Verdict Questions: Never ask the model for allow/ask/block. Ask it narrow, typed, observational questions and let code reduce the answers to the verdict, because, on borderline inputs, the collapsed question is the low-confidence one.
 URL: https://agentic-patterns.com/patterns/evidence-questions-not-verdict-questions
 Markdown: https://agentic-patterns.com/patterns/evidence-questions-not-verdict-questions.md
 
@@ -472,7 +472,7 @@ URL: https://agentic-patterns.com/patterns/incident-to-eval-synthesis
 Markdown: https://agentic-patterns.com/patterns/incident-to-eval-synthesis.md
 
 ### inference-healed-code-review-reward
-Inference-Healed Code Review Reward: Replaces a binary tests-passed reward with a critic that scores correctness, style, performance, and security, explains low scores, and combines them
+Inference-Healed Code Review Reward: Augments a binary tests-passed reward with a critic that scores correctness, style, performance, and security, explains low scores, and combines them
 URL: https://agentic-patterns.com/patterns/inference-healed-code-review-reward
 Markdown: https://agentic-patterns.com/patterns/inference-healed-code-review-reward.md
 
@@ -857,7 +857,7 @@ URL: https://agentic-patterns.com/patterns/spectrum-of-control-blended-initiativ
 Markdown: https://agentic-patterns.com/patterns/spectrum-of-control-blended-initiative.md
 
 ### static-service-manifest-for-agents
-Static Service Manifest for Agents: Serves a static llms.txt or agent.json file at a well-known URL that lists services, auth, and limits so agents can plan before they call
+Static Service Manifest for Agents: Serves a static llms.txt or JSON manifest file at a well-known URL that lists services, auth, and limits so agents can plan before they call
 URL: https://agentic-patterns.com/patterns/static-service-manifest-for-agents
 Markdown: https://agentic-patterns.com/patterns/static-service-manifest-for-agents.md
 

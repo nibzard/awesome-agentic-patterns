@@ -9,7 +9,7 @@ tags: [governance, audit-trail, compliance, cryptographic-signing, policy-enforc
 summary: "Middleware checks each tool call against a policy file, then signs a receipt of the action with ML-DSA and appends it to a tamper-evident chain"
 signals: ["Regulated environment such as finance, healthcare, or EU AI Act, where a party outside your team must verify what an agent did", "You must prove what an agent did and whether it stayed within policy", "A signer or receipt issuer can run outside the reach of the agent, on another OS user or host", "The integration of the framework can block a call before it runs, when the policy check must come before execution"]
 anti_signals: ["Per-call signing latency is not acceptable", "You cannot manage signing keys or store receipts that grow with activity", "The agent can reach the signing key, or the signer runs under the account of the agent, because the chain then proves nothing against the agent"]
-updated_at: "2026-12-15"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-15"
 review_verdict: "scoped"
 ---
@@ -33,7 +33,7 @@ The governance layer operates as middleware that wraps the agent tool-calling in
 - **Evidence Grade:** medium
 - **Most Valuable Findings:**
   - SCITT architecture (IETF RFC 9943, June 2026) defines signed statements in an append-only transparency ledger for supply chain integrity; RFC 9334 is the remote attestation (RATS) architecture, and Internet-Drafts of 2026 profile SCITT for AI-agent action receipts
-  - OWASP's Agentic AI Threats and Mitigations guide (February 2025) covers logging and traceability as part of agent security hygiene, though neither it nor the OWASP Top 10 for Agentic Applications (ASI01-ASI10) lists lack of an audit trail as a named top vulnerability
+  - OWASP's Agentic AI Threats and Mitigations guide (Version 1.1, December 2025) names "Repudiation & Untraceability" as threat T8 and asks for cryptographically signed and immutable logs, though the OWASP Top 10 for Agentic Applications (ASI01-ASI10) does not list the lack of an audit trail as a named vulnerability
 - **Unverified / Unclear:** Long-term storage and verification overhead at scale needs more production data
 
 ## How to use it
@@ -47,7 +47,7 @@ The governance layer operates as middleware that wraps the agent tool-calling in
 
 ## Trade-offs
 
-- **Pros:** Tamper-evident audit trail, policy enforcement before execution, quantum-safe signatures, framework-agnostic
+- **Pros:** Tamper-evident audit trail, policy enforcement before execution, quantum-safe signatures, works with 29 integrations
 - **Cons:** Adds latency to each tool call (signing overhead), requires key management, receipt storage grows linearly with agent activity
 
 ## References
