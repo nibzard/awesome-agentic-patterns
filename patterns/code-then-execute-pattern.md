@@ -23,7 +23,7 @@ Free-form plan-and-act loops are difficult to audit because critical control dec
 Have the LLM output a **sandboxed program or DSL script**:
 
 1. LLM writes code that calls tools and untrusted-data processors.
-2. Static checker/Taint engine verifies flows (e.g., no tainted var to `send_email.recipient`).
+2. Static checker/Taint engine verifies flows (for example, no tainted var to `send_email.recipient`).
 3. Interpreter runs the code in a locked sandbox.
 
 The key shift is to move from "reasoning about actions" to "compiling actions" into an inspectable artifact. Once actions are code, policy engines and static analyzers can enforce data-flow rules before execution.

@@ -10,7 +10,7 @@ summary: "Builds a graph of signed vouches between agents and derives trust in a
 signals: ["Agents from different operators must collaborate without a central authority", "Agents must decide how much to trust previously unknown agents", "Each agent can hold a stable cryptographic keypair"]
 anti_signals: ["A trusted central registry already covers all agents", "New agents need trust at once with no vouches (cold start)", "Identities are cheap to create and Sybil attacks are a risk"]
 evidence_grade: low
-updated_at: "2026-12-15"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-15"
 review_verdict: "unverified"
 ---
@@ -32,8 +32,8 @@ Implement a directed, signed vouch graph where each edge is a cryptographically 
 
 **Core components:**
 
-1. **Agent identity:** Each agent holds a keypair (e.g., Ed25519) and derives a decentralized identifier from the public key.
-2. **Vouch:** A signed statement from agent A asserting trust in agent B, optionally scoped (e.g., "I trust B for code review" vs. general trust).
+1. **Agent identity:** Each agent holds a keypair (for example, Ed25519) and derives a decentralized identifier from the public key.
+2. **Vouch:** A signed statement from agent A asserting trust in agent B, optionally scoped (for example, "I trust B for code review" vs. general trust).
 3. **Chain verification:** When agent C encounters unknown agent B, C can trace a chain: C trusts A, A vouched for B. C assigns B a derived trust score that decays with chain length.
 4. **Revocation:** Vouches can be revoked by signing a revocation statement, immediately severing that edge in the trust graph.
 
@@ -101,10 +101,10 @@ The key difference from PGP's web of trust: vouch chains carry semantic weight (
 **Prerequisites:**
 - Each agent must have a stable cryptographic identity (keypair + identifier).
 - A registry or gossip protocol for publishing and discovering vouches.
-- Domain-separated signatures to prevent cross-protocol replay (e.g., prefix vouch messages with `vouch:` before signing).
+- Domain-separated signatures to prevent cross-protocol replay (for example, prefix vouch messages with `vouch:` before signing).
 
 **Implementation steps:**
-1. Define your identity scheme (DID, public key hash, etc.).
+1. Define your identity scheme (DID, a hash of the public key, and so on).
 2. Implement vouch creation: agent signs a statement binding its identity to the target's identity.
 3. Implement chain traversal: given a target, find paths through the vouch graph back to trusted roots.
 4. Choose decay parameters based on your trust requirements (higher decay = more conservative).
@@ -116,7 +116,7 @@ The key difference from PGP's web of trust: vouch chains carry semantic weight (
   - No central authority required — trust emerges from the network.
   - Auditable — every trust decision can be traced back through the chain.
   - Graceful degradation — losing one node only affects agents that depended on that specific chain.
-  - Composable with other trust signals (reputation scores, behavioral history, etc.).
+  - Composable with other trust signals (reputation scores, behavioral history, and so on).
 
 - **Cons:**
   - Cold-start problem — new agents have no vouches and therefore zero derived trust.

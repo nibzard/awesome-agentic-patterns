@@ -74,7 +74,7 @@ graph LR
 
 - **Pros:**
   - Eliminates a whole class of chain-of-thought-leak bugs instead of patching leaks one at a time.
-  - Robust to model and version changes, because it relies on the provider's event type rather than fragile reasoning delimiters.
+  - Resilient to model and version changes, because it relies on the provider's event type rather than fragile reasoning delimiters.
   - Single point of enforcement; keeps memory and artifacts clean and smaller.
 - **Cons:**
   - Depends on the provider labeling channels correctly; a mislabeled chunk defeats it.

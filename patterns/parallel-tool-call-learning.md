@@ -182,7 +182,7 @@ def analyze_parallelization(tool_trace):
 - [ ] Tool infrastructure supports concurrent requests (async, multiple workers)
 - [ ] Each tool can handle being called multiple times in parallel safely
 - [ ] Monitoring tracks parallelization metrics (calls per batch, rounds per rollout)
-- [ ] Reward function doesn't penalize parallelization (e.g., per-tool-call costs)
+- [ ] Reward function doesn't penalize parallelization (for example, per-tool-call costs)
 - [ ] Training data has variance in tool call patterns
 - [ ] Optional: Latency-aware reward shaping to encourage parallelization
 - [ ] Load testing confirms infrastructure can handle burst parallelism

@@ -28,7 +28,7 @@ LLM-based detection alone is unreliable for these threats: adversaries can craft
 Maintain a library of deterministic regex-based rules, each targeting a specific threat pattern observed in real-world agent attacks. These rules run against tool descriptions, tool call arguments, tool responses, and skill definition files before the agent processes them.
 
 Each rule specifies:
-- A threat category (e.g., prompt injection, data exfiltration, privilege escalation)
+- A threat category (for example, prompt injection, data exfiltration, privilege escalation)
 - One or more regex patterns matching known attack signatures
 - Severity level and recommended action (block, warn, log)
 - Test cases for both true positives and false positives
@@ -82,7 +82,7 @@ The key insight is layered defense: deterministic rules catch known patterns che
 - **Unverified / Unclear:**
   - No public benchmark evaluation of recall or precision for this rule set exists; an earlier revision of this file cited PINT benchmark numbers that do not trace to any published source, and they have been removed.
   - Recall on novel attack patterns not yet captured by rules is unknown.
-  - Effectiveness against adversarial evasion techniques (e.g., encoding variations, Unicode obfuscation) has not been systematically benchmarked.
+  - Effectiveness against adversarial evasion techniques (for example, encoding variations, Unicode obfuscation) has not been systematically benchmarked.
 
 ## How to use it
 
@@ -121,7 +121,7 @@ The key insight is layered defense: deterministic rules catch known patterns che
   - Recall is inherently limited by the rule library's coverage
   - May produce false positives on legitimate content that resembles attack patterns
   - Requires ongoing maintenance as the threat landscape evolves
-  - Pattern matching cannot understand semantic intent (e.g., distinguishing a legitimate base64 string from an exfiltration payload)
+  - Pattern matching cannot understand semantic intent (for example, distinguishing a legitimate base64 string from an exfiltration payload)
 
 ## References
 

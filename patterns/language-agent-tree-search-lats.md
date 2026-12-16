@@ -9,7 +9,7 @@ tags: [search, monte-carlo, tree-search, reasoning, planning, reflection, evalua
 summary: "Runs Monte Carlo Tree Search over reasoning steps, with the LLM generating candidate actions and scoring partial solutions to pick the best path"
 signals: ["Task needs multi-step planning with many possible solution paths", "A test or a checker verifies each candidate solution", "Linear ReAct or reflection loops get stuck in dead ends", "The budget allows many LLM calls for one task"]
 anti_signals: ["Task is simple or linear, or the application is cost-sensitive", "Real-time response is required", "Only the model itself can score a branch: for a Claude model, try a higher effort level first"]
-updated_at: "2026-12-14"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-12"
 review_verdict: "scoped"
 ---
@@ -117,7 +117,7 @@ class LATSAgent:
 - **Better Performance**: Outperforms ReACT, Reflexion, and Tree of Thoughts on complex reasoning tasks
 - **Strategic Exploration**: Balances exploration of new paths with exploitation of promising ones
 - **Self-Improving**: Uses reflection to learn which paths are more promising
-- **Robust**: Less likely to get stuck in dead ends compared to linear approaches
+- **Resilient**: Less likely to get stuck in dead ends compared to linear approaches
 
 ## How to use it
 

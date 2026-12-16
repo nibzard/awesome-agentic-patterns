@@ -22,7 +22,7 @@ A spec fixes that at the start, but it introduces a second problem. Even in spec
 
 ## Solution
 
-Adopt a **spec-first workflow** in which a formal specification file (e.g., Markdown, OpenAPI, JSON Schema) is the agent's *primary* input and source of truth, and then keep that spec executable for the life of the project.
+Adopt a **spec-first workflow** in which a formal specification file (for example, Markdown, OpenAPI, JSON Schema) is the agent's *primary* input and source of truth, and then keep that spec executable for the life of the project.
 
 - **Parse spec** → agent builds an explicit task graph.
 - **Scaffold** project structure & stub code straight from the spec.

@@ -94,7 +94,7 @@ graph TD
 - **Per-conversation tracking:** Denial counters reset at session start. No state persists across conversations.
 - **Subagent isolation:** Subagents maintain their own local denial tracking since their state writes may be no-ops in the parent.
 - **Configurable thresholds:** Different tools may warrant different thresholds. Shell access might escalate after 2 denials; file reads after 5.
-- **Combine with permission tiers:** Pair with a multi-layer permission system so that escalation grants the minimum viable scope (e.g., allow Bash but only for read-only commands).
+- **Combine with permission tiers:** Pair with a multi-layer permission system so that escalation grants the minimum viable scope (for example, allow Bash but only for read-only commands).
 
 **When to apply:**
 

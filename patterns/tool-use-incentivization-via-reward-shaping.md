@@ -16,7 +16,7 @@ review_verdict: "scoped"
 
 ## Problem
 
-Coding agents often underutilize specialized tools (e.g., compilers, linters, test runners) when left to optimize only for final task success. They default to "thinking" tokens—generating internal chain-of-thought—instead of invoking external tools, which can slow down development and lead to suboptimal code outputs.
+Coding agents often underutilize specialized tools (for example, compilers, linters, test runners) when left to optimize only for final task success. They default to "thinking" tokens—generating internal chain-of-thought—instead of invoking external tools, which can slow down development and lead to suboptimal code outputs.
 
 - Reasoning models trained in the R1 style are, as the source talk puts it, single-turn reasoners that are not yet general-purpose agents. In the reading of the author of this pattern, they reason in thinking tokens by default and do not reliably reach for tools unless the reward structure makes tool use pay off.
 - Without intermediate incentives, the agent has no incentive to write code, compile, or run tests until the very end.
@@ -36,7 +36,7 @@ Provide **dense, shaped rewards** for every intermediate tool invocation that co
 
 **2. Episode-Level Aggregation**
 - Sum intermediate rewards to form a cumulative "coding progress" score.
-- Combine with final reward (e.g., full test suite pass or PR merge) to guide policy updates.
+- Combine with final reward (for example, full test suite pass or PR merge) to guide policy updates.
 - Use turn-level credit assignment to attribute rewards correctly across multi-step tool sequences.
 
 **3. Policy Update Mechanism**
@@ -63,9 +63,9 @@ trajectory.append((state, action, tool_output, local_reward))
 
 **Currency (December 2026):** No page that the review read tests per-tool reward shaping on a current frontier model. Sources of 2026 support dense rewards for models that you train: a preprint finds that smaller models benefit from staged rewards, and a report scores a 122B terminal agent by its passing assertions. The results that report numbers take their signal from execution or from the probability of the right answer, not from a hand-tuned reward for each tool. A guide of July 2026 gives shaped tool rewards only as an example and warns that too much shaping teaches the model to optimize the checklist instead of the task. The pattern earns its cost when you train a model that you host and each intermediate signal measures real progress. Sources: [Demystifying Reinforcement Learning for Long-Horizon Tool-Using Agents: A Comprehensive Recipe](https://arxiv.org/abs/2603.21972) (2026-03-23); [T1: Terminal Agent Reinforcement Learning for Long-Horizon Tasks](https://jyyang26.github.io/t1) (2026-09-08); [Mastering Agentic Techniques: AI Agent Reinforcement Learning](https://developer.nvidia.com/blog/mastering-agentic-techniques-ai-agent-reinforcement-learning) (2026-07-01); [Information Gain-based Policy Optimization: A Simple and Effective Approach for Multi-Turn Search Agents](https://arxiv.org/abs/2510.14967) (2025-10-16).
 
-- **Instrumentation:** Wrap tool calls (e.g., `compile()`, `run_linter()`, `pytest`) with functions that return a binary or graded success signal.
-- **Hyperparameter Tuning:** Adjust reward magnitudes so that the agent does not "overfit" to one tool (e.g., getting lint rewards repeatedly without actual functionality).
-- **Curriculum Design:** Start with simpler tasks (e.g., "fix one failing test") to collect early positive signals and gradually scale to multi-file refactors.
+- **Instrumentation:** Wrap tool calls (for example, `compile()`, `run_linter()`, `pytest`) with functions that return a binary or graded success signal.
+- **Hyperparameter Tuning:** Adjust reward magnitudes so that the agent does not "overfit" to one tool (for example, getting lint rewards repeatedly without actual functionality).
+- **Curriculum Design:** Start with simpler tasks (for example, "fix one failing test") to collect early positive signals and gradually scale to multi-file refactors.
 - **Multi-Criteria Grading:** Use weighted combinations of correctness, format, tool-use quality, and efficiency to prevent reward hacking.
 - **RLAIF for Scalability:** Consider AI-generated feedback (vs. human labels) for cost-effective reward signal generation at scale.
 
@@ -76,7 +76,7 @@ trajectory.append((state, action, tool_output, local_reward))
   - **Tool Adoption:** Encourages the agent to learn how and when to invoke compilers and test runners.
 - **Cons/Considerations:**
   - **Reward Engineering Overhead:** Requires careful design and maintenance of reward functions for each tool.
-  - **Potential Overfitting:** The agent may game intermediate rewards (e.g., repeatedly running lint without changing code); dense process rewards carry a documented hacking risk — see [Anti-Reward-Hacking Grader Design](anti-reward-hacking-grader-design.md) before shipping dense rewards.
+  - **Potential Overfitting:** The agent may game intermediate rewards (for example, repeatedly running lint without changing code); dense process rewards carry a documented hacking risk — see [Anti-Reward-Hacking Grader Design](anti-reward-hacking-grader-design.md) before shipping dense rewards.
 
 Distinct from [Agent Reinforcement Fine-Tuning (Agent RFT)](agent-reinforcement-fine-tuning.md), the umbrella training loop this fits into, and from [Parallel Tool Call Learning](parallel-tool-call-learning.md), which rewards call batching specifically: this pattern is about per-tool-type reward shaping.
 

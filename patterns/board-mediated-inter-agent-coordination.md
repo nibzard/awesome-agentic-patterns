@@ -81,7 +81,7 @@ The broader practice is not limited to this blueprint: independent 2026 tools us
 
 - A Kanban board with a REST API and a dedicated inbox column.  The inbox column sits outside the normal work columns and does not count against WIP limits.
 - An event handler that scans new comments for `[prefix]` tokens and creates inbox cards.  The handler can be push-based (board business rule triggers on comment creation) or polling-based (a scheduled process scans active cards).  Push is strongly preferred; polling works as a fallback.
-- A unique routing prefix for each named agent (e.g., `quality-guardian`, `lead-agent`, `mosaic`).  Each prefix must be owned by exactly one agent.  Two agents sharing a prefix will both act on the same inbox card.
+- A unique routing prefix for each named agent (for example, `quality-guardian`, `lead-agent`, `mosaic`).  Each prefix must be owned by exactly one agent.  Two agents sharing a prefix will both act on the same inbox card.
 
 **Prefix ownership:**
 
@@ -120,7 +120,7 @@ else:
 | Coordination hubs | 15 minutes | Cross-cutting concerns; faster response has system-wide value |
 | Active wait (`/watch-card`) | 10 minutes | Dialogue mode; agent is waiting on a specific response |
 
-**Initiative wakeup:**  When a planning initiative enters the active column, the handler extracts the prefix from the initiative title (e.g., `[mosaic] v2 rearchitecture`) and creates an inbox card automatically.  No comment required.  Name your initiatives with the responsible agent's prefix and strategic wakeup is free.
+**Initiative wakeup:**  When a planning initiative enters the active column, the handler extracts the prefix from the initiative title (for example, `[mosaic] v2 rearchitecture`) and creates an inbox card automatically.  No comment required.  Name your initiatives with the responsible agent's prefix and strategic wakeup is free.
 
 ## Trade-offs
 

@@ -104,7 +104,7 @@ Claude Code initially used vector embeddings but switched to pure agentic search
 
 - May require multiple search iterations (more tokens)
 - Slower on very large codebases
-- Less semantic understanding (e.g., "authentication" vs "login")
+- Less semantic understanding (for example, "authentication" vs "login")
 - Requires capable models for good results
 - Higher latency for complex queries
 

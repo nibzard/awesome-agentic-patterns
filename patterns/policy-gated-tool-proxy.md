@@ -31,7 +31,7 @@ review_verdict: "scoped"
 
 AI agents call external tools (databases, APIs, file systems) through protocols like MCP. Without rules on the client or on the server, the agent can invoke any tool of a tool server with any arguments. One harness can enforce rules for one user. A shared policy needs an enforcement layer between "the agent decided to call this tool" and "the tool executed." This creates three gaps:
 
-1. **No access control** -- agents can call tools they shouldn't (e.g., production DB delete when only reads are authorized).
+1. **No access control** -- agents can call tools they shouldn't (for example, production DB delete when only reads are authorized).
 2. **No audit trail** -- when something goes wrong, there's no record of what tool calls were made, by which agent, with what arguments.
 3. **No policy enforcement** -- compliance rules (data residency, PII handling, rate limits) can't be enforced at the tool-call boundary.
 
@@ -41,7 +41,7 @@ Place a transparent proxy between the agent and the tool server. The proxy inter
 
 **Core components:**
 
-- **Proxy layer**: sits between agent and tool server, speaks the same protocol on both sides (e.g., MCP in, MCP out). The agent doesn't know it's talking to a proxy.
+- **Proxy layer**: sits between agent and tool server, speaks the same protocol on both sides (for example, MCP in, MCP out). The agent doesn't know it's talking to a proxy.
 - **Policy engine**: evaluates each tool call against declarative rules. Rules can match on tool name, argument values, caller identity, time of day, rate limits, or custom predicates.
 - **Decision outcomes**: allow, deny, require-approval (routes to human), transform (modify arguments before forwarding).
 - **Audit log**: append-only record of every tool call, policy evaluation result, and execution outcome. Ideally hash-chained for tamper evidence.

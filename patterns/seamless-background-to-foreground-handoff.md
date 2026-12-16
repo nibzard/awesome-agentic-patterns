@@ -20,15 +20,15 @@ While background agents can handle long-running, complex tasks autonomously, the
 
 ## Solution
 
-Design the agent system to allow for a seamless transition from background (autonomous) agent work to foreground (human-in-the-loop or direct human control) work. This means:
+Design the agent system to allow for a smooth transition from background (autonomous) agent work to foreground (human-in-the-loop or direct human control) work. This means:
 
-1.  The background agent performs its task (e.g., generating a PR).
+1.  The background agent performs its task (for example, generating a PR).
 2.  The user reviews the agent's work.
-3.  If the work is not entirely satisfactory (e.g., 90% correct), the user can easily "take control" or bring the task into their active foreground environment.
+3.  If the work is not entirely satisfactory (for example, 90% correct), the user can easily "take control" or bring the task into their active foreground environment.
 4.  The user can then utilize the same (or related) interactive AI tools and direct editing capabilities used in the foreground to refine, correct, or complete the remaining parts of the task.
 5.  The context from the background agent's work should ideally be available to inform the foreground interaction.
 
-**Core mechanisms for seamless handoff:**
+**Core mechanisms for a smooth handoff:**
 
 - **Context preservation**: Background agents generate distilled summaries and artifacts (PRs, branches, decision logs) rather than transferring the full conversation history by design.
 - **Progress visibility**: A live view of what the background agent is doing (activity feeds, running updates, open draft PRs) lets users spot the right moment to take over and keeps trust intact during autonomous execution.

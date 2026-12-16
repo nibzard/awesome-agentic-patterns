@@ -21,7 +21,7 @@ id: multi-platform-webhook-triggers
 summary: "Starts agent workflows from Slack, Notion, and Jira webhooks, emoji reactions, and schedules, with idempotency and signature checks on each event"
 signals: ["Internal agent platform with many integration points", "Teams already work in Slack, Notion, or Jira", "Document workflows like RFCs and reviews need automatic routing"]
 anti_signals: ["Esoteric one-off integrations where Zapier or n8n is enough", "A platform trigger already covers the event: Claude Code scheduled tasks and GitHub Agentic Workflows start workflows on schedules, web requests, and repository events", "Non-technical users need self-service automation"]
-updated_at: '2026-12-15'
+updated_at: '2026-12-16'
 last_reviewed: '2026-12-15'
 review_verdict: 'changed'
 ---
@@ -182,7 +182,7 @@ generic_webhook:
 
 Custom implementation allows nuances like:
 
-- Slack entity resolution for seamless experience
+- Slack entity resolution for a smooth experience
 - Careful logging behavior in private channels
 - Centralized ticket routing logic
 

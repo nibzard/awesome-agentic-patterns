@@ -183,8 +183,8 @@ table above — this returns six of the eight families.
   Where a marker cannot be tightened without opening a real path, leave it
   broad and write the resulting false positives down.
 - **The enumeration is itself a list**, and inherits the same weakness one
-  level up. It is more robust only because families are coarser and fewer than
-  tool names, so an omission is more visible.
+  level up. It is more resilient only because families are coarser and fewer
+  than tool names, so an omission is more visible.
 - **Over-holding is a real cost.** A gate that is perfectly safe and stops
   everything gets switched off within a day, so measure over-hold rate
   alongside false-allow rate.

@@ -16,7 +16,7 @@ review_verdict: "scoped"
 
 ## Problem
 
-Off-the-shelf coding agents (e.g., Devin, Claude Code, Cursor) are either:
+Off-the-shelf coding agents (for example, Devin, Claude Code, Cursor) are either:
 
 - **Too generic** - Not deeply integrated with company-specific dev environments, tools, and workflows
 - **Vendor-locked** - Tightly coupled to one model provider, limiting flexibility and creating dependency

@@ -63,7 +63,7 @@ define_stop_hook() {
 
 **Basic implementation:**
 
-1. Define success criteria (tests pass, build succeeds, linter clean, etc.)
+1. Define success criteria (tests pass, build succeeds, linter clean, and so on)
 2. Create stop hook that checks these criteria
 3. If criteria fail, inject feedback and continue agent execution
 4. If criteria pass, return control to user

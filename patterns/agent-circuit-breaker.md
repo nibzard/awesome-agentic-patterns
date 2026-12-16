@@ -30,7 +30,7 @@ This creates three cascading problems:
 
 - **Token waste**: Each failed tool call costs input/output tokens, and the agent often generates lengthy retry reasoning
 - **Latency amplification**: Sequential retries on a dead endpoint add seconds or minutes with no progress
-- **Cascading failure**: If one tool is down (e.g., a search API), the agent may stall entirely instead of using alternative approaches
+- **Cascading failure**: If one tool is down (for example, a search API), the agent may stall entirely instead of using alternative approaches
 
 Unlike model-level failover (switching between GPT-4 and Claude when one provider is down), tool-level failures require a different strategy — the agent needs to learn, mid-session, that a specific tool is broken and **stop using it**.
 
@@ -120,7 +120,7 @@ class AgentCircuitBreaker:
    - Slow tools (web scraping, compilation): threshold=2, cooldown=120s
 3. **Define fallback behavior** when circuits open:
    - Return cached/stale results if available
-   - Route to an alternative tool (e.g., switch search providers)
+   - Route to an alternative tool (for example, switch search providers)
    - Inform the agent that the tool is unavailable so it can adjust its plan
 4. **Log circuit state changes** for observability
 

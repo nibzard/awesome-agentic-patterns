@@ -32,7 +32,7 @@ Invert the request flow using the long-dormant **HTTP 402 (Payment Required)** s
 
 - **Provider server** — exposes a capability endpoint. Verifies payment authorization before work and settles before releasing the deliverable; may choose a settlement-first policy.
 - **Buying agent** — holds a chain wallet and a task-level budget. Will not pay above a price cap.
-- **Settlement layer** — a blockchain (e.g., USDC on Base) and optionally a facilitator service that verifies/settles payments so neither side writes chain code.
+- **Settlement layer** — a blockchain (for example, USDC on Base) and optionally a facilitator service that verifies/settles payments so neither side writes chain code.
 
 **Flow:**
 
@@ -103,7 +103,7 @@ The contract has three properties that make it work between strangers:
 - Provider-side prerequisites: a deterministic pricing function, a wallet for receiving, and either a facilitator integration or your own on-chain verification step. Publish a machine-readable list of your endpoints and prices, and add it to a directory of x402 services, so indexers can list you.
 - Buyer-side prerequisites: a funded wallet, a hard per-task budget, and a per-call price cap passed alongside every purchase decision — never let the model decide spending policy inline without guardrails.
 - Implementation considerations: include an expiry in challenges; bind a durable operation id to the request and payment, cache the deliverable, and make settlement and fulfillment idempotent or reconcilable (retries must not double-charge or repeat work); return structured errors when settlement fails so agents can re-probe instead of crashing.
-- A human-in-the-loop variant works when wallets aren't available: keep the same 402-first contract but route settlement through an asynchronous storefront (e.g., a GitHub issue verified against the chain), which preserves quote-before-work while a human executes the transfer.
+- A human-in-the-loop variant works when wallets aren't available: keep the same 402-first contract but route settlement through an asynchronous storefront (for example, a GitHub issue verified against the chain), which preserves quote-before-work while a human executes the transfer.
 
 ## Trade-offs
 
