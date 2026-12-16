@@ -59,7 +59,7 @@ flowchart TD
 - Use this when humans and agents share ownership of work across handoffs.
 - Start with clear interaction contracts for approvals, overrides, and escalation.
 - Capture user feedback in structured form so prompts and workflows can improve.
-- **Start simple:** Begin with a single agent and limited scope; cost grows with each agent that you add: multi-agent systems typically consume 3 to 10 times more tokens than single-agent approaches.
+- **Start simple:** Begin with a single agent and limited scope; cost grows with each agent that you add: multi-agent systems typically consume 3 to 10 times more tokens than single-agent approaches for equivalent tasks.
 - **Design observability from day one:** Complete tracing is mandatory for debugging multi-step agent execution.
 - **Deploy to observe:** Use production as the learning environment—iterate in days rather than perfecting for months before launch.
 
