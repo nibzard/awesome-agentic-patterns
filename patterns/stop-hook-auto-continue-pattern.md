@@ -2,14 +2,14 @@
 title: Stop Hook Auto-Continue Pattern
 status: emerging
 authors: ["Nikola Balic (@nibzard)"]
-based_on: ["Boris Cherny (Anthropic)", "Reflexion (Shinn et al., NeurIPS 2023)", "Self-Refine (Madaan et al., ICLR 2023)"]
+based_on: ["Boris Cherny (Anthropic)", "Reflexion (Shinn et al., NeurIPS 2023)", "Self-Refine (Madaan et al., NeurIPS 2023)"]
 category: "Orchestration & Control"
 source: "https://every.to/podcast/transcript-how-to-use-claude-code-like-the-people-who-built-it"
 tags: [hooks, automation, testing, determinism, success-criteria, continuous-execution]
 summary: "Runs a stop hook after each agent turn that checks success criteria and makes the agent continue until tests or checks pass"
 signals: ["A run that nobody watches stops before tests, builds, or linters pass", "Success criteria can be checked by a script", "Agent runs in a sandbox or container"]
 anti_signals: ["You watch the session and can read the output yourself", "No reliable automated success check exists", "Criteria may be impossible to meet, or no timeout or token budget can be set"]
-updated_at: "2026-12-12"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-12"
 review_verdict: "scoped"
 ---
@@ -52,7 +52,7 @@ define_stop_hook() {
 
 - **Evidence Grade:** `high`
 - **Most Valuable Findings:**
-  - Academic foundations: Reflexion (NeurIPS 2023) and Self-Refine (ICLR 2023) establish the `generate → verify → continue if needed` loop structure
+  - Academic foundations: Reflexion (NeurIPS 2023) and Self-Refine (NeurIPS 2023) establish the `generate → verify → continue if needed` loop structure
   - Related security work: Beurer-Kellner et al. (2025) propose designs with "provable resistance to prompt injection", and one of them is Plan-Then-Execute; the paper does not discuss hooks
   - Production implementations: Claude Code, LangGraph, AutoGen, GitHub Agentic Workflows
 - **Unverified / Unclear:** Cost vs. reliability trade-offs lack empirical quantification

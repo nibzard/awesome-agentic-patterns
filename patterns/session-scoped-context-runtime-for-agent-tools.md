@@ -2,7 +2,7 @@
 title: Session-Scoped Context Runtime for Agent Tools
 status: proposed
 authors: ["Yves Gugger (@yvgude)"]
-based_on: ["Anthropic Model Context Protocol Specification"]
+based_on: ["Anthropic Model Context Protocol Specification", "LeanCTX (contributor-owned reference implementation by @yvgude)"]
 category: "Context & Memory"
 source: "https://github.com/yvgude/lean-ctx"
 tags: [mcp, context-compression, session-cache, agent-tools, coding-assistants]
@@ -11,7 +11,7 @@ signals: ["Coding agents read the same files and command outputs many times per 
 anti_signals: ["Short sessions with few repeated reads", "Agents cannot be pointed at the runtime consistently"]
 tools: [mcp-server, editor-integration]
 domains: [coding]
-updated_at: "2026-12-14"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-12"
 review_verdict: "changed"
 ---
@@ -30,7 +30,7 @@ Introduce a **context runtime** alongside the agentâ€”commonly as an MCP serverâ
 
 The runtime sits between the IDE or host and the model: tools call into it first; it returns compact, typed context and records what is already hot in-session.
 
-The reference implementation has outgrown the session scope: lean-ctx now also persists session memory and a project knowledge graph across chats (task and fact history that survives compaction), exports that state as a portable `.ctxpkg` package, and enforces configured path permissions, content filters, and context budgets on calls that pass through it. Treat the pattern as a workspace-level context layer with a session-scoped cache, not a cache that dies with the session.
+The reference implementation has outgrown the session scope: lean-ctx now also persists session memory and a project knowledge graph across chats (task and fact history that survives compaction), exports that state as a portable `.ctxpkg` package, which the README marks as research and experimental, and enforces configured path permissions, content filters, and context budgets on calls that pass through it. Treat the pattern as a workspace-level context layer with a session-scoped cache, not a cache that dies with the session.
 
 ```pseudo
 on_tool_read(path, mode):

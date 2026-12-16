@@ -14,7 +14,7 @@ complexity: medium
 effort: days
 impact: medium
 related: ["board-mediated-inter-agent-coordination", "non-generative-judgment-routing", "sub-agent-spawning"]
-updated_at: "2026-12-14"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-12"
 review_verdict: "changed"
 ---
@@ -101,6 +101,8 @@ Never delete from the board. Retiring a note is a mark, so you can replay a run 
 Label delivered notes as coming from a peer. A sibling should weigh a finding against what it has seen itself, not obey it, and the label also limits how far one wrong or injected note can travel.
 
 Log every answer with its probability and read the logs from real runs before trusting the gates. That is also how to set the cross-agent bar: label some note pairs from your own runs and see where the judge gets it right.
+
+Set a termination condition for the run, such as a time budget or a convergence check. Anthropic says that a reactive loop needs one.
 
 ### Known implementations
 

@@ -17,7 +17,6 @@ tags:
 summary: >-
   Track repeated tool denials and auto-escalate to blanket permission prompts or
   fallback strategies, preventing wasted iterations in non-interactive contexts.
-maturity: early
 complexity: low
 effort: hours
 impact: high
@@ -39,7 +38,7 @@ domains:
   - coding
   - ops
   - automation
-updated_at: "2026-12-15"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-15"
 review_verdict: "changed"
 ---
@@ -72,7 +71,7 @@ class DenialTracker:
         counts.delete(tool_name)   // reset on success
 ```
 
-When escalation triggers and the user grants blanket permission, add the tool to the harness's persistent-allow list for the remainder of the session and reset the counter. The `alwaysAllowRules` name above follows Cline and Roo Code configuration terminology; other harnesses have equivalents (Claude Code permission rules in settings files).
+When escalation triggers and the user grants blanket permission, add the tool to the harness's persistent-allow list for the remainder of the session and reset the counter. The `alwaysAllowRules` name above is the name of this pattern for the allow list of the harness; other harnesses have equivalents (Claude Code permission rules in settings files).
 
 ```mermaid
 graph TD

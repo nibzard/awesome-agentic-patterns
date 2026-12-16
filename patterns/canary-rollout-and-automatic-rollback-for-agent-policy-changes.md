@@ -9,7 +9,7 @@ tags: [canary, rollback, reliability, policy, evaluation]
 summary: "Ships agent policy changes to a small traffic slice first, monitors guardrail metrics, and rolls back to the last stable version automatically"
 signals: ["Prompts, tool policies, evaluator logic, or routing rules change often in an agent that serves live traffic", "Small policy edits can cause regressions in cost, latency, safety, or quality", "You have telemetry for each policy version, so a monitor can see a change in quality, latency, failure rate, or spend", "Each policy version has an immutable identifier, so a rollback restores a known-good state"]
 anti_signals: ["No real-time telemetry to detect regressions", "Policies are not versioned, so rollback cannot restore a known-good state", "Your team cannot put the traffic split in its code: a prompt platform such as Langfuse does not route or split traffic for you"]
-updated_at: "2026-12-14"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-14"
 review_verdict: "scoped"
 ---
@@ -55,6 +55,7 @@ if monitors.breach(policy.version):
 - Define rollback triggers before rollout starts. Set observation windows (e.g., 2+ minutes) to avoid false positives.
 - Keep rollback deterministic: always restore the last known-good version.
 - Store policy artifacts with versioned metadata so incidents are reproducible.
+- The sources of 2026 differ on the first cohort: the Langfuse guide "Prompt CI/CD: version, gate, and roll out prompts like code" shows a "90/10 canary between two prompt versions", while the guide "Agent Versioning and Rollback for Prompt and Tool Changes" says "Route by workflow attributes, not random percentage, during the first canary phase."
 
 ## Trade-offs
 

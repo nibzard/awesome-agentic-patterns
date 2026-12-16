@@ -9,7 +9,7 @@ tags: [tool-use, reward-shaping, coding-agent, RL]
 summary: "Gives dense RL rewards for useful intermediate tool calls such as compile, lint, and test so the agent learns to use tools instead of only thinking"
 signals: ["Training a coding agent that you host with reinforcement learning", "Agent uses thinking tokens instead of calling tools", "Final-only rewards are too sparse to learn from", "Each intermediate reward is a verifiable result of a tool call, such as a passing test"]
 anti_signals: ["No RL training loop, only prompting", "Team cannot design and tune per-tool reward functions", "An intermediate reward does not measure real progress, so the model can learn to optimize the checklist instead of the task"]
-updated_at: "2026-12-15"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-15"
 review_verdict: "scoped"
 ---
@@ -18,7 +18,7 @@ review_verdict: "scoped"
 
 Coding agents often underutilize specialized tools (e.g., compilers, linters, test runners) when left to optimize only for final task success. They default to "thinking" tokens—generating internal chain-of-thought—instead of invoking external tools, which can slow down development and lead to suboptimal code outputs.
 
-- Reasoning models trained in the R1 style are, as the source talk puts it, single-turn reasoners that are not yet general-purpose agents: they reason in thinking tokens by default and do not reliably reach for tools unless the reward structure makes tool use pay off.
+- Reasoning models trained in the R1 style are, as the source talk puts it, single-turn reasoners that are not yet general-purpose agents. In the reading of the author of this pattern, they reason in thinking tokens by default and do not reliably reach for tools unless the reward structure makes tool use pay off.
 - Without intermediate incentives, the agent has no incentive to write code, compile, or run tests until the very end.
 - Sparse final rewards provide insufficient signal for learning optimal tool-use patterns across multi-step episodes.
 

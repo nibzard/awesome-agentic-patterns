@@ -9,7 +9,7 @@ tags: [credentials, prompt-injection, least-privilege, git, ci, containment, out
 summary: "The agent writes finished work as a file to an outbox and a separate short-lived job with its own token delivers it, so the agent never holds a credential that can publish anything"
 signals: ["Agent reads untrusted text (issues, READMEs, dependency docs) and must also publish results", "Results can be expressed as a file: a git bundle, a patch, a report", "A CI system can run a credentialed job on a schedule or event"]
 anti_signals: ["The agent needs an interactive, authenticated session with an outside system mid-task", "Results must be published synchronously within the agent's turn", "There is no separate trusted runner to hold the credential"]
-updated_at: "2026-12-15"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-15"
 review_verdict: "changed"
 ---
@@ -58,6 +58,6 @@ courier (scheduled or event-driven, outside the agent sandbox):
 
 ## References
 
-- https://tinysystems.io/blog/the-outbox/
-- https://github.com/tiny-systems/tiny
-- https://microservices.io/patterns/data/transactional-outbox.html
+- [The outbox: agents that hold no credentials at all](https://tinysystems.io/blog/the-outbox/)
+- [GitHub - tiny-systems/tiny: The real Claude Code & Codex CLIs as pods on your own Kubernetes](https://github.com/tiny-systems/tiny)
+- [Pattern: Transactional outbox](https://microservices.io/patterns/data/transactional-outbox.html)

@@ -2,14 +2,14 @@
 title: Static Service Manifest for Agents
 status: emerging
 authors: ["Clawdia (@OzorOwn)"]
-based_on: ["llms.txt community specification (v2, 2026)", "AGENTS.md (stewarded by the Agentic AI Foundation under the Linux Foundation)"]
+based_on: ["llms.txt community specification (v2.1, 2026)", "AGENTS.md (stewarded by the Agentic AI Foundation under the Linux Foundation)"]
 category: Tool Use & Environment
 source: "https://llmstxt.org"
 tags: [service-discovery, agent-infrastructure, llms-txt, machine-readable, api-design, well-known, tool-discovery]
-summary: "Serves a static llms.txt or agent.json file at a well-known URL that lists services, auth, and limits so agents can plan before they call"
+summary: "Serves a static llms.txt or JSON manifest file at a well-known URL that lists services, auth, and limits so agents can plan before they call"
 signals: ["API platform exposes many services behind one base URL", "Agents must discover capabilities before planning", "Different API keys unlock different service subsets", "You control the prompt or the skill of the agent, so you can tell it to read the manifest first"]
 anti_signals: ["You do not control the instructions of the agent: in one study of 2026, an agent did not fetch llms.txt unless a prompt told it to", "API changes too often to keep a static manifest in sync", "Agents need full per-endpoint schemas, not a summary"]
-updated_at: "2026-12-14"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-12"
 review_verdict: "scoped"
 ---

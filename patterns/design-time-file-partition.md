@@ -7,7 +7,6 @@ category: "Orchestration & Control"
 source: "https://github.com/jedarden/NEEDLE/blob/main/docs/adr/015-concurrent-same-repo-worker-isolation.md"
 tags: [multi-agent, concurrency, decomposition, task-queue, shared-checkout, headless]
 summary: "Each task declares every path it will write; overlapping tasks get a blocking dependency so only disjoint work runs at once on a shared checkout"
-maturity: early
 complexity: low
 effort: hours
 impact: medium
@@ -24,7 +23,7 @@ prerequisites:
   - "A decomposition step that produces tasks with explicit path ownership"
 related: ["lane-based-execution-queueing", "workspace-native-multi-agent-orchestration", "board-mediated-inter-agent-coordination", "deterministic-zero-llm-orchestration"]
 domains: ["coding", "ops"]
-updated_at: "2026-12-14"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-12"
 review_verdict: "scoped"
 ---

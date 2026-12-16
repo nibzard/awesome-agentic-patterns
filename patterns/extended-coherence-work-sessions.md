@@ -9,7 +9,7 @@ tags: [coherence, long-running tasks, agent capability, llm, complex projects]
 summary: "Combines models with long coherence windows with context compaction, prompt caching, and persisted state so agents stay on task for hours"
 signals: ["Tasks take hours, such as multi-hour coding or research sessions", "Agent output degrades with goal drift, contradictions, or loops in long sessions", "You can add context management and state persistence"]
 anti_signals: ["Short tasks that finish in a few turns", "No prompt caching, so long sessions become too expensive", "No infrastructure for context compaction or state persistence"]
-updated_at: "2026-12-15"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-15"
 review_verdict: "changed"
 ---
@@ -45,6 +45,8 @@ gantt
     section Future Trend
     All-day coherence :future, 10800, 86400
 ```
+
+METR notes that "Measurements above 16 hrs are unreliable with our current task suite" and that the 50%-time horizon is "a measure of the difficulty of a task, rather than the time an AI spends to complete the task."
 
 ## How to use it
 

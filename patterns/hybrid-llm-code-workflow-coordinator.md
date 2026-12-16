@@ -20,7 +20,7 @@ id: hybrid-llmcode-workflow-coordinator
 summary: "Lets each workflow pick an LLM or a code script as its coordinator, so teams prototype with the LLM and move to reviewed code when determinism matters"
 signals: ["Workflows start as quick LLM prototypes", "Some workflows cannot tolerate occasional LLM errors", "Critical workflow logic should go through code review", "The logic of the workflow is stable, so a reviewed script can coordinate it"]
 anti_signals: ["The task is deterministic from the start, so write code directly", "Highly exploratory tasks that always need the LLM", "No one can maintain the two code paths, the LLM handler and the script"]
-updated_at: '2026-12-14'
+updated_at: '2026-12-16'
 last_reviewed: '2026-12-12'
 review_verdict: 'scoped'
 ---
@@ -33,7 +33,7 @@ LLM-driven workflows are **non-deterministic**—even well-crafted prompts can p
 
 Support both LLM-driven and code-driven workflows via a **configurable coordinator** parameter. Start with LLM for rapid prototyping, then migrate to code when you need determinism.
 
-This pattern builds on the neuro-symbolic AI principle that combining neural reasoning (LLMs) with symbolic computation (code) produces more reliable systems than either approach alone.
+This pattern builds on the result of PAL: on natural language reasoning tasks, a model that writes a program and an interpreter that runs the program give more accurate results than much larger models.
 
 **Coordinator configuration:**
 

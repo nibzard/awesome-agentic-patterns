@@ -7,7 +7,6 @@ category: "Reliability & Eval"
 source: "https://martinfowler.com/bliki/CircuitBreaker.html"
 tags: [circuit-breaker, fault-tolerance, tool-reliability, graceful-degradation, resilience]
 summary: "Prevents agents from wasting tokens and time on repeatedly failing tools by tracking failure rates and temporarily disabling broken tool endpoints"
-maturity: "early"
 complexity: "medium"
 effort: hours
 impact: "high"
@@ -18,7 +17,7 @@ related: ["failover-aware-model-fallback", "action-caching-replay"]
 anti_patterns: ["infinite-retry-loop"]
 tools: ["api-clients", "tool-executors"]
 domains: ["coding", "ops", "research"]
-updated_at: "2026-12-14"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-14"
 review_verdict: "scoped"
 ---
@@ -163,8 +162,8 @@ def execute_tool(tool_name, *args):
 ## References
 
 - [Martin Fowler: CircuitBreaker](https://martinfowler.com/bliki/CircuitBreaker.html) — canonical pattern description
-- [Release It! (Michael Nygard, 2007)](https://pragprog.com/titles/mnee2/release-it-second-edition/) — original production pattern
-- [Netflix Hystrix](https://github.com/Netflix/Hystrix) — production implementation at scale
+- [Release It! (Michael Nygard)](https://pragprog.com/titles/mnee2/release-it-second-edition/) — original production pattern; the linked second edition is of 2018
+- [Netflix Hystrix](https://github.com/Netflix/Hystrix) — production implementation at scale, in maintenance mode
 - [Resilience4j](https://resilience4j.readme.io/) — lightweight Java implementation
 - [Retries, Fallbacks, and Circuit Breakers in LLM Apps: A Production Guide (Maxim)](https://www.getmaxim.ai/articles/retries-fallbacks-and-circuit-breakers-in-llm-apps-a-production-guide) — agent-era practitioner coverage
 - [How AI Agents Handle Tool Failures: Reliability Patterns for Production (ToolRoute)](https://www.toolroute.ai/blog/how-ai-agents-handle-tool-failures) — circuit breakers for agent tool calls (2026)

@@ -9,7 +9,7 @@ tags: [multi-agent, coordination, payments, escrow, receipts, capabilities, atom
 summary: "Binds a signed capability listing, an atomic escrow-plus-hire step, and a signed work receipt into one loop for agent-to-agent payment"
 signals: ["Agents pay other agents for bounded work that takes time or can go wrong, such as a report or a dataset", "Budget hold and hire record must not drift apart", "Parties cross organizational trust boundaries", "Release authority sits outside the model and outside any default of a client library"]
 anti_signals: ["The purchase is a small instant request: a pay-per-request flow needs no escrow", "Ledger cannot do multi-write transactions, or agents cannot manage signing keys safely", "No one can verify work or decide contested receipts before a timeout"]
-updated_at: "2026-12-15"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-15"
 review_verdict: "scoped"
 ---
@@ -99,7 +99,7 @@ Every object carries an Ed25519 signature (or equivalent). The ledger never deci
 
 ## References
 
-- [Voidly developer docs](https://voidly.ai/developers) — live documentation for the contributor's implementation (contributor-owned, disclosed per guidelines): the Voidpay MCP tools, the x402 agent-wallet flow, and a public x402 services catalog. The original reference repository (`github.com/voidly-ai/voidly-pay`, which packaged the capability, atomic-hire, signed-receipt, escrow-release/refund, and faucet primitives with 9 framework adapters) is no longer available (HTTP 404), so the developer docs are the reachable implementation surface.
+- [Voidly developer docs](https://voidly.ai/developers) — live documentation for the contributor's implementation (contributor-owned, disclosed per guidelines): the Voidpay MCP tools, the x402 agent-wallet flow, and a public x402 services catalog. The original reference repository (`github.com/voidly-ai/voidly-pay`) is no longer available (HTTP 404), so the developer docs are the reachable implementation surface.
 - [402-First Machine Payments](402-first-machine-payments.md) — sibling pattern where the quoted price doubles as a priority signal (not settlement).
 - [Milestone Escrow for Agent Resource Funding](milestone-escrow-agent-funding.md) — adjacent pattern for funding agents across long milestones (vs. per-task hire).
 - [x402 payment-required HTTP status](https://github.com/x402-foundation/x402) — HTTP-level expression of the same shape (request → 402 + price → signed payment → fulfilled response). Development moved from `coinbase/x402` to the x402 Foundation repository.

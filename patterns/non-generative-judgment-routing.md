@@ -14,7 +14,7 @@ impact: medium
 signals: ["A loop repeats the same kind of yes/no, pick-one, or score decision every iteration", "Control-flow decisions are being parsed back out of free-form model text", "Per-step latency dominates the loop, not per-step reasoning depth"]
 anti_signals: ["Almost every step in the loop emits prose, code, or a patch", "Decisions are one-off and never repeat", "No way to measure judgment accuracy on your own traffic"]
 related: ["budget-aware-model-routing-with-hard-cost-caps"]
-updated_at: "2026-12-15"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-15"
 review_verdict: "changed"
 ---
@@ -36,7 +36,7 @@ Partition the loop's steps by one test: **does this step's output have to be tex
 1. **Split the step inventory.** Text-producing steps stay on the LLM. Decision-only steps go to a judgment path.
 2. **Type the question.** Express each decision-only step as a question over an explicit state with a closed answer space: boolean (yes/no), pick-one over an enumerated set, or score over a bounded range. The caller declares the space, so the answer is in-set by construction rather than by instruction-following.
 3. **Batch per state.** Every question about the *same* state goes in one call. The state is encoded once and the answers come back together, which is what turns a per-question cost into a per-observation cost.
-4. **Answer without generating.** Route the batch to a non-generative judgment model — one that scores or classifies a state in a single forward pass instead of decoding tokens. There is no sampling loop to wait on and no string to parse.
+4. **Answer without generating.** Route the batch to a non-generative judgment model — one that scores or classifies a state in one query, without autoregressive decoding. There is no sampling loop to wait on and no string to parse.
 5. **Escalate by type, never by default.** The judge may decline instead of answering, with a reason code. A useful set:
 
    | Reason | Meaning |

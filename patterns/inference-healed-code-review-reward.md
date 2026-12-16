@@ -6,19 +6,19 @@ based_on: ["Anonymous Speaker (Open Source Agent RL Talk)", "Will Brown (Prime I
 category: "Feedback Loops"
 source: "https://www.youtube.com/watch?v=Xkwok_XXQgw"
 tags: [reward-modeling, code-review, inference-healing, quality-assessment]
-summary: "Replaces a binary tests-passed reward with a critic that scores correctness, style, performance, and security, explains low scores, and combines them"
+summary: "Augments a binary tests-passed reward with a critic that scores correctness, style, performance, and security, explains low scores, and combines them"
 signals: ["RL coding agents pass tests but produce low-quality patches", "The agent needs to know which quality aspect caused a low reward", "Linters, benchmarks, and static analyzers are available to feed sub-scores"]
 anti_signals: ["Test pass/fail fully captures what you care about", "Reward latency and compute from extra checks is not acceptable", "No labeled patch data to train or calibrate the critic"]
-updated_at: "2026-12-15"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-15"
 review_verdict: "contested"
 ---
 
 ## Problem
 
-Simple reward functions that only check for "all tests passed" fail to capture nuanced code quality issues (e.g., performance regressions, style violations, missing edge-case handling). A single binary signal at the end cannot guide the agent to produce maintainable, high-quality code.
+Simple reward functions that only check for "all tests passed" fail to capture nuanced code quality issues (for example, performance regressions, style violations, missing edge-case handling). A single binary signal at the end cannot guide the agent to produce maintainable, high-quality code.
 
-- Verifying **only** final correctness misses suboptimal commits (e.g., a patch that removes error handling but still passes tests).
+- Verifying **only** final correctness misses suboptimal commits (for example, a patch that removes error handling but still passes tests).
 - Reward models that produce a single scalar lack **explainability** to tell the agent which aspect of the code needs improvement.
 
 ## Solution
@@ -31,12 +31,12 @@ The concrete instantiation below (linter/benchmark/security sub-scores with thes
 
 **1. Decomposes Code Quality into Subcriteria**
 - **Correctness:** Does the code pass all existing and newly added tests?
-- **Style:** Are linters (e.g., ESLint, pylint) satisfied (zero or minimal warnings)?
+- **Style:** Are linters (for example, ESLint, pylint) satisfied (zero or minimal warnings)?
 - **Performance:** Are there clear performance regressions gauged by simple benchmarks?
-- **Security:** Does a static analyzer (e.g., Bandit, SonarQube) flag no critical issues?
+- **Security:** Does a static analyzer (for example, Bandit, SonarQube) flag no critical issues?
 
 **2. Runs Internal Chain-of-Thought (CoT) Reasoning**
-- If uncertain about a subcriterion (e.g., performance), the critic runs a short CoT inside itself:
+- If uncertain about a subcriterion (for example, performance), the critic runs a short CoT inside itself:
   ```text
   "Step: performance check. Baseline runtime: 50ms. New code runtime: 65ms.
   Regression > 20%. Score: 0.4."
@@ -46,7 +46,7 @@ The concrete instantiation below (linter/benchmark/security sub-scores with thes
 
 **3. Aggregates Subscores**
 - Each subcriterion returns a float ∈ [0, 1].
-- A weighted sum (e.g., 0.4 × correctness + 0.2 × style + 0.2 × performance + 0.2 × security) yields the final code-review score.
+- A weighted sum (for example, 0.4 × correctness + 0.2 × style + 0.2 × performance + 0.2 × security) yields the final code-review score.
 
 **4. Generates Human-Readable Feedback**
 - Alongside a numerical score, return a short analysis:
@@ -79,17 +79,17 @@ return final_score, subscores, comments
 **Currency (December 2026):** Sources of 2026 support a judge that scores a patch against explicit criteria: one preprint reports that rubric rewards "preserve pass@1 while significantly improving patch and trajectory quality". In internal testing on structured file generation, outside RL, a separate grader with a rubric at Anthropic "improved task success by up to 10 points over a standard prompting loop". Two parts are contested: a second preprint says that a linear combination of criterion scores rests on assumptions that are unreliable when the criteria are heterogeneous. NVIDIA warns that "Too much shaping can teach the model to optimize the checklist instead of the task", and Anthropic's guide says to "choose the fastest, most reliable, most scalable method: Code-based grading". The pattern earns its cost for criteria that code cannot grade, with a judge that is different from the policy; grade tests, style, benchmarks, and static analysis with code first. Sources: [What Makes a Good Rubric Reward? Reinforcement Learning for Coding Agents Beyond Correctness](https://arxiv.org/abs/2612.16829) (2026-12-10); [RLVR$^{2}$: Reinforcement Learning with Verifiable Rubric-based Ranking](https://arxiv.org/abs/2609.23457) (modified 2026-11-24); [How the Claude Code team thinks about verification](https://claude.dev/blog/how-the-claude-code-team-thinks-about-verification) (2026-11-16); [Mastering Agentic Techniques: AI Agent Reinforcement Learning](https://developer.nvidia.com/blog/mastering-agentic-techniques-ai-agent-reinforcement-learning) (2026-07-01); [Define success criteria and build evaluations](https://platform.claude.com/docs/en/test-and-evaluate/define-success) (date not shown).
 
 - **Critic Dataset Collection:** Gather examples of good vs. bad code patches, labeled along each subcriterion.
-- **Critic Training:** Fine-tune a small LLM (e.g., 1–2 B parameters) to produce sub-scores and CoT justifications.
-- **Integration into RL Loop:** Replace or augment the existing binary "tests-passed" reward with `inference_healed_reward(patch)`.
-- **Selective Healing:** Generate CoT explanations only for subscores below a threshold (e.g., < 0.8) to reduce latency and cost.
+- **Critic Training:** Fine-tune a small LLM (for example, 1–2 B parameters) to produce sub-scores and CoT justifications.
+- **Integration into RL Loop:** Augment the existing binary "tests-passed" reward with `inference_healed_reward(patch)`.
+- **Selective Healing:** Generate CoT explanations only for subscores below a threshold (for example, < 0.8) to reduce latency and cost.
 - **Parallel Execution:** Run tests, linters, benchmarks, and security scans concurrently to reduce total evaluation time.
-- **Human-in-the-Loop Checkpoints:** If a patch is borderline (e.g., final_score ∈ [0.5, 0.7]), route it for manual code review to generate better labels for future training.
+- **Human-in-the-Loop Checkpoints:** If a patch is borderline (for example, final_score ∈ [0.5, 0.7]), route it for manual code review to generate better labels for future training.
 
 ## Trade-offs
 
 - **Pros:**
   - **Explainable Feedback:** The agent knows *why* a patch scored poorly, allowing targeted improvements.
-  - **Higher Code Quality:** Incorporates non-functional criteria (performance, security), leading to more robust code.
+  - **Higher Code Quality:** Incorporates non-functional criteria (performance, security), leading to more reliable code.
 - **Cons/Considerations:**
   - **Compute Overhead:** Each reward invocation may involve running tests, linters, benchmarks, and a static analysis, adding latency.
   - **Critic Maintenance:** As coding standards or security rules evolve, retrain or update the critic models and rubrics.
@@ -99,7 +99,7 @@ return final_score, subscores, comments
 
 - Primary source: https://www.youtube.com/watch?v=Xkwok_XXQgw (Will Brown, Prime Intellect, "Open Questions in Agentic RL") - reward models as reasoners that break tasks into numerically scored sub-criteria rubrics; credits a recent DeepSeek paper.
 - [Inference-Time Scaling for Generalist Reward Modeling](https://arxiv.org/abs/2504.02495) (DeepSeek-GRM, 2025) - the rubric-based generalist reward model line the talk credits.
-- [Generative Verifiers: Reward Modeling as Next-Token Prediction](https://arxiv.org/abs/2408.15240) (DeepMind, ICLR 2025) - verifiers that generate reasoning before scoring.
+- [Generative Verifiers: Reward Modeling as Next-Token Prediction](https://arxiv.org/abs/2408.15240) (ICLR 2025) - verifiers that generate reasoning before scoring.
 - "CodeRL: Mastering Code Generation through Pretrained Models and Deep Reinforcement Learning" ([arXiv 2207.01780](https://arxiv.org/abs/2207.01780), NeurIPS 2022) - critic-based reward signals for code generation.
 
 Distinct from [Anti-Reward-Hacking Grader Design](anti-reward-hacking-grader-design.md), which is about making graders hard to game, and from [CriticGPT-Style Code Review](criticgpt-style-evaluation.md), which trains a critique model for human-facing review rather than for an RL reward signal.

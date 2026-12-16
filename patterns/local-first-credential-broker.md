@@ -20,7 +20,7 @@ anti_signals:
 prerequisites:
   - "Local OS keychain or filesystem with permission to store an encrypted vault"
   - "Agent runtime that can route outbound HTTPS through a loopback proxy"
-updated_at: "2026-12-14"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-12"
 review_verdict: "scoped"
 ---
@@ -126,6 +126,7 @@ The agent only needs to know that its `HTTPS_PROXY` (or equivalent client config
 - Multi-user hosts need careful vault permissions; not a fit for shared-developer-machine scenarios.
 - The agent's HTTP client must respect the proxy config; some SDKs hardcode their own client and need adapters.
 - For multi-tenant agent fleets (one machine serving many users), a hosted gateway is a better fit; this pattern is single-user by design.
+- **Full scope of the credential.** The broker injects the credential that you stored, with its full scope. Give the broker credentials with the smallest scope. An MCP server of the revision of 2026-07-28 must also check that the token was issued for it, and a proxy cannot add that property.
 
 ## References
 

@@ -20,14 +20,14 @@ id: progressive-disclosure-for-large-files
 summary: "Uses the file reference and the range reads of the platform, or custom load, peek, and extract tools, to pull file content into context on demand"
 signals: ["Agent works with large PDFs, DOCX files, or images", "Files are much bigger than the relevant text they contain", "Workflows compare documents or read ticket attachments"]
 anti_signals: ["Files are small enough to load in full", "Extra tool round-trips are not acceptable", "The harness already reads files in pages, and the file is within the limits of the platform"]
-updated_at: '2026-12-14'
+updated_at: '2026-12-16'
 last_reviewed: '2026-12-14'
 review_verdict: 'changed'
 ---
 
 ## Problem
 
-Large files (PDFs, DOCXs, images) overwhelm the context window when loaded naively. A 5-10MB PDF may contain only 10-20KB of relevant text/tables, but the entire file is often shoved into context, wasting tokens and degrading performance.
+Large files (PDFs, DOCXs, images) overwhelm the context window when loaded naively in a harness without paged reads. A 5-10MB PDF may contain only 10-20KB of relevant text/tables, but the entire file is often shoved into context, wasting tokens and degrading performance.
 
 ## Solution
 

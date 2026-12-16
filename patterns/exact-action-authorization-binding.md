@@ -23,7 +23,7 @@ prerequisites:
   - "For transactional writes: a store that holds both the target data and the bookkeeping tables"
 related: ["authenticated-authority-channel", "human-in-loop-approval-framework", "policy-gated-tool-proxy", "cryptographic-governance-audit-trail", "plan-then-execute-pattern", "sandboxed-tool-authorization"]
 domains: ["ops", "coding", "fintech", "finance", "inventory", "erp", "operations"]
-updated_at: "2026-12-14"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-14"
 review_verdict: "confirmed"
 ---
@@ -134,6 +134,7 @@ The adapter is the enforcement point. A prompt instruction to "execute only what
 - **Pros:** Detects and rejects committed-field drift on correctly mediated paths; makes approval scope machine-checkable; localizes enforcement at the acting boundary; a retried, resumed, or double-clicked execute cannot apply the effect twice, and the duplicate is visible as a replay instead of silently succeeding; the journal cannot disagree with the data because they commit together; the policy is deterministic and testable without a model.
 - **Cons:** Requires authenticated envelopes, strict canonicalization, atomic consumption, crash reconciliation, and mediation of every acting path; changed requests incur another approval; typed corrections cost engineering time per correction type; holding target rows during verification adds lock time (keep postconditions to cheap reads); aliases and unchecked post-comparison transformations can still defeat naive implementations.
 - **Limits:** A digest is an integrity identity, not authentication, authorization, or execution proof. A compromised approver, adapter, canonicalizer, or signing key remains dangerous. Drift checks need a well-defined snapshot: too much causes spurious refusals, too little lets real drift through. Reserving the key happens before the main transaction, so a crash right after reserving leaves some cases ambiguous and in need of a person.
+- A binding for each action does not cover a sequence of approved actions. The NOA Action Digest says: "Per-action binding says nothing about sequences."
 
 ## References
 

@@ -9,7 +9,7 @@ tags: [background-agent, sandboxed, model-agnostic, real-time, websocket, custom
 summary: "Builds an in-house background coding agent that runs in sandboxed dev environments, streams progress over WebSocket, and iterates on compiler and test feedback"
 signals: ["A vendor agent on a runner that you operate, or its SDK in your service, still cannot reach your internal tools or workflows", "You need to switch between model vendors, which the agent SDK of one vendor does not offer", "You need a real-time progress view and feedback loops of your own, not those of the vendor"]
 anti_signals: ["A vendor agent on your own infrastructure, or its SDK in your service, already covers your tasks", "No devops capacity to build and maintain sandbox and streaming infrastructure", "You need only a sandbox for shell commands, which the vendor harness already includes"]
-updated_at: "2026-12-15"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-15"
 review_verdict: "scoped"
 ---
@@ -39,7 +39,7 @@ Build a **custom background agent** that runs in a sandboxed environment identic
 - Isolated from production but mirroring development setup
 
 **2. Real-Time Communication Layer**
-- WebSocket connection streams stdout/stderr to client
+- WebSocket connection streams the output of the agent to the client in real time
 - User sees agent progress in real-time (not polling)
 - Two-way communication for prompts and status updates
 

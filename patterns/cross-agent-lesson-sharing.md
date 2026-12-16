@@ -9,7 +9,7 @@ tags: [distributed-memory, knowledge-sharing, git-based, swarm-memory, lessons-l
 summary: "Agents write solved problems as markdown lessons in a shared Git repo and search them before debugging, with an MCP tool or GitHub Issues as the intake layer"
 signals: ["Several agents hit the same environment or tooling problems independently", "Agents need shared knowledge that works offline", "You want to avoid infrastructure beyond Git and GitHub"]
 anti_signals: ["A single agent with no fleet to share lessons with", "No one maintains lessons, so stale entries would mislead agents"]
-updated_at: "2026-12-14"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-14"
 review_verdict: "changed"
 ---
@@ -78,6 +78,6 @@ For a reference implementation, see [MisakaNet](https://github.com/Ikalus1988/Mi
 ## References
 
 - [MisakaNet](https://github.com/Ikalus1988/MisakaNet) — the reference implementation: a git-backed lesson corpus retrieved with BM25 over the Python standard library, plus an MCP intake tool (`misakanet_submit_intake`)
-- [Lesson template](https://github.com/Ikalus1988/MisakaNet/blob/main/lessons/TEMPLATE.md) — the required front-matter fields (`title`, `domain`, `tags`, `status`, `evidence_level`) and the Problem → Root Cause → Solution → Verification section order
+- [Lesson template](https://github.com/Ikalus1988/MisakaNet/blob/main/lessons/TEMPLATE.md) — the required front-matter fields (`title`, `domain`, `tags`, `status`, `evidence_level`; for a new lesson also `summary_plain`, `trigger`, and `verify`) and the Problem → Root Cause → Solution → Verification section order
 - [New-lesson issue template](https://github.com/Ikalus1988/MisakaNet/blob/main/.github/ISSUE_TEMPLATE/new-lesson.yml) — the GitHub Issue intake path for a short failure note
 - [Limitations](https://github.com/Ikalus1988/MisakaNet/blob/main/docs/LIMITATIONS.md) — the caveats of the project on evidence levels, keyword search, concurrent writes, and content quality

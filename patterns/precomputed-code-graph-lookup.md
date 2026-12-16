@@ -7,14 +7,13 @@ category: "Tool Use & Environment"
 source: "https://github.com/Aider-AI/aider"
 tags: [code-graph, static-analysis, precomputed-index, impact-analysis, deterministic, tree-sitter, tool-design]
 summary: "Answer an agent's structural code questions from a precomputed, deterministic graph queried by intent-shaped verbs, instead of a retrieval-time search-and-read loop."
-maturity: "early"
 complexity: "medium"
 effort: "days"
 impact: "medium"
 signals: ["Agent burns many turns on grep-then-read chains", "Questions are structural: callers, dependents, impact of a change", "Answers must be citable and reproducible"]
 anti_signals: ["Small repository the agent can read directly", "Questions are literal string sweeps, not structural", "Languages or dynamic dispatch the parser cannot resolve"]
 related: ["agentic-search-over-vector-embeddings", "curated-code-context-window", "agent-powered-codebase-qa-onboarding"]
-updated_at: "2026-12-15"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-15"
 review_verdict: "changed"
 ---
@@ -59,7 +58,7 @@ A parser alone does not establish which tests execute a symbol. Attach coverage 
 
 - **Evidence Grade:** `low`
 - **Most Valuable Findings:** Deterministic structural indexes for code are long-established outside agents (ctags, LSIF/SCIP, Glean, Aider's tree-sitter repo map); the agent-specific move is exposing them as intent verbs with provenance rather than as context to be injected or a search API. Reverse-impact questions are the clearest win, because they are the ones text search cannot answer soundly.
-- **Unverified / Unclear:** Whether this reduces *token* cost is not established — in the author's own measurements token savings did not materialise, because a graph answer that replaces several file reads is itself dense. Claims of end-to-end speedups are implementation- and corpus-specific and should be measured locally before being repeated. There is no public benchmark yet comparing agent task success with and without a precomputed graph.
+- **Unverified / Unclear:** Whether this reduces *token* cost is not established — in the author's own measurements token savings did not materialise, because a graph answer that replaces several file reads is itself dense. Claims of end-to-end speedups are implementation- and corpus-specific and should be measured locally before being repeated. There is no public benchmark yet comparing agent task success with and without a precomputed graph of symbols that a tool answers by verb. Two preprints of 2026 come near and are not that benchmark: one compares the answer quality of code questions with a tree-sitter graph, and the other measures the outcomes of agents with a static text file that maps source code to tests. How to use it names the two.
 
 ## How to use it
 

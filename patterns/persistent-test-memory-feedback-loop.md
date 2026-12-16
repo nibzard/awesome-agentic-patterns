@@ -15,7 +15,6 @@ tags:
   - self-healing
   - regression-testing
 summary: Preserve validated test lessons so an agent can reuse successful paths, recognize recurring failures, and retire stale knowledge.
-maturity: early
 complexity: medium
 effort: days
 impact: medium
@@ -41,7 +40,7 @@ domains:
   - software-testing
   - web
   - mobile
-updated_at: '2026-12-14'
+updated_at: '2026-12-16'
 last_reviewed: '2026-12-12'
 review_verdict: 'contested'
 ---

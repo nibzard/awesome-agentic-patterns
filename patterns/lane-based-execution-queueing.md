@@ -9,7 +9,7 @@ tags: [queueing, concurrency, lanes, isolation, parallelism, deadlock-prevention
 summary: "Routes work into named lanes, each with its own queue and concurrency limit, so sessions never interleave and background jobs never block users"
 signals: ["Several user sessions or channels share one agent process", "Background jobs like cron or sub-agents must not block user replies", "Output from concurrent commands must not interleave"]
 anti_signals: ["Work needs deadlines, work stealing, or priorities without a bound on overtaking", "A single serial queue already gives enough throughput"]
-updated_at: "2026-12-15"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-15"
 review_verdict: "changed"
 ---
@@ -104,12 +104,12 @@ await enqueueCommandInLane(sessionLane, () =>
 4. **Queue tasks**: Call `enqueueCommandInLane(lane, task, opts)` to schedule work. The third parameter holds admission options, such as a `priority` of `foreground` or `background`. Foreground work can overtake older work for a bounded time only.
 5. **Compose hierarchically**: When a queued task must spawn work in another lane, await the inner enqueue from the outer task.
 
-**Observability**: Track per-lane metrics (queue depth, active count, wait times) to detect backpressure and starvation. Key signals include `queue_size_per_lane`, `active_tasks_per_lane`, and `wait_time_p95`.
+**Observability**: Track per-lane metrics (queue depth, active count, wait times) to detect backpressure and starvation. The reference queue records the entries queued and active ahead of a task when it enters the queue, and it calls a callback when a task waits longer than its limit.
 
 **Pitfalls to avoid:**
 
 - **Over-parallelization**: Too many concurrent workers can exhaust resources (file handles, memory). Monitor `active` count.
-- **Starvation**: Low-priority lanes may wait indefinitely if high-priority lanes are always full. Use wait-time warnings to detect.
+- **Starvation**: A lane that gets no slot can wait indefinitely. Foreground work can overtake background work for a bounded time only (30 seconds in the reference queue). Use wait-time warnings to detect.
 - **Missing hierarchy**: Direct cross-lane dependencies without nested queuing risk deadlocks. Always compose via `enqueueCommandInLane(() => enqueueCommandInLane(...))`.
 - **Dynamic lane proliferation**: Creating lanes with unstable identifiers (e.g., timestamps) causes unbounded memory growth. Use stable names and implement lane garbage collection for session-scoped lanes.
 
@@ -131,7 +131,7 @@ await enqueueCommandInLane(sessionLane, () =>
 ## References
 
 - [OpenClaw command-queue.ts](https://github.com/openclaw/openclaw/blob/main/src/process/command-queue.ts) - Core queue implementation
-- [OpenClaw lanes.ts](https://github.com/openclaw/openclaw/blob/main/src/process/lanes.ts) - Lane enum: main, system-agent, cron, cron-nested, hook-dispatch, background, subagent, active-memory, nested
+- [OpenClaw lanes.ts](https://github.com/openclaw/openclaw/blob/main/src/process/lanes.ts) - Lane enum: main, system-agent, system-agent-inference, cron, cron-nested, hook-dispatch, background, restart-recovery, subagent, active-memory, nested
 - [OpenClaw queue documentation](https://docs.openclaw.ai/concepts/queue) - Lane concurrency defaults and session lanes
 - Related: [Parallel Tool Execution](/patterns/parallel-tool-execution) for tool-level parallelism
 - Academic foundations: Actor Model (IJCAI '73), Work-Stealing (SOSP '95), CALM Theorem (PODS '11)

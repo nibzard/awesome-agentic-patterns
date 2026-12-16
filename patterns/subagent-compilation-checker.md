@@ -11,7 +11,7 @@ signals: ["Codebase has several independently buildable modules that must build 
 anti_signals: ["The main agent can run the build and read its exit code in a few tool calls", "Modules depend tightly on each other's build order", "Latency matters, or no infrastructure is available for separate build environments"]
 evidence_grade: medium
 evidence_snapshot: "Core mechanism comes from Will Brown's agentic-RL talk (sub-agents that keep long tool output out of the main model's context). Related ideas appear in Self-Refine (Madaan et al., iterative refinement) and CaMeL (Debenedetti et al., security policies at tool calls). Claude Code ships first-party subagents for this delegation; controlled studies are absent."
-updated_at: "2026-12-14"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-14"
 review_verdict: "scoped"
 ---
@@ -83,7 +83,7 @@ sequenceDiagram
 ## References
 
 - Inspired by subagent spawning for code-related subtasks in Will Brown's Open Source Agent RL talk (May 2025). The talk motivates the pattern but does not verifiably describe this compilation-checker variant in detail.
-- Will Brown's note on decoupling long I/O-bound steps from the main model's inference to avoid context explosion.
+- Will Brown, [Open Questions in Agentic RL](https://www.youtube.com/watch?v=Xkwok_XXQgw) (talk; automatic captions): the model should avoid blowing up its context length, and a harness can offload passive reasoning to other models.
 - Madaan, A., et al. (2023). "Self-Refine: Iterative Refinement with Self-Feedback." *arXiv:2303.17651* (NeurIPS 2023)
 - Debenedetti, E., et al. (2025). "CaMeL: Defeating Prompt Injections by Design." *arXiv:2503.18813* (Google DeepMind)
 - Beurer-Kellner, L., et al. (2025). "Design Patterns for Securing LLM Agents against Prompt Injections." *arXiv:2506.08837*

@@ -10,7 +10,7 @@ summary: "Decides which self-proposed changes auto-apply by matching the real di
 signals: ["System proposes changes to its own code or config", "Some changes should ship without human review", "Findings can come from fetched or external content"]
 anti_signals: ["Every change already goes to human review", "No way to derive a real diff before applying a change", "Team cannot maintain a path and change-kind table"]
 related: ["canary-rollout-and-automatic-rollback-for-agent-policy-changes", "human-in-loop-approval-framework"]
-updated_at: "2026-12-15"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-15"
 review_verdict: "changed"
 ---
@@ -33,7 +33,7 @@ if any_unmatched(changes) or touches_protected_policy(changes):
     tier = TIER_3_HUMAN_APPROVAL
 if provenance_unknown_or_external(finding):
     tier = TIER_3_HUMAN_APPROVAL
-if tier in (TIER_1_SILENT, TIER_2_SURFACED):
+if tier == TIER_2_SURFACED:
     with exclusive_write_lock(changes):
         if not baseline_hashes_match(patch) or not validate_staged(patch):
             tier = TIER_3_HUMAN_APPROVAL

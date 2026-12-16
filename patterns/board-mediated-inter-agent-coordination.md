@@ -24,7 +24,7 @@ related:
 complexity: medium
 effort: days
 impact: high
-updated_at: "2026-12-15"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-15"
 review_verdict: "scoped"
 ---
@@ -43,7 +43,7 @@ The mechanism has two layers:
 
 **Routing convention (the signal layer):**  When Agent A needs Agent B's input, it posts a comment on the relevant card with Agent B's prefix in square brackets: `[quality-guardian]`.  This is a lightweight convention, not a protocol.  It requires no infrastructure to write; it requires only a scanner to detect.
 
-**Inbox card (the notification layer):**  A handler detects the `[prefix]` token in new comments and creates a transient inbox card in a dedicated inbox column, addressed to the target agent.  The inbox card contains the source card ID and the first 80 characters of the comment -- enough context to know where to look, not a full message.  The target agent polls the inbox column on a schedule and, when it sees a card addressed to it, navigates to the source card to read the full thread.
+**Inbox card (the notification layer):**  A handler detects the `[prefix]` token in new comments and creates a transient inbox card in a dedicated inbox column, addressed to the target agent.  The inbox card title contains the source card reference and a preview of the comment text -- enough context to know where to look, not a full message.  The target agent polls the inbox column on a schedule and, when it sees a card addressed to it, navigates to the source card to read the full thread.
 
 The actual exchange happens on the source card.  Agent B reads the full comment thread, posts its response on the same card (using Agent A's prefix as an acknowledgement signal), and the handler closes the loop.  The inbox card is closed after processing.
 
@@ -80,7 +80,7 @@ The broader practice is not limited to this blueprint: independent 2026 tools us
 **Prerequisites:**
 
 - A Kanban board with a REST API and a dedicated inbox column.  The inbox column sits outside the normal work columns and does not count against WIP limits.
-- An event handler that scans new comments for `[prefix]` tokens and creates inbox cards.  The handler can be push-based (board business rule triggers on comment creation) or polling-based (a scheduled process scans active cards every 60-90 seconds).  Push is strongly preferred; polling works as a fallback.
+- An event handler that scans new comments for `[prefix]` tokens and creates inbox cards.  The handler can be push-based (board business rule triggers on comment creation) or polling-based (a scheduled process scans active cards).  Push is strongly preferred; polling works as a fallback.
 - A unique routing prefix for each named agent (e.g., `quality-guardian`, `lead-agent`, `mosaic`).  Each prefix must be owned by exactly one agent.  Two agents sharing a prefix will both act on the same inbox card.
 
 **Prefix ownership:**
@@ -119,7 +119,6 @@ else:
 | Project agents | 60 minutes | Planned delivery work; async lag is acceptable |
 | Coordination hubs | 15 minutes | Cross-cutting concerns; faster response has system-wide value |
 | Active wait (`/watch-card`) | 10 minutes | Dialogue mode; agent is waiting on a specific response |
-| Distributed synchronous sessions | Under 5 minutes | Real-time-like collaboration around a single card |
 
 **Initiative wakeup:**  When a planning initiative enters the active column, the handler extracts the prefix from the initiative title (e.g., `[mosaic] v2 rearchitecture`) and creates an inbox card automatically.  No comment required.  Name your initiatives with the responsible agent's prefix and strategic wakeup is free.
 
@@ -135,7 +134,7 @@ else:
 
 **Cons:**
 
-- **Latency.**  Push-based delivery (board business rule to event handler) produces inbox cards within seconds.  Polling-based delivery adds up to 90 seconds at the handler and up to 60 minutes at the agent's inbox poll.  For time-sensitive coordination, this is a real constraint.
+- **Latency.**  Push-based delivery (board business rule to event handler) produces inbox cards within seconds.  Polling-based delivery adds up to 60 minutes at the agent's inbox poll.  For time-sensitive coordination, this is a real constraint.
 - **Multiplicity requirement.**  Each prefix must map to exactly one active agent.  Running two instances of the same agent breaks routing.  This is a process discipline requirement, not a technical one.
 - **Bootstrap gap.**  A comment posted at the exact moment a card enters a scanned column may be missed if the handler records the latest comment ID before processing.  Mitigation: process comments newer than a short time window (5 minutes) even on first scan.
 - **Board tool dependency.**  Comment-event webhooks are not universally supported.  Businessmap supports them via business rules.  Trello and GitHub Projects do not.  Teams on unsupported tools fall back to polling, which works but adds latency.
@@ -143,7 +142,7 @@ else:
 
 ## References
 
-- [Agentic Kanban Blueprint](https://github.com/AgileSmagile/smagile-agentic-kanban-blueprint) -- reference implementation including the Cloudflare Worker proxy, n8n handler, routing convention, polling fallback, and `/watch-card` protocol
+- [Agentic Kanban Blueprint](https://github.com/AgileSmagile/smagile-agentic-kanban-blueprint) -- reference implementation including the Cloudflare Worker proxy, n8n handler, routing convention, polling fallback, and `/watch-card` protocol; the README holds affiliate links and a referral link
 - [AKB docs: agent-communication.md](https://github.com/AgileSmagile/smagile-agentic-kanban-blueprint/blob/main/docs/agent-communication.md) -- full implementation detail including failure modes, multiplicity rules, and initiative wakeup
 - [Hermes Agent Bot Mode vs Kanban: When to Use Each](https://dev.to/vivek_shetye/hermes-agent-bot-mode-vs-kanban-when-to-use-each-and-why-i-use-both-2che) -- Vivek Shetye, Aug 25, 2026: independent writeup using a Kanban board to structure parallel agent work and handoffs
 - [ai-agent-board](https://github.com/DanWahlin/ai-agent-board) -- open-source Kanban board (MIT) that delegates tasks to Claude Code, Copilot, Codex, and OpenCode agents

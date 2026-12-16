@@ -9,7 +9,7 @@ tags: [background-agent, human-in-the-loop, task-handoff, interactive-refinement
 summary: "Lets a user take over a background agent's unfinished work in the foreground, with the agent's branch, PR, and summaries carried over as context"
 signals: ["Background agents finish most of a task but not all of it", "Remaining work needs human judgment or finesse", "Agent output lands in durable artifacts such as branches or draft PRs"]
 anti_signals: ["Background agent output is usually fully correct", "No infrastructure to preserve context or show progress at the handoff"]
-updated_at: "2026-12-15"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-15"
 review_verdict: "changed"
 ---
@@ -30,7 +30,7 @@ Design the agent system to allow for a seamless transition from background (auto
 
 **Core mechanisms for seamless handoff:**
 
-- **Context preservation**: Background agents generate distilled summaries and artifacts (PRs, branches, decision logs) rather than transferring the full conversation history.
+- **Context preservation**: Background agents generate distilled summaries and artifacts (PRs, branches, decision logs) rather than transferring the full conversation history by design.
 - **Progress visibility**: A live view of what the background agent is doing (activity feeds, running updates, open draft PRs) lets users spot the right moment to take over and keeps trust intact during autonomous execution.
 - **Artifact-based coordination**: Git-based workflows with branch-per-task and draft PRs provide durable handoff points that survive process boundaries.
 - **Tool parity**: Background agents use the same tools as developers (IDE terminals, codebase annotations), ensuring workspace-native execution and eliminating context translation.

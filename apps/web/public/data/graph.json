@@ -96,7 +96,6 @@
         "resilience"
       ],
       "summary": "Prevents agents from wasting tokens and time on repeatedly failing tools by tracking failure rates and temporarily disabling broken tool endpoints",
-      "maturity": "early",
       "domains": [
         "coding",
         "ops",
@@ -375,7 +374,6 @@
         "tool-use"
       ],
       "summary": "Preserve a distinguishable channel for authenticated intent so retrieved content can inform reasoning without granting itself authority.",
-      "maturity": "early",
       "domains": [
         "ops",
         "research",
@@ -604,7 +602,6 @@
         "reality-gating"
       ],
       "summary": "Records agent promises and credits retrieved memory only after an externally verifiable outcome settles.",
-      "maturity": "early",
       "domains": [
         "coding",
         "research",
@@ -660,7 +657,6 @@
         "blind-spots"
       ],
       "summary": "Audit an agent's risk policy by enumerating families of consequence and asking which rule covers each, because a hand-written risk list reliably encodes one family and stays silent on the rest",
-      "maturity": "early",
       "domains": [
         "ops",
         "security",
@@ -951,7 +947,6 @@
         "safety"
       ],
       "summary": "Track repeated tool denials and auto-escalate to blanket permission prompts or fallback strategies, preventing wasted iterations in non-interactive contexts.",
-      "maturity": "early",
       "domains": [
         "coding",
         "ops",
@@ -973,7 +968,6 @@
         "headless"
       ],
       "summary": "Each task declares every path it will write; overlapping tasks get a blocking dependency so only disjoint work runs at once on a shared checkout",
-      "maturity": "early",
       "domains": [
         "coding",
         "ops"
@@ -1248,8 +1242,7 @@
         "guard-rails",
         "determinism"
       ],
-      "summary": "Never ask the model for allow/ask/block. Ask it narrow, typed, observational questions and let code reduce the answers to the verdict, because the collapsed question is the low-confidence one.",
-      "maturity": "early",
+      "summary": "Never ask the model for allow/ask/block. Ask it narrow, typed, observational questions and let code reduce the answers to the verdict, because, on borderline inputs, the collapsed question is the low-confidence one.",
       "domains": [
         "security",
         "ops",
@@ -1605,7 +1598,7 @@
         "inference-healing",
         "quality-assessment"
       ],
-      "summary": "Replaces a binary tests-passed reward with a critic that scores correctness, style, performance, and security, explains low scores, and combines them"
+      "summary": "Augments a binary tests-passed reward with a critic that scores correctness, style, performance, and security, explains low scores, and combines them"
     },
     {
       "id": "inference-time-scaling",
@@ -1899,7 +1892,6 @@
         "vendor-agnostic"
       ],
       "summary": "Coordinates agents from different vendors through versioned markdown files: capability cards, work contracts, and bandit routing that learns from settled work",
-      "maturity": "maturing",
       "domains": [
         "coding",
         "research",
@@ -2181,7 +2173,6 @@
         "sub-agent-prompting"
       ],
       "summary": "Scores an orchestrator on whether its sub-agent prompts give the right information fragments to the right roles, separate from end-task success",
-      "maturity": "early",
       "domains": [
         "multi-agent-systems",
         "evaluation",
@@ -2203,7 +2194,6 @@
         "instrumentation-free"
       ],
       "summary": "Capture an agent run at the model-provider HTTP boundary from outside the process, then serve those bytes back so the agent re-executes its own logic with no provider call.",
-      "maturity": "maturing",
       "domains": [
         "coding",
         "ops"
@@ -2240,7 +2230,6 @@
         "observability"
       ],
       "summary": "Plant a controlled fault inside a running agent pipeline and score whether the pipeline's own checks emit a detection act, keeping detected, reacted and recovered as separate verdicts.",
-      "maturity": "early",
       "domains": [
         "ops",
         "coding",
@@ -2276,7 +2265,6 @@
         "regression-testing"
       ],
       "summary": "Preserve validated test lessons so an agent can reuse successful paths, recognize recurring failures, and retire stale knowledge.",
-      "maturity": "early",
       "domains": [
         "software-testing",
         "web",
@@ -2358,8 +2346,7 @@
         "tree-sitter",
         "tool-design"
       ],
-      "summary": "Answer an agent's structural code questions from a precomputed, deterministic graph queried by intent-shaped verbs, instead of a retrieval-time search-and-read loop.",
-      "maturity": "early"
+      "summary": "Answer an agent's structural code questions from a precomputed, deterministic graph queried by intent-shaped verbs, instead of a retrieval-time search-and-read loop."
     },
     {
       "id": "proactive-agent-state-externalization",
@@ -2904,7 +2891,7 @@
         "well-known",
         "tool-discovery"
       ],
-      "summary": "Serves a static llms.txt or agent.json file at a well-known URL that lists services, auth, and limits so agents can plan before they call"
+      "summary": "Serves a static llms.txt or JSON manifest file at a well-known URL that lists services, auth, and limits so agents can plan before they call"
     },
     {
       "id": "stop-hook-auto-continue-pattern",
@@ -3130,7 +3117,6 @@
         "human-in-the-loop"
       ],
       "summary": "Derive agent dispatch by re-reading workflow states in the team's issue tracker every tick, keeping only a short-lived claim locally, so missed events, restarts, and human edits all self-heal.",
-      "maturity": "maturing",
       "domains": [
         "coding",
         "ops"
@@ -3205,7 +3191,6 @@
         "tool-routing"
       ],
       "summary": "Route all agent tool calls through a single gateway that handles discovery, authentication, billing, and execution across many heterogeneous providers.",
-      "maturity": "maturing",
       "domains": [
         "tool-use",
         "infrastructure",

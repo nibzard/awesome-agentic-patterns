@@ -9,7 +9,7 @@ tags: [pipeline, multi-step, orchestration, report-generation, data-analysis, cl
 summary: "Has an agent run independent analysis scripts, read their structured reports, and merge them into one final report or visualization"
 signals: ["Several scripts analyze the same input from different angles", "Intermediate outputs are markdown, JSON, or CSV", "Final deliverable is one unified report or visualization"]
 anti_signals: ["Pipeline has thousands of steps", "Final output must be identical between runs"]
-updated_at: "2026-12-15"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-15"
 review_verdict: "changed"
 ---
@@ -24,10 +24,10 @@ Use an LLM agent as the orchestration layer for an artifact-driven analysis pipe
 
 The agent:
 
-1. **Manages a collection of independent analysis scripts** — each script handles one domain and produces a structured intermediate report (e.g., markdown).
+1. **Manages a collection of independent analysis scripts** — each script handles one domain and produces a structured intermediate report (for example, markdown).
 2. **Coordinates execution order** — runs scripts sequentially or in parallel as appropriate, handling failures gracefully.
 3. **Aggregates intermediate outputs** — reads all generated reports and synthesizes them into a unified artifact.
-4. **Produces final visualization** — generates a single self-contained output (e.g., an HTML page) from the aggregated data.
+4. **Produces final visualization** — generates a single self-contained output (for example, an HTML page) from the aggregated data.
 
 ```
 ┌─────────────┐     ┌──────────────┐     ┌──────────────┐

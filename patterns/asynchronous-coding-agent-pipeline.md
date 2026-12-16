@@ -9,7 +9,7 @@ tags: [asynchronous, pipeline, code-agent, parallelism]
 summary: "Splits inference, tool execution, reward modeling, and learning into asynchronous workers linked by message queues so GPUs stay busy"
 signals: ["RL rollouts for coding agents block on slow compile or test calls", "GPUs sit idle while CPU-bound tools run"]
 anti_signals: ["Team cannot maintain monitoring across many services", "Training cannot tolerate slightly stale policy data"]
-updated_at: "2026-10-13"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-15"
 review_verdict: "confirmed"
 ---
@@ -18,7 +18,7 @@ review_verdict: "confirmed"
 
 Synchronous execution of coding tasks—where the agent must wait for compilation, testing, linting, or static analysis—creates **compute bubbles** and **idle resources**. When a coding agent issues a tool call (e.g., `run_tests()`), it blocks further reasoning until that tool returns, leading to underutilized GPUs/TPUs and slower RL rollouts.
 
-- RL agents must push hard on **async RL** "so everything is happening in parallel without blowing up bubbles".
+- RL agents must push hard on **async RL**: "You really want both your tool calls and your inference and your reward modeling and your training to all be happening in parallel" (automatic captions).
 - For coding agents, each I/O-bound tool call (compilation, test runs) can take seconds to minutes.
 - Asynchronous RL systems report real gains at scale: AReaL achieves **up to 2.77x training speedup** on math and code reasoning tasks (arXiv:2505.24298, NeurIPS 2025).
 
@@ -84,7 +84,7 @@ graph LR
 
 ## References
 
-- Will Brown's emphasis on "everything being async and overlapped" to hide latencies in multi-hour RL tasks.
+- Will Brown's emphasis on "everything being async and reliable", on "efficiency bubbles", and on hiding them "by having everything going with some lag" in multi-hour RL tasks (automatic captions).
 - "IMPALA: Scalable Distributed Deep-RL" for a precedent in actor-learner pipelines.
 - AsyncFlow (arXiv:2507.01663, 2025): Producer-consumer async workflows with TransferQueue for distributed data transfer; 1.59x average throughput gain.
 - AREAL (arXiv:2505.24298, 2025): Asynchronous RL achieving up to 2.77x training acceleration on math and code reasoning tasks (NeurIPS 2025).

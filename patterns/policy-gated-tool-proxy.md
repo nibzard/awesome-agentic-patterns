@@ -22,7 +22,7 @@ summary: >-
   immutable audit trail of all decisions.
 signals: ["Several agents or clients need one policy and one audit trail for the same tool servers", "Regulated environment needs an audit trail of tool calls", "Some tool calls need human sign-off before they run", "Every tool call passes through an interceptable protocol such as MCP and the agent has no other path to the tool"]
 anti_signals: ["Governance rules cannot be defined in advance", "Violations only show up across sequences of tool calls", "One user of one harness that already enforces tool rules and approvals needs no shared audit trail"]
-updated_at: "2026-12-14"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-14"
 review_verdict: "scoped"
 ---
@@ -132,7 +132,7 @@ rules:
 - Adds latency to every tool call (policy evaluation + logging)
 - Policy rules require maintenance as tools and requirements evolve
 - Human approval flows introduce blocking waits and availability dependencies
-- Cannot catch policy violations that span multiple tool calls (need higher-level orchestration for that)
+- Cannot catch policy violations that span multiple tool calls (need higher-level orchestration for that). One vendor lists rules on sequences of tool calls. No page that the review read tests them.
 - Proxy must be as available as the tool servers it fronts
 
 ## References

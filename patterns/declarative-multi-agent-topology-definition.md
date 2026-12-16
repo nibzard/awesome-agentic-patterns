@@ -12,7 +12,7 @@ summary: >-
   agentic framework.
 signals: ["The same multi-agent topology must run on more than one framework", "The agent graph is hidden in scattered glue code", "Teams repeat pipeline, fan-out, or gate scaffolding in each project"]
 anti_signals: ["You need platform-specific features the declarative layer cannot express", "A single simple agent with no multi-agent topology"]
-updated_at: "2026-12-15"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-15"
 review_verdict: "changed"
 ---
@@ -70,7 +70,7 @@ topology code-review {
 }
 ```
 
-A compiler parses the topology into an AST and emits platform-specific output — config files for CLI agents, runnable code for SDK targets, or visual diagrams for documentation.
+The block above is illustrative: the README of the reference implementation shows a different grammar, with forms like `model: sonnet`, `prompt {`, and `gates { gate quality-check { after: reviewer`. A compiler parses the topology into an abstract syntax tree (AST) and emits platform-specific output — config files for CLI agents, runnable code for SDK targets, or visual diagrams for documentation.
 
 ```mermaid
 graph TD
@@ -85,6 +85,7 @@ graph TD
 
 **Currency (December 2026):** The reference compiler changed its mechanism: it now has two lifecycles. It scaffolds a topology to the files of a platform, or it hands an execution brief to the coding agent, which enacts the topology with its own sub-agents and writes no files. In December 2026 Claude Code is its one supported target, and Codex, Cursor, and a workflow script are experimental. No page that the review read tests a declarative topology on a current frontier model, and a preprint of 2026 reports in its abstract that architectures by experts beat generated architectures on its diagnostic dataset. The pattern earns its cost when one declared topology must serve more than one target, or when a team wants one reviewable file for the topology that its coding agent enacts. Sources: [GitHub - agentopology/agentopology: Harness as code — the Terraform for AI agents.](https://github.com/agentopology/agentopology) (date not shown); [The Illusion of Multi-Agent Advantage](https://arxiv.org/abs/2606.13003) (2026-06-11).
 
+- **Generate the file with a skill**: A skill of Claude Code generates the topology file from a description in plain English, so you do not need to learn the syntax of the file.
 - **Start with a common pattern**: Pipeline, fan-out/fan-in, or supervisor are good first topologies. Express the agent graph declaratively before writing any imperative glue.
 - **Choose one of two lifecycles**: Scaffold the topology to emit the configuration files of a target, or hand the validated topology to your coding agent as an execution brief. The agent then enacts the topology with its own sub-agents and writes no files.
 - **Check the targets of the compiler**: In December 2026 the reference compiler supports Claude Code only, and keeps Codex, Cursor, and a workflow script as experimental targets. A topology that must run on another framework needs a new binding, or the team writes the port by hand.
@@ -96,7 +97,7 @@ graph TD
 
 **Pros:**
 
-- **Portability**: One topology definition works across multiple frameworks — switch platforms without rewriting orchestration logic.
+- **Portability**: One topology definition works across multiple frameworks — switch platforms without rewriting orchestration logic. The README of the reference compiler says "Claude Code is the supported target." and that four targets "were removed in 0.10.0"; Claude Workflow, Codex, and Cursor stay experimental.
 - **Readability**: The full agent graph is visible in one file, making review and onboarding faster.
 - **Pattern reuse**: Common multi-agent patterns (pipeline, debate, supervisor) become composable building blocks rather than bespoke code.
 - **Auditability**: Gates, permissions, and flows are explicit and diffable in version control.
