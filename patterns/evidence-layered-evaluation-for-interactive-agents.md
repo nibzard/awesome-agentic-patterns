@@ -2,7 +2,7 @@
 title: "Evidence-Layered Evaluation for Interactive Agents"
 status: emerging
 authors: ["Yuxuan Zhang (@reacher-z)"]
-based_on: ["BrowserGym contributors", "WebArena contributors"]
+based_on: ["WebArena contributors"]
 category: "Reliability & Eval"
 source: "https://github.com/TIGER-AI-Lab/ClawBench"
 tags: [evaluation, browser-agents, computer-use, reproducibility, observability]

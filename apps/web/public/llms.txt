@@ -571,10 +571,10 @@ Markdown Polis — Multi-Vendor Agent Coordination via Filesystem Constitution: 
 URL: https://agentic-patterns.com/patterns/markdown-polis-coordination
 Markdown: https://agentic-patterns.com/patterns/markdown-polis-coordination.md
 
-### mcp-pattern-injection
-MCP Pattern Injection: Runs an MCP server that exposes framework best-practice patterns as tools, so the coding assistant fetches current patterns on demand
-URL: https://agentic-patterns.com/patterns/mcp-pattern-injection
-Markdown: https://agentic-patterns.com/patterns/mcp-pattern-injection.md
+### mcp-pattern-server-for-coding-assistants
+MCP Pattern Server for Coding Assistants: Runs an MCP server that exposes framework best-practice patterns as tools, so the coding assistant fetches current patterns on demand
+URL: https://agentic-patterns.com/patterns/mcp-pattern-server-for-coding-assistants
+Markdown: https://agentic-patterns.com/patterns/mcp-pattern-server-for-coding-assistants.md
 
 ### memory-consolidation-decay-contradiction
 Memory Consolidation, Decay & Contradiction Resolution: Gives each stored fact a lifecycle: reconciles each new fact against the related stored facts when it arrives, stamps facts with event time and ingestion time so that a superseded fact is invalidated and not deleted, and runs a background job that merges duplicates and expires spent state
@@ -966,6 +966,11 @@ Verbose Reasoning Transparency: Lets users open a verbose view on demand that sh
 URL: https://agentic-patterns.com/patterns/verbose-reasoning-transparency
 Markdown: https://agentic-patterns.com/patterns/verbose-reasoning-transparency.md
 
+### zero-knowledge-verified-agent-egress
+Verified Agent Egress: Intercepts each outbound HTTP or MCP call, checks its claims against a source of truth in a backend with a proof of a verifiable database, and rejects the calls whose claims fail
+URL: https://agentic-patterns.com/patterns/zero-knowledge-verified-agent-egress
+Markdown: https://agentic-patterns.com/patterns/zero-knowledge-verified-agent-egress.md
+
 ### versioned-constitution-governance
 Versioned Constitution Governance: Stores the agent constitution in a signed Git repository where the agent can only propose changes and reviewers or CI gates merge them
 URL: https://agentic-patterns.com/patterns/versioned-constitution-governance
@@ -1000,11 +1005,6 @@ Markdown: https://agentic-patterns.com/patterns/working-memory-via-todos.md
 Workspace-Native Multi-Agent Orchestration: Runs agents inside the team's workspace platform so they share its memory, knowledge sources, event triggers, and integrations with humans
 URL: https://agentic-patterns.com/patterns/workspace-native-multi-agent-orchestration
 Markdown: https://agentic-patterns.com/patterns/workspace-native-multi-agent-orchestration.md
-
-### zero-knowledge-verified-agent-egress
-Zero-Knowledge Verified Agent Egress: Intercepts each outbound HTTP or MCP call, proves its claims against a private source of truth with a zero-knowledge proof, and blocks calls that fail
-URL: https://agentic-patterns.com/patterns/zero-knowledge-verified-agent-egress
-Markdown: https://agentic-patterns.com/patterns/zero-knowledge-verified-agent-egress.md
 
 ### zero-trust-agent-mesh
 Zero-Trust Agent Mesh: Gives each agent a cryptographic identity and verifies identity, signed delegation tokens, and chain depth on every inter-agent request

@@ -1,5 +1,5 @@
 ---
-title: MCP Pattern Injection
+title: MCP Pattern Server for Coding Assistants
 status: emerging
 authors: ["Rajath Bharadwaj (@Rajathbharadwaj)"]
 based_on: ["Claude Desktop MCP", "Cursor MCP Integration"]
@@ -9,7 +9,7 @@ tags: [mcp, code-patterns, tool-injection, context-enhancement, langgraph]
 summary: "Runs an MCP server that exposes framework best-practice patterns as tools, so the coding assistant fetches current patterns on demand"
 signals: ["Team uses a fast-moving framework that model training data covers poorly", "A maintained pattern library must serve several MCP clients", "Patterns hold knowledge that the model cannot find on its own, such as the conventions of a team", "Coding assistant supports MCP"]
 anti_signals: ["Framework is stable and well covered by training data", "No one can maintain the pattern library", "One assistant with skills: a skill is a file, and Claude Code reads its body only when the task calls for it"]
-updated_at: "2026-12-14"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-12"
 review_verdict: "scoped"
 ---

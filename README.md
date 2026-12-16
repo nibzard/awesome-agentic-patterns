@@ -241,7 +241,7 @@ The tables below are auto‑generated from the `patterns/` folder.
 - [Sandboxed Tool Authorization](patterns/sandboxed-tool-authorization.md)
 - [Soulbound Identity Verification](patterns/soulbound-identity-verification.md)
 - [Transitive Vouch-Chain Trust](patterns/transitive-vouch-chain-trust.md)
-- [Zero-Knowledge Verified Agent Egress](patterns/zero-knowledge-verified-agent-egress.md)
+- [Verified Agent Egress](patterns/zero-knowledge-verified-agent-egress.md)
 - [Zero-Trust Agent Mesh](patterns/zero-trust-agent-mesh.md)
 
 ### <a name="tool-use-environment"></a>Tool Use & Environment
@@ -258,7 +258,7 @@ The tables below are auto‑generated from the `patterns/` folder.
 - [Hybrid GUI & Visual Grounding](patterns/hybrid-gui-visual-grounding.md)
 - [Intelligent Bash Tool Execution](patterns/intelligent-bash-tool-execution.md)
 - [LLM-Friendly API Design](patterns/llm-friendly-api-design.md)
-- [MCP Pattern Injection](patterns/mcp-pattern-injection.md)
+- [MCP Pattern Server for Coding Assistants](patterns/mcp-pattern-server-for-coding-assistants.md)
 - [Multi-Platform Communication Aggregation](patterns/multi-platform-communication-aggregation.md)
 - [Multi-Platform Webhook Triggers](patterns/multi-platform-webhook-triggers.md)
 - [Precomputed Code Graph Lookup](patterns/precomputed-code-graph-lookup.md)

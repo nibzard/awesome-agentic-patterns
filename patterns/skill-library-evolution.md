@@ -24,8 +24,8 @@ id: skill-library-evolution
 summary: "Saves working agent code as reusable skills in a skills directory, documents and tests them over time, and loads skill details only on demand"
 signals: ["Agents solve similar problems across sessions", "Agents rewrite the same code and waste tokens", "Many skills or MCP tools would bloat context if loaded up front"]
 anti_signals: ["One-off tasks with no repeated problems", "No capacity to test, review, and deprecate saved skills"]
-related: ["progressive-tool-discovery", "compounding-engineering-pattern", "dual-use-tool-design", "iterative-prompt-skill-refinement", "mcp-pattern-injection"]
-updated_at: '2026-12-11'
+related: ["progressive-tool-discovery", "compounding-engineering-pattern", "dual-use-tool-design", "iterative-prompt-skill-refinement", "mcp-pattern-server-for-coding-assistants"]
+updated_at: '2026-12-16'
 last_reviewed: '2026-12-11'
 review_verdict: 'changed'
 ---
