@@ -77,7 +77,7 @@ function validateToolChain(tools: string[]): boolean {
 * Willison's warning that "one MCP mixed all three patterns in a single tool."
 
 - Primary source: [The lethal trifecta for AI agents: private data, untrusted content, and external communication](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/) (Simon Willison, June 16, 2025)
-- [MCP security best practices](https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices) — official Model Context Protocol guidance on least-privilege tool design and attack vectors
+- [MCP security best practices](https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices) — official Model Context Protocol guidance on attacks and on least privilege
 - [OpenClaw](https://github.com/openclaw/openclaw) — open-source agent; its README names "trusted gateway, untrusted execution, policy enforced by code" and says that tools run on the host unless you configure sandboxing; `github.com/clawdbot/clawdbot` opens the same page
 - Beurer-Kellner et al., [Design Patterns for Securing LLM Agents against Prompt Injections](https://arxiv.org/abs/2506.08837) (arXiv:2506.08837, June 2025) — academic catalog of agent security patterns, including capability-based isolation
 - NVIDIA NeMo Guardrails (policy-based enforcement): https://github.com/NVIDIA-NeMo/Guardrails

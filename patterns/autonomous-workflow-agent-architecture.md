@@ -38,6 +38,8 @@ Engineers spend significant time on operational overhead rather than core develo
 
 ## Solution
 
+The primitives of this architecture are a sandboxed environment, a session that persists across restarts of the agent, a wait strategy, checkpoints, and a recovery from errors with the context of each error. The source implements the first two with Docker containers and with `tmux` sessions. It implements the wait with sleep: the agent sleeps and wakes up only to check the status of the job. A harness can offer its own primitive for the wait. The section How to use it says when the tools of the source still earn their cost.
+
 Autonomous Workflow Agent Architecture creates AI agents with sophisticated workflow management capabilities that can handle multi-step engineering processes with minimal human intervention. The architecture combines:
 
 **Core Components:**

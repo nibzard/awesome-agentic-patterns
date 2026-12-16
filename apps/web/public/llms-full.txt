@@ -291,9 +291,9 @@ graph TB
     subgraph "First Run (LLM-Powered)"
         A[User Request] --> B[Agent with LLM]
         B --> C[Action 1: Click Login]
-        C --> D[Build Cache Entry #1]
+        C --> D[Cache Entry #1 recorded]
         D --> E[Action 2: Fill Email]
-        E --> F[Build Cache Entry #2]
+        E --> F[Cache Entry #2 recorded]
         F --> G[Complete]
     end
     subgraph "Subsequent Runs (Cache-Powered)"
@@ -374,6 +374,7 @@ it('should login successfully', async () => {
 - **Initial LLM cost**: First run still requires full LLM execution
 - **Storage complexity**: Caches accumulate and need cleanup
 - **Not universal**: Only works for deterministic workflows
+- **Repeated side effects**: A replay runs the recorded actions again, so an action that changed the page the first time changes it again. Do not blindly replay an action whose effect is uncertain; replay only actions that are safe to repeat
 
 **Mitigation strategies:**
 
@@ -667,6 +668,7 @@ class AgentCircuitBreaker:
    - Return cached/stale results if available
    - Route to an alternative tool (for example, switch search providers)
    - Inform the agent that the tool is unavailable so it can adjust its plan
+   - In Claude Code, a `PreToolUse` hook can block a tool call and show Claude the reason
 4. **Log circuit state changes** for observability
 
 **Integration with agent loops:**
@@ -759,7 +761,6 @@ graph LR
 **Implementation mechanisms:**
 
 - **System prompts**: Define personality-specific instructions per mode
-- **Temperature/sampling**: Low (0.1-0.3) for consistent, controlled modes; medium (0.4-0.7) for balanced creativity; high (0.7-1.0+) for creative modes
 - **Tool configuration**: Mode-specific permission sets and constraints
 
 **Mode differentiation strategies:**
@@ -2326,6 +2327,8 @@ Complex, long-running engineering workflows traditionally require extensive huma
 Engineers spend significant time on operational overhead rather than core development work, and workflows often fail at intermediate steps requiring manual debugging and restart.
 
 ## Solution
+
+The primitives of this architecture are a sandboxed environment, a session that persists across restarts of the agent, a wait strategy, checkpoints, and a recovery from errors with the context of each error. The source implements the first two with Docker containers and with `tmux` sessions. It implements the wait with sleep: the agent sleeps and wakes up only to check the status of the job. A harness can offer its own primitive for the wait. The section How to use it says when the tools of the source still earn their cost.
 
 Autonomous Workflow Agent Architecture creates AI agents with sophisticated workflow management capabilities that can handle multi-step engineering processes with minimal human intervention. The architecture combines:
 
@@ -6749,8 +6752,8 @@ graph TB
 
 **Prerequisites:**
 
-- Git worktree infrastructure
-- Cloud compute resources
+- Git worktrees: Claude Code creates one for each session with the flag `--worktree`
+- Cloud sessions of Claude Code (`claude --cloud`), or other cloud compute resources
 - Task coordination system
 - Merge conflict resolution strategy
 - Team communication channels
@@ -9038,7 +9041,7 @@ The list is the acceptance contract for the project, so its content stays as wri
 
 * [Anthropic Engineering: Effective Harnesses for Long-Running Agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)
 * [GitHub - github/spec-kit](https://github.com/github/spec-kit) - a toolkit that gives coding agents structured processes and documented outcomes. Its specification is carried through planning, implementation, and convergence
-* [Kiro](https://kiro.dev/) - AWS agentic development platform built around specs turned into requirements, designs, and sequenced tasks
+* [Kiro: Ship quality software](https://kiro.dev/) - a platform of AWS that is built around specs: they capture what you meant before code is written and verify results after
 * [Claude Code hooks reference](https://code.claude.com/docs/en/hooks) - a PreToolUse hook runs before the tool call, and exit code 2 blocks the call
 * Lance Martin (Anthropic), [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (December 8, 2026) — on newer models, emphasis words such as IMPORTANT, MUST, and CRITICAL are a secondary, uncalibrated effort signal
 * Related: [Specification-Driven Agent Development](specification-driven-agent-development.md) — the broader spec-first workflow and continuous spec-to-test CI loop this contract feeds. Distinct from that pattern: it fixes acceptance as an immutable, machine-readable checklist rather than a living spec document.
@@ -12527,7 +12530,7 @@ Implementation outline:
 
 ---
 
-## MCP Pattern Injection
+## MCP Pattern Server for Coding Assistants
 
 **Status:** emerging
 **Category:** Tool Use & Environment
@@ -17567,7 +17570,7 @@ The distinctive move is not "use a graph" by itself. It is **reusing one schema 
 - **Evidence Grade:** `high` (peer-reviewed)
 - **Peer review:** the Youtu-GraphRAG paper was accepted at ICLR 2026 (announced in the repository news, January 2026).
 - **Reported results:** the paper's abstract reports moving the Pareto frontier "with up to 90.71% saving of token costs and 16.62% higher accuracy" over state-of-the-art baselines across six benchmarks; the repository tagline quotes 33.6% lower token cost at the frontier.
-- **Most Valuable Findings:** the repository contains concrete implementations of schema-guided decomposition, schema-type-aware retrieval, parallel sub-question execution, and schema evolution during extraction, with news entries through February 2026.
+- **Most Valuable Findings:** the repository contains concrete implementations of schema-guided decomposition, filtering in the knowledge tree, parallel sub-question execution, and schema evolution during extraction, with news entries through February 2026.
 - **Supporting benchmark:** the project publishes AnonyRAG, a fair anonymous dataset built to test retrieval performance against knowledge leakage from LLM or embedding pretraining.
 - **Benchmark provenance:** two of the six benchmarks of the paper come from the team of the paper: the GraphRAG-Bench page lists Junnan Dong, Qian-wen Zhang, Di Yin, Xing Sun, and Xiao Huang among its authors, and the paper proposes the AnonyRAG datasets to prevent knowledge leaking.
 - **Unverified / Unclear:** generality across domains and the exact contribution of each subsystem outside the project's evaluation setup.
@@ -18425,7 +18428,7 @@ on_tool_read(path, mode):
 
 - lean-ctx (reference implementation; the open-source engine is under Apache-2.0): https://github.com/yvgude/lean-ctx
 - Model Context Protocol specification: https://modelcontextprotocol.io/
-- Related catalogue patterns: [MCP Pattern Injection](mcp-pattern-injection.md), [Context-Minimization Pattern](context-minimization-pattern.md), [Semantic Context Filtering Pattern](semantic-context-filtering.md)
+- Related catalogue patterns: [MCP Pattern Server for Coding Assistants](mcp-pattern-server-for-coding-assistants.md), [Context-Minimization Pattern](context-minimization-pattern.md), [Semantic Context Filtering Pattern](semantic-context-filtering.md)
 - Distinct from [Semantic Context Filtering Pattern](semantic-context-filtering.md): that pattern transforms one raw input (HTML, API response) into its semantic elements at the edge, while this one interposes a persistent runtime that caches and projects every workspace read across a session
 
 ---
@@ -19942,7 +19945,7 @@ sequenceDiagram
 
 ## Problem
 
-When delegating work to subagents via the Task tool, empty or generic task subjects make conversations:
+When delegating work to subagents via the Agent tool, empty or generic task subjects make conversations:
 
 - **Untraceable**: Cannot identify what a subagent was working on
 - **Unreferencable**: Cannot discuss specific subagent work later
@@ -19952,7 +19955,7 @@ From 48 Task invocations across 88 sessions, empty task subjects were identified
 
 ## Solution
 
-Enforce clear, specific task subjects for every Task tool invocation. This is a **meta-pattern** that enables the effectiveness of all sub-agent delegation patterns (parallel spawning, factory over assistant, planner-worker). A good subject should:
+Enforce clear, specific task subjects for every Agent tool invocation. This is a **meta-pattern** that enables the effectiveness of all sub-agent delegation patterns (parallel spawning, factory over assistant, planner-worker). A good subject should:
 
 1. **Not be empty** (baseline requirement)
 2. **Be specific and descriptive** (what is being done)
@@ -19979,7 +19982,7 @@ flowchart LR
     B -->|No| C[Define specific subject]
     C --> D[Action verb + target]
     D --> E[Reference-able description]
-    E --> F[Invoke Task tool]
+    E --> F[Invoke Agent tool]
     B -->|Yes| F
 
     F --> G[Subagent with clear identity]
@@ -20734,7 +20737,7 @@ surface_or_queue_for_approval(finding, tier)
 
 **Currency (December 2026):** Claude Code now makes this decision in its permission system: allow, ask, and deny rules match the tool and the path pattern of the real call. An action that matches no rule goes by default to a classifier model in auto mode, the starting mode of interactive sessions, and not to a person. The dontAsk mode denies each call that would prompt, and headless runs in Manual mode deny calls that need approval. The cap on auto-applies per run and the checks before each write are on no page of Claude Code or Codex, and the classifier covers the risk of provenance in part only. Build the table as permission rules, keep the gate and the cap in the agent, and run with dontAsk mode when an unmatched change must stop. Sources: [Choose a permission mode](https://code.claude.com/docs/en/permission-modes) (modified 2026-12-15); [Configure permissions](https://code.claude.com/docs/en/permissions) (modified 2026-12-14); [How we built Claude Code auto mode](https://www.anthropic.com/research/claude-code-auto-mode) (2026-03-25).
 
-Worth adopting anywhere a system proposes changes to its own configuration or code and some of those changes should ship without a human in the loop. Build the table before the auto-apply logic. In a harness that has permission rules, write each row of the table as an allow rule that matches the tool and the path pattern. Write an ask rule or a deny rule for the protected paths. Put the checks before each write in a PreToolUse hook. Derive the tier from the staged diff, not from the text of the finding. Run the agent in a mode that denies a call which needs approval, such as dontAsk mode or Manual mode without a prompt tool, so that an unmatched change stops. Auto mode does not give this line: by default it sends an action that matches no rule to a classifier model, and not to a person. It resumes the prompts only after repeated blocks. Add the provenance gate early if any finding can originate from fetched or externally sourced content; that is the path an attacker would use first. The classifier reads neither the tool results nor the text of the agent, so it covers this risk in part only. Keep a rate limit on top of the tiering, a fixed cap on auto-applies per run, so a classification bug cannot cascade into a large unattended diff.
+Worth adopting anywhere a system proposes changes to its own configuration or code and some of those changes should ship without a human in the loop. Build the table before the auto-apply logic. In a harness that has permission rules, write each row of the table as an allow rule that matches the tool and the path pattern. Write an ask rule or a deny rule for the protected paths. Put the checks before each write in a PreToolUse hook. Derive the tier from the staged diff, not from the text of the finding. The source keeps a textual heuristic as a backup for a change that a row of the table leaves genuinely ambiguous, and the table wins when the two disagree. Run the agent in a mode that denies a call which needs approval, such as dontAsk mode or Manual mode without a prompt tool, so that an unmatched change stops. Auto mode does not give this line: by default it sends an action that matches no rule to a classifier model, and not to a person. It resumes the prompts only after repeated blocks. Add the provenance gate early if any finding can originate from fetched or externally sourced content; that is the path an attacker would use first. The classifier reads neither the tool results nor the text of the agent, so it covers this risk in part only. Keep a rate limit on top of the tiering, a fixed cap on auto-applies per run, so a classification bug cannot cascade into a large unattended diff.
 
 ## Trade-offs
 
@@ -20818,7 +20821,7 @@ function validateToolChain(tools: string[]): boolean {
 * Willison's warning that "one MCP mixed all three patterns in a single tool."
 
 - Primary source: [The lethal trifecta for AI agents: private data, untrusted content, and external communication](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/) (Simon Willison, June 16, 2025)
-- [MCP security best practices](https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices) — official Model Context Protocol guidance on least-privilege tool design and attack vectors
+- [MCP security best practices](https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices) — official Model Context Protocol guidance on attacks and on least privilege
 - [OpenClaw](https://github.com/openclaw/openclaw) — open-source agent; its README names "trusted gateway, untrusted execution, policy enforced by code" and says that tools run on the host unless you configure sandboxing; `github.com/clawdbot/clawdbot` opens the same page
 - Beurer-Kellner et al., [Design Patterns for Securing LLM Agents against Prompt Injections](https://arxiv.org/abs/2506.08837) (arXiv:2506.08837, June 2025) — academic catalog of agent security patterns, including capability-based isolation
 - NVIDIA NeMo Guardrails (policy-based enforcement): https://github.com/NVIDIA-NeMo/Guardrails
@@ -21872,6 +21875,80 @@ sequenceDiagram
 
 ---
 
+## Verified Agent Egress
+
+**Status:** proposed
+**Category:** Security & Safety
+**Authors:** Provably (@aural-psynapse)
+**Source:** https://github.com/ProvablyAI/sourcerykit
+
+## Problem
+
+An agent can be tricked into making an outbound request that looks fine at the network layer but carries a false claim: a payment to the wrong recipient, an API call with tampered parameters, a tool call whose arguments do not match what the user approved. A domain allow-list or egress firewall lets the call through because the destination is allowed; it never checks whether the *content* of the request is truthful. In regulated or high-value flows, teams need each outbound call to prove it matches a trusted source of truth before it leaves, without exposing that source of truth to the agent or the destination.
+
+## Solution
+
+Put a verification layer on each outbound request. The layer blocks a destination that is not on the allow-list before the call. After the call, it checks the claims of the agent about the call against a source of truth in a backend, and a proof from that backend confirms that the claims match the record. A zero-knowledge proof that hides the source of truth from the verifier is the design goal of the pattern; the only implementation does not show it.
+
+The layer wraps the agent's HTTP path and MCP handoffs:
+
+1. **Intercept**: hook the HTTP libraries the agent already uses, plus MCP tool calls, so every outbound request passes through.
+2. **Verify**: check the request's claims against the source of truth and produce a proof from the backend that they match. The proof runs against a backend that holds the source of truth, so neither the agent nor the destination sees it.
+3. **Enforce**: reject any result whose proof does not verify, because the call has left, and block any endpoint not on the trusted allow-list. Log every outbound call for audit.
+
+```pseudo
+on_outbound_request(req):
+    if req.endpoint not in allow_list:  return BLOCK
+    call(req)
+    proof = prove_against_source_of_truth(req.claims)
+    if not verify(proof):        return REJECT
+    log(req, proof)
+    return ALLOW
+```
+
+This is complementary to [Egress Lockdown (No-Exfiltration Channel)](egress-lockdown-no-exfiltration-channel.md): that pattern controls *where* an agent may send data at the network layer, while this one verifies that the claims of the agent about its calls are true after the call. It also differs from [Policy-Gated Tool Proxy](policy-gated-tool-proxy.md): the proxy decides whether a call is *allowed* against static policy rules, while this pattern proves the call's *content* matches a private source of truth at egress time.
+
+## Evidence
+
+- **Evidence Grade:** medium
+- **Most Valuable Findings:**
+  - NIST SP 800-207 (Zero Trust Architecture) establishes per-request verification before granting access as a core tenet; this pattern applies the same tenet to an agent's outbound calls. NIST SP 800-207 does not mention agents or egress content verification, so it serves as a conceptual basis, not a description of this pattern.
+  - Zero-knowledge proofs let a verifier confirm a claim without seeing the secret behind it (Goldwasser, Micali & Rackoff, 1989), so the source of truth stays private from both the agent and the destination.
+  - Agent-security literature treats untrusted tool calls and prompt-injection-driven misuse as a first-class problem (see "A Survey on Agentic Security", arXiv:2510.06445; OWASP's Agentic AI Threats and Mitigations guide; and CaMeL, "Defeating Prompt Injections by Design", arXiv:2503.18813, which enforces security policies when tools are invoked through a capability mechanism). None of these describes content verification via zero-knowledge proofs at egress.
+  - Hooking at the HTTP and MCP layer catches outbound calls regardless of which framework produced them.
+- **Unverified / Unclear:** Proof-generation latency and the operational cost of running the verification backend at high call volumes need more production data.
+- **Adoption caveat:** the only known implementation is from the pattern author's own company; no third-party deployment, adoption, or independent writeup exists yet.
+
+## How to use it
+
+**Currency (December 2026):** The pattern names no model, and the only implementation is the SDK of the author of the pattern. Its README describes an allow-list that blocks untrusted destinations before the call, a record of each request and response, and a check of the claims of the agent after the call. The paper of the verifiable database behind the SDK describes its proofs as a construction on bilinear pairings, and no page of the vendor that describes the SDK calls them zero-knowledge. A benchmark of the vendor (2026-08-11) on 15 models, with no feedback to the model, reports that the SDK detects each covered deterministic error. The pattern earns its cost when the claims of the agent about its calls must match a source of truth that someone maintains, and a backend can hold it. Sources: [ProvablyAI/sourcerykit](https://github.com/ProvablyAI/sourcerykit) (date not shown); [Provably](https://provably.ai) (date not shown); [The Agent Was Right. The Evidence Wasn’t.](https://provably.ai/blogs/The-Agent-Was-Right-The-Evidence-Wasnt) (2026-08-11); [qedb: Expressive and Modular Verifiable Databases (without SNARKs)](https://eprint.iacr.org/2025/1408) (2025-08-02).
+
+- Wrap any agent framework that makes outbound HTTP or MCP tool calls (LangChain, CrewAI, MCP servers, custom SDKs) so every outbound request passes through the verification layer.
+- Define the source of truth for the flows that matter (approved recipients, order details, policy limits) and a trusted-endpoint allow-list.
+- Pick a proof mechanism: the source of truth stays in the backend; where privacy is not a constraint, a signed attestation from the verifier achieves the same gating.
+- Route outbound calls through the layer; treat a failed proof or a non-allowlisted endpoint as a hard block.
+- Keep the signed logs for audit and incident review.
+
+An existing implementation of this pattern is [SourceryKit](https://github.com/ProvablyAI/sourcerykit) (Python SDK, source-available under Business Source License 1.1, converting to GPL-3.0-or-later in 2029). Disclosure: it is the pattern author's own product — the Python SDK for Provably — and it depends on Provably's hosted backend, which holds the source of truth and produces the anchored verification proofs; interception happens locally, but verification is not fully offline.
+
+## Trade-offs
+
+- **Pros:** Catches truthful-looking but false requests that a network allow-list misses; the source of truth stays in the backend; framework-agnostic through HTTP and MCP hooks; every call is logged.
+- **Cons:** Proof generation adds latency per call; verification runs against a backend rather than fully offline; someone has to define and maintain the source of truth for each flow.
+
+## References
+
+- [SourceryKit](https://github.com/ProvablyAI/sourcerykit) (implementation; pattern origin)
+- [NIST SP 800-207: Zero Trust Architecture](https://csrc.nist.gov/pubs/sp/800/207/final) (conceptual basis)
+- [Goldwasser, Micali & Rackoff: The Knowledge Complexity of Interactive Proof Systems (SIAM J. Comput., 1989)](https://doi.org/10.1137/0218012)
+- [A Survey on Agentic Security (arXiv:2510.06445)](https://arxiv.org/abs/2510.06445)
+- [Debenedetti et al., "Defeating Prompt Injections by Design" (CaMeL, arXiv:2503.18813)](https://arxiv.org/abs/2503.18813)
+- [OWASP GenAI Security Project: Agentic AI - Threats and Mitigations](https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/)
+- [Egress Lockdown (No-Exfiltration Channel)](egress-lockdown-no-exfiltration-channel.md)
+- [Policy-Gated Tool Proxy](policy-gated-tool-proxy.md)
+
+---
+
 ## Versioned Constitution Governance
 
 **Status:** proposed
@@ -22578,7 +22655,7 @@ Use session task-tracking tools (in Claude Code: `TaskCreate`, `TaskGet`, `TaskU
 
 - In that (unverifiable) analysis, task-list use accompanied smoother sessions; this is an observation, not a controlled result
 - It serves as working memory for both agent and user
-- Essential for complex multi-step tasks
+- Helpful for complex multi-step tasks on a model that needs a written plan
 - Less critical for simple, straightforward work
 
 **Current tooling note:** since Claude Code v2.1.268 (Agent SDK v0.3.268), newer models track multi-step work without a written todo list, so todo tools are opt-in (`CLAUDE_CODE_ENABLE_TODO_TOOLS=1`), mainly to render progress for the user; the legacy `TodoWrite` tool remains only as a fallback (`CLAUDE_CODE_ENABLE_TASKS=0`). The underlying practice — externalizing task state for long-horizon work — is still recommended in Anthropic's context engineering guidance.
@@ -22757,79 +22834,6 @@ graph TD
 - Nii, H. P. (1986). [Blackboard Systems: The Blackboard Model of Problem Solving and the Evolution of Blackboard Architectures](https://ojs.aaai.org/aimagazine/index.php/aimagazine/article/view/537). AI Magazine, 7(2) (DOI: 10.1609/aimag.v7i2.537).
 - Gelernter, D. (1985). [Generative Communication in Linda](https://doi.org/10.1145/2363.2433). ACM TOPLAS.
 - Related patterns: [Board-Mediated Async Inter-Agent Coordination](board-mediated-inter-agent-coordination.md) coordinates agents with each other through a shared board, while this pattern embeds agents in the human team workspace so people and agents share the same memory, triggers, and integrations.
-
----
-
-## Zero-Knowledge Verified Agent Egress
-
-**Status:** proposed
-**Category:** Security & Safety
-**Authors:** Provably (@aural-psynapse)
-**Source:** https://github.com/ProvablyAI/sourcerykit
-
-## Problem
-
-An agent can be tricked into making an outbound request that looks fine at the network layer but carries a false claim: a payment to the wrong recipient, an API call with tampered parameters, a tool call whose arguments do not match what the user approved. A domain allow-list or egress firewall lets the call through because the destination is allowed; it never checks whether the *content* of the request is truthful. In regulated or high-value flows, teams need each outbound call to prove it matches a trusted source of truth before it leaves, without exposing that source of truth to the agent or the destination.
-
-## Solution
-
-Put a verification layer on each outbound request. The layer blocks a destination that is not on the allow-list before the call. After the call, it checks the claims of the agent about the call against a source of truth in a backend, and a proof from that backend confirms that the claims match the record. A zero-knowledge proof that hides the source of truth from the verifier is the design goal of the pattern; the only implementation does not show it.
-
-The layer wraps the agent's HTTP path and MCP handoffs:
-
-1. **Intercept**: hook the HTTP libraries the agent already uses, plus MCP tool calls, so every outbound request passes through.
-2. **Verify**: check the request's claims against the source of truth and produce a zero-knowledge proof that they match. The proof runs against a backend that holds the source of truth, so neither the agent nor the destination sees it.
-3. **Enforce**: block anything whose proof does not verify, and block any endpoint not on the trusted allow-list. Log every outbound call for audit.
-
-```pseudo
-on_outbound_request(req):
-    proof = prove_against_source_of_truth(req.claims)   # zero-knowledge
-    if not verify(proof):        return BLOCK
-    if req.endpoint not in allow_list:  return BLOCK
-    log(req, proof)
-    return ALLOW
-```
-
-This is complementary to [Egress Lockdown (No-Exfiltration Channel)](egress-lockdown-no-exfiltration-channel.md): that pattern controls *where* an agent may send data at the network layer, while this one verifies that *what* the agent is sending is true before it goes. It also differs from [Policy-Gated Tool Proxy](policy-gated-tool-proxy.md): the proxy decides whether a call is *allowed* against static policy rules, while this pattern proves the call's *content* matches a private source of truth at egress time.
-
-## Evidence
-
-- **Evidence Grade:** medium
-- **Most Valuable Findings:**
-  - NIST SP 800-207 (Zero Trust Architecture) establishes per-request verification before granting access as a core tenet; this pattern applies the same tenet to an agent's outbound calls. NIST SP 800-207 does not mention agents or egress content verification, so it serves as a conceptual basis, not a description of this pattern.
-  - Zero-knowledge proofs let a verifier confirm a claim without seeing the secret behind it (Goldwasser, Micali & Rackoff, 1989), so the source of truth stays private from both the agent and the destination.
-  - Agent-security literature treats untrusted tool calls and prompt-injection-driven misuse as a first-class problem (see "A Survey on Agentic Security", arXiv:2510.06445; OWASP's Agentic AI Threats and Mitigations guide; and CaMeL, "Defeating Prompt Injections by Design", arXiv:2503.18813, which enforces security policies when tools are invoked through a capability mechanism). None of these describes content verification via zero-knowledge proofs at egress.
-  - Hooking at the HTTP and MCP layer catches outbound calls regardless of which framework produced them.
-- **Unverified / Unclear:** Proof-generation latency and the operational cost of running the verification backend at high call volumes need more production data.
-- **Adoption caveat:** the only known implementation is from the pattern author's own company; no third-party deployment, adoption, or independent writeup exists yet.
-
-## How to use it
-
-**Currency (December 2026):** The pattern names no model, and the only implementation is the SDK of the author of the pattern. Its README describes an allow-list that blocks untrusted destinations before the call, a record of each request and response, and a check of the claims of the agent after the call. The paper of the verifiable database behind the SDK describes its proofs as a construction on bilinear pairings, and no page of the vendor that describes the SDK calls them zero-knowledge. A benchmark of the vendor (2026-08-11) on 15 models, with no feedback to the model, reports that the SDK detects each covered deterministic error. The pattern earns its cost when the claims of the agent about its calls must match a source of truth that someone maintains, and a backend can hold it. Sources: [ProvablyAI/sourcerykit](https://github.com/ProvablyAI/sourcerykit) (date not shown); [Provably](https://provably.ai) (date not shown); [The Agent Was Right. The Evidence Wasn’t.](https://provably.ai/blogs/The-Agent-Was-Right-The-Evidence-Wasnt) (2026-08-11); [qedb: Expressive and Modular Verifiable Databases (without SNARKs)](https://eprint.iacr.org/2025/1408) (2025-08-02).
-
-- Wrap any agent framework that makes outbound HTTP or MCP tool calls (LangChain, CrewAI, MCP servers, custom SDKs) so every outbound request passes through the verification layer.
-- Define the source of truth for the flows that matter (approved recipients, order details, policy limits) and a trusted-endpoint allow-list.
-- Pick a proof mechanism: a zero-knowledge proof keeps the source of truth private from both the agent and the destination; where privacy is not a constraint, a signed attestation from the verifier achieves the same gating.
-- Route outbound calls through the layer; treat a failed proof or a non-allowlisted endpoint as a hard block.
-- Keep the signed logs for audit and incident review.
-
-An existing implementation of this pattern is [SourceryKit](https://github.com/ProvablyAI/sourcerykit) (Python SDK, source-available under Business Source License 1.1, converting to GPL-3.0-or-later in 2029). Disclosure: it is the pattern author's own product — the Python SDK for Provably — and it depends on Provably's hosted backend, which holds the source of truth and produces the anchored verification proofs; interception happens locally, but verification is not fully offline.
-
-## Trade-offs
-
-- **Pros:** Catches truthful-looking but false requests that a network allow-list misses; the source of truth stays private via the zero-knowledge proof; framework-agnostic through HTTP and MCP hooks; every call is logged.
-- **Cons:** Proof generation adds latency per call; verification runs against a backend rather than fully offline; someone has to define and maintain the source of truth for each flow.
-
-## References
-
-- [SourceryKit](https://github.com/ProvablyAI/sourcerykit) (implementation; pattern origin)
-- [NIST SP 800-207: Zero Trust Architecture](https://csrc.nist.gov/pubs/sp/800/207/final) (conceptual basis)
-- [Goldwasser, Micali & Rackoff: The Knowledge Complexity of Interactive Proof Systems (SIAM J. Comput., 1989)](https://doi.org/10.1137/0218012)
-- [A Survey on Agentic Security (arXiv:2510.06445)](https://arxiv.org/abs/2510.06445)
-- [Debenedetti et al., "Defeating Prompt Injections by Design" (CaMeL, arXiv:2503.18813)](https://arxiv.org/abs/2503.18813)
-- [OWASP GenAI Security Project: Agentic AI - Threats and Mitigations](https://genai.owasp.org/resource/agentic-ai-threats-and-mitigations/)
-- [Egress Lockdown (No-Exfiltration Channel)](egress-lockdown-no-exfiltration-channel.md)
-- [Policy-Gated Tool Proxy](policy-gated-tool-proxy.md)
 
 ---
 

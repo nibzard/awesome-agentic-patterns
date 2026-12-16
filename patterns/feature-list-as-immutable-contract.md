@@ -177,7 +177,7 @@ The list is the acceptance contract for the project, so its content stays as wri
 
 * [Anthropic Engineering: Effective Harnesses for Long-Running Agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)
 * [GitHub - github/spec-kit](https://github.com/github/spec-kit) - a toolkit that gives coding agents structured processes and documented outcomes. Its specification is carried through planning, implementation, and convergence
-* [Kiro](https://kiro.dev/) - AWS agentic development platform built around specs turned into requirements, designs, and sequenced tasks
+* [Kiro: Ship quality software](https://kiro.dev/) - a platform of AWS that is built around specs: they capture what you meant before code is written and verify results after
 * [Claude Code hooks reference](https://code.claude.com/docs/en/hooks) - a PreToolUse hook runs before the tool call, and exit code 2 blocks the call
 * Lance Martin (Anthropic), [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (December 8, 2026) — on newer models, emphasis words such as IMPORTANT, MUST, and CRITICAL are a secondary, uncalibrated effort signal
 * Related: [Specification-Driven Agent Development](specification-driven-agent-development.md) — the broader spec-first workflow and continuous spec-to-test CI loop this contract feeds. Distinct from that pattern: it fixes acceptance as an immutable, machine-readable checklist rather than a living spec document.

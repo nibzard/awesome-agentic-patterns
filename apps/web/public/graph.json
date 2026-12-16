@@ -1918,11 +1918,11 @@
       ]
     },
     {
-      "id": "mcp-pattern-injection",
-      "title": "MCP Pattern Injection",
+      "id": "mcp-pattern-server-for-coding-assistants",
+      "title": "MCP Pattern Server for Coding Assistants",
       "category": "Tool Use & Environment",
       "status": "emerging",
-      "slug": "mcp-pattern-injection",
+      "slug": "mcp-pattern-server-for-coding-assistants",
       "tags": [
         "mcp",
         "code-patterns",
@@ -3247,6 +3247,23 @@
       "summary": "Lets users open a verbose view on demand that shows the agent's interpretation, tool choices, intermediate steps, and raw tool outputs"
     },
     {
+      "id": "verified-agent-egress",
+      "title": "Verified Agent Egress",
+      "category": "Security & Safety",
+      "status": "proposed",
+      "slug": "zero-knowledge-verified-agent-egress",
+      "tags": [
+        "egress",
+        "zero-knowledge-proof",
+        "source-of-truth",
+        "allow-list",
+        "mcp",
+        "outbound-verification",
+        "runtime-protection"
+      ],
+      "summary": "Intercepts each outbound HTTP or MCP call, checks its claims against a source of truth in a backend with a proof of a verifiable database, and rejects the calls whose claims fail"
+    },
+    {
       "id": "versioned-constitution-governance",
       "title": "Versioned Constitution Governance",
       "category": "Reliability & Eval",
@@ -3368,23 +3385,6 @@
         "collaboration"
       ],
       "summary": "Runs agents inside the team's workspace platform so they share its memory, knowledge sources, event triggers, and integrations with humans"
-    },
-    {
-      "id": "zero-knowledge-verified-agent-egress",
-      "title": "Zero-Knowledge Verified Agent Egress",
-      "category": "Security & Safety",
-      "status": "proposed",
-      "slug": "zero-knowledge-verified-agent-egress",
-      "tags": [
-        "egress",
-        "zero-knowledge-proof",
-        "source-of-truth",
-        "allow-list",
-        "mcp",
-        "outbound-verification",
-        "runtime-protection"
-      ],
-      "summary": "Intercepts each outbound HTTP or MCP call, proves its claims against a private source of truth with a zero-knowledge proof, and blocks calls that fail"
     },
     {
       "id": "zero-trust-agent-mesh",
@@ -4017,7 +4017,7 @@
     },
     {
       "source": "egress-lockdown-no-exfiltration-channel",
-      "target": "zero-knowledge-verified-agent-egress",
+      "target": "verified-agent-egress",
       "type": "related"
     },
     {
@@ -4902,7 +4902,7 @@
     },
     {
       "source": "skill-library-evolution",
-      "target": "mcp-pattern-injection",
+      "target": "mcp-pattern-server-for-coding-assistants",
       "type": "related"
     },
     {

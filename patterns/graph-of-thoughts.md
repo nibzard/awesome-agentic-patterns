@@ -7,7 +7,7 @@ category: "Feedback Loops"
 source: "https://arxiv.org/abs/2308.09687"
 tags: [reasoning, graph-based, problem-solving, thought-exploration, backtracking, aggregation]
 summary: "Represents reasoning as a directed graph of thoughts so the model can branch, aggregate, refine, and revisit reasoning paths"
-signals: ["Problems need several solution approaches merged into one", "Early decisions may need revision based on later insights", "Reasoning steps have interdependencies that do not fit a chain or tree", "A small, open-source, or older model does the reasoning, and a program can score and merge the partial solutions"]
+signals: ["Problems need several solution approaches merged into one", "Early decisions may need revision based on later insights", "Reasoning steps have interdependencies that do not fit a chain or tree", "A small, open-source, or older model does the reasoning, and a program can score and merge the partial solutions, as the paper shows on sorting, keyword counting, set operations, and document merging"]
 anti_signals: ["Straightforward problems with a single viable solution path, or branches that never need to recombine", "Compute is limited, since cost is much higher than linear reasoning and the gains can be unstable", "The model thinks by default, as current Claude models do: raise the effort before you add scripted reasoning"]
 updated_at: "2026-12-16"
 last_reviewed: "2026-12-12"

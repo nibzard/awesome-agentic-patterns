@@ -9,7 +9,7 @@ tags: [commitment-ledger, outcome-feedback, agent-memory, credit-assignment, rea
 summary: "Records agent promises and credits retrieved memory only after an externally verifiable outcome settles."
 complexity: medium
 effort: days
-impact: high
+impact: medium
 signals: ["Multi-step agent work with a clear success or failure signal", "The outcome arrives after the action, from a merge, a reply, a test run, or an incident metric", "The model writes memory notes that it has not confirmed", "Need for an auditable learning history"]
 anti_signals: ["One-shot answers or work with no observable outcome", "A task with a check right after each answer, where a current Claude model marks a note as confirmed after the check", "Highly sensitive data without a retention policy"]
 prerequisites: ["Persistent ledger", "Outcome verifier", "Memory retrieval provenance"]

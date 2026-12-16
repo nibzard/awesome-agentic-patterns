@@ -109,7 +109,7 @@
       "Workflow is not deterministic and changes each run",
       "Target UI goes through frequent major redesigns"
     ],
-    "updated_at": "2026-12-14",
+    "updated_at": "2026-12-16",
     "last_reviewed": "2026-12-14",
     "review_verdict": "changed",
     "excerpt": "\n## Problem\nLLM-based agent execution is expensive (both in costs and latency) and non-deterministic. Running the same workflow multiple times yields different results and incurs repeated LLM costs.\n\n- **Cost explosion**: Every workflow run burns LLM tokens even for identical tasks\n- **Non-determinism**: Same input produces different outputs across runs\n- **No regression testing**: Impossible to verify fixes don't break existing workflows\n- **Slow iteration**: Can't quickly test changes without paying LLM costs\n- **No CI/CD integration**: Automated testing of agent workflows is impractical"
@@ -1466,7 +1466,7 @@
     "summary": "Records agent promises and credits retrieved memory only after an externally verifiable outcome settles.",
     "complexity": "medium",
     "effort": "days",
-    "impact": "high",
+    "impact": "medium",
     "signals": [
       "Multi-step agent work with a clear success or failure signal",
       "The outcome arrives after the action, from a merge, a reply, a test run, or an incident metric",
@@ -2624,7 +2624,7 @@
       "Changes are tightly coupled and would cause constant merge conflicts",
       "Infrastructure complexity or parallel model cost is not acceptable"
     ],
-    "updated_at": "2026-12-14",
+    "updated_at": "2026-12-16",
     "last_reviewed": "2026-12-12",
     "review_verdict": "changed",
     "excerpt": "\n## Problem\nSingle-session AI agent execution cannot scale to meet enterprise team demands. Complex projects require multiple simultaneous code changes across different parts of the codebase, but coordinating multiple agents introduces challenges around communication, conflict resolution, merge coordination, and infrastructure management."
@@ -3107,7 +3107,6 @@
       "Yuxuan Zhang (@reacher-z)"
     ],
     "based_on": [
-      "BrowserGym contributors",
       "WebArena contributors"
     ],
     "category": "Reliability & Eval",
@@ -3711,7 +3710,7 @@
       "Problems need several solution approaches merged into one",
       "Early decisions may need revision based on later insights",
       "Reasoning steps have interdependencies that do not fit a chain or tree",
-      "A small, open-source, or older model does the reasoning, and a program can score and merge the partial solutions"
+      "A small, open-source, or older model does the reasoning, and a program can score and merge the partial solutions, as the paper shows on sorting, keyword counting, set operations, and document merging"
     ],
     "anti_signals": [
       "Straightforward problems with a single viable solution path, or branches that never need to recombine",
@@ -4775,7 +4774,7 @@
     "excerpt": "\n## Problem\nWhen agents from different vendors (Claude Code, Codex, Gemini CLI, Cursor, local Ollama, and so on) work on the same long-lived project, they have no native channel for \"who's good at what,\" \"what did we already try,\" or \"what does this team consider done.\" Each session starts cold. Hardcoded handoff prompts grow stale. The cheap-but-fragile alternative — declarative `AGENTS.md` rules — captures intent but never learns from outcomes. That alternative got stronger while this pattern was idle: [AGENTS.md](https://agents.md) is now a vendor-neutral instruction-file standard stewarded by the Agentic AI Foundation under the Linux Foundation and read by more than twenty coding agents and tools, so bridge files are a reliable entry point even though they still do not learn."
   },
   {
-    "title": "MCP Pattern Injection",
+    "title": "MCP Pattern Server for Coding Assistants",
     "status": "emerging",
     "authors": [
       "Rajath Bharadwaj (@Rajathbharadwaj)"
@@ -4793,8 +4792,8 @@
       "context-enhancement",
       "langgraph"
     ],
-    "slug": "mcp-pattern-injection",
-    "id": "mcp-pattern-injection",
+    "slug": "mcp-pattern-server-for-coding-assistants",
+    "id": "mcp-pattern-server-for-coding-assistants",
     "summary": "Runs an MCP server that exposes framework best-practice patterns as tools, so the coding assistant fetches current patterns on demand",
     "signals": [
       "Team uses a fast-moving framework that model training data covers poorly",
@@ -4807,7 +4806,7 @@
       "No one can maintain the pattern library",
       "One assistant with skills: a skill is a file, and Claude Code reads its body only when the task calls for it"
     ],
-    "updated_at": "2026-12-14",
+    "updated_at": "2026-12-16",
     "last_reviewed": "2026-12-12",
     "review_verdict": "scoped",
     "excerpt": "\n## Problem\nAI coding assistants lack domain-specific knowledge about framework best practices. When building LangGraph agents, developers must repeatedly explain patterns, copy-paste from docs, or watch the AI reinvent suboptimal solutions. The assistant's training data is often outdated relative to fast-moving frameworks."
@@ -7062,9 +7061,9 @@
       "compounding-engineering-pattern",
       "dual-use-tool-design",
       "iterative-prompt-skill-refinement",
-      "mcp-pattern-injection"
+      "mcp-pattern-server-for-coding-assistants"
     ],
-    "updated_at": "2026-12-11",
+    "updated_at": "2026-12-16",
     "last_reviewed": "2026-12-11",
     "review_verdict": "changed",
     "excerpt": "\n## Problem\nAgents frequently solve similar problems across different sessions or workflows. Without a mechanism to preserve and reuse working code, agents must rediscover solutions each time, which wastes tokens and time. Organizations want agents to build up capability over time rather than starting from scratch every session."
@@ -7420,7 +7419,7 @@
     "id": "subject-hygiene-for-task-delegation",
     "summary": "Requires a specific action-plus-target subject on every subagent task so each delegated job stays traceable and easy to reference",
     "signals": [
-      "Main agent delegates work to subagents via a Task tool",
+      "Main agent delegates work to subagents via the Agent tool",
       "Several subagents run in parallel",
       "Users or the main agent must review subagent output later"
     ],
@@ -7428,10 +7427,10 @@
       "No subagent delegation in the workflow",
       "Single short delegation that nobody will reference again"
     ],
-    "updated_at": "2026-12-15",
+    "updated_at": "2026-12-16",
     "last_reviewed": "2026-12-15",
     "review_verdict": "changed",
-    "excerpt": "\n## Problem\nWhen delegating work to subagents via the Task tool, empty or generic task subjects make conversations:\n\n- **Untraceable**: Cannot identify what a subagent was working on\n- **Unreferencable**: Cannot discuss specific subagent work later\n- **Confusing**: Multiple subagents with empty subjects are indistinguishable\n\nFrom 48 Task invocations across 88 sessions, empty task subjects were identified as a major pain point (the author's own session analysis; the repository that hosted it is no longer online, so treat the counts as anecdotal). This pattern has strong academic foundations in multi-agent communication standards (FIPA ACL, KQML) and distributed systems naming principles (REST, MapReduce)."
+    "excerpt": "\n## Problem\nWhen delegating work to subagents via the Agent tool, empty or generic task subjects make conversations:\n\n- **Untraceable**: Cannot identify what a subagent was working on\n- **Unreferencable**: Cannot discuss specific subagent work later\n- **Confusing**: Multiple subagents with empty subjects are indistinguishable\n\nFrom 48 Task invocations across 88 sessions, empty task subjects were identified as a major pain point (the author's own session analysis; the repository that hosted it is no longer online, so treat the counts as anecdotal). This pattern has strong academic foundations in multi-agent communication standards (FIPA ACL, KQML) and distributed systems naming principles (REST, MapReduce)."
   },
   {
     "title": "Surface-Scoped System Prompt",
@@ -8088,6 +8087,47 @@
     "excerpt": "\n## Problem\nAI agents, especially those using complex models or multiple tools, can sometimes behave like \"black boxes.\" Users may not understand why an agent made a particular decision, chose a specific tool, or generated a certain output. This lack of transparency can hinder debugging, trust, and the ability to effectively guide the agent."
   },
   {
+    "title": "Verified Agent Egress",
+    "status": "proposed",
+    "authors": [
+      "Provably (@aural-psynapse)"
+    ],
+    "based_on": [
+      "Zero-knowledge proofs",
+      "Zero trust architecture",
+      "Trusted-endpoint allow-listing"
+    ],
+    "category": "Security & Safety",
+    "source": "https://github.com/ProvablyAI/sourcerykit",
+    "tags": [
+      "egress",
+      "zero-knowledge-proof",
+      "source-of-truth",
+      "allow-list",
+      "mcp",
+      "outbound-verification",
+      "runtime-protection"
+    ],
+    "slug": "zero-knowledge-verified-agent-egress",
+    "id": "verified-agent-egress",
+    "summary": "Intercepts each outbound HTTP or MCP call, checks its claims against a source of truth in a backend with a proof of a verifiable database, and rejects the calls whose claims fail",
+    "signals": [
+      "Agent makes high-value outbound calls such as payments",
+      "Tampered tool arguments are a threat that domain allow-lists miss",
+      "A backend can hold the source of truth, and the claims of the agent about its calls can be checked against it",
+      "You can name the trusted destinations of each flow for an allow-list"
+    ],
+    "anti_signals": [
+      "Agent makes no outbound calls with consequences",
+      "Per-call proof latency is not acceptable",
+      "No one can define and maintain a source of truth per flow, or the verifier must not see it: the standard SDK verifies in the backend of the vendor, an enterprise version runs locally, and no page read shows a zero-knowledge proof for the SDK"
+    ],
+    "updated_at": "2026-12-16",
+    "last_reviewed": "2026-12-15",
+    "review_verdict": "scoped",
+    "excerpt": "\n## Problem\nAn agent can be tricked into making an outbound request that looks fine at the network layer but carries a false claim: a payment to the wrong recipient, an API call with tampered parameters, a tool call whose arguments do not match what the user approved. A domain allow-list or egress firewall lets the call through because the destination is allowed; it never checks whether the *content* of the request is truthful. In regulated or high-value flows, teams need each outbound call to prove it matches a trusted source of truth before it leaves, without exposing that source of truth to the agent or the destination."
+  },
+  {
     "title": "Versioned Constitution Governance",
     "status": "proposed",
     "authors": [
@@ -8343,7 +8383,7 @@
       "Simple single-step tasks",
       "Tasks that finish in seconds or quick questions"
     ],
-    "updated_at": "2026-12-14",
+    "updated_at": "2026-12-16",
     "last_reviewed": "2026-12-12",
     "review_verdict": "scoped",
     "excerpt": "\n## Problem\nDuring complex multi-step tasks, AI agents lose track of:\n- What tasks are pending, in progress, or completed\n- Which tasks are blocked by dependencies\n- Verification steps that need to run\n- Next actions after context switches\n\nThis leads to redundant work, forgotten tasks, and confused users."
@@ -8386,47 +8426,6 @@
     "last_reviewed": "2026-12-15",
     "review_verdict": "changed",
     "excerpt": "\n## Problem\nMany teams struggle to run agentic workflows because their agent tooling is separate from their day-to-day collaboration environment. The result is fragmented context, brittle integrations, and high setup overhead.\n\nCommon pain points include:\n\n- Agents are difficult to create and version for non-engineering users.\n- Context, memory, and knowledge sources are spread across ad hoc systems.\n- Multi-agent workflows require custom glue for routing, event triggers, and state transfer.\n- Integrating agents with operational tools (issue trackers, docs, chat, CRM) is expensive."
-  },
-  {
-    "title": "Zero-Knowledge Verified Agent Egress",
-    "status": "proposed",
-    "authors": [
-      "Provably (@aural-psynapse)"
-    ],
-    "based_on": [
-      "Zero-knowledge proofs",
-      "Zero trust architecture",
-      "Trusted-endpoint allow-listing"
-    ],
-    "category": "Security & Safety",
-    "source": "https://github.com/ProvablyAI/sourcerykit",
-    "tags": [
-      "egress",
-      "zero-knowledge-proof",
-      "source-of-truth",
-      "allow-list",
-      "mcp",
-      "outbound-verification",
-      "runtime-protection"
-    ],
-    "slug": "zero-knowledge-verified-agent-egress",
-    "id": "zero-knowledge-verified-agent-egress",
-    "summary": "Intercepts each outbound HTTP or MCP call, proves its claims against a private source of truth with a zero-knowledge proof, and blocks calls that fail",
-    "signals": [
-      "Agent makes high-value outbound calls such as payments",
-      "Tampered tool arguments are a threat that domain allow-lists miss",
-      "A backend can hold the source of truth, and the claims of the agent about its calls can be checked against it",
-      "You can name the trusted destinations of each flow for an allow-list"
-    ],
-    "anti_signals": [
-      "Agent makes no outbound calls with consequences",
-      "Per-call proof latency is not acceptable",
-      "No one can define and maintain a source of truth per flow, or the verifier must not see it: the standard SDK verifies in the backend of the vendor, an enterprise version runs locally, and no page read shows a zero-knowledge proof for the SDK"
-    ],
-    "updated_at": "2026-12-15",
-    "last_reviewed": "2026-12-15",
-    "review_verdict": "scoped",
-    "excerpt": "\n## Problem\nAn agent can be tricked into making an outbound request that looks fine at the network layer but carries a false claim: a payment to the wrong recipient, an API call with tampered parameters, a tool call whose arguments do not match what the user approved. A domain allow-list or egress firewall lets the call through because the destination is allowed; it never checks whether the *content* of the request is truthful. In regulated or high-value flows, teams need each outbound call to prove it matches a trusted source of truth before it leaves, without exposing that source of truth to the agent or the destination."
   },
   {
     "title": "Zero-Trust Agent Mesh",

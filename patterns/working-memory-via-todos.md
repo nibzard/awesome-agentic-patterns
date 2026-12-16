@@ -9,7 +9,7 @@ tags: [context, memory, working-memory, state, todo-tracking, dependencies, sess
 summary: "Keeps an explicit task list with status, blockers, and next steps during the session so agent and user can track progress"
 signals: ["A weaker or older model loses track of a multi-step task without a written plan", "An application logs task activity or renders a progress display from the task tool calls", "An unattended agent loop needs a checklist of the task parts that the model updates", "A stronger model repeats checks after an edit, and a plan of open steps lowers the cost"]
 anti_signals: ["A newer model in Claude Code, when no application reads the task tool calls", "Simple single-step tasks", "Tasks that finish in seconds or quick questions"]
-updated_at: "2026-12-14"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-12"
 review_verdict: "scoped"
 ---
@@ -50,7 +50,7 @@ Use session task-tracking tools (in Claude Code: `TaskCreate`, `TaskGet`, `TaskU
 
 - In that (unverifiable) analysis, task-list use accompanied smoother sessions; this is an observation, not a controlled result
 - It serves as working memory for both agent and user
-- Essential for complex multi-step tasks
+- Helpful for complex multi-step tasks on a model that needs a written plan
 - Less critical for simple, straightforward work
 
 **Current tooling note:** since Claude Code v2.1.268 (Agent SDK v0.3.268), newer models track multi-step work without a written todo list, so todo tools are opt-in (`CLAUDE_CODE_ENABLE_TODO_TOOLS=1`), mainly to render progress for the user; the legacy `TodoWrite` tool remains only as a fallback (`CLAUDE_CODE_ENABLE_TASKS=0`). The underlying practice — externalizing task state for long-horizon work — is still recommended in Anthropic's context engineering guidance.

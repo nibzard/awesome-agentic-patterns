@@ -49,7 +49,6 @@ graph LR
 **Implementation mechanisms:**
 
 - **System prompts**: Define personality-specific instructions per mode
-- **Temperature/sampling**: Low (0.1-0.3) for consistent, controlled modes; medium (0.4-0.7) for balanced creativity; high (0.7-1.0+) for creative modes
 - **Tool configuration**: Mode-specific permission sets and constraints
 
 **Mode differentiation strategies:**
