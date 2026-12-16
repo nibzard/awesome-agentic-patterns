@@ -1326,6 +1326,24 @@
       "summary": "Combines models with long coherence windows with context compaction, prompt caching, and persisted state so agents stay on task for hours"
     },
     {
+      "id": "external-completion-arbiter",
+      "title": "External Completion Arbiter",
+      "category": "Orchestration & Control",
+      "status": "proposed",
+      "slug": "external-completion-arbiter",
+      "tags": [
+        "verification",
+        "acceptance-criteria",
+        "task-completion",
+        "agent-oversight",
+        "deterministic-checks"
+      ],
+      "summary": "Moves the right to declare a task finished out of the agent: a state machine outside the conversation runs the agent's declared checks itself, and only its verdict stands",
+      "domains": [
+        "coding"
+      ]
+    },
+    {
       "id": "external-credential-sync",
       "title": "External Credential Sync",
       "category": "Tool Use & Environment",
@@ -4090,6 +4108,26 @@
     {
       "source": "exact-action-authorization-binding",
       "target": "sandboxed-tool-authorization",
+      "type": "related"
+    },
+    {
+      "source": "external-completion-arbiter",
+      "target": "feature-list-as-immutable-contract",
+      "type": "related"
+    },
+    {
+      "source": "external-completion-arbiter",
+      "target": "deterministic-zero-llm-orchestration",
+      "type": "related"
+    },
+    {
+      "source": "external-completion-arbiter",
+      "target": "specification-driven-agent-development",
+      "type": "related"
+    },
+    {
+      "source": "external-completion-arbiter",
+      "target": "stop-hook-auto-continue-pattern",
       "type": "related"
     },
     {

@@ -3282,6 +3282,55 @@
     "excerpt": "\n## Problem\nEarly AI agents and models often suffered from a short \"coherence window,\" meaning they could only maintain focus and context for a few minutes before their performance degraded significantly (for example, losing track of instructions, generating irrelevant output). This limited their utility for complex, multi-stage tasks that require sustained effort over hours."
   },
   {
+    "title": "External Completion Arbiter",
+    "status": "proposed",
+    "evidence_grade": "low",
+    "authors": [
+      "Anton Smolin (@neurophant)"
+    ],
+    "based_on": [
+      "punchtape (@neurophant)"
+    ],
+    "category": "Orchestration & Control",
+    "source": "https://github.com/neurophant/punchtape",
+    "tags": [
+      "verification",
+      "acceptance-criteria",
+      "task-completion",
+      "agent-oversight",
+      "deterministic-checks"
+    ],
+    "slug": "external-completion-arbiter",
+    "id": "external-completion-arbiter",
+    "summary": "Moves the right to declare a task finished out of the agent: a state machine outside the conversation runs the agent's declared checks itself, and only its verdict stands",
+    "complexity": "medium",
+    "effort": "days",
+    "impact": "medium",
+    "signals": [
+      "An agent announces done while part of the ask is missing or a check was weakened to pass",
+      "The work has outcomes a command can check byte for byte: code, configs, generated documents",
+      "One human runs several agent sessions and cannot re-check every result",
+      "A finish has to be re-provable later, in CI or on another machine"
+    ],
+    "anti_signals": [
+      "The outcome has no machine-checkable form, such as open-ended writing or design judgement",
+      "A one-line answer or a throwaway script",
+      "Nobody will read the declared checks before trusting a verdict"
+    ],
+    "related": [
+      "feature-list-as-immutable-contract",
+      "deterministic-zero-llm-orchestration",
+      "specification-driven-agent-development",
+      "stop-hook-auto-continue-pattern"
+    ],
+    "domains": [
+      "coding"
+    ],
+    "updated_at": "2026-12-16",
+    "last_reviewed": "2026-12-16",
+    "excerpt": "\n## Problem\nThe party that does the work is also the party that says the work is done. A coding agent ends its turn with a claim, and the human inherits the verification: read the result against their own words, re-run things, find the missing half, send it back. Three failures recur.\n\n- **Early finish.** The agent reports done while part of the ask is missing, or a check was weakened until it passed.\n- **Words that move.** The ask lives in the chat, so every session reads it its own way.\n- **Finish without evidence.** \"Tested\" leaves nothing a third party can re-run.\n\nA checklist or a self-critique loop helps, but the verifier sits in the same context as the worker: the agent grades its own homework."
+  },
+  {
     "title": "External Credential Sync",
     "status": "emerging",
     "authors": [
