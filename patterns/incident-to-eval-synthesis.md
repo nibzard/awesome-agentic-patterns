@@ -1,6 +1,6 @@
 ---
 title: Incident-to-Eval Synthesis
-status: proposed
+status: emerging
 authors: ["Codex (@openai)"]
 based_on: ["Post-incident learning loops in software and ML operations"]
 category: "Feedback Loops"
@@ -9,7 +9,9 @@ tags: [evals, incidents, reliability, feedback, continuous-improvement]
 summary: "Converts each production incident into executable eval cases with pass/fail criteria and gates future releases on them"
 signals: ["Production incidents recur after being fixed operationally", "The eval suite drifts away from failures seen in production", "Incident artifacts such as inputs, tool traces, and outputs can be captured"]
 anti_signals: ["No production traffic or incident history exists yet", "Incident data cannot be captured or redacted safely", "The team cannot take on triage overhead for each incident"]
-updated_at: "2026-10-13"
+updated_at: "2026-12-14"
+last_reviewed: "2026-12-12"
+review_verdict: "confirmed"
 ---
 
 ## Problem
@@ -48,7 +50,7 @@ Distinct from [Persistent Test Memory Feedback Loop](persistent-test-memory-feed
 - **Most Valuable Findings:**
   - Blameless postmortem culture is established practice for capturing incident knowledge, but it stops at written action items rather than executable cases
   - Vendor evals guidance (Anthropic) describes building executable eval cases with pass/fail grading criteria; deriving those cases from incidents is this pattern's extension of that guidance
-- **Unverified / Unclear:** No public source yet documents incident-derived agent evals end to end. Earlier revisions of this pattern carried adoption and success-rate statistics that had no source; they have been removed.
+- **Unverified / Unclear:** No public source found for this review gives a recurrence rate for incidents that have an eval case. Anthropic reports that Code Review caught close to 80% of the real incidents in its eval by the end of September 2026, and it describes one evaluation of this type for code review in Claude Code (November and December 2026). Earlier revisions of this pattern carried adoption and success-rate statistics that had no source; they have been removed.
 
 ## How to use it
 

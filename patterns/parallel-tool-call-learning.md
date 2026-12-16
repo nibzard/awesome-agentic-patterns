@@ -17,9 +17,11 @@ tags:
 slug: parallel-tool-call-learning
 id: parallel-tool-call-learning
 summary: "Uses agent reinforcement fine-tuning to teach the model to issue independent tool calls in parallel, which cuts sequential rounds and latency"
-signals: ["Agent makes many sequential tool calls that do not depend on each other", "Tool execution is faster than inference", "Agent RFT training and concurrent tool infrastructure are available"]
-anti_signals: ["Each tool result decides the next call", "Tools are slow or rate-limited"]
-updated_at: '2026-10-13'
+signals: ["You train a model that you host, and its base version issues independent tool calls one at a time", "Tool execution is faster than inference", "Agent RFT training and concurrent tool infrastructure are available"]
+anti_signals: ["Each tool result decides the next call", "Tools are slow or rate-limited", "The model already makes parallel tool calls by default, as Claude 4 and later models do"]
+updated_at: '2026-12-15'
+last_reviewed: '2026-12-15'
+review_verdict: 'scoped'
 ---
 
 ## Problem
@@ -53,6 +55,8 @@ This classification prevents race conditions while maximizing parallelism for sa
 Unlike explicit programming, the parallelization emerges from exploration, from optional reward shaping (slight bonuses for faster completion), from light efficiency pressure on token usage, and from the reinforcement of the parallel patterns that succeed.
 
 ## How to use it
+
+**Currency (December 2026):** A current frontier model makes parallel tool calls without training: the documentation of Anthropic says that Claude 4 and later models make parallel tool calls by default. The same page says that Claude Fable 5.1 may issue fewer parallel tool calls in long agent loops, and it points to a batching instruction for that case. The documentation of OpenAI says that models from GPT-5 can call functions in parallel, and a preprint of February 2026 obtains 62.2% on BrowseComp with GPT-5-Medium and its intrinsic parallel tool calling. The page of OpenAI on model optimization says that eligible existing customers can create new training jobs until December 15, 2026. In the case of Cognition, a fine-tuned model needed 4 rounds where the base model needed 8 to 10, so the pattern earns its cost for a model that you host and train. Sources: [Parallel tool use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/parallel-tool-use) (date not shown); [Function calling](https://developers.openai.com/api/docs/guides/function-calling) (date not shown); [W&D:Scaling Parallel Tool Calling for Efficient Deep Research Agents](https://arxiv.org/abs/2602.07359) (2026-02-07); [Model optimization](https://developers.openai.com/api/docs/guides/fine-tuning) (date not shown); [Build Hour: Agent RFT](https://www.youtube.com/watch?v=1s_7RMG4O4U) (date not shown).
 
 **Prerequisites:**
 

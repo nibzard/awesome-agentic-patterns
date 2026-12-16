@@ -23,7 +23,9 @@ prerequisites:
   - "For transactional writes: a store that holds both the target data and the bookkeeping tables"
 related: ["authenticated-authority-channel", "human-in-loop-approval-framework", "policy-gated-tool-proxy", "cryptographic-governance-audit-trail", "plan-then-execute-pattern", "sandboxed-tool-authorization"]
 domains: ["ops", "coding", "fintech", "finance", "inventory", "erp", "operations"]
-updated_at: "2026-11-23"
+updated_at: "2026-12-14"
+last_reviewed: "2026-12-14"
+review_verdict: "confirmed"
 ---
 
 ## Problem
@@ -140,7 +142,7 @@ The adapter is the enforcement point. A prompt instruction to "execute only what
 - [Implementing Stripe-like Idempotency Keys in Postgres](https://brandur.org/idempotency-keys), Brandur Leach. Recovery points and atomic phases for idempotent request handling in one database.
 - [Idempotent Agent Writes: Derive the Key From the Inputs, Never From the Attempt](https://www.willchan.me/blog/idempotency-for-agentic-writes), Will Chan. Key derivation from semantic inputs and claiming before the effect, in an agent/MCP setting.
 - [PostgreSQL INSERT ... ON CONFLICT](https://www.postgresql.org/docs/current/sql-insert.html). The unique-constraint primitive used to reserve a key.
-- [microsoft/agent-framework#3938](https://github.com/microsoft/agent-framework/issues/3938) and [mastra-ai/mastra#26133](https://github.com/microsoft/mastra/issues/26133). Real reports of side effects repeating when approved agent runs are resumed.
+- [microsoft/agent-framework#3938](https://github.com/microsoft/agent-framework/issues/3938) and [mastra-ai/mastra#26133](https://github.com/mastra-ai/mastra/issues/26133). Real reports of side effects repeating when approved agent runs are resumed.
 - [Google AIP-151: Long-running operations](https://google.aip.dev/151) and [Kubernetes API conventions: spec and status](https://github.com/kubernetes/community/blob/master/contributors/devel/sig-architecture/api-conventions.md#spec-and-status). Stable operation handles for status retrieval; desired specification separated from observed status.
 - [LedgerGuard](https://github.com/Val1-IT/Arvanta-Ledgerguard) ([execution integrity notes](https://github.com/Val1-IT/Arvanta-Ledgerguard/blob/main/docs/architecture/execution-integrity.md)). Reference implementation for PostgreSQL. **Disclosure:** written by one of the authors of this pattern entry. It's pre-1.0 with synthetic demo scenarios, and the pattern above doesn't depend on it.
 - [Human-in-the-Loop Approval Framework](human-in-loop-approval-framework.md) covers where to put approval gates. This pattern covers binding the approval to what actually executes.

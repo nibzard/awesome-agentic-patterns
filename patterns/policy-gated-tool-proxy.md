@@ -20,14 +20,16 @@ summary: >-
   Insert a transparent proxy between agents and tool servers that evaluates
   every tool call against a policy engine before forwarding, producing an
   immutable audit trail of all decisions.
-signals: ["Different agents need different tool permissions", "Regulated environment needs an audit trail of tool calls", "Some tool calls need human sign-off before they run", "Tool calls go through an interceptable protocol such as MCP, REST, or gRPC"]
-anti_signals: ["Governance rules cannot be defined in advance", "Violations only show up across sequences of tool calls", "Added latency on every tool call is not acceptable"]
-updated_at: "2026-10-13"
+signals: ["Several agents or clients need one policy and one audit trail for the same tool servers", "Regulated environment needs an audit trail of tool calls", "Some tool calls need human sign-off before they run", "Every tool call passes through an interceptable protocol such as MCP and the agent has no other path to the tool"]
+anti_signals: ["Governance rules cannot be defined in advance", "Violations only show up across sequences of tool calls", "One user of one harness that already enforces tool rules and approvals needs no shared audit trail"]
+updated_at: "2026-12-14"
+last_reviewed: "2026-12-14"
+review_verdict: "scoped"
 ---
 
 ## Problem
 
-AI agents call external tools (databases, APIs, file systems) through protocols like MCP. Once an agent has access to a tool server, it can invoke any tool with any arguments. There is no enforcement layer between "the agent decided to call this tool" and "the tool executed." This creates three gaps:
+AI agents call external tools (databases, APIs, file systems) through protocols like MCP. Without rules on the client or on the server, the agent can invoke any tool of a tool server with any arguments. One harness can enforce rules for one user. A shared policy needs an enforcement layer between "the agent decided to call this tool" and "the tool executed." This creates three gaps:
 
 1. **No access control** -- agents can call tools they shouldn't (e.g., production DB delete when only reads are authorized).
 2. **No audit trail** -- when something goes wrong, there's no record of what tool calls were made, by which agent, with what arguments.
@@ -76,6 +78,8 @@ sequenceDiagram
 ```
 
 ## How to use it
+
+**Currency (December 2026):** The mechanism holds, and sources of 2026 name it as the control: Microsoft asks for an identity-aware gateway in front of every server, and a guide of 2026-12-03 repeats the need. The proxy sees only the calls that pass through it, so the agent must have no other path to the tool. Two harnesses carry an approval layer for one client: Claude Code enforces its own rules for each MCP tool, and Codex routes approval requests to the user or to a reviewer agent. The pattern earns its cost when several agents or clients must share one policy and one audit trail, or when the client is not trusted. One guide says that its gateway binds an approval to a specific action and arguments, and an open issue of 2026-04-20 on another gateway asks for human confirmation before a critical call. Sources: [The state of MCP security in 2026](https://techcommunity.microsoft.com/blog/microsoft-security-blog/the-state-of-mcp-security-in-2026/4531327) (2026-06-26); [MCP Gateways: Security and Governance Controls for AI Agents](https://paclabs.substack.com/p/mcp-gateways-security-and-governance) (2026-12-03); [Configure permissions - Claude Code Docs](https://code.claude.com/docs/en/permissions) (modified 2026-12-11); [Agent approvals & security](https://learn.chatgpt.com/docs/agent-approvals-security) (date not shown); [Human-in-the-Loop for MCP Tool Calls · Issue #2073 · theagentrouter/agent-router · GitHub](https://github.com/theagentrouter/agent-router/issues/2073) (2026-04-20).
 
 **When to apply:**
 
@@ -135,7 +139,7 @@ rules:
 
 - [Awesome MCP Gateways](https://github.com/e2b-dev/awesome-mcp-gateways) -- catalog of proxy/gateway implementations for MCP
 - [Design Patterns for Securing LLM Agents](https://arxiv.org/abs/2506.08837) (Beurer-Kellner et al., ETH Zurich, 2025) -- formalizes separation of proposal and execution in agent security, though it does not describe a policy-gated proxy itself
-- [SidClaw](https://github.com/sidclawhq/platform) -- open-source implementation of this pattern for MCP servers with hash-chain audit trails (disclosed: authored by this pattern's authors)
+- [SidClaw](https://github.com/sidclawhq/platform) -- implementation of this pattern for MCP servers with hash-chain audit trails (disclosed: authored by this pattern's authors). The SDK and the MCP proxy have the Apache 2.0 license. The platform has the Functional Source License 1.1, a source-available license.
 - Related pattern: [Unified Tool Gateway](unified-tool-gateway.md) -- routes every tool call through one interposition point too, but for integration concerns (discovery, authentication, billing, execution); this pattern governs the same chokepoint with a policy engine, approval routing, and an audit trail
 - Related pattern: [Human-in-the-Loop Approval Framework](human-in-loop-approval-framework.md)
 - Related pattern: [Sandboxed Tool Authorization](sandboxed-tool-authorization.md)

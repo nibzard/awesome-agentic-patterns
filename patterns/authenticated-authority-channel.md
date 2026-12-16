@@ -24,7 +24,9 @@ prerequisites:
   - "Provenance labels that survive context construction and handoffs"
 related: ["action-selector-pattern", "policy-gated-tool-proxy", "context-minimization-pattern", "sandboxed-tool-authorization", "lethal-trifecta-threat-model"]
 domains: ["ops", "research", "coding"]
-updated_at: "2026-08-08"
+updated_at: "2026-12-14"
+last_reviewed: "2026-12-14"
+review_verdict: "confirmed"
 ---
 
 ## Problem
@@ -62,7 +64,7 @@ This pattern complements narrower controls in the catalog. Action Selector remov
 
 - **Evidence Grade:** `mixed`
 - **Most Valuable Findings:**
-  - OWASP documents indirect prompt injection through external content and recommends segregating and clearly identifying untrusted content.
+  - OWASP documents indirect prompt injection through external content and recommends that trusted instructions stay separate from untrusted data, and says that text labels are not an enforcement boundary.
   - CaMeL provides effectiveness evidence for a stronger, narrower architecture that separates trusted control flow from untrusted data and enforces capability policies at tool calls.
 - **Unverified / Unclear:** The cited research does not directly validate this broader end-to-end pattern across retrieval, summarization, compaction, delegation, and persistence. Prompt-level labels alone have not been shown to provide reliable containment, so the behavioral version should not be described as prompt-injection resistance unless the runtime also enforces the boundary.
 
@@ -87,4 +89,4 @@ This pattern complements narrower controls in the catalog. Action Selector remov
 - [OWASP LLM Prompt Injection Prevention Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html)
 - Debenedetti et al., [*Defeating Prompt Injections by Design*](https://arxiv.org/abs/2503.18813) — control/data-flow separation and capability enforcement in CaMeL.
 - Beurer-Kellner et al., [*Design Patterns for Securing LLM Agents against Prompt Injections*](https://arxiv.org/abs/2506.08837)
-- [Bobert Agent Template — Untrusted-content execution boundary](https://github.com/robertaustinbell/bobert-agent-template/blob/41f498c3b1292192b7393890940dae9aa1950bd6/RUNTIMES.md#untrusted-content-execution-boundary) — author-maintained documented reference design, not evidence of runtime enforcement.
+- [Herbert, before Bobert Agent Template — Untrusted-content execution boundary](https://github.com/robertaustinbell/herbert/blob/41f498c3b1292192b7393890940dae9aa1950bd6/RUNTIMES.md#untrusted-content-execution-boundary) — author-maintained documented reference design, not evidence of runtime enforcement.

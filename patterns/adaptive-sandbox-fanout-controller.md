@@ -7,9 +7,11 @@ category: "Reliability & Eval"
 source: "https://github.com/zeynepyorulmaz/openclaw-orchestrator"
 tags: [fan-out, adaptive, parallel-sandboxes, early-stopping, controller, variance, prompt-refinement]
 summary: "Starts a small batch of parallel sandboxes, then scales up, stops early, or refines the prompt based on early success, variance, and error signals"
-signals: ["Running best-of-N code generation in parallel sandboxes", "Cheap objective checks such as unit tests exist", "A fixed N wastes cost and latency"]
-anti_signals: ["No objective check or reliable scoring function for results", "One run per task is enough"]
-updated_at: "2026-10-13"
+signals: ["Running best-of-N code generation in parallel sandboxes on a small or open model, where adaptive stopping has a measured gain", "One success is enough, as the metric pass@k measures", "Cheap objective checks such as unit tests exist", "A fixed N wastes cost and latency"]
+anti_signals: ["No objective check or reliable scoring function for results", "One run per task is enough", "You cannot measure the gain on your own tasks: on up to 12 frontier models of 2026, the value of parallel attempts varies by benchmark"]
+updated_at: "2026-12-14"
+last_reviewed: "2026-12-12"
+review_verdict: "scoped"
 ---
 
 ## Problem
@@ -66,6 +68,8 @@ flowchart TD
 
 ## How to use it
 
+**Currency (December 2026):** A study of 2026 on up to 12 frontier models finds that repeated submission broadly improves performance, but the value of parallel attempts varies by benchmark. Its models run to April 2026, its feedback condition stops a trajectory at the first correct submission, and it tests no adaptive branching. So no page that the review read supports the full controller on a current frontier model. A measured gain of the early stop comes from BEACON, in Findings of EMNLP 2026: it reduces average sampling by up to 80% on three math benchmarks with Qwen2.5-7B-Instruct and Grok-3-mini. The pattern earns its cost with a cheap objective check, when one success is enough, and after you measure the gain on your own model and tasks. Sources: [How Inference Compute Shapes Frontier LLM Evaluation](https://arxiv.org/abs/2606.17930) (2026-06-16); [BEACON: Bayesian Optimal Stopping for Efficient LLM Sampling](https://aclanthology.org/2026.findings-emnlp.105/) (date not shown); [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) (2026-01-09).
+
 Use when:
 
 - You're doing "best-of-N codegen + execution" in sandboxes
@@ -100,6 +104,6 @@ Concrete heuristics (example):
 * [Labruno: Scaling number of parallel sandboxes + judging winners (video)](https://www.youtube.com/watch?v=zuhHQ9aMHV0) — **Note: Uses static `MAX_SANDBOXES` rather than true signal-driven adaptation**
 * [Labruno (GitHub)](https://github.com/nibzard/labruno-agent) — Parallel execution with post-hoc judging, not adaptive fanout
 * [OpenClaw Orchestrator](https://github.com/zeynepyorulmaz/openclaw-orchestrator) — Closest verified implementation; LLM decides next steps based on accumulated results
-* [BEACON: Bayesian Optimal Stopping for Efficient LLM Sampling](https://arxiv.org/abs/2510.15945) (October 2025) — decides when to stop sampling instead of running a fixed N
-* [Optimal Stopping vs Best-of-N for Inference Time Optimization](https://arxiv.org/abs/2510.01394) (Dughmi et al., October 2025) — reports 15-35% compute savings for adaptive best-of-N over fixed best-of-N
+* [BEACON: Bayesian Optimal Stopping for Efficient LLM Sampling](https://aclanthology.org/2026.findings-emnlp.105/) (Findings of EMNLP 2026; arXiv version of October 2025) — decides when to stop sampling instead of running a fixed N
+* [Optimal Stopping vs Best-of-N for Inference Time Optimization](https://arxiv.org/abs/2510.01394) (Kalayci et al., October 2025) — reports 15-35% fewer generations on average for adaptive best-of-N over fixed best-of-N
 * Related patterns: [Swarm Migration Pattern](swarm-migration-pattern.md) (batch tuning, resource caps), [Sub-Agent Spawning](sub-agent-spawning.md) (switch to decomposition when needed)

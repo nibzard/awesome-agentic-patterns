@@ -18,6 +18,8 @@ related: ["action-caching-replay", "workflow-evals-with-mocked-tools"]
 tools: ["proxy", "test-harness"]
 domains: ["coding", "ops"]
 updated_at: "2026-10-13"
+last_reviewed: "2026-12-15"
+review_verdict: "confirmed"
 ---
 
 ## Problem

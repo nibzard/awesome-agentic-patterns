@@ -7,9 +7,11 @@ category: Tool Use & Environment
 source: "https://github.com/Rajathbharadwaj/langgraph-patterns-mcp"
 tags: [mcp, code-patterns, tool-injection, context-enhancement, langgraph]
 summary: "Runs an MCP server that exposes framework best-practice patterns as tools, so the coding assistant fetches current patterns on demand"
-signals: ["Team uses a fast-moving framework that model training data covers poorly", "Developers keep pasting the same framework patterns into prompts", "Coding assistant supports MCP"]
-anti_signals: ["Framework is stable and well covered by training data", "No one can maintain the pattern library"]
-updated_at: "2026-10-13"
+signals: ["Team uses a fast-moving framework that model training data covers poorly", "A maintained pattern library must serve several MCP clients", "Patterns hold knowledge that the model cannot find on its own, such as the conventions of a team", "Coding assistant supports MCP"]
+anti_signals: ["Framework is stable and well covered by training data", "No one can maintain the pattern library", "One assistant with skills: a skill is a file, and Claude Code reads its body only when the task calls for it"]
+updated_at: "2026-12-14"
+last_reviewed: "2026-12-12"
+review_verdict: "scoped"
 ---
 
 ## Problem
@@ -44,6 +46,8 @@ The technique is production-scale in its docs-serving form: Context7 (Upstash) s
 
 ## How to use it
 
+**Currency (December 2026):** On current Claude models in Claude Code, the definitions of MCP tools load on demand, so a pattern server with a few tools costs little context. The same harness reads the body of a skill only when the task calls for it, and its guide says that a more capable model knows engineering, but not the conventions of a team. The pattern earns its cost only for knowledge that the model cannot find on its own, or for a maintained library that serves several MCP clients. No source of 2026 that the review read measures a pattern server on a named model. A server can return poisoned text, and the agent treats that text as trusted operational context. Sources: [Connect Claude Code to tools via MCP](https://code.claude.com/docs/en/mcp) (modified 2026-12-11); [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-11); [Extend Claude with skills](https://code.claude.com/docs/en/skills) (modified 2026-12-11); [MCP Tool Poisoning: Adversarial Hijacking of AI Agent Workflows](https://labs.cloudsecurityalliance.org/research/csa-research-note-mcp-tool-poisoning-ai-agent-exfiltration-2) (2026-07-02).
+
 - Build MCP servers for any framework your team uses heavily (LangGraph, FastAPI, React patterns)
 - Keep patterns small and focused—one pattern per tool call
 - Include "when to use" and "when NOT to use" guidance in pattern descriptions
@@ -61,5 +65,5 @@ The technique is production-scale in its docs-serving form: Context7 (Upstash) s
 - LangGraph Patterns MCP (reference impl): https://github.com/Rajathbharadwaj/langgraph-patterns-mcp
 - Context7: https://github.com/upstash/context7 - production-scale MCP server delivering current, version-specific documentation on demand
 - Anthropic Engineering, Code Execution with MCP: https://www.anthropic.com/engineering/code-execution-with-mcp - vendor guidance on MCP tool design and on-demand tool definition loading
-- Claude Desktop MCP Integration: https://docs.anthropic.com/en/docs/claude-code/mcp
-- Cursor MCP Support: https://docs.cursor.com/context/model-context-protocol
+- Claude Code MCP integration: https://code.claude.com/docs/en/mcp
+- Model context protocol (MCP), documentation of Grok Build: https://docs.grok.com/build/agents-window/mcp

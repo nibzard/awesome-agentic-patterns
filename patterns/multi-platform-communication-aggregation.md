@@ -16,9 +16,11 @@ tags:
 slug: multi-platform-communication-aggregation
 id: multi-platform-communication-aggregation
 summary: "Queries every communication platform in parallel through adapters that share one schema, then merges, deduplicates, and ranks the results"
-signals: ["Users search for messages without knowing which platform holds them", "Each platform has a CLI or API with search support", "Cross-platform audit or compliance searches"]
-anti_signals: ["All communication is on one platform", "Privacy rules do not allow aggregating data across platforms"]
-updated_at: '2026-10-13'
+signals: ["Users search for messages without knowing which platform holds them", "A platform has no connector, so you write an adapter with search support for it", "Cross-platform audit or compliance searches, where you want a merge that you can reproduce"]
+anti_signals: ["All communication is on one platform", "Privacy rules do not allow aggregating data across platforms", "Your platforms have connectors in claude.ai, and Enterprise Search (Team and Enterprise plans) can search them for you"]
+updated_at: '2026-12-15'
+last_reviewed: '2026-12-15'
+review_verdict: 'changed'
 ---
 
 ## Problem
@@ -77,6 +79,8 @@ search_all() {
 
 ## How to use it
 
+**Currency (December 2026):** The adapters are now connectors of the platform. The Model Context Protocol (MCP) server of Slack is a plugin of Claude Code with a tool to search messages and files, and the Gmail connector of Claude searches emails. The connectors of claude.ai are available in Claude Code automatically when you sign in with a claude.ai account. Enterprise Search (Team and Enterprise plans) makes Claude search across the connected tools and synthesize a unified response, so the model does the merge. This review recommends a custom aggregator only for a platform without a connector, such as Apple Messages, and for a merge that an audit must reproduce. Sources: [Connect Claude Code to tools via MCP](https://code.claude.com/docs/en/mcp) (modified 2026-12-14); [Overview | Slack Developer Docs guide](https://docs.slack.dev/ai/slack-mcp-server/) (date not shown); [Connect to Claude | Slack Developer Docs guide](https://docs.slack.dev/ai/slack-mcp-server/connect-to-claude) (date not shown); [Use Google Workspace connectors | Claude Help Center](https://support.claude.com/en/articles/10166901-use-google-workspace-connectors) (date not shown); [Enterprise search · Claude 101 · Claude Academy](https://academy.claude.com/courses/claude-101/enterprise-search) (date not shown).
+
 **When to apply:**
 
 - User asks "where did someone mention X"
@@ -86,7 +90,7 @@ search_all() {
 
 **Implementation steps:**
 
-1. Create CLI wrappers for each platform with consistent output format (JSON)
+1. Use a connector or an MCP server for each platform that has one, such as the Slack MCP server and the Gmail connector in Claude Code. Write a CLI wrapper with JSON output only for a platform without a connector.
 2. Define a common schema: `{platform, sender, timestamp, content, url}`
 3. Build parallel dispatch mechanism (bash background jobs, sub-agents, or async)
 4. Implement result ranking (by recency, relevance, or platform priority)
@@ -131,7 +135,7 @@ Results presented in unified table, grouped by platform.
 
 * Sub-Agent Spawning pattern for parallel execution
 * LLM Map-Reduce pattern for result aggregation
-* **Academic**: Shokouhi, M. (2013). *Federated Search*. Foundations and Trends in Information Retrieval 6(4-5) - the standard survey of federated search; the earlier "Callan (2020)" citation in this file could not be found in any index and has been removed
+* **Academic**: Shokouhi, M., & Si, L. (2011). *Federated Search*. Foundations and Trends in Information Retrieval 5(1), 1-102 - the standard survey of federated search; the earlier "Callan (2020)" citation in this file could not be found in any index and has been removed
 * Practitioner-contributed: the aggregation design and the `/search-all` skill example come from the author's personal Claude Code skill setup; Anthropic documents no such built-in skill, and the source repository below is the CLI the skill runs in, not a description of this pattern
 
 - Primary source: https://github.com/anthropics/claude-code

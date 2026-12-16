@@ -7,10 +7,12 @@ category: "Orchestration & Control"
 source: "https://github.com/jimy-r/agent-workspace-architecture/blob/main/PATTERNS.md#2-classify-then-act-not-ask-then-wait"
 tags: [background-agents, task-triage, sandboxed-build, review-queue, autonomy-boundary]
 summary: "Sorts each task into has-default, needs-intent, or out-of-scope, builds only has-default work in a sandbox, and queues it for human review"
-signals: ["Background agent handles many task shapes", "Full autonomy is too risky but asking about everything stalls work", "Same rejected ideas keep coming back"]
-anti_signals: ["No explicit human-delegated mandate defines which tasks belong to the agent", "No one reads the review queue on their normal path"]
+signals: ["Tasks reach a background agent from an explicit human-delegated queue, and the mandate is unambiguous", "The same task shapes recur, so a rejection log pays off", "Full autonomy is too risky but asking about everything stalls work"]
+anti_signals: ["The agent must discover its own tasks or infer intent from text written for a person", "No one reads the review queue on their normal path"]
 related: ["human-in-loop-approval-framework", "custom-sandboxed-background-agent"]
-updated_at: "2026-09-26"
+updated_at: "2026-12-15"
+last_reviewed: "2026-12-15"
+review_verdict: "scoped"
 ---
 
 ## Problem
@@ -47,6 +49,8 @@ Only tasks within an explicit human-delegated mandate enter this loop. A `has-de
 
 ## How to use it
 
+**Currency (December 2026):** The workspace that published this pattern retired its scheduled agent in August 2026 and keeps the classification only where the mandate is already unambiguous. No page that the review read tests the three-way classifier or the rejection log on a named current model. Claude Code now has the two ends of this control: a classifier in auto mode checks each action before it runs, and branch protection gives a person the last word on the merge. The pattern earns its cost when tasks come from an explicit queue, the same task shapes recur, and a person reads the review path. Sources: [agent-workspace-architecture/PATTERNS.md at main · jimy-r/agent-workspace-architecture](https://github.com/jimy-r/agent-workspace-architecture/blob/main/PATTERNS.md) (date not shown); [agent-workspace-architecture/CHANGELOG.md at main · jimy-r/agent-workspace-architecture](https://github.com/jimy-r/agent-workspace-architecture/blob/main/CHANGELOG.md) (date not shown); [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-11).
+
 Worth adopting once a background or scheduled agent handles more than a handful of task shapes and full autonomy is too risky to grant outright. The three-way split only works if `has-default` stays genuinely conservative. Reserve it for actions a competent human would approve near-automatically, and route anything with real judgment content to `needs-intent`. The rejection log needs a consistent block format (task, attempt, reason, lesson) and a grep step wired into classification, rather than a file nobody reads back.
 
 ## Trade-offs
@@ -59,4 +63,4 @@ Worth adopting once a background or scheduled agent handles more than a handful 
 - [PATTERNS.md #2 (agent-workspace-architecture)](https://github.com/jimy-r/agent-workspace-architecture/blob/main/PATTERNS.md#2-classify-then-act-not-ask-then-wait). The pattern as originally stated.
 - [PATTERNS.md #14 (agent-workspace-architecture)](https://github.com/jimy-r/agent-workspace-architecture/blob/main/PATTERNS.md#14-delegation-is-a-queue-you-fill-not-work-the-agent-finds). The successor pattern, and the retrospective on what specifically failed and what carried forward.
 - [CHANGELOG.md, 2026-08-08 (agent-workspace-architecture)](https://github.com/jimy-r/agent-workspace-architecture/blob/main/CHANGELOG.md#2026-08-08). The dated record of the retirement, and the note that the classifier and rejection log "still hold."
-- [Software Engineering at Google, ch. 22: Large-Scale Changes](https://abseil.io/resources/swe-book/html/ch22.html). Long-standing industry precedent for the build-speculatively-then-lodge-for-human-review half of this pattern: machine-generated changes sharded into per-owner review queues, with humans approving before anything lands.
+- [Software Engineering at Google, ch. 22: Large-Scale Changes](https://abseil.io/resources/swe-book/html/ch22.html). Long-standing industry precedent for the lodge-for-human-review half of this pattern: machine-generated changes split into shards that are tested, reviewed, and submitted independently, with humans verifying some classes of changes.

@@ -20,289 +20,280 @@
             <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
         </item>
         <item>
-            <title><![CDATA[Agent SDK for Programmatic Control]]></title>
-            <description><![CDATA[Exposes agent functions through an SDK and CLI so code can run the agent headless with set tools, permissions, and resource limits]]></description>
-            <link>https://agentic-patterns.com/patterns/agent-sdk-for-programmatic-control</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/agent-sdk-for-programmatic-control</guid>
-            <category><![CDATA[Tool Use & Environment]]></category>
-            <category><![CDATA[sdk]]></category>
-            <category><![CDATA[automation]]></category>
-            <category><![CDATA[ci/cd]]></category>
-            <category><![CDATA[programmatic access]]></category>
-            <category><![CDATA[scripting]]></category>
-            <category><![CDATA[api]]></category>
-            <category><![CDATA[headless agent]]></category>
-            <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Agent-Driven Research]]></title>
-            <description><![CDATA[Agent plans its own queries, runs searches that build on each other where the evidence has gaps, fans out parallel search workers for independent directions, and writes a report with sources]]></description>
-            <link>https://agentic-patterns.com/patterns/agent-driven-research</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/agent-driven-research</guid>
-            <category><![CDATA[Orchestration & Control]]></category>
-            <category><![CDATA[research]]></category>
-            <category><![CDATA[information retrieval]]></category>
-            <category><![CDATA[iterative process]]></category>
-            <category><![CDATA[autonomous search]]></category>
-            <category><![CDATA[web-search]]></category>
-            <category><![CDATA[parallel-agents]]></category>
-            <category><![CDATA[query-translation]]></category>
-            <category><![CDATA[grounding]]></category>
-            <category><![CDATA[citations]]></category>
-            <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Agent-First Tooling and Logging]]></title>
-            <description><![CDATA[Designs logs and tool output for agent consumption with one unified log stream, structured JSON, and agent-aware CLI flags]]></description>
-            <link>https://agentic-patterns.com/patterns/agent-first-tooling-and-logging</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/agent-first-tooling-and-logging</guid>
-            <category><![CDATA[Tool Use & Environment]]></category>
-            <category><![CDATA[tool-design]]></category>
-            <category><![CDATA[logging]]></category>
-            <category><![CDATA[machine-readable]]></category>
-            <category><![CDATA[observability]]></category>
-            <category><![CDATA[agent-environment]]></category>
-            <category><![CDATA[mcp]]></category>
-            <category><![CDATA[structured-output]]></category>
-            <category><![CDATA[diagnostics]]></category>
-            <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Agent-Powered Codebase Q&A / Onboarding]]></title>
-            <description><![CDATA[Agent indexes the codebase with embeddings and code graphs and answers natural-language questions about where code is and how it behaves]]></description>
-            <link>https://agentic-patterns.com/patterns/agent-powered-codebase-qa-onboarding</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/agent-powered-codebase-qa-onboarding</guid>
-            <category><![CDATA[Context & Memory]]></category>
-            <category><![CDATA[code-understanding]]></category>
-            <category><![CDATA[onboarding]]></category>
-            <category><![CDATA[q&a]]></category>
-            <category><![CDATA[retrieval]]></category>
-            <category><![CDATA[search]]></category>
-            <category><![CDATA[context-awareness]]></category>
-            <category><![CDATA[knowledge-base]]></category>
-            <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[AI-Assisted Code Review / Verification]]></title>
-            <description><![CDATA[Uses AI tools to flag issues, summarize change intent, and explain code so human reviewers focus on intent and business logic]]></description>
-            <link>https://agentic-patterns.com/patterns/ai-assisted-code-review-verification</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/ai-assisted-code-review-verification</guid>
-            <category><![CDATA[Feedback Loops]]></category>
+            <title><![CDATA[Abstracted Code Representation for Review]]></title>
+            <description><![CDATA[Shows reviewers pseudocode, intent summaries, and logical diffs of code changes, with drill-down to the real code to confirm the mapping]]></description>
+            <link>https://agentic-patterns.com/patterns/abstracted-code-representation-for-review</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/abstracted-code-representation-for-review</guid>
+            <category><![CDATA[UX & Collaboration]]></category>
             <category><![CDATA[code-review]]></category>
             <category><![CDATA[verification]]></category>
-            <category><![CDATA[quality-assurance]]></category>
-            <category><![CDATA[human-ai-collaboration]]></category>
-            <category><![CDATA[trust]]></category>
+            <category><![CDATA[abstraction]]></category>
+            <category><![CDATA[pseudocode]]></category>
+            <category><![CDATA[intent-based-review]]></category>
             <category><![CDATA[explainability]]></category>
             <category><![CDATA[software-quality]]></category>
-            <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+            <category><![CDATA[human-ai-interface]]></category>
+            <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
         </item>
         <item>
-            <title><![CDATA[Anchored Structured Context Compaction]]></title>
-            <description><![CDATA[Maintains a typed state block (pinned goal and constraints, verified decisions, an artifact registry, open blockers) and merges only the newly evicted span into it at each compaction, so that long sessions keep more facts, and keep exact details when the agent can look up the stored history]]></description>
-            <link>https://agentic-patterns.com/patterns/anchored-structured-context-compaction</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/anchored-structured-context-compaction</guid>
-            <category><![CDATA[Context & Memory]]></category>
-            <category><![CDATA[context-management]]></category>
-            <category><![CDATA[compaction]]></category>
-            <category><![CDATA[structured-summary]]></category>
-            <category><![CDATA[long-horizon-tasks]]></category>
-            <category><![CDATA[state-preservation]]></category>
-            <category><![CDATA[context-drift]]></category>
-            <category><![CDATA[agentic-memory]]></category>
-            <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+            <title><![CDATA[Agent Modes by Model Personality]]></title>
+            <description><![CDATA[Offers separate working modes, each with its own prompts, tools, UI, and expectations, tuned to one model's working style]]></description>
+            <link>https://agentic-patterns.com/patterns/agent-modes-by-model-personality</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/agent-modes-by-model-personality</guid>
+            <category><![CDATA[Orchestration & Control]]></category>
+            <category><![CDATA[model-personality]]></category>
+            <category><![CDATA[interaction-modes]]></category>
+            <category><![CDATA[multi-model]]></category>
+            <category><![CDATA[ux-design]]></category>
+            <category><![CDATA[agent-behavior]]></category>
+            <category><![CDATA[opus]]></category>
+            <category><![CDATA[gpt-52]]></category>
+            <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
         </item>
         <item>
-            <title><![CDATA[Code-Over-API (Code Mode)]]></title>
-            <description><![CDATA[Agent writes code that calls tools and processes data inside a sandbox, so only summaries and samples return to the context window instead of every intermediate result]]></description>
-            <link>https://agentic-patterns.com/patterns/code-over-api-pattern</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/code-over-api-pattern</guid>
+            <title><![CDATA[Agent-First Tool Discovery]]></title>
+            <description><![CDATA[Indexes tools and agents across MCP registries, A2A cards, OpenAPI specs, and custom directories into one normalized search surface ranked by agent-relevant signals]]></description>
+            <link>https://agentic-patterns.com/patterns/agent-first-tool-discovery</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/agent-first-tool-discovery</guid>
             <category><![CDATA[Tool Use & Environment]]></category>
-            <category><![CDATA[token-optimization]]></category>
-            <category><![CDATA[code-execution]]></category>
-            <category><![CDATA[data-processing]]></category>
+            <category><![CDATA[tool-discovery]]></category>
             <category><![CDATA[mcp]]></category>
-            <category><![CDATA[mcp-improvement]]></category>
-            <category><![CDATA[tool-interface]]></category>
-            <category><![CDATA[sandboxing]]></category>
-            <category><![CDATA[v8-isolates]]></category>
-            <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+            <category><![CDATA[agent-search]]></category>
+            <category><![CDATA[service-registry]]></category>
+            <category><![CDATA[llms-txt]]></category>
+            <category><![CDATA[api-discovery]]></category>
+            <category><![CDATA[agent-infrastructure]]></category>
+            <category><![CDATA[agent-discovery]]></category>
+            <category><![CDATA[interoperability]]></category>
+            <category><![CDATA[protocol-agnostic]]></category>
+            <category><![CDATA[a2a]]></category>
+            <category><![CDATA[agents-txt]]></category>
+            <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
         </item>
         <item>
-            <title><![CDATA[Compounding Engineering Pattern]]></title>
-            <description><![CDATA[After each feature, codifies agent mistakes and learnings into rules with their reasons, skills, hooks, tests, and auto memory, so the next feature is easier to build]]></description>
-            <link>https://agentic-patterns.com/patterns/compounding-engineering-pattern</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/compounding-engineering-pattern</guid>
-            <category><![CDATA[Learning & Adaptation]]></category>
-            <category><![CDATA[learning]]></category>
-            <category><![CDATA[feedback-loops]]></category>
-            <category><![CDATA[codification]]></category>
-            <category><![CDATA[prompts]]></category>
-            <category><![CDATA[slash-commands]]></category>
-            <category><![CDATA[onboarding]]></category>
-            <category><![CDATA[knowledge-sharing]]></category>
-            <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+            <title><![CDATA[Agent-Friendly Workflow Design]]></title>
+            <description><![CDATA[Gives agents clear high-level goals, room for implementation choices, structured I/O, and plan review before execution]]></description>
+            <link>https://agentic-patterns.com/patterns/agent-friendly-workflow-design</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/agent-friendly-workflow-design</guid>
+            <category><![CDATA[UX & Collaboration]]></category>
+            <category><![CDATA[human-agent collaboration]]></category>
+            <category><![CDATA[workflow design]]></category>
+            <category><![CDATA[agent autonomy]]></category>
+            <category><![CDATA[task decomposition]]></category>
+            <category><![CDATA[HCI]]></category>
+            <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
         </item>
         <item>
-            <title><![CDATA[Conditional Parallel Tool Execution]]></title>
-            <description><![CDATA[Runs a batch of tool calls in parallel when all are read-only and in sequence when any modifies state, then returns results in request order]]></description>
-            <link>https://agentic-patterns.com/patterns/parallel-tool-execution</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/parallel-tool-execution</guid>
-            <category><![CDATA[Orchestration & Control]]></category>
-            <category><![CDATA[parallel execution]]></category>
-            <category><![CDATA[tool orchestration]]></category>
-            <category><![CDATA[read-only tools]]></category>
-            <category><![CDATA[stateful tools]]></category>
-            <category><![CDATA[agent efficiency]]></category>
-            <category><![CDATA[agent safety]]></category>
-            <category><![CDATA[concurrency control]]></category>
-            <category><![CDATA[task scheduling]]></category>
-            <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Context Window Auto-Compaction]]></title>
-            <description><![CDATA[Compacts a session when the tokens cross a threshold, with capped reserve headroom and validation of the transcript, and retries once after an overflow]]></description>
-            <link>https://agentic-patterns.com/patterns/context-window-auto-compaction</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/context-window-auto-compaction</guid>
-            <category><![CDATA[Context & Memory]]></category>
-            <category><![CDATA[context-management]]></category>
-            <category><![CDATA[compaction]]></category>
-            <category><![CDATA[overflow-recovery]]></category>
-            <category><![CDATA[token-estimation]]></category>
-            <category><![CDATA[transcript-validation]]></category>
-            <category><![CDATA[api-compaction]]></category>
-            <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Context-Minimization Pattern]]></title>
-            <description><![CDATA[Removes untrusted user text and tool output from context after it becomes a safe structured artifact, so later steps see only trusted data]]></description>
-            <link>https://agentic-patterns.com/patterns/context-minimization-pattern</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/context-minimization-pattern</guid>
-            <category><![CDATA[Context & Memory]]></category>
-            <category><![CDATA[context-hygiene]]></category>
-            <category><![CDATA[taint-removal]]></category>
-            <category><![CDATA[prompt-injection]]></category>
-            <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Continuous Autonomous Task Loop Pattern]]></title>
-            <description><![CDATA[Runs a loop that picks the next task from a todo file, executes it, commits it, and waits out rate limits]]></description>
-            <link>https://agentic-patterns.com/patterns/continuous-autonomous-task-loop-pattern</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/continuous-autonomous-task-loop-pattern</guid>
-            <category><![CDATA[Orchestration & Control]]></category>
-            <category><![CDATA[autonomous-execution]]></category>
-            <category><![CDATA[task-loop]]></category>
-            <category><![CDATA[rate-limiting]]></category>
-            <category><![CDATA[git-automation]]></category>
-            <category><![CDATA[cli-driven]]></category>
-            <category><![CDATA[stream-processing]]></category>
-            <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[CriticGPT-Style Code Review]]></title>
-            <description><![CDATA[Runs a specialized critic model over generated code to find bugs, security flaws, and quality issues, and feeds critical findings back for regeneration]]></description>
-            <link>https://agentic-patterns.com/patterns/criticgpt-style-evaluation</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/criticgpt-style-evaluation</guid>
-            <category><![CDATA[Reliability & Eval]]></category>
-            <category><![CDATA[evaluation]]></category>
-            <category><![CDATA[code-review]]></category>
-            <category><![CDATA[critique]]></category>
-            <category><![CDATA[quality-assurance]]></category>
-            <category><![CDATA[bug-detection]]></category>
-            <category><![CDATA[gpt-4]]></category>
-            <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Curated Code Context Window]]></title>
-            <description><![CDATA[A search subagent finds the few relevant files for a task and injects only top snippets or summaries into the main coding agent's context]]></description>
-            <link>https://agentic-patterns.com/patterns/curated-code-context-window</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/curated-code-context-window</guid>
-            <category><![CDATA[Context & Memory]]></category>
-            <category><![CDATA[context-management]]></category>
-            <category><![CDATA[code-agent]]></category>
-            <category><![CDATA[file-selection]]></category>
-            <category><![CDATA[noise-reduction]]></category>
-            <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Debiased LLM-as-a-Judge Evaluation]]></title>
-            <description><![CDATA[Reduces the systematic distortions of a model judge before its scores gate a release: swaps the order of each pairwise comparison, grades narrow pass/fail rubric items that cite evidence, supplies a reference answer and a judge from another model family, and measures the agreement with human labels first]]></description>
-            <link>https://agentic-patterns.com/patterns/debiased-llm-as-a-judge-evaluation</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/debiased-llm-as-a-judge-evaluation</guid>
-            <category><![CDATA[Reliability & Eval]]></category>
-            <category><![CDATA[llm-as-a-judge]]></category>
-            <category><![CDATA[position-bias]]></category>
-            <category><![CDATA[verbosity-bias]]></category>
-            <category><![CDATA[self-enhancement-bias]]></category>
-            <category><![CDATA[rubric-based-eval]]></category>
-            <category><![CDATA[judge-calibration]]></category>
-            <category><![CDATA[human-alignment]]></category>
-            <category><![CDATA[evaluation]]></category>
-            <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Delegated User Authorization (OAuth Token Exchange)]]></title>
-            <description><![CDATA[Exchanges the user's token and the agent's own identity for a short-lived, single-audience, minimally scoped token immediately before each tool call, so that the agent acts with delegated and attributable authority instead of a shared super-credential]]></description>
-            <link>https://agentic-patterns.com/patterns/delegated-user-auth-token-exchange</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/delegated-user-auth-token-exchange</guid>
-            <category><![CDATA[Security & Safety]]></category>
-            <category><![CDATA[oauth]]></category>
-            <category><![CDATA[token-exchange]]></category>
-            <category><![CDATA[delegation]]></category>
-            <category><![CDATA[least-privilege]]></category>
-            <category><![CDATA[on-behalf-of]]></category>
-            <category><![CDATA[audit-attribution]]></category>
-            <category><![CDATA[multi-tenant]]></category>
-            <category><![CDATA[identity]]></category>
-            <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Dual-Use Tool Design]]></title>
-            <description><![CDATA[Builds each tool or skill as one CLI interface that both humans and agents call, with JSON output, exit codes, and the same permissions and logs]]></description>
-            <link>https://agentic-patterns.com/patterns/dual-use-tool-design</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/dual-use-tool-design</guid>
+            <title><![CDATA[Agentic Search Over Vector Embeddings]]></title>
+            <description><![CDATA[Replaces vector indexes with agent-driven grep, find, and file traversal that searches current file state on demand and refines iteratively]]></description>
+            <link>https://agentic-patterns.com/patterns/agentic-search-over-vector-embeddings</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/agentic-search-over-vector-embeddings</guid>
             <category><![CDATA[Tool Use & Environment]]></category>
-            <category><![CDATA[tools]]></category>
-            <category><![CDATA[ux]]></category>
-            <category><![CDATA[slash-commands]]></category>
-            <category><![CDATA[hooks]]></category>
-            <category><![CDATA[human-ai-collaboration]]></category>
-            <category><![CDATA[consistency]]></category>
-            <category><![CDATA[cli]]></category>
-            <category><![CDATA[skills]]></category>
-            <category><![CDATA[composability]]></category>
-            <category><![CDATA[unix-philosophy]]></category>
-            <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+            <category><![CDATA[search]]></category>
+            <category><![CDATA[vector-embeddings]]></category>
+            <category><![CDATA[bash]]></category>
+            <category><![CDATA[grep]]></category>
+            <category><![CDATA[RAG]]></category>
+            <category><![CDATA[agentic-RAG]]></category>
+            <category><![CDATA[maintenance]]></category>
+            <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
         </item>
         <item>
-            <title><![CDATA[Durable Execution & Step Checkpointing]]></title>
-            <description><![CDATA[Replays a durable step history to resume crashed, rate-limited, or approval-paused agent runs from the last completed step, without repeating finished LLM calls or committed side effects]]></description>
-            <link>https://agentic-patterns.com/patterns/durable-execution-step-checkpointing</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/durable-execution-step-checkpointing</guid>
+            <title><![CDATA[Artifact-Driven Analysis Pipeline Orchestration]]></title>
+            <description><![CDATA[Has an agent run independent analysis scripts, read their structured reports, and merge them into one final report or visualization]]></description>
+            <link>https://agentic-patterns.com/patterns/multi-step-analysis-pipeline-orchestration</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/multi-step-analysis-pipeline-orchestration</guid>
             <category><![CDATA[Orchestration & Control]]></category>
-            <category><![CDATA[durable-execution]]></category>
-            <category><![CDATA[checkpointing]]></category>
-            <category><![CDATA[replay]]></category>
-            <category><![CDATA[idempotency]]></category>
-            <category><![CDATA[saga-compensation]]></category>
-            <category><![CDATA[long-running-agents]]></category>
-            <category><![CDATA[workflow-orchestration]]></category>
-            <category><![CDATA[retries]]></category>
-            <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+            <category><![CDATA[pipeline]]></category>
+            <category><![CDATA[multi-step]]></category>
+            <category><![CDATA[orchestration]]></category>
+            <category><![CDATA[report-generation]]></category>
+            <category><![CDATA[data-analysis]]></category>
+            <category><![CDATA[claude-code]]></category>
+            <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
         </item>
         <item>
-            <title><![CDATA[Dynamic Context Injection]]></title>
-            <description><![CDATA[Lets users inject files, folders, or saved prompts into the agent's context mid-session with @-mentions and custom slash commands]]></description>
-            <link>https://agentic-patterns.com/patterns/dynamic-context-injection</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/dynamic-context-injection</guid>
-            <category><![CDATA[Context & Memory]]></category>
-            <category><![CDATA[context management]]></category>
-            <category><![CDATA[dynamic context]]></category>
-            <category><![CDATA[lazy loading]]></category>
-            <category><![CDATA[slash commands]]></category>
-            <category><![CDATA[at-mention]]></category>
-            <category><![CDATA[interactive context]]></category>
-            <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+            <title><![CDATA[Autonomous Workflow Agent Architecture]]></title>
+            <description><![CDATA[Runs multi-step engineering workflows in containers with tmux sessions, sleep-based monitoring, checkpoints, and context-aware error recovery]]></description>
+            <link>https://agentic-patterns.com/patterns/autonomous-workflow-agent-architecture</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/autonomous-workflow-agent-architecture</guid>
+            <category><![CDATA[Orchestration & Control]]></category>
+            <category><![CDATA[workflow-automation]]></category>
+            <category><![CDATA[containerization]]></category>
+            <category><![CDATA[multi-agent]]></category>
+            <category><![CDATA[engineering-tasks]]></category>
+            <category><![CDATA[tmux]]></category>
+            <category><![CDATA[error-recovery]]></category>
+            <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Board-Mediated Async Inter-Agent Coordination]]></title>
+            <description><![CDATA[Routes agent-to-agent messages through comment threads on board cards, with a prefix that creates an inbox card to notify the target agent]]></description>
+            <link>https://agentic-patterns.com/patterns/board-mediated-inter-agent-coordination</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/board-mediated-inter-agent-coordination</guid>
+            <category><![CDATA[Orchestration & Control]]></category>
+            <category><![CDATA[multi-agent]]></category>
+            <category><![CDATA[coordination]]></category>
+            <category><![CDATA[async]]></category>
+            <category><![CDATA[kanban]]></category>
+            <category><![CDATA[board]]></category>
+            <category><![CDATA[message-routing]]></category>
+            <category><![CDATA[inbox]]></category>
+            <category><![CDATA[session-continuity]]></category>
+            <category><![CDATA[audit-trail]]></category>
+            <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Capability-Escrow-Receipt]]></title>
+            <description><![CDATA[Binds a signed capability listing, an atomic escrow-plus-hire step, and a signed work receipt into one loop for agent-to-agent payment]]></description>
+            <link>https://agentic-patterns.com/patterns/capability-escrow-receipt</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/capability-escrow-receipt</guid>
+            <category><![CDATA[Orchestration & Control]]></category>
+            <category><![CDATA[multi-agent]]></category>
+            <category><![CDATA[coordination]]></category>
+            <category><![CDATA[payments]]></category>
+            <category><![CDATA[escrow]]></category>
+            <category><![CDATA[receipts]]></category>
+            <category><![CDATA[capabilities]]></category>
+            <category><![CDATA[atomic-hire]]></category>
+            <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Chain-of-Thought Monitoring & Interruption]]></title>
+            <description><![CDATA[Streams agent reasoning and tool calls in real time so a human can interrupt and redirect early when the approach is wrong]]></description>
+            <link>https://agentic-patterns.com/patterns/chain-of-thought-monitoring-interruption</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/chain-of-thought-monitoring-interruption</guid>
+            <category><![CDATA[UX & Collaboration]]></category>
+            <category><![CDATA[monitoring]]></category>
+            <category><![CDATA[intervention]]></category>
+            <category><![CDATA[debugging]]></category>
+            <category><![CDATA[reasoning]]></category>
+            <category><![CDATA[ux]]></category>
+            <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Classify-Then-Act for Background Agents]]></title>
+            <description><![CDATA[Sorts each task into has-default, needs-intent, or out-of-scope, builds only has-default work in a sandbox, and queues it for human review]]></description>
+            <link>https://agentic-patterns.com/patterns/classify-then-act-for-background-agents</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/classify-then-act-for-background-agents</guid>
+            <category><![CDATA[Orchestration & Control]]></category>
+            <category><![CDATA[background-agents]]></category>
+            <category><![CDATA[task-triage]]></category>
+            <category><![CDATA[sandboxed-build]]></category>
+            <category><![CDATA[review-queue]]></category>
+            <category><![CDATA[autonomy-boundary]]></category>
+            <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[CLI-Native Agent Orchestration]]></title>
+            <description><![CDATA[Drives agents through their non-interactive CLI mode (claude -p with JSON output and exit codes) so Makefiles, Git hooks, cron jobs, and CI can script and replay agent runs]]></description>
+            <link>https://agentic-patterns.com/patterns/cli-native-agent-orchestration</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/cli-native-agent-orchestration</guid>
+            <category><![CDATA[Tool Use & Environment]]></category>
+            <category><![CDATA[cli]]></category>
+            <category><![CDATA[automation]]></category>
+            <category><![CDATA[local-dev]]></category>
+            <category><![CDATA[headless]]></category>
+            <category><![CDATA[ci]]></category>
+            <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Code-Then-Execute Pattern]]></title>
+            <description><![CDATA[LLM writes a sandboxed program or DSL script, a static taint checker verifies data flows, and an interpreter runs it in a locked sandbox]]></description>
+            <link>https://agentic-patterns.com/patterns/code-then-execute-pattern</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/code-then-execute-pattern</guid>
+            <category><![CDATA[Security & Safety]]></category>
+            <category><![CDATA[dsl]]></category>
+            <category><![CDATA[sandbox]]></category>
+            <category><![CDATA[program-synthesis]]></category>
+            <category><![CDATA[auditability]]></category>
+            <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Credential-Free Outbox]]></title>
+            <description><![CDATA[The agent writes finished work as a file to an outbox and a separate short-lived job with its own token delivers it, so the agent never holds a credential that can publish anything]]></description>
+            <link>https://agentic-patterns.com/patterns/credential-free-outbox</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/credential-free-outbox</guid>
+            <category><![CDATA[Security & Safety]]></category>
+            <category><![CDATA[credentials]]></category>
+            <category><![CDATA[prompt-injection]]></category>
+            <category><![CDATA[least-privilege]]></category>
+            <category><![CDATA[git]]></category>
+            <category><![CDATA[ci]]></category>
+            <category><![CDATA[containment]]></category>
+            <category><![CDATA[outbox]]></category>
+            <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Cross-Cycle Consensus Relay]]></title>
+            <description><![CDATA[Each loop cycle reads a structured relay document, does its work, and atomically writes back decisions, open questions, and the single next action]]></description>
+            <link>https://agentic-patterns.com/patterns/cross-cycle-consensus-relay</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/cross-cycle-consensus-relay</guid>
+            <category><![CDATA[Orchestration & Control]]></category>
+            <category><![CDATA[multi-agent]]></category>
+            <category><![CDATA[state-management]]></category>
+            <category><![CDATA[persistence]]></category>
+            <category><![CDATA[long-running-tasks]]></category>
+            <category><![CDATA[orchestration]]></category>
+            <category><![CDATA[autonomous-loops]]></category>
+            <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Cross-Domain Agent Conflict Resolution]]></title>
+            <description><![CDATA[A coordination layer that cross-references recommendations from independent domain agents, detects conflicts on shared resources, and resolves them through policy-as-code.]]></description>
+            <link>https://agentic-patterns.com/patterns/cross-domain-agent-conflict-resolution</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/cross-domain-agent-conflict-resolution</guid>
+            <category><![CDATA[Orchestration & Control]]></category>
+            <category><![CDATA[multi-agent]]></category>
+            <category><![CDATA[conflict-resolution]]></category>
+            <category><![CDATA[policy-as-code]]></category>
+            <category><![CDATA[governance]]></category>
+            <category><![CDATA[orchestration]]></category>
+            <category><![CDATA[drift-detection]]></category>
+            <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Cryptographic Governance Audit Trail]]></title>
+            <description><![CDATA[Middleware checks each tool call against a policy file, then signs a receipt of the action with ML-DSA and appends it to a tamper-evident chain]]></description>
+            <link>https://agentic-patterns.com/patterns/cryptographic-governance-audit-trail</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/cryptographic-governance-audit-trail</guid>
+            <category><![CDATA[Security & Safety]]></category>
+            <category><![CDATA[governance]]></category>
+            <category><![CDATA[audit-trail]]></category>
+            <category><![CDATA[compliance]]></category>
+            <category><![CDATA[cryptographic-signing]]></category>
+            <category><![CDATA[policy-enforcement]]></category>
+            <category><![CDATA[eu-ai-act]]></category>
+            <category><![CDATA[owasp]]></category>
+            <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Custom Sandboxed Background Agent]]></title>
+            <description><![CDATA[Builds an in-house background coding agent that runs in sandboxed dev environments, streams progress over WebSocket, and iterates on compiler and test feedback]]></description>
+            <link>https://agentic-patterns.com/patterns/custom-sandboxed-background-agent</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/custom-sandboxed-background-agent</guid>
+            <category><![CDATA[Orchestration & Control]]></category>
+            <category><![CDATA[background-agent]]></category>
+            <category><![CDATA[sandboxed]]></category>
+            <category><![CDATA[model-agnostic]]></category>
+            <category><![CDATA[real-time]]></category>
+            <category><![CDATA[websocket]]></category>
+            <category><![CDATA[custom-infra]]></category>
+            <category><![CDATA[iterative]]></category>
+            <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
+            <title><![CDATA[Dead-Man's Switch for Scheduled Agent Jobs]]></title>
+            <description><![CDATA[Each scheduled job writes a success sentinel to its log, and a separate checker files a task when the sentinel is missing or stale]]></description>
+            <link>https://agentic-patterns.com/patterns/dead-mans-switch-for-scheduled-agent-jobs</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/dead-mans-switch-for-scheduled-agent-jobs</guid>
+            <category><![CDATA[Reliability & Eval]]></category>
+            <category><![CDATA[scheduled-agents]]></category>
+            <category><![CDATA[silent-failure]]></category>
+            <category><![CDATA[watchdog]]></category>
+            <category><![CDATA[observability]]></category>
+            <category><![CDATA[automation]]></category>
+            <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
         </item>
     </channel>
 </rss>

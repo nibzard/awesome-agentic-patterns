@@ -18,9 +18,11 @@ tags:
 slug: agent-reinforcement-fine-tuning
 id: agent-reinforcement-fine-tuning-agent-rft
 summary: "Trains model weights with reinforcement learning on real tool calls and custom graders to improve domain-specific tool use and multi-step reasoning"
-signals: ["Agent still underperforms on domain tasks after prompt optimization", "Agent makes too many or wrong tool calls", "Task has agreed correct answers and non-zero baseline performance"]
-anti_signals: ["Base model never solves the task", "Team cannot host tool and grader endpoints that mirror production", "No consensus on what a correct answer is"]
-updated_at: '2026-10-13'
+signals: ["Agent still underperforms on domain tasks after prompt optimization", "Agent makes too many or wrong tool calls", "Task has agreed correct answers and non-zero baseline performance", "You train an open or small model that you host, with a framework such as verl, TRL, or Agent Lightning"]
+anti_signals: ["Base model never solves the task, or no consensus on what a correct answer is", "Team cannot host tool and grader endpoints that mirror production", "You use a closed frontier model through an API that offers no reinforcement learning with tool calls"]
+updated_at: '2026-12-14'
+last_reviewed: '2026-12-14'
+review_verdict: 'scoped'
 ---
 
 ## Problem
@@ -43,7 +45,7 @@ Traditional fine-tuning approaches don't work well because they can't train the 
 3. **Learn multi-step reasoning**: The agent learns to reason across tool outputs in the context window
 4. **Optimize for your metrics**: Reduce tool calls, improve accuracy, or balance both based on your reward function
 
-> Provider status (October 2026): OpenAI is winding down its fine-tuning platform; it is "no longer accessible to new users," and current RFT docs support o-series reasoning models only (o4-mini), with graders scoring tool-call contents in the training data rather than calling live endpoints during rollouts. Treat the OpenAI flow below as the demoed path from the Build Hour, now deprecated/limited, and use provider-agnostic frameworks such as [TRL](https://github.com/huggingface/trl) (GRPO/DPO trainers) or [verl](https://github.com/volcengine/verl) (PPO/GRPO/DAPO with tool rollout support) for new work.
+> Provider status (December 2026): OpenAI is winding down its fine-tuning platform. Its guide says: "Eligible existing customers can create new training jobs until December 15, 2026, provided the base model is still available." Its table of methods lists supervised fine-tuning and DPO (direct preference optimization) for gpt-4.1-2025-04-14 and gpt-4.1-mini-2025-04-14, and vision fine-tuning for gpt-4o-2024-08-06. The API reference still lists the `reinforcement` method, but it does not describe tool calls in a rollout. Treat the OpenAI flow below as the demoed path from the Build Hour; the platform stops new training jobs on December 15, 2026. For new work, use a framework that works with any provider. [TRL](https://github.com/huggingface/trl) is a library with trainers for group relative policy optimization (GRPO) and for DPO. [verl](https://github.com/verl-project/verl) is a framework with proximal policy optimization (PPO), GRPO, and other algorithms, with multi-turn tool calling. A trainer such as [Agent Lightning](https://github.com/microsoft/agent-lightning) uses your real harness.
 
 This is the umbrella pattern for the loop; see the distinct-from note under References for how the four sibling patterns mined from the same video split it.
 
@@ -106,6 +108,8 @@ graph TD
 
 ## How to use it
 
+**Currency (December 2026):** The hosted path of the pattern is at its end: the guide of OpenAI says that eligible existing customers can create new training jobs until December 15, 2026. The method lives on in open frameworks on models that you host: Agent Lightning v1.0 trained Qwen3.5-9B through its real harness and raised SWE-bench Verified from 41.8% to 56.4%, and verl supports multi-turn tool calling. The Gemini page for reinforcement fine-tuning scores each model response and describes no tool call in a rollout. So the review found no hosted path for a closed frontier model on the pages of OpenAI and Gemini. The pattern earns its cost when you train an open or small model, the task is well specified with a non-zero baseline, and you host tool and grader endpoints. Sources: [Model optimization](https://developers.openai.com/api/docs/guides/fine-tuning) (date not shown); [Agent Lightning v1.0: A 3,500-Line Lightweight Agentic RL Framework for Training Agents with Real Harnesses](https://www.microsoft.com/en-us/research/blog/agent-lightning-v1-0-a-3500-line-lightweight-agentic-rl-framework-for-training-agents-with-real-harnesses) (2026-10-07); [verl/HybridFlow: A Flexible and Efficient RL Post-Training Framework](https://github.com/verl-project/verl) (date not shown); [Reward functions for reinforcement learning fine-tuning](https://docs.cloud.google.com/gemini/platform/models/capabilities/tuning/reinforcement-tuning/reinforcement-tuning-job/reward-functions) (modified 2026-12-11).
+
 **Prerequisites:**
 
 - Well-specified, constrained task with consensus on correct answers
@@ -161,10 +165,10 @@ graph TD
 ## References
 
 - [OpenAI Build Hour: Agent RFT (November 2025)](https://youtu.be/1s_7RMG4O4U) - presented by Theophile Sautory and William Hang
-- [OpenAI fine-tuning guide](https://developers.openai.com/api/docs/guides/fine-tuning) - documents the platform wind-down ("no longer accessible to new users")
-- [OpenAI reinforcement fine-tuning docs](https://developers.openai.com/api/docs/guides/reinforcement-fine-tuning) - grader design, o4-mini-only support, tool-call grading in data
+- [Model optimization | OpenAI API](https://developers.openai.com/api/docs/guides/fine-tuning) - the fine-tuning guide of OpenAI; documents the platform wind-down ("Eligible existing customers can create new training jobs until December 15, 2026, provided the base model is still available.")
+- [Fine Tuning | OpenAI API Reference](https://developers.openai.com/api/docs/guides/reinforcement-fine-tuning) - the API reference of the method `reinforcement` and its hyperparameters
 - [TRL (Transformers Reinforcement Learning)](https://github.com/huggingface/trl) - open-source SFT/GRPO/DPO trainers
-- [verl](https://github.com/volcengine/verl) - open-source RL post-training framework with multi-turn tool rollout support
+- [verl](https://github.com/verl-project/verl) - open-source RL post-training framework with multi-turn tool rollout support
 - [ReAct: Synergizing Reasoning and Acting in Language Models](https://arxiv.org/abs/2210.03629) (Yao et al., ICLR 2023)
 - [Reflexion: Language Agents with Verbal Reinforcement Learning](https://arxiv.org/abs/2303.11366) (Shinn et al., NeurIPS 2023)
 - [DeepSeekMath: GRPO for Mathematical Reasoning](https://arxiv.org/abs/2402.03300) (Shao et al., 2024)

@@ -19,7 +19,9 @@ anti_signals:
 evidence_grade: high
 related: ["semantic-context-filtering", "visual-ai-multimodal-integration", "action-caching-replay", "virtual-machine-operator-agent"]
 domains: ["browser-automation", "desktop-automation", "enterprise"]
-updated_at: "2026-11-25"
+updated_at: "2026-12-12"
+last_reviewed: "2026-12-12"
+review_verdict: "contested"
 ---
 
 ## Problem
@@ -81,13 +83,15 @@ def act(step):
 - **Evidence Grade:** `high` (two papers that compare observation types in controlled settings, and a production automation tool; the three-stage loop as one agent is a synthesis)
 - **Most Valuable Findings:**
   - Set-of-Mark: after a segmentation model can "partition an image into regions at different levels of granularity", an overlay of "alphanumerics, masks, boxes" lets GPT-4V ground a phrase by the label of a mark ("the right laptop is '9' and the lamp is '12'"). The prompt lists no mark. In the ablation of the paper, boxes in addition to numbers and masks "can improve the performance significantly" for phrase grounding.
-  - OSWorld compares four inputs: accessibility tree, screenshot, screenshot plus tree, and Set-of-Mark (numbered boxes from the filtered tree, with the model answering by index). Agents with screenshots alone reached a success rate of 5.26% to 5.80%, agents with the accessibility tree 2.37% to 12.24%, and humans 72.36%.
+  - OSWorld compares four inputs: accessibility tree, screenshot, screenshot plus tree, and Set-of-Mark (numbered boxes from the filtered tree, with the model answering by index). With screenshots alone, the strongest multimodal models of the test, GPT-4V and Gemini-Pro-vision, reached a success rate of 5.26% to 5.80%. With the accessibility tree, the most advanced language models of the test reached 2.37% to 12.24%. Humans reached 72.36%.
   - OSWorld also found a limit of the marks. For GPT-4V, it reports "a decline for GPT-4V in performance compared to directly providing the model with screenshots and a11y tree inputs", which the authors speculate comes from the noise of the many elements of a desktop screen. It adds: "Some tasks also require detailed operation on coordinate-level, which cannot be modeled by the bounding box that SoM marks."
   - Click accuracy is the most common error in the failure sample of OSWorld: "Among the 550 failed examples from different settings in our sample, more than 75% exist mouse click inaccuracies". The agent "fails to click the correct coordinates despite planning detailed and accurate steps in their code comments, indicating strong planning but weak execution capabilities".
   - Playwright gives agents structured accessibility trees with "element roles, names, and refs", and it "waits for elements to be actionable before performing actions". Its hit-target check detects when "some other element (usually an overlay)" captures the click at the action point.
 - **Unverified / Unclear:** No source measures the three-stage loop, with selective marks and per-action checks, as one deployed agent. The success rates come from the models that OSWorld evaluated in 2024 and do not transfer to current models. Some models cannot read marks: two open models of 2023, LLaVA-1.5 and MiniGPT-v2, "can hardly interpret the marks".
 
 ## How to use it
+
+**Currency (December 2026):** The pattern still earns its cost when a whole desktop or an app without an API is the only surface that you can test, and the result depends on the model. A study of October 2026 gave four models an accessibility channel, screenshots, and a state diff after each batch of actions: GPT-5.4, Claude Opus 5.5, Gemini 3.8 Flash, and Grok 4.7. Every model scored 2.94 to 12.90 points higher on OSWorld 1.0 than with a driver that favors the accessibility tree, but Claude Opus 5.5 sent 94% of its desktop calls through pixels. The guide of the computer use tool still asks for a screenshot after each step, and the browser use toolset gives Claude the structure of the page and screenshots, with a fallback to coordinate clicks. None of the sources above tests numbered marks on a current model. Sources: [Hybrid Computer Use: A Unified Programmatic, Semantic, and Visual Interface for General Agents](https://arxiv.org/abs/2610.41432) (2026-10-30); [Browser use tool - Claude Platform Docs](https://platform.claude.com/docs/en/agents-and-tools/tool-use/browser-use-tool) (date not shown); [Computer use tool - Claude Platform Docs](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool) (date not shown).
 
 1. **Run the agent in a machine that can be reset.** A misclick opens windows and changes files. [Virtual Machine Operator Agent](virtual-machine-operator-agent.md) gives the agent a place where that is safe.
 2. **Filter the tree before the model sees it.** OSWorld keeps only the tag, name, text, position, and size of each element. It reports that one filtered observation still needs a context length of 6000 tokens for about 90% of cases.
@@ -115,6 +119,7 @@ def act(step):
 - A marked screenshot needs image tokens and a segmentation step or a box step.
 - Each action costs one more observation for the check.
 - Mark reading depends on the model, and marks on a dense screen can reduce accuracy.
+- **Counter-evidence of 2026 on the order of the stages.** A study of October 2026 gave four models an accessibility channel beside screenshots. In an ablation on GPT-5.4, the channel gave the largest gain of any component. However, Claude Opus 5.5 sent 94% of its desktop calls through pixels, and the desktop toolset of Anthropic works through screenshots and coordinates alone. OSWorld 2.0 finds that agents now fail because they lose track of constraints and skip verification, not because of basic GUI control. Offer both channels, and measure the order on your model before you fix it.
 
 ### Failure modes
 

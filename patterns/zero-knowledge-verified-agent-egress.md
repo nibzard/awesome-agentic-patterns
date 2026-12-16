@@ -7,9 +7,11 @@ category: "Security & Safety"
 source: "https://github.com/ProvablyAI/sourcerykit"
 tags: [egress, zero-knowledge-proof, source-of-truth, allow-list, mcp, outbound-verification, runtime-protection]
 summary: "Intercepts each outbound HTTP or MCP call, proves its claims against a private source of truth with a zero-knowledge proof, and blocks calls that fail"
-signals: ["Agent makes high-value outbound calls such as payments", "Tampered tool arguments are a threat that domain allow-lists miss", "Source of truth must stay hidden from the agent and destination"]
-anti_signals: ["Agent makes no outbound calls with consequences", "Per-call proof latency is not acceptable", "No one can define and maintain a source of truth per flow"]
-updated_at: "2026-10-13"
+signals: ["Agent makes high-value outbound calls such as payments", "Tampered tool arguments are a threat that domain allow-lists miss", "A backend can hold the source of truth, and the claims of the agent about its calls can be checked against it", "You can name the trusted destinations of each flow for an allow-list"]
+anti_signals: ["Agent makes no outbound calls with consequences", "Per-call proof latency is not acceptable", "No one can define and maintain a source of truth per flow, or the verifier must not see it: the standard SDK verifies in the backend of the vendor, an enterprise version runs locally, and no page read shows a zero-knowledge proof for the SDK"]
+updated_at: "2026-12-15"
+last_reviewed: "2026-12-15"
+review_verdict: "scoped"
 ---
 
 ## Problem
@@ -18,7 +20,7 @@ An agent can be tricked into making an outbound request that looks fine at the n
 
 ## Solution
 
-Put a verification layer in front of every outbound request. Before the call leaves, the agent's claims about it get checked against a source of truth, and a zero-knowledge proof confirms the claims hold without revealing the underlying data. The call only goes out if the proof verifies.
+Put a verification layer on each outbound request. The layer blocks a destination that is not on the allow-list before the call. After the call, it checks the claims of the agent about the call against a source of truth in a backend, and a proof from that backend confirms that the claims match the record. A zero-knowledge proof that hides the source of truth from the verifier is the design goal of the pattern; the only implementation does not show it.
 
 The layer wraps the agent's HTTP path and MCP handoffs:
 
@@ -49,6 +51,8 @@ This is complementary to [Egress Lockdown (No-Exfiltration Channel)](egress-lock
 - **Adoption caveat:** the only known implementation is from the pattern author's own company; no third-party deployment, adoption, or independent writeup exists yet.
 
 ## How to use it
+
+**Currency (December 2026):** The pattern names no model, and the only implementation is the SDK of the author of the pattern. Its README describes an allow-list that blocks untrusted destinations before the call, a record of each request and response, and a check of the claims of the agent after the call. The paper of the verifiable database behind the SDK describes its proofs as a construction on bilinear pairings, and no page of the vendor that describes the SDK calls them zero-knowledge. A benchmark of the vendor (2026-08-11) on 15 models, with no feedback to the model, reports that the SDK detects each covered deterministic error. The pattern earns its cost when the claims of the agent about its calls must match a source of truth that someone maintains, and a backend can hold it. Sources: [ProvablyAI/sourcerykit](https://github.com/ProvablyAI/sourcerykit) (date not shown); [Provably](https://provably.ai) (date not shown); [The Agent Was Right. The Evidence Wasn’t.](https://provably.ai/blogs/The-Agent-Was-Right-The-Evidence-Wasnt) (2026-08-11); [qedb: Expressive and Modular Verifiable Databases (without SNARKs)](https://eprint.iacr.org/2025/1408) (2025-08-02).
 
 - Wrap any agent framework that makes outbound HTTP or MCP tool calls (LangChain, CrewAI, MCP servers, custom SDKs) so every outbound request passes through the verification layer.
 - Define the source of truth for the flows that matter (approved recipients, order details, policy limits) and a trusted-endpoint allow-list.

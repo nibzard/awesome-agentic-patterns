@@ -14,7 +14,9 @@ impact: "medium"
 signals: ["Agent burns many turns on grep-then-read chains", "Questions are structural: callers, dependents, impact of a change", "Answers must be citable and reproducible"]
 anti_signals: ["Small repository the agent can read directly", "Questions are literal string sweeps, not structural", "Languages or dynamic dispatch the parser cannot resolve"]
 related: ["agentic-search-over-vector-embeddings", "curated-code-context-window", "agent-powered-codebase-qa-onboarding"]
-updated_at: "2026-09-26"
+updated_at: "2026-12-15"
+last_reviewed: "2026-12-15"
+review_verdict: "changed"
 ---
 
 ## Problem
@@ -61,6 +63,10 @@ A parser alone does not establish which tests execute a symbol. Attach coverage 
 
 ## How to use it
 
+**Currency (December 2026):** Claude Code now ships a tool for the Language Server Protocol (LSP): a code intelligence plugin connects a language server, and the tool finds definitions, references, implementations, and call hierarchies by symbol. The tool came out on 2025-12-19, stays inactive until you install a plugin, and does not start in cloud sessions; the list of the tool names no reverse-impact, path, or test-coverage lookup. A preprint of 2026 reports 83% answer quality for a tree-sitter graph against 92% for a file-exploration agent, with ten times fewer tokens. A tool paper of 2026 reports 70% fewer regressions with a source-to-test map on two open-weight models. The pattern earns its cost for the questions that the language server does not answer, and not as a way to save tokens. Sources: [Tools reference](https://code.claude.com/docs/en/tools-reference) (modified 2026-12-14); [Codebase-Memory: Tree-Sitter-Based Knowledge Graphs for LLM Code Exploration via MCP](https://arxiv.org/abs/2603.27277) (2026-03-28); [TDAD: Test-Driven Agentic Development - Reducing Code Regressions in AI Coding Agents via Graph-Based Impact Analysis](https://arxiv.org/abs/2603.17973) (2026-03-18).
+
+- **Use the code intelligence of the harness first.** When the harness has a language server tool, the agent gets definitions, references, and call hierarchies by symbol without a graph that you build. Install the plugin for your language before you design nodes and edges.
+- **Build the graph for what the language server does not answer.** The LSP tool of Claude Code lists no lookup for reverse impact, a path between two symbols, or the tests that cover a symbol. The implementation that this pattern discloses answers a change plan in one call, with callers, blast radius, and the tests to run.
 - **Start with the verbs, not the schema.** Write down the five questions your agents actually ask before designing nodes and edges; a graph that cannot answer them in one call will be bypassed for grep.
 - **Pick a parser you can run everywhere.** Tree-sitter grammars are the low-friction option (no build system, no compile step); an LSP/SCIP index is more precise where you already have one.
 - **Keep the store local and inspectable.** Plain files that diff cleanly let a human check what the agent was told. A network service reintroduces the staleness and access problems the index was meant to remove.

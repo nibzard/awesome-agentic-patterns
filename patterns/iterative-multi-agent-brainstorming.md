@@ -7,9 +7,11 @@ category: Orchestration & Control
 source: "https://www.nibzard.com/claude-code"
 tags: [multi-agent, brainstorming, parallel processing, idea generation, sub-agents, collaborative ideation]
 summary: "Spawns several agents in parallel on the same problem, often with different perspectives, then merges their ideas into one set of options"
-signals: ["Task needs a wide range of ideas or solution approaches", "A single agent keeps converging on the same answer", "A coordinator agent or human can synthesize the outputs"]
-anti_signals: ["Task has one clear correct answer", "Budget cannot cover several parallel agent runs"]
-updated_at: "2026-10-13"
+signals: ["Task needs a wide range of ideas or solution approaches", "Each agent gets a perspective that can work without waiting for the other agents", "A single agent keeps converging on the same answer", "A lead session, a coordinator agent, or a human can synthesize the outputs"]
+anti_signals: ["Task has one clear correct answer; the documentation of Claude Code says that the same task handed to a subagent does not make the answer better", "Budget cannot cover several parallel agent runs, because each agent has its own context window and consumes tokens on its own", "The parts depend on each other and must wait for each other, so a single session is more effective"]
+updated_at: "2026-12-15"
+last_reviewed: "2026-12-15"
+review_verdict: "scoped"
 ---
 
 ## Problem
@@ -54,6 +56,8 @@ flowchart TD
 -   "Use 3 parallel agents to brainstorm ideas for how to clean up `@services/aggregator/feed_service.cpp`." (from Claude Code examples)
 
 ## How to use it
+
+**Currency (December 2026):** The documentation of Claude Code gives the example of three teammates that explore a problem from different angles, and the lead session synthesizes the findings. Agent teams are disabled by default, and they use significantly more tokens than a single session. A study of 2026 on up to 12 frontier models finds that the gain from parallel sampling decreases with the model release date. The documentation of Claude Code says that the same task handed to a subagent does not make the answer better. The pattern earns its cost when the task has no single correct answer, each agent gets a different perspective, and a coordinator or a human synthesizes the outputs. Sources: [Orchestrate teams of Claude Code sessions](https://code.claude.com/docs/en/agent-teams) (modified 2026-12-14); [How Inference Compute Shapes Frontier LLM Evaluation](https://arxiv.org/html/2606.17930v1) (2026-06-16); [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-11).
 
 - Use this when you need diverse perspectives or want to avoid local optimum trapping.
 - Assign distinct roles or perspectives to each agent (e.g., critic, optimist, technical realist).

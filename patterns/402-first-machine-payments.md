@@ -9,7 +9,9 @@ tags: [payments, micropayments, x402, http-402, agent-commerce, tool-use, budget
 summary: "Server returns an HTTP 402 price quote before doing work, and the agent pays the exact amount only if it fits its budget cap"
 signals: ["Agent buys small, bounded capabilities from unknown providers mid-task", "Buyer has a funded wallet and a hard per-task budget", "No human is available to sign up for API keys"]
 anti_signals: ["Buyers are people who can register and hold API keys", "Agent has no funded wallet", "Work needs refunds or dispute handling after settlement"]
-updated_at: "2026-09-26"
+updated_at: "2026-12-14"
+last_reviewed: "2026-12-12"
+review_verdict: "contested"
 ---
 
 ## Problem
@@ -95,6 +97,8 @@ The contract has three properties that make it work between strangers:
 
 ## How to use it
 
+**Currency (December 2026):** The pattern names no model, and no page that this review opened tests it on a model. The flow holds: x402 is an open standard of the x402 Foundation, a project of the Linux Foundation with 40 members at its launch on 2026-07-14. The default payment client of the reference software development kits (SDKs) enforced no spending limit before 2026-08-18. TRM Labs puts the share that appears to be agentic at 0.6% to 7.5% of the screened x402 commerce. The pattern earns its cost when the buyer keeps its cap outside the model and outside any default of an SDK, and the provider sells a capability that agents seek. Sources: [Linux Foundation Announces Operational Launch of x402 Foundation to Standardize Internet-Native Payments for AI Agents and Applications](https://linuxfoundation.org/press/linux-foundation-announces-operational-launch-of-x402-foundation-to-standardize-internet-native-payments-for-ai-agents-and-applications) (2026-07-14); [x402 Agent-Payment SDK Flaws: Uncapped Spending and Silent Fixes](https://labs.cloudsecurityalliance.org/research/csa-research-note-x402-agent-payment-sdk-flaws-20261025-csa) (2026-10-25); [Who’s Actually Paying? Measuring AI Agent Payments Onchain](https://www.trmlabs.com/trm-tech-blog/whos-actually-paying-measuring-ai-agent-payments-onchain) (2026-09-09).
+
 - Use it when a capability decomposes into small, bounded, independently priced units (one summary, one extraction, one report) and buyers are programs rather than people.
 - Provider-side prerequisites: a deterministic pricing function, a wallet for receiving, and either a facilitator integration or your own on-chain verification step. Publish a well-known manifest describing endpoints and prices so indexers can list you.
 - Buyer-side prerequisites: a funded wallet, a hard per-task budget, and a per-call price cap passed alongside every purchase decision — never let the model decide spending policy inline without guardrails.
@@ -115,10 +119,11 @@ The contract has three properties that make it work between strangers:
 - Settlement latency, fees, and batching options depend on the payment scheme and network; measure unit economics for the intended workload.
 - Refunds/disputes are awkward once settlement is on-chain — quality guarantees need escrow or reputation layers on top.
 - Ecosystem liquidity is still early; discovery surfaces for payable endpoints are nascent.
+- Counter-evidence of 2026. TRM Labs estimates that the share of the screened x402 commerce that appears to be agentic is between 0.6% and 7.5% (2026-09-09). Chainalysis attributes much of the growth on Base to meme coin farming (2026-06-03). The default payment client of the reference SDKs enforced no spending limit before the fixed releases of 2026-08-18. The cap of the buyer must not depend on a default of an SDK.
 
 ## References
 
-- [x402 protocol specification and SDKs](https://github.com/x402-foundation/x402) — canonical implementation of the pattern (Coinbase).
+- [x402 protocol specification and SDKs](https://github.com/x402-foundation/x402) — canonical implementation of the pattern, stewarded by the x402 Foundation.
 - [Reference seller implementation](https://github.com/bettergraininfo-rgb/x402-agent-economy-lab) — maintained by this pattern’s contributor, listed as an example rather than independent evidence.
-- [RFC 9110 §15.5.2 — 402 Payment Required](https://httpwg.org/specs/rfc9110.html#STATUS.402) — the reserved status code this pattern activates.
+- [RFC 9110 §15.5.3 — 402 Payment Required](https://httpwg.org/specs/rfc9110.html#STATUS.402) — the reserved status code this pattern activates.
 - [ERC-3009 — Transfer With Authorization](https://eips.ethereum.org/EIPS/eip-3009) — signed transfer authorization for compatible tokens.

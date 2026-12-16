@@ -10,7 +10,9 @@ slug: "agent-first-tool-discovery"
 summary: "Indexes tools and agents across MCP registries, A2A cards, OpenAPI specs, and custom directories into one normalized search surface ranked by agent-relevant signals"
 signals: ["Agent must find and acquire new tools at runtime without human help", "Orchestrator routes tasks to tools by capability match", "No single registry covers every protocol your platform uses"]
 anti_signals: ["Tool set is fixed and known in advance", "Needed tools are private and not in any index", "You need protocol-specific metadata that normalization would drop"]
-updated_at: "2026-11-23"
+updated_at: "2026-12-15"
+last_reviewed: "2026-12-15"
+review_verdict: "unverified"
 ---
 
 ## Problem
@@ -60,6 +62,8 @@ The workflow replaces the human loop of "search Google, read docs, evaluate, int
 
 ## How to use it
 
+**Currency (December 2026):** No page that the review read measures a cross-registry index on a current model, and the review found no neutral index that spans registries. The MCP Registry is in preview still, and it says that host applications should consume downstream registries, such as marketplaces. Three vendors ship discovery inside one ecosystem: Google Cloud Agent Registry lets an application discover the agents, endpoints, and MCP servers of its environment. Claude Code browses the Anthropic Directory, and the Agents API of OpenAI loads relevant tool definitions as needed. The pattern earns its cost only when an agent must find tools across registries at runtime and you operate the index. Sources: [The MCP Registry](https://modelcontextprotocol.io/registry/about) (modified 2026-11-09); [Use the Agent Registry MCP server](https://docs.cloud.google.com/agent-registry/use-agentregistry-mcp) (modified 2026-12-10); [Connect Claude Code to tools via MCP](https://code.claude.com/docs/en/mcp) (modified 2026-12-15); [Introducing the Agents API](https://openai.com/index/introducing-the-agents-api) (2026-09-10).
+
 **Best for:**
 
 - Autonomous agents that need to acquire new capabilities at runtime without human guidance
@@ -107,7 +111,7 @@ The workflow replaces the human loop of "search Google, read docs, evaluate, int
 - [Smithery](https://smithery.ai) — production registry that indexes MCP servers with structured metadata (descriptions, tools, auth, pricing); an example of the aggregator role the MCP Registry documentation describes
 - [agents.txt](https://agents-txt.com) — the agents.txt convention: a well-known file that advertises supported agent protocols (MCP, A2A, payments, and others) with an `agents.json` machine-readable companion. It documents one discovery layer this pattern aggregates, not the aggregation itself
 - [A2A Protocol](https://github.com/a2aproject/A2A) — open agent-to-agent protocol repository, an open-source project under the Linux Foundation (contributed by Google)
-- [Introducing the Agents API (OpenAI, October 2026)](https://openai.com/index/introducing-the-agents-api) — adjacent 2026 evidence: a managed service whose built-in tool search loads relevant tool definitions as needed at runtime. It manages definitions within one provider rather than cross-registry discovery.
+- [Introducing the Agents API (OpenAI, September 2026)](https://openai.com/index/introducing-the-agents-api) — adjacent 2026 evidence: a managed service whose built-in tool search loads relevant tool definitions as needed at runtime. It manages definitions within one provider rather than cross-registry discovery.
 - llms.txt community specification: https://llmstxt.org
 - Model Context Protocol (MCP): https://modelcontextprotocol.io — background on the protocol, not on cross-registry aggregation
 - An earlier revision linked agentsprotocol.ai for an "ACDP" specification; that domain no longer resolves, so it was removed

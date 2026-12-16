@@ -20,8 +20,10 @@ slug: multi-platform-webhook-triggers
 id: multi-platform-webhook-triggers
 summary: "Starts agent workflows from Slack, Notion, and Jira webhooks, emoji reactions, and schedules, with idempotency and signature checks on each event"
 signals: ["Internal agent platform with many integration points", "Teams already work in Slack, Notion, or Jira", "Document workflows like RFCs and reviews need automatic routing"]
-anti_signals: ["Esoteric one-off integrations where Zapier or n8n is enough", "Rapid prototype before a custom build", "Non-technical users need self-service automation"]
-updated_at: '2026-10-13'
+anti_signals: ["Esoteric one-off integrations where Zapier or n8n is enough", "A platform trigger already covers the event: Claude Code scheduled tasks and GitHub Agentic Workflows start workflows on schedules, web requests, and repository events", "Non-technical users need self-service automation"]
+updated_at: '2026-12-15'
+last_reviewed: '2026-12-15'
+review_verdict: 'changed'
 ---
 
 ## Problem
@@ -65,6 +67,8 @@ Platform Event → Webhook → Agent Trigger → Workflow Execution
 ```
 
 ## How to use it
+
+**Currency (December 2026):** The platforms now give the most common triggers. Claude Code scheduled tasks run on a schedule, on a web request to the task endpoint, or on GitHub events, and channels push chat messages and webhooks into a session (both in research preview). On the Slack side, Anthropic retired its Slack integration for Claude Code and points to Claude Tag in its place for Team and Enterprise plans. GitHub Agentic Workflows start workflows on issues, labels, and schedules. Build a custom trigger only for a platform or a nuance that these do not cover, such as a Slack reacji or a status filter on a Notion database. Sources: [Automate work with scheduled tasks](https://code.claude.com/docs/en/routines) (modified 2026-12-14); [Push events into a running session with channels](https://code.claude.com/docs/en/channels) (modified 2026-12-11); [Claude Code in Slack](https://code.claude.com/docs/en/slack) (modified 2026-11-25); [GitHub Agentic Workflows](https://github.github.com/gh-aw/) (date not shown).
 
 **Implementation considerations:**
 
@@ -135,9 +139,9 @@ scheduled_triggers:
     via: "github_actions"
 ```
 
-**Why not Zapier/n8n?**
+**Platform triggers, Zapier or n8n, or a custom build?**
 
-The author chose custom implementation over existing automation platforms:
+Check the triggers of your agent platform first, before you build a custom trigger. For the rest, the author chose a custom implementation over existing automation platforms:
 
 - **Full control**: Quality details facilitate adoption better than generic integration constraints
 - **Nuanced behavior**: Custom handling of entity resolution, error cases

@@ -7,9 +7,11 @@ category: "Feedback Loops"
 source: "https://arxiv.org/abs/2308.09687"
 tags: [reasoning, graph-based, problem-solving, thought-exploration, backtracking, aggregation]
 summary: "Represents reasoning as a directed graph of thoughts so the model can branch, aggregate, refine, and revisit reasoning paths"
-signals: ["Problems need several solution approaches merged into one", "Early decisions may need revision based on later insights", "Reasoning steps have interdependencies that do not fit a chain or tree"]
-anti_signals: ["Straightforward problems with a single viable solution path", "Compute is limited, since cost is much higher than linear reasoning", "Reasoning branches never need to recombine"]
-updated_at: "2026-10-13"
+signals: ["Problems need several solution approaches merged into one", "Early decisions may need revision based on later insights", "Reasoning steps have interdependencies that do not fit a chain or tree", "A small, open-source, or older model does the reasoning, and a program can score and merge the partial solutions"]
+anti_signals: ["Straightforward problems with a single viable solution path, or branches that never need to recombine", "Compute is limited, since cost is much higher than linear reasoning and the gains can be unstable", "The model thinks by default, as current Claude models do: raise the effort before you add scripted reasoning"]
+updated_at: "2026-12-14"
+last_reviewed: "2026-12-12"
+review_verdict: "scoped"
 ---
 
 ## Problem
@@ -118,9 +120,9 @@ graph TD
 
 ## How to use it
 
-Use for complex problems where multiple solution approaches need to be merged or where early decisions may need revision based on later insights.
+**Currency (December 2026):** The GoT of the paper, which used GPT-3.5, has no result on a current frontier model in the pages that the review opened. In 2026, two preprints report gains from two variants of GoT, GoT-CD and CaRGo-T, on GPT-4o-mini, GPT-4o, and MiniCPM. One preprint of 2026 finds the gains of GoT-style methods unstable and their overhead in tokens and latency substantial. On current Claude models, thinking is on by default or always on, and Anthropic says to avoid scripted reasoning and to raise effort first. So GoT earns its cost on a small, open-source, or older model and on a task that code can score and merge. Sources: [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (2026-12-08); [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) (date not shown); [Graph of Thoughts: Solving Elaborate Problems with Large Language Models](https://ar5iv.labs.arxiv.org/html/2308.09687) (date not shown); [Graph-of-Thoughts for LLM Causal Discovery with a Fairness-Pathway Case Study](https://arxiv.org/abs/2608.02877) (2026-08-03); [CaRGo-T: Causal Reasoning Graph-of-Thought improves Multimodal Humor Comprehension](https://arxiv.org/html/2608.23172v2) (2026-08-28); [RouteGoT: Node-Adaptive Routing for Cost-Efficient Graph of Thoughts Reasoning](https://arxiv.org/abs/2603.05818) (2026-03-06).
 
-Currency note (2026): native reasoning models now internalize much of the single-model test-time structuring that GoT was designed to prompt for by hand, so hand-rolled GoT prompting pays off mainly on open or smaller models. The pattern's live relevance is at the agent level: graph-based orchestration with cycles and backtracking, as in [LangGraph](https://docs.langchain.com/oss/python/langgraph/overview).
+Use for complex problems where multiple solution approaches need to be merged or where early decisions may need revision based on later insights.
 
 Use simpler approaches (CoT, ToT) for:
 
@@ -154,4 +156,4 @@ Use simpler approaches (CoT, ToT) for:
 - [Graph of Thoughts: Solving Elaborate Problems with Large Language Models (AAAI 2024)](https://arxiv.org/abs/2308.09687) - Besta et al., ETH Zurich. On the paper's sorting task, GoT improved quality over Tree-of-Thoughts by 62% while lowering cost by over 31%; the paper does not claim a fixed compute multiplier over linear reasoning.
 - [Tree of Thoughts: Deliberate Problem Solving with Large Language Models](https://arxiv.org/abs/2305.10601) - Yao et al., NeurIPS 2023 - the tree-search special case GoT extends with merge operations
 - [Code Implementation](https://github.com/spcl/graph-of-thoughts)
-- [LangGraph - Graph-based Agent Workflows](https://www.langchain.com/langgraph)
+- [LangGraph: Agent Orchestration Framework for Reliable AI Agents](https://www.langchain.com/langgraph)

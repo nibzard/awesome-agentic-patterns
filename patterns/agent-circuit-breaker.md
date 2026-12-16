@@ -11,14 +11,16 @@ maturity: "early"
 complexity: "medium"
 effort: hours
 impact: "high"
-signals: ["Agent calls external APIs or tools that can fail", "Retries burn tokens without progress", "Multiple tool providers available for fallback"]
-anti_signals: ["All tools are local and deterministic", "Single-shot agent with no retry logic"]
+signals: ["The agent calls external tools that can stay down longer than a retry sequence, such as a search API, a web scraper, or a code executor", "A tool that is down costs tokens and time, because the harness retries or the agent calls the tool again", "One tool gets enough calls for a breaker to pay off: one vendor of tool routing recommends a breaker for a tool with more than 100 calls per minute", "You control the layer that calls the tool, such as an orchestrator or a gateway, so the breaker stops the call before the model sees another failure"]
+anti_signals: ["All tools are local and deterministic", "The agent has one or two tools that are highly reliable, or a single-shot agent with no retry logic", "The failure is on the route to the model provider: that route needs a failover or a breaker in the gateway, and not a breaker for each tool"]
 prerequisites: ["Tool abstraction layer", "Failure tracking mechanism"]
 related: ["failover-aware-model-fallback", "action-caching-replay"]
 anti_patterns: ["infinite-retry-loop"]
 tools: ["api-clients", "tool-executors"]
 domains: ["coding", "ops", "research"]
-updated_at: "2026-10-13"
+updated_at: "2026-12-14"
+last_reviewed: "2026-12-14"
+review_verdict: "scoped"
 ---
 
 ## Problem
@@ -102,6 +104,8 @@ class AgentCircuitBreaker:
 - **Unverified / Unclear:** Optimal threshold and cooldown values for agent workloads vary significantly by tool type and latency profile. No published measurements of token savings from circuit breakers in agent systems were found; the token-waste benefit is currently qualitative
 
 ## How to use it
+
+**Currency (December 2026):** The pattern acts in the tool layer, so a current frontier model does not change its mechanism. A vendor of tool routing says that each retry on a tool that is down wastes tokens, and it advises a breaker for a tool with more than 100 calls per minute. OpenAI advises a circuit breaker for a route to a model provider when failures persist, and the Claude API has a server-side fallback in beta that its page describes for classifier declines. No page that this review opened measures the tokens that a tool-level breaker saves or names a current model. The pattern earns its cost when a dead external tool gets enough calls to waste tokens and time. Sources: [How AI Agents Handle Tool Failures: Reliability Patterns for Production](https://www.toolroute.ai/blog/how-ai-agents-handle-tool-failures) (2026-04-15); [Designing failover across OpenAI model providers](https://developers.openai.com/blog/designing-failover-across-openai-model-providers) (2026-10-14); [Prompting Claude Opus 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5) (date not shown).
 
 **When to apply:**
 

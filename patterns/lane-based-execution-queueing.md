@@ -8,8 +8,10 @@ source: "https://github.com/openclaw/openclaw/blob/main/src/process/command-queu
 tags: [queueing, concurrency, lanes, isolation, parallelism, deadlock-prevention]
 summary: "Routes work into named lanes, each with its own queue and concurrency limit, so sessions never interleave and background jobs never block users"
 signals: ["Several user sessions or channels share one agent process", "Background jobs like cron or sub-agents must not block user replies", "Output from concurrent commands must not interleave"]
-anti_signals: ["Work needs priorities, deadlines, or work stealing", "A single serial queue already gives enough throughput"]
-updated_at: "2026-10-13"
+anti_signals: ["Work needs deadlines, work stealing, or priorities without a bound on overtaking", "A single serial queue already gives enough throughput"]
+updated_at: "2026-12-15"
+last_reviewed: "2026-12-15"
+review_verdict: "changed"
 ---
 
 ## Problem
@@ -90,14 +92,16 @@ await enqueueCommandInLane(sessionLane, () =>
 - `hook-dispatch`: External hook agent-run dispatch, in its own lane rather than the cron budget
 - `background`, `active-memory`, `nested`: Housekeeping work that must not block user lanes
 - `subagent:<session>`: Per-session spawned-agent queues (default 8 per spawning session); `subagent:swarm:<group>` collectors default to 32
-- `session:<key>`: Per-session serial queues shared by CLI, embedded, and CLI-backend runs
+- `session:<key>`: Per-session serial queues shared by CLI, embedded, and Codex runs
 
 ## How to use it
+
+**Currency (December 2026):** The queue documentation of OpenClaw at release v2026.12.11 confirms each concurrency default of this pattern. Its specification changed: the queue has a priority with a bounded head start, shared capacity groups, and a lane `restart-recovery`, and the runs of Codex enter the same session mailbox. Other harnesses of 2026 reach the same isolation in their own way: the app server of Codex runs one core session per thread, and Inngest offers a singleton concurrency key per session. A preprint of 2026 says in its abstract that locks and optimistic concurrency fit LLM agents poorly for writes to shared state across agents, and it tests no session lane. The pattern earns its cost when one process serves several sessions or channels and the output of concurrent turns must not interleave. Sources: [Command queue](https://docs.openclaw.ai/concepts/queue) (date not shown); [Unlocking the Codex harness: how we built the App Server](https://openai.com/index/unlocking-the-codex-harness) (2026-02-04); [CoAgent: Concurrency Control for Multi-Agent Systems](https://arxiv.org/abs/2606.15376) (2026-06-13).
 
 1. **Identify isolation boundaries**: Group operations that must not interleave (e.g., per-user, per-channel).
 2. **Define lane names**: Use a hierarchy (e.g., `session:telegram:user123`) for scoping.
 3. **Set concurrency limits**: Serial lanes use `maxConcurrent=1`; parallel lanes use higher values.
-4. **Queue tasks**: Call `enqueueCommandInLane(lane, task)` to schedule work.
+4. **Queue tasks**: Call `enqueueCommandInLane(lane, task, opts)` to schedule work. The third parameter holds admission options, such as a `priority` of `foreground` or `background`. Foreground work can overtake older work for a bounded time only.
 5. **Compose hierarchically**: When a queued task must spawn work in another lane, await the inner enqueue from the outer task.
 
 **Observability**: Track per-lane metrics (queue depth, active count, wait times) to detect backpressure and starvation. Key signals include `queue_size_per_lane`, `active_tasks_per_lane`, and `wait_time_p95`.
@@ -122,7 +126,7 @@ await enqueueCommandInLane(sessionLane, () =>
 
 - **Memory overhead**: Each lane maintains a queue; thousands of idle lanes may waste memory.
 - **Tuning required**: Concurrency limits need calibration based on workload characteristics.
-- **Not a general scheduler**: No priority queues, deadlines, or work stealing. Use a proper scheduler for complex needs.
+- **Not a general scheduler**: The queue has a bounded priority only, and it has no deadline scheduling and no work stealing. Use a proper scheduler for complex needs.
 
 ## References
 

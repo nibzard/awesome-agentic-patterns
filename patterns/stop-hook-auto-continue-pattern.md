@@ -7,9 +7,11 @@ category: "Orchestration & Control"
 source: "https://every.to/podcast/transcript-how-to-use-claude-code-like-the-people-who-built-it"
 tags: [hooks, automation, testing, determinism, success-criteria, continuous-execution]
 summary: "Runs a stop hook after each agent turn that checks success criteria and makes the agent continue until tests or checks pass"
-signals: ["Agent stops before tests, builds, or linters pass", "Success criteria can be checked by a script", "Agent runs in a sandbox or container"]
-anti_signals: ["No reliable automated success check exists", "Criteria may be impossible to meet, which causes endless loops", "No timeout or token budget can be set"]
-updated_at: "2026-10-13"
+signals: ["A run that nobody watches stops before tests, builds, or linters pass", "Success criteria can be checked by a script", "Agent runs in a sandbox or container"]
+anti_signals: ["You watch the session and can read the output yourself", "No reliable automated success check exists", "Criteria may be impossible to meet, or no timeout or token budget can be set"]
+updated_at: "2026-12-12"
+last_reviewed: "2026-12-12"
+review_verdict: "scoped"
 ---
 
 ## Problem
@@ -51,11 +53,13 @@ define_stop_hook() {
 - **Evidence Grade:** `high`
 - **Most Valuable Findings:**
   - Academic foundations: Reflexion (NeurIPS 2023) and Self-Refine (ICLR 2023) establish the `generate → verify → continue if needed` loop structure
-  - Hook-based execution control formally validated as a security pattern (Beurer-Kellner et al., 2025)
+  - Related security work: Beurer-Kellner et al. (2025) propose designs with "provable resistance to prompt injection", and one of them is Plan-Then-Execute; the paper does not discuss hooks
   - Production implementations: Claude Code, LangGraph, AutoGen, GitHub Agentic Workflows
 - **Unverified / Unclear:** Cost vs. reliability trade-offs lack empirical quantification
 
 ## How to use it
+
+**Currency (December 2026):** In Claude Code, a Stop hook runs your script when Claude tries to end its turn, and sends Claude back to work if the script exits with code 2. Claude Code now also has `/goal`, a built-in shortcut for a Stop hook that a small fast model evaluates after each turn. In a session that you watch, current Claude models usually carry on through an agreed task without a stop hook, and models from Claude Opus 5 on check their own work. The pattern earns its cost for runs that nobody watches, with a limit on retries: Claude Code ends the turn after eight blocked stops in a row with no tool call between them. The setting `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` raises the cap. Sources: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-11); [Hooks reference](https://code.claude.com/docs/en/hooks) (modified 2026-12-11); [Keep Claude working toward a goal](https://code.claude.com/docs/en/goal) (modified 2026-12-10); [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (2026-12-08).
 
 **Basic implementation:**
 
@@ -95,7 +99,7 @@ Exit code 0 with no output lets the turn end. Stop hooks receive a `stop_hook_ac
 
 **Power user pattern (from transcript):**
 
-> "You can define a stop hook that's like, if the tests don't pass, keep going. Essentially make the model keep going until the thing is done."
+> "And so you can define a stop hook that’s like, if the tests don’t pass, keep going. Essentially it’s like you can just make the model keep going until the thing is done."
 
 **Advanced usage with programmatic SDK:**
 
@@ -105,7 +109,7 @@ Combine with dangerous mode in containers for autonomous operation:
 - Stop hook checks tests
 - If failing, agent continues autonomously
 - Loops until tests pass or timeout
-- Result: "Deterministic outcomes from non-deterministic processes"
+- Result: "with scaffolding you can get these deterministic outcomes"
 
 ## Trade-offs
 
@@ -136,8 +140,8 @@ Combine with dangerous mode in containers for autonomous operation:
 
 ## References
 
-* Boris Cherny: "You can define a stop hook that's like, if the tests don't pass, keep going. Essentially you can just make the model keep going until the thing is done."
-* Boris Cherny: "This is insane when you combine it with the SDK and this kind of programmatic usage. This is a stochastic thing, it's non-deterministic, but with scaffolding you can get these deterministic outcomes."
+* Boris Cherny: "And so you can define a stop hook that’s like, if the tests don’t pass, keep going. Essentially it’s like you can just make the model keep going until the thing is done."
+* Boris Cherny: "And this is just insane when you combine it with the SDK and this kind of programmatic usage. Yeah, you can, you know, this is a stochastic thing, it’s a non-deterministic thing, but with scaffolding you can get these deterministic outcomes."
 * [AI & I Podcast: How to Use Claude Code Like the People Who Built It](https://every.to/podcast/transcript-how-to-use-claude-code-like-the-people-who-built-it)
 * Shinn et al. (2023). [Reflexion: Language Agents with Verbal Reinforcement Learning](https://arxiv.org/abs/2303.11366). NeurIPS.
 * Madaan et al. (2023). [Self-Refine: Iterative Refinement with Self-Feedback](https://arxiv.org/abs/2303.17651). NeurIPS.

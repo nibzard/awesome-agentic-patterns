@@ -10,7 +10,9 @@ summary: "Builds a graph of signed vouches between agents and derives trust in a
 signals: ["Agents from different operators must collaborate without a central authority", "Agents must decide how much to trust previously unknown agents", "Each agent can hold a stable cryptographic keypair"]
 anti_signals: ["A trusted central registry already covers all agents", "New agents need trust at once with no vouches (cold start)", "Identities are cheap to create and Sybil attacks are a risk"]
 evidence_grade: low
-updated_at: "2026-10-13"
+updated_at: "2026-12-15"
+last_reviewed: "2026-12-15"
+review_verdict: "unverified"
 ---
 
 ## Problem
@@ -84,10 +86,12 @@ The key difference from PGP's web of trust: vouch chains carry semantic weight (
 ## Evidence
 
 - **Evidence Grade:** `low`
-- **Most Valuable Findings:** The isnad (chain of transmission) methodology has been used for over a millennium in hadith scholarship to evaluate reliability of transmitted information through narrator chains. The same structural principle — trust derived through verified intermediaries — applies to agent networks. Early implementations show the model works for small networks (tens of agents).
+- **Most Valuable Findings:** The isnad (chain of transmission) methodology has been used for over a millennium in hadith scholarship to evaluate reliability of transmitted information through narrator chains. The same structural principle — trust derived through verified intermediaries — applies to agent networks. The live network of one implementation has 89 registrations and 98 active vouches (2026-12-15). No page reports that the model works.
 - **Unverified / Unclear:** Scalability beyond small networks is untested. Sybil resistance depends on the cost of creating identities. Trust decay parameters need empirical tuning across different use cases.
 
 ## How to use it
+
+**Currency (December 2026):** The pattern names no model, and no page that the review read evaluates a vouch chain with decay on agents of any generation. The implementations are small: the live service of AIP reports 89 registrations and 98 active vouches on 2026-12-15, Forge has 0 stars, and the OpenA2A draft is an individual Internet-Draft. One registry design of 2026 accepts one-hop vouches and weights each by the trust and the tenure of the attester, with no decay along a chain. A preprint of 2026-11-17 builds cross-organization trust on a federation of certificate authorities instead of a vouch graph. The pattern earns its cost when identities have a cost, the network is small, and the decision is about reputation and not about permission. Sources: [Agent Trust Infrastructure (ATI): A Federated Identity, Trust, Attestation, and Accountability Architecture for Cross-Organization Autonomous AI Agents](https://arxiv.org/html/2611.23202v1) (2026-11-17); [OpenA2A Agent Identity Protocol (AIP)](https://datatracker.ietf.org/doc/draft-fane-opena2a-aip/) (2026-10-06); [AIR: A Neutral Trust & Verification Architecture for AI Agents](https://agentidentityregistry.org/whitepaper/air-trust-architecture-v1.pdf) (2026-07-11).
 
 **When to apply:**
 - Multi-agent systems where agents from different organizations or operators need to collaborate.

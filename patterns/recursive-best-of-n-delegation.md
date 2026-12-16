@@ -7,9 +7,11 @@ category: "Orchestration & Control"
 source: "https://github.com/nibzard/labruno-agent"
 tags: [recursion, best-of-n, parallel-sandboxes, judge, delegation, rlms, selection, sub-agents]
 summary: "Runs several parallel candidate workers per subtask in a recursive agent tree, scores them with tests and a judge, and promotes the best result upward"
-signals: ["Subtasks are shardable but each shard can be tricky", "Outputs can be scored cheaply with tests, type checks, or lint", "One wrong subtask result is costly, as in migrations or large refactors"]
-anti_signals: ["No objective checks exist and judge quality is weak", "Cost or latency budget cannot cover multiple attempts per subtask"]
-updated_at: "2026-10-13"
+signals: ["Subtasks are shardable but each shard can be tricky", "Outputs can be scored cheaply with tests, type checks, or lint", "One wrong subtask result is costly, as in migrations or large refactors", "A gain that you measured on your own tasks: on up to 12 frontier models of 2026, the value of parallel attempts varies by benchmark"]
+anti_signals: ["No objective checks exist and judge quality is weak", "Cost or latency budget cannot cover multiple attempts per subtask", "The subtasks depend on each other: one worker can pass its own tests and break the merged result"]
+updated_at: "2026-12-12"
+last_reviewed: "2026-12-12"
+review_verdict: "scoped"
 ---
 
 ## Problem
@@ -64,6 +66,8 @@ flowchart TD
 ```
 
 ## How to use it
+
+**Currency (December 2026):** No page that the review read tests the per-node best-of-N tree on a current model. A study of 2026 on up to 12 frontier models finds that repeated attempts broadly improve performance, but the value of parallel attempts varies by benchmark. The same study reports that newer models generally benefit less from parallel sampling, and that larger token budgets add little on software engineering benchmarks. A preprint of 2026 says in its abstract that each agent of a team can pass its own tests while the merged result is broken. The pattern earns its cost when the subtasks are independent, each candidate has a cheap objective check, and you measure the gain on your own tasks. Sources: [How Inference Compute Shapes Frontier LLM Evaluation](https://arxiv.org/abs/2606.17930) (2026-06-16); [Verifying Coordination in Parallel Coding Agents: NP-Bench and a Scheduling Planner](https://arxiv.org/abs/2610.07261) (2026-10-05).
 
 Best for tasks where:
 
