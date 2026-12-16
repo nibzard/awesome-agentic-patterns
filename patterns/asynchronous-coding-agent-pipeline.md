@@ -77,7 +77,7 @@ graph LR
 - **Pros:**
   - **High Utilization:** GPUs remain busy running inference or learning while CPU-bound tasks run in parallel.
   - **Scalable Compute:** Can independently scale inference, tool execution, and reward modeling.
-  - **Performance Gains:** AsyncFlow reports a 1.59x average throughput improvement for producer-consumer agent workflows (arXiv:2507.01663); AReaL reports up to 2.77x training speedup (arXiv:2505.24298).
+  - **Performance Gains:** AsyncFlow reports a 1.59x average throughput improvement for producer-consumer workflows (arXiv:2507.01663); AReaL reports up to 2.77x training speedup (arXiv:2505.24298).
 - **Cons/Considerations:**
   - **Complex System Maintenance:** Requires robust monitoring, logging, and alerting across multiple services.
   - **Staleness Management:** Policies may train on slightly outdated data; hyperparameters must account for acceptable staleness windows (e.g., 5–20 minutes).
@@ -86,8 +86,8 @@ graph LR
 
 - Will Brown's emphasis on "everything being async and reliable", on "efficiency bubbles", and on hiding them "by having everything going with some lag" in multi-hour RL tasks (automatic captions).
 - "IMPALA: Scalable Distributed Deep-RL" for a precedent in actor-learner pipelines.
-- AsyncFlow (arXiv:2507.01663, 2025): Producer-consumer async workflows with TransferQueue for distributed data transfer; 1.59x average throughput gain.
+- AsyncFlow (arXiv:2507.01663, 2025): An asynchronous producer-consumer workflow that defers the parameter update within staleness thresholds; an average throughput of 1.59x compared to the state-of-the-art baseline.
 - AREAL (arXiv:2505.24298, 2025): Asynchronous RL achieving up to 2.77x training acceleration on math and code reasoning tasks (NeurIPS 2025).
-- [Co-operative time-slicing for RL in llm-d](https://cloud.google.com/blog/products/containers-kubernetes/introducing-co-operative-time-slicing-for-rl-in-llm-d) (Google Cloud, July 2026): production GPU-sharing for agent RL, noting generation stays the bottleneck while tool execution idles GPUs.
+- [Co-operative time-slicing for RL in llm-d](https://cloud.google.com/blog/products/containers-kubernetes/introducing-co-operative-time-slicing-for-rl-in-llm-d) (Google Cloud, July 2026): production GPU-sharing for agent RL, noting that generation remains the bottleneck of the RL loop, so trainer accelerators starve while they wait for rollout data.
 
 - Primary source: https://www.youtube.com/watch?v=Xkwok_XXQgw

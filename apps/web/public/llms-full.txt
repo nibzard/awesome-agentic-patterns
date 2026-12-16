@@ -1710,7 +1710,7 @@ Claude Code initially used vector embeddings but switched to pure agentic search
 - **Cleaner deployment**: No indexing step, works immediately
 - **Local changes**: Always searches current file state
 - **Security**: Reduced attack surface for enterprise
-- **Accuracy**: Comparable results with Sonnet 4+ models
+- **Accuracy**: Comparable results with Claude models
 
 ## Trade-offs
 
@@ -1726,9 +1726,9 @@ Claude Code initially used vector embeddings but switched to pure agentic search
 **Cons:**
 
 - May require multiple search iterations (more tokens)
-- Slower on very large codebases (millions of files)
+- Slower on very large codebases
 - Less semantic understanding (e.g., "authentication" vs "login")
-- Requires capable models (Sonnet 4+) for good results
+- Requires capable models for good results
 - Higher latency for complex queries
 
 ## References
@@ -2218,7 +2218,7 @@ graph LR
 - **Pros:**
   - **High Utilization:** GPUs remain busy running inference or learning while CPU-bound tasks run in parallel.
   - **Scalable Compute:** Can independently scale inference, tool execution, and reward modeling.
-  - **Performance Gains:** AsyncFlow reports a 1.59x average throughput improvement for producer-consumer agent workflows (arXiv:2507.01663); AReaL reports up to 2.77x training speedup (arXiv:2505.24298).
+  - **Performance Gains:** AsyncFlow reports a 1.59x average throughput improvement for producer-consumer workflows (arXiv:2507.01663); AReaL reports up to 2.77x training speedup (arXiv:2505.24298).
 - **Cons/Considerations:**
   - **Complex System Maintenance:** Requires robust monitoring, logging, and alerting across multiple services.
   - **Staleness Management:** Policies may train on slightly outdated data; hyperparameters must account for acceptable staleness windows (e.g., 5–20 minutes).
@@ -2227,9 +2227,9 @@ graph LR
 
 - Will Brown's emphasis on "everything being async and reliable", on "efficiency bubbles", and on hiding them "by having everything going with some lag" in multi-hour RL tasks (automatic captions).
 - "IMPALA: Scalable Distributed Deep-RL" for a precedent in actor-learner pipelines.
-- AsyncFlow (arXiv:2507.01663, 2025): Producer-consumer async workflows with TransferQueue for distributed data transfer; 1.59x average throughput gain.
+- AsyncFlow (arXiv:2507.01663, 2025): An asynchronous producer-consumer workflow that defers the parameter update within staleness thresholds; an average throughput of 1.59x compared to the state-of-the-art baseline.
 - AREAL (arXiv:2505.24298, 2025): Asynchronous RL achieving up to 2.77x training acceleration on math and code reasoning tasks (NeurIPS 2025).
-- [Co-operative time-slicing for RL in llm-d](https://cloud.google.com/blog/products/containers-kubernetes/introducing-co-operative-time-slicing-for-rl-in-llm-d) (Google Cloud, July 2026): production GPU-sharing for agent RL, noting generation stays the bottleneck while tool execution idles GPUs.
+- [Co-operative time-slicing for RL in llm-d](https://cloud.google.com/blog/products/containers-kubernetes/introducing-co-operative-time-slicing-for-rl-in-llm-d) (Google Cloud, July 2026): production GPU-sharing for agent RL, noting that generation remains the bottleneck of the RL loop, so trainer accelerators starve while they wait for rollout data.
 
 - Primary source: https://www.youtube.com/watch?v=Xkwok_XXQgw
 
@@ -3069,7 +3069,7 @@ Agent harnesses build in mid-run steering, which absorbs most of the advice abov
 - May create dependency on human oversight for routine tasks
 - Adds cognitive load to monitor agent reasoning
 - Risk of over-correcting and preventing valid creative approaches
-- **Low faithfulness:** Current models' CoT frequently doesn't reflect true reasoning (Claude 3.7: ~25%, DeepSeek R1: ~39%, per Chen et al., [Reasoning Models Don't Always Say What They Think](https://arxiv.org/abs/2505.05410))
+- **Low faithfulness:** Current models' chain of thought (CoT) frequently doesn't reflect true reasoning (Claude 3.7: ~25%, DeepSeek R1: ~39%, per Chen et al., [Reasoning Models Don't Always Say What They Think](https://arxiv.org/abs/2505.05410))
 
 ## References
 
@@ -3151,14 +3151,14 @@ Worth adopting once a background or scheduled agent handles more than a handful 
 
 ## Problem
 
-Most agent workflows start in chat UIs that are optimized for one-off conversations, not repeatable engineering operations. Teams struggle to automate runs, compose agent steps with existing shell tools, and enforce the same behavior in local development and CI. Without a scriptable surface, orchestration logic becomes manual and hard to reproduce.
+Most agent workflows start in chat UIs (user interfaces) that are optimized for one-off conversations, not repeatable engineering operations. Teams struggle to automate runs, compose agent steps with existing shell tools, and enforce the same behavior in local development and CI (continuous integration). Without a scriptable surface, orchestration logic becomes manual and hard to reproduce.
 
 ## Solution
 
-Run the agent through its **non-interactive print mode**. In Claude Code this is `claude -p` with machine-readable output, documented in the official headless and CLI reference pages:
+Run the agent through its **non-interactive print mode**. In Claude Code this is `claude -p` with machine-readable output, documented in the official headless and CLI (command-line interface) reference pages:
 
 - `claude -p "query"` — run one task, print the result, and exit.
-- `--output-format json` — structured result with session ID, cost, and metadata (`stream-json` for events).
+- `--output-format json` — structured result in JSON (JavaScript Object Notation) with session ID, cost, and metadata (`stream-json` for events).
 - `--json-schema '{...}'` — validated structured output in the `structured_output` field; the field is absent when the run ends without valid structured output, so check that it is present.
 - Exit code semantics — 0 on success, non-zero on failure, so shell scripts and CI can branch.
 - `--allowedTools` and `--permission-mode` — pre-approve a bounded tool set; `--permission-prompts none` for unattended runs.
@@ -3208,7 +3208,7 @@ echo "$result" | jq -r '.total_cost_usd'
 - **Pros:** scriptable and repeatable; documented exit codes and JSON output; works in CI with no UI; cost and turn caps built in.
 - **Cons:** initial install and auth; prompt engineering replaces interactive steering; long conversations need explicit `--continue`/`--resume` handling.
 
-**When NOT to use:** exploratory tasks that need human steering; interactive pair programming; embedding agent calls inside an application, where the Agent SDK fits better.
+**When NOT to use:** exploratory tasks that need human steering; interactive pair programming; embedding agent calls inside an application, where the Agent SDK (software development kit) fits better.
 
 ## References
 
@@ -6384,7 +6384,7 @@ The key insight is layered defense: deterministic rules catch known patterns che
 - **Evidence Grade:** `medium`
 - **Most Valuable Findings:**
   - An open-source rule library of this shape exists and is maintained (29 YAML rules across 9 attack categories at the time of writing), so the approach is concretely implementable and testable.
-  - Layering deterministic scanning before LLM-based review reduces cost and latency: regex runs in microseconds per rule, reserving expensive LLM calls for ambiguous cases only.
+  - Layering deterministic scanning before LLM-based review reduces cost and latency, reserving expensive LLM calls for ambiguous cases only.
 - **Unverified / Unclear:**
   - No public benchmark evaluation of recall or precision for this rule set exists; an earlier revision of this file cited PINT benchmark numbers that do not trace to any published source, and they have been removed.
   - Recall on novel attack patterns not yet captured by rules is unknown.
@@ -8193,7 +8193,7 @@ Early AI agents and models often suffered from a short "coherence window," meani
 
 Utilize AI models and agent architectures that maintain coherence over extended periods (hours rather than minutes). This involves:
 
-- **Model Selection**: METR measures the time horizon of autonomous task completion doubling roughly every 7 months since 2019 (arXiv:2503.14499); the Time Horizon 1.1 methodology (January 2026) and 2026 results refine that estimate, and some analyses now report faster growth.
+- **Model Selection**: METR, the organization that measures the time horizons of models, reports that the time horizon of autonomous task completion doubles roughly every 7 months since 2019 (arXiv:2503.14499); the Time Horizon 1.1 methodology (January 2026) and 2026 results refine that estimate, and some analyses now report faster growth.
 - **Context Management**: Larger context windows alone don't guarantee coherence—combine with auto-compaction, prompt caching, and curated context to mitigate the "lost in the middle" effect where models struggle with information in middle positions (Liu et al., 2023).
 - **Complementary Patterns**: Works synergistically with context auto-compaction, episodic memory, filesystem-based state, and planner-worker separation.
 
@@ -12329,7 +12329,7 @@ The agent only needs to know that its `HTTPS_PROXY` (or equivalent client config
 3. **Pick first-login flow per provider.** OAuth2 providers: browser PKCE for desktop, device code for headless. API-key providers: one-shot bridge page the user pastes the key into. Never ask the user to paste secrets into the agent chat.
 4. **Run the broker as a long-lived local process.** The refresh daemon needs to be alive to refresh tokens before they expire.
 5. **Configure the agent to use the loopback proxy.** Set `HTTPS_PROXY=https://127.0.0.1:<port>` (or framework-specific config) and install the broker's local CA so the agent's HTTPS client trusts it.
-6. **Audit the seam.** Log every credential injection (provider, request path, time) inside the broker; never log the credential value. Surface those logs to the user, not the agent.
+6. **Audit the proxy.** Log every credential injection (provider, request path, time) inside the broker; never log the credential value. Surface those logs to the user, not the agent.
 
 **Pitfalls to avoid:**
 
@@ -14306,8 +14306,8 @@ run in CI, or a bug report that reproduces on a machine with no API key.
 
 ## References
 
-- [VCR](https://github.com/vcr/vcr) — the original record/replay HTTP fixture library.
-- [Polly.JS](https://github.com/Netflix/pollyjs) — the same idea for JavaScript, with request matching rules.
+- [VCR](https://github.com/vcr/vcr) — records the HTTP interactions of a test suite and replays them in later test runs.
+- [Polly.JS](https://github.com/Netflix/pollyjs) — a standalone, framework-agnostic JavaScript library that records, replays, and stubs HTTP interactions.
 - [OrcaReplay](https://github.com/Continuum-AI-Corp/OrcaReplay) — an implementation at the agent's provider boundary, including the divergence verdict described above; maintained by this pattern’s author. Beyond the plain HTTP proxy, it now captures through a PATH shim for shell tool calls, a shadow git index for per-turn workspace state, and an opt-in `--tls-intercept` mode for agents whose origin cannot be redirected.
 - [Deterministic Replay for AI Agent Systems](https://arxiv.org/abs/2607.16200) (arXiv, 2026) — independent academic treatment of replaying agent executions via their external interactions.
 - [culpa](https://github.com/AnshKanyadi/culpa) — an independent record/replay implementation for agent traffic.
@@ -15041,7 +15041,7 @@ Separate agent roles into a hierarchical planner-worker structure:
 - **Workers**: Pick up tasks and focus entirely on completing them. They don't coordinate with other workers or worry about the big picture. They grind on their assigned task until done, then push changes.
 - **Judge**: At the end of each cycle, determines whether to continue or if the goal is achieved.
 
-This creates an iterative cycle where each iteration starts fresh, combating drift and tunnel vision.
+This creates an iterative cycle. Cursor started each iteration fresh to combat drift and tunnel vision (January 2026).
 
 ## Evidence
 
@@ -15106,7 +15106,7 @@ graph TD
 - **Clear ownership**: Planners own the big picture; workers own task completion
 - **Parallel planning**: Planning itself scales through sub-planner spawning
 - **Reduced coordination overhead**: Workers don't need to coordinate with each other
-- **Combats tunnel vision**: Iterative cycles with fresh starts prevent drift
+- **Combats tunnel vision**: Iterative cycles with fresh starts prevented drift for Cursor (January 2026)
 
 **Cons:**
 
@@ -15354,7 +15354,7 @@ A parser alone does not establish which tests execute a symbol. Attach coverage 
 ## References
 
 - [Aider repo map](https://github.com/Aider-AI/aider) — tree-sitter derived, ranked map of a repository's symbols; the closest widely used prior art for precomputing structure for a coding agent.
-- [SCIP](https://github.com/sourcegraph/scip) and [LSIF](https://github.com/microsoft/lsif-node) — language-agnostic code-index formats defining symbols, definitions and references as a portable graph.
+- [SCIP](https://github.com/scip-code/scip) and [LSIF](https://github.com/microsoft/lsif-node) — language-agnostic code-index formats defining symbols, definitions and references as a portable graph.
 - [Glean](https://github.com/facebookincubator/Glean) — a system for storing and querying facts about source code, including cross-references, at scale.
 - [tree-sitter](https://github.com/tree-sitter/tree-sitter) — incremental parsers usable without a build system, the common substrate for language-agnostic extraction.
 - [universal-ctags](https://github.com/universal-ctags/ctags) — the long-standing minimal form of the same idea: precompute symbol locations, look them up instead of searching.
@@ -17812,7 +17812,7 @@ flowchart TD
 
 **Cons:**
 
-- Computational overhead: approximately 2-3x the cost of single-pass Chain-of-Thought due to multiple LLM calls
+- Computational overhead: the paper adds three inference steps for each task and reuses the structure for each instance; the code example on this page runs the three steps for each problem
 - Requires a diverse module library (the paper uses 39 reasoning modules adopted from Fernando et al. 2023, Promptbreeder)
 - May over-engineer simple problems
 - Structure quality depends on task analysis accuracy

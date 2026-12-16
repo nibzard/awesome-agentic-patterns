@@ -671,7 +671,7 @@
       "Queries need semantic matching across different terms, or the corpus is a large set of documents",
       "Model is not capable enough to search iteratively"
     ],
-    "updated_at": "2026-12-15",
+    "updated_at": "2026-12-16",
     "last_reviewed": "2026-12-15",
     "review_verdict": "scoped",
     "excerpt": "\n## Problem\nVector embeddings for code search require:\n\n- Continuous re-indexing as code changes\n- Handling local uncommitted changes\n- Additional security surface area for enterprise deployments\n- Infrastructure overhead (embedding models, vector databases)\n- Stale indices when developers work on multiple branches\n\nTraditional RAG approaches add complexity that may not be necessary with modern capable LLMs."
@@ -954,7 +954,7 @@
     ],
     "slug": "autonomous-workflow-agent-architecture",
     "id": "autonomous-workflow-agent-architecture",
-    "summary": "Runs multi-step engineering workflows in containers with tmux sessions, sleep-based monitoring, checkpoints, and context-aware error recovery",
+    "summary": "Runs multi-step engineering workflows in sandboxed environments with session persistence, a wait strategy, checkpoints, and context-aware error recovery",
     "signals": [
       "Long-running engineering workflows such as training pipelines or deployments",
       "Workflows fail at intermediate steps and need manual restart",
@@ -1314,7 +1314,7 @@
     "updated_at": "2026-12-16",
     "last_reviewed": "2026-12-15",
     "review_verdict": "confirmed",
-    "excerpt": "\n## Problem\nMost agent workflows start in chat UIs that are optimized for one-off conversations, not repeatable engineering operations. Teams struggle to automate runs, compose agent steps with existing shell tools, and enforce the same behavior in local development and CI. Without a scriptable surface, orchestration logic becomes manual and hard to reproduce."
+    "excerpt": "\n## Problem\nMost agent workflows start in chat UIs (user interfaces) that are optimized for one-off conversations, not repeatable engineering operations. Teams struggle to automate runs, compose agent steps with existing shell tools, and enforce the same behavior in local development and CI (continuous integration). Without a scriptable surface, orchestration logic becomes manual and hard to reproduce."
   },
   {
     "title": "Code-Over-API (Code Mode)",
@@ -2515,7 +2515,7 @@
       "You need the rules alone to catch behavioral injection or obfuscated payloads: add a model-based layer behind the rules",
       "No one can maintain the rule library as threats change"
     ],
-    "updated_at": "2026-12-15",
+    "updated_at": "2026-12-16",
     "last_reviewed": "2026-12-15",
     "review_verdict": "scoped",
     "excerpt": "\n## Problem\nAI agents that invoke external tools (MCP servers, function calls, skill files) are exposed to a class of attacks where malicious content is embedded in tool descriptions, responses, or skill definitions. These attacks include prompt injection via tool output, data exfiltration through encoded parameters, privilege escalation via hidden instructions, and tool poisoning through manipulated descriptions.\n\nLLM-based detection alone is unreliable for these threats: adversaries can craft payloads that exploit the same reasoning flexibility that makes LLMs useful. Security requires a deterministic baseline that cannot be bypassed by clever prompt engineering."
@@ -5755,7 +5755,7 @@
       "No budget to run many concurrent agents",
       "No orchestration infrastructure for roles and task distribution"
     ],
-    "updated_at": "2026-12-14",
+    "updated_at": "2026-12-16",
     "last_reviewed": "2026-12-12",
     "review_verdict": "contested",
     "excerpt": "\n## Problem\nRunning multiple AI agents in parallel for complex, multi-week projects creates significant coordination challenges:\n\n- **Flat structures** lead to conflicts, duplicated work, and agents stepping on each other\n- **Dynamic coordination** through shared files with locking becomes a bottleneck - most agents spend time waiting rather than working\n- **Equal status** agents become risk-averse, avoiding difficult tasks and making only small, safe changes instead of tackling end-to-end implementation\n- **No agent takes ownership** of hard problems or overall project direction"
@@ -6694,9 +6694,9 @@
     ],
     "anti_signals": [
       "Simple problems that single-pass Chain-of-Thought handles well",
-      "Budget cannot cover about 2-3x the cost of Chain-of-Thought"
+      "Budget cannot cover three extra inference steps for each task"
     ],
-    "updated_at": "2026-12-14",
+    "updated_at": "2026-12-16",
     "last_reviewed": "2026-12-14",
     "review_verdict": "unverified",
     "excerpt": "\n## Problem\nDifferent reasoning tasks require different thinking strategies. While techniques like Chain-of-Thought (CoT) work well for some problems, they may be suboptimal for others. Current approaches typically use fixed reasoning patterns regardless of the specific problem at hand, leading to inefficient problem-solving and suboptimal performance on diverse tasks."

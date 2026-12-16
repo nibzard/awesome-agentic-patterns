@@ -16,14 +16,14 @@ review_verdict: "confirmed"
 
 ## Problem
 
-Most agent workflows start in chat UIs that are optimized for one-off conversations, not repeatable engineering operations. Teams struggle to automate runs, compose agent steps with existing shell tools, and enforce the same behavior in local development and CI. Without a scriptable surface, orchestration logic becomes manual and hard to reproduce.
+Most agent workflows start in chat UIs (user interfaces) that are optimized for one-off conversations, not repeatable engineering operations. Teams struggle to automate runs, compose agent steps with existing shell tools, and enforce the same behavior in local development and CI (continuous integration). Without a scriptable surface, orchestration logic becomes manual and hard to reproduce.
 
 ## Solution
 
-Run the agent through its **non-interactive print mode**. In Claude Code this is `claude -p` with machine-readable output, documented in the official headless and CLI reference pages:
+Run the agent through its **non-interactive print mode**. In Claude Code this is `claude -p` with machine-readable output, documented in the official headless and CLI (command-line interface) reference pages:
 
 - `claude -p "query"` — run one task, print the result, and exit.
-- `--output-format json` — structured result with session ID, cost, and metadata (`stream-json` for events).
+- `--output-format json` — structured result in JSON (JavaScript Object Notation) with session ID, cost, and metadata (`stream-json` for events).
 - `--json-schema '{...}'` — validated structured output in the `structured_output` field; the field is absent when the run ends without valid structured output, so check that it is present.
 - Exit code semantics — 0 on success, non-zero on failure, so shell scripts and CI can branch.
 - `--allowedTools` and `--permission-mode` — pre-approve a bounded tool set; `--permission-prompts none` for unattended runs.
@@ -73,7 +73,7 @@ echo "$result" | jq -r '.total_cost_usd'
 - **Pros:** scriptable and repeatable; documented exit codes and JSON output; works in CI with no UI; cost and turn caps built in.
 - **Cons:** initial install and auth; prompt engineering replaces interactive steering; long conversations need explicit `--continue`/`--resume` handling.
 
-**When NOT to use:** exploratory tasks that need human steering; interactive pair programming; embedding agent calls inside an application, where the Agent SDK fits better.
+**When NOT to use:** exploratory tasks that need human steering; interactive pair programming; embedding agent calls inside an application, where the Agent SDK (software development kit) fits better.
 
 ## References
 

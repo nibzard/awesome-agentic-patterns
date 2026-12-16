@@ -22,7 +22,7 @@ id: agentic-search-over-vector-embeddings
 summary: "Replaces vector indexes with agent-driven grep, find, and file traversal that searches current file state on demand and refines iteratively"
 signals: ["Codebase changes often or has local uncommitted changes", "Team has no dedicated vector infrastructure", "Security-sensitive deployment needs fewer dependencies", "The corpus is code or structured files with exact identifiers, and the token budget allows several search turns per question"]
 anti_signals: ["Latency or the token budget cannot cover several search turns per question", "Queries need semantic matching across different terms, or the corpus is a large set of documents", "Model is not capable enough to search iteratively"]
-updated_at: '2026-12-15'
+updated_at: '2026-12-16'
 last_reviewed: '2026-12-15'
 review_verdict: 'scoped'
 ---
@@ -87,7 +87,7 @@ Claude Code initially used vector embeddings but switched to pure agentic search
 - **Cleaner deployment**: No indexing step, works immediately
 - **Local changes**: Always searches current file state
 - **Security**: Reduced attack surface for enterprise
-- **Accuracy**: Comparable results with Sonnet 4+ models
+- **Accuracy**: Comparable results with Claude models
 
 ## Trade-offs
 
@@ -103,9 +103,9 @@ Claude Code initially used vector embeddings but switched to pure agentic search
 **Cons:**
 
 - May require multiple search iterations (more tokens)
-- Slower on very large codebases (millions of files)
+- Slower on very large codebases
 - Less semantic understanding (e.g., "authentication" vs "login")
-- Requires capable models (Sonnet 4+) for good results
+- Requires capable models for good results
 - Higher latency for complex queries
 
 ## References
