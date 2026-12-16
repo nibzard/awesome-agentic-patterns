@@ -10,7 +10,7 @@ summary: "Runs a loop that picks the next task from a todo file, executes it, co
 signals: ["A todo file holds discrete, well-defined tasks", "Manual task selection and Git commits slow down work", "Rate limits interrupt long agent sessions"]
 anti_signals: ["Tasks are complex or poorly defined", "Each task decision needs human oversight", "Elevated execution permissions are not allowed"]
 related: ["stop-hook-auto-continue-pattern", "filesystem-based-agent-state", "cross-cycle-consensus-relay", "tracker-as-desired-state-reconciliation", "deterministic-zero-llm-orchestration"]
-updated_at: "2026-12-12"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-10"
 review_verdict: "changed"
 ---
@@ -66,7 +66,7 @@ sequenceDiagram
 
 ### Prerequisites
 
-- CLI agent tool (Claude Code, etc.) with autonomous execution capabilities
+- CLI agent tool (Claude Code, and so on) with autonomous execution capabilities
 - Git repository with TODO.md or similar task file
 - JSON parsing tools (jq) for stream processing
 

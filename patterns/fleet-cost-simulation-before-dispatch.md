@@ -16,7 +16,7 @@ anti_signals:
   - "A single agent with a simple per-request cost cap and no queue"
   - "Workloads whose cost distribution is unknowable, where simulation would only restate the assumptions fed into it"
   - "You want a result for production traffic: the papers of 2026 evaluate fleet policies on simulated workloads and leave production deployment open"
-updated_at: "2026-12-12"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-12"
 review_verdict: "scoped"
 ---
@@ -40,7 +40,7 @@ for scenario in [baseline, stress, starvation, deadline, token_bucket]:
     result = simulate(fleet_policy, scenario, seed=fixed)
     report = evaluate(result)   # per-agent dispatch/complete/degrade/reject,
                                 # per-resource consumed/remaining/utilization
-    if report.verdict == FAIL:   # e.g. Status: STARVED, background tier got 0 dispatches
+    if report.verdict == FAIL:   # for example, Status: STARVED, where the background tier got 0 dispatches
         tune(fleet_policy, budget)   # before production, not after
 ```
 

@@ -365,10 +365,10 @@
       "sandboxed-tool-authorization",
       "llm-observability"
     ],
-    "updated_at": "2026-12-12",
+    "updated_at": "2026-12-16",
     "last_reviewed": "2026-12-11",
     "review_verdict": "confirmed",
-    "excerpt": "\n## Problem\nInteractive terminal or chat interfaces are suitable for many agent tasks, but not for all. Integrating agent capabilities into automated workflows (e.g., CI/CD pipelines, scheduled jobs, batch processing) or building more complex applications on top of core agent functionalities requires a programmatic interface."
+    "excerpt": "\n## Problem\nInteractive terminal or chat interfaces are suitable for many agent tasks, but not for all. Integrating agent capabilities into automated workflows (for example, CI/CD pipelines, scheduled jobs, batch processing) or building more complex applications on top of core agent functionalities requires a programmatic interface."
   },
   {
     "title": "Agent-Assisted Scaffolding",
@@ -408,7 +408,7 @@
       "skill-library-evolution",
       "agent-friendly-workflow-design"
     ],
-    "updated_at": "2026-12-11",
+    "updated_at": "2026-12-16",
     "last_reviewed": "2026-12-11",
     "review_verdict": "scoped",
     "excerpt": "\n## Problem\nStarting a new feature, module, or codebase often involves writing a significant amount of boilerplate or foundational code. This can be time-consuming and repetitive for developers."
@@ -631,7 +631,7 @@
       "curated-code-context-window",
       "dynamic-context-injection"
     ],
-    "updated_at": "2026-12-12",
+    "updated_at": "2026-12-16",
     "last_reviewed": "2026-12-11",
     "review_verdict": "scoped",
     "excerpt": "\n## Problem\nUnderstanding a large or unfamiliar codebase can be a significant challenge for developers, especially when onboarding to a new project or trying to debug a complex system. Manually searching and tracing code paths is time-consuming."
@@ -1005,7 +1005,7 @@
       "agent-sdk-for-programmatic-control",
       "factory-over-assistant"
     ],
-    "updated_at": "2026-12-11",
+    "updated_at": "2026-12-16",
     "last_reviewed": "2026-12-11",
     "review_verdict": "changed",
     "excerpt": "\n## Problem\nLong-running refactors and flaky-fix cycles force developers into synchronous supervision. When the agent must wait on tests, build jobs, and deployment checks, human attention gets wasted on polling instead of decision-making. This bottleneck is worse in distributed teams where CI feedback arrives minutes later and context-switch cost is high."
@@ -1436,7 +1436,7 @@
       "Humans are the primary users and agents rarely touch it",
       "The team is not committed to agent-first development"
     ],
-    "updated_at": "2026-12-14",
+    "updated_at": "2026-12-16",
     "last_reviewed": "2026-12-12",
     "review_verdict": "contested",
     "excerpt": "\n## Problem\nWhen introducing AI agents to a codebase, there's a natural tendency to preserve the human developer experience (DX). However, this limits agent effectiveness because the codebase remains optimized for humans, not for the AI workers who will increasingly operate autonomously.\n\nA related problem: even good models struggle without clear feedback loops. When an agent can't verify its changes work, it fails not because of capability limits but because the codebase isn't \"welded\" to the agent."
@@ -1536,7 +1536,7 @@
       "The team cannot spend time documenting after each feature",
       "System prompts are already bloated with too many rules"
     ],
-    "updated_at": "2026-12-12",
+    "updated_at": "2026-12-16",
     "last_reviewed": "2026-12-10",
     "review_verdict": "changed",
     "excerpt": "\n## Problem\nTraditional software engineering has **diminishing returns**: each feature added increases complexity, making subsequent features harder to build. Technical debt accumulates, onboarding takes longer, and new team members struggle to be productive.\n\nWith AI coding agents, this problem is amplified—agents make the same mistakes repeatedly because learnings aren't systematically captured and codified."
@@ -1581,10 +1581,10 @@
       "sub-agent-spawning",
       "sandboxed-tool-authorization"
     ],
-    "updated_at": "2026-12-12",
+    "updated_at": "2026-12-16",
     "last_reviewed": "2026-12-11",
     "review_verdict": "changed",
-    "excerpt": "\n## Problem\nWhen an AI agent decides to use multiple tools in a single reasoning step, executing them strictly sequentially can lead to significant delays, especially if many tools are read-only and could be run concurrently. Conversely, executing all tools in parallel without consideration can cause race conditions, data corruption, or unpredictable behavior if some tools modify state (e.g., write to files, change system settings)."
+    "excerpt": "\n## Problem\nWhen an AI agent decides to use multiple tools in a single reasoning step, executing them strictly sequentially can lead to significant delays, especially if many tools are read-only and could be run concurrently. Conversely, executing all tools in parallel without consideration can cause race conditions, data corruption, or unpredictable behavior if some tools modify state (for example, write to files, change system settings)."
   },
   {
     "title": "Consequence-Family Coverage Audit",
@@ -1719,7 +1719,7 @@
       "curated-code-context-window",
       "elapsed-time-signals"
     ],
-    "updated_at": "2026-12-12",
+    "updated_at": "2026-12-16",
     "last_reviewed": "2026-12-10",
     "review_verdict": "changed",
     "excerpt": "\n## Problem\nContext overflow is a silent killer of agent reliability. When accumulated conversation history exceeds the model's context window:\n\n- **API errors**: Requests fail with `context_length_exceeded` or similar errors\n- **Manual intervention**: Operators must truncate transcripts, losing valuable context\n- **Retry complexity**: Detecting overflow and retrying with compaction is error-prone\n\nAgents need automatic compaction that preserves essential information while staying within token limits, with model-specific validation and capped reserve headroom to prevent immediate re-overflow."
@@ -1804,7 +1804,7 @@
       "tracker-as-desired-state-reconciliation",
       "deterministic-zero-llm-orchestration"
     ],
-    "updated_at": "2026-12-12",
+    "updated_at": "2026-12-16",
     "last_reviewed": "2026-12-10",
     "review_verdict": "changed",
     "excerpt": "\n## Problem\nTraditional development workflows require constant human intervention for task management:\n\n- **Manual Task Selection**: Developers spend time deciding what to work on next from todo lists\n- **Context Switching Overhead**: Moving between different types of tasks interrupts flow state\n- **Rate Limit Interruptions**: API rate limits break development momentum and require manual waiting\n- **Repetitive Git Operations**: Each task completion requires manual staging, committing, and status checking\n- **Error Recovery**: Failed tasks need manual diagnosis and restart\n\nThis manual orchestration reduces overall productivity and prevents developers from focusing on higher-level problem solving."
@@ -2075,7 +2075,7 @@
       "context-window-auto-compaction",
       "agent-powered-codebase-qa-onboarding"
     ],
-    "updated_at": "2026-12-12",
+    "updated_at": "2026-12-16",
     "last_reviewed": "2026-12-10",
     "review_verdict": "changed",
     "excerpt": "\n## Problem\nLoading **all source files** or dumping entire repositories into the agent's context overwhelms the model, introduces noise, and slows inference. Coding agents need to focus on **only the most relevant modules** to efficiently reason about changes or generate new functionality.\n\n- Including every file biases the agent with irrelevant code; it \"loses coherence\" over large contexts.\n- Large contexts inflate token usage, slowing down multi-turn RL training."
@@ -2806,7 +2806,7 @@
       "llm-friendly-api-design",
       "skill-library-evolution"
     ],
-    "updated_at": "2026-12-12",
+    "updated_at": "2026-12-16",
     "last_reviewed": "2026-12-11",
     "review_verdict": "changed",
     "excerpt": "\n## Problem\nBuilding separate tools for humans and AI agents creates:\n\n- **Maintenance overhead**: Two implementations of similar functionality\n- **Inconsistent behavior**: Human tools work differently than agent tools\n- **Learning curve**: Users must learn one interface, agents another\n- **Feature drift**: Human and agent capabilities diverge over time\n- **Testing burden**: Must validate both interfaces separately\n\nTeams building agent skills face the same tension. An API-first design is easy to call programmatically but hard to debug by hand. A GUI-first design is easy for humans but invisible to agents. Most teams end up maintaining both or choosing one audience."
@@ -2905,10 +2905,10 @@
       "progressive-tool-discovery",
       "self-identity-accumulation"
     ],
-    "updated_at": "2026-12-12",
+    "updated_at": "2026-12-16",
     "last_reviewed": "2026-12-11",
     "review_verdict": "changed",
-    "excerpt": "\n## Problem\nWhile layered configuration files provide good baseline context, agents often need specific pieces of information (e.g., contents of a particular file, output of a script, predefined complex prompt) on-demand during an interactive session. Constantly editing static context files or pasting large chunks of text into prompts is inefficient."
+    "excerpt": "\n## Problem\nWhile layered configuration files provide good baseline context, agents often need specific pieces of information (for example, contents of a particular file, output of a script, predefined complex prompt) on-demand during an interactive session. Constantly editing static context files or pasting large chunks of text into prompts is inefficient."
   },
   {
     "title": "Egress Lockdown (No-Exfiltration Channel)",
@@ -2948,7 +2948,7 @@
       "credential-free-outbox",
       "zero-knowledge-verified-agent-egress"
     ],
-    "updated_at": "2026-12-12",
+    "updated_at": "2026-12-16",
     "last_reviewed": "2026-12-10",
     "review_verdict": "changed",
     "excerpt": "\n## Problem\nEven with private-data access and untrusted inputs, attacks fail if the agent has **no way to transmit stolen data**. As an analogy of this pattern's author (not a framing from the source article), the design echoes the Bell-LaPadula \"no write down\" property: high-privilege subjects cannot write to low-trust destinations. Many real-world fixes simply removed or filtered outbound channels."
@@ -3451,7 +3451,7 @@
       "agent-sdk-for-programmatic-control",
       "extended-coherence-work-sessions"
     ],
-    "updated_at": "2026-12-12",
+    "updated_at": "2026-12-16",
     "last_reviewed": "2026-12-11",
     "review_verdict": "changed",
     "excerpt": "\n## Problem\nAI model requests fail for varied and often opaque reasons. Simple retry logic fails to distinguish between:\n\n- **Transient failures** (timeouts, rate limits) that benefit from retry with backoff\n- **Semantic failures** (auth errors, billing issues) where retry is futile\n- **User aborts** where retry wastes resources and frustrates users\n\nAgents using multiple models or providers need intelligent fallback strategies that respect failure semantics, avoid retry loops, and provide clear diagnostics."
@@ -3636,7 +3636,7 @@
       "Workloads whose cost distribution is unknowable, where simulation would only restate the assumptions fed into it",
       "You want a result for production traffic: the papers of 2026 evaluate fleet policies on simulated workloads and leave production deployment open"
     ],
-    "updated_at": "2026-12-12",
+    "updated_at": "2026-12-16",
     "last_reviewed": "2026-12-12",
     "review_verdict": "scoped",
     "excerpt": "\n## Problem\nAgent fleets spend three scarce resources — tokens, API calls, and dollars — on work whose cost profile is only known after the work runs. The failure modes are invisible until they are expensive:\n\n1. **Budget exhaustion mid-flight.** The fleet runs out of tokens or dollars partway through a batch, leaving half the work aborted and the rest degraded — after the money is already spent.\n2. **Starvation by priority.** A `strict_priority` policy that reads as obviously correct starves `background` agents indefinitely under load. Nobody notices until a background task that mattered never ran.\n3. **Unvalidated recovery.** Retry / abort / degrade / fallback rules are chosen per call site and are rarely exercised against a realistic resource ceiling, so the first real quota outage is also the first test.\n\nLive canaries partially help, but they find these bugs in production, where each finding costs real spend and real incidents."
@@ -3812,7 +3812,7 @@
       "sandboxed-tool-authorization",
       "egress-lockdown-no-exfiltration-channel"
     ],
-    "updated_at": "2026-12-12",
+    "updated_at": "2026-12-16",
     "last_reviewed": "2026-12-10",
     "review_verdict": "scoped",
     "excerpt": "\n## Problem\nAutonomous code agents running unattended can execute destructive commands (`rm -rf`, `git reset --hard`), exhaust their context window without saving state, leak secrets via `git push`, or silently produce syntax errors that cascade into later failures.\n\nThese failures share a pattern: the agent took an action that a simple automated check would have caught. The agent itself can't reliably self-police because it operates within the same context that produces the mistakes."
@@ -4106,7 +4106,7 @@
       "Small, single-session tasks",
       "Exploratory or research projects with no clear feature list up front"
     ],
-    "updated_at": "2026-12-12",
+    "updated_at": "2026-12-16",
     "last_reviewed": "2026-12-10",
     "review_verdict": "changed",
     "excerpt": "\n## Problem\nLong-running agent projects face distinct failure modes at different lifecycle stages:\n\n- **Project initialization** requires comprehensive setup: environment configuration, feature specification, test infrastructure, and progress tracking systems\n- **Incremental development** requires reading prior context, selecting the next task, implementing, and verifying—repeatedly across many sessions\n- Single-agent approaches either over-engineer each session (wasting setup time) or under-invest in foundations (leading to drift and confusion)\n- Session boundaries create context loss, causing agents to restart from scratch or lose track of project state"
@@ -4513,7 +4513,7 @@
       "surface-scoped-system-prompt",
       "versioned-constitution-governance"
     ],
-    "updated_at": "2026-12-12",
+    "updated_at": "2026-12-16",
     "last_reviewed": "2026-12-11",
     "review_verdict": "scoped",
     "excerpt": "\n## Problem\nAI agents require relevant context to perform effectively. Providing this context manually in every prompt is cumbersome, and a one-size-fits-all global context is often too broad or too narrow. Different projects, users, and organizational policies may require different baseline information for the agent."
@@ -4637,7 +4637,7 @@
       "chain-of-thought-monitoring-interruption",
       "verbose-reasoning-transparency"
     ],
-    "updated_at": "2026-12-12",
+    "updated_at": "2026-12-16",
     "last_reviewed": "2026-12-11",
     "review_verdict": "confirmed",
     "excerpt": "\n## Problem\nAgents introduce **non-determinism**—the same input can produce different outputs. When agents do something sub-optimal, users flag it as a \"bug\" even if it's just prompt ambiguity. Debugging these issues requires tracing through complex multi-step workflows, but standard logging (CloudWatch, Lambda logs) is painful to navigate. Engineers need easy access to workflow execution details to debug quickly, or agents won't get adopted."
@@ -5725,7 +5725,7 @@
       "policy-gated-tool-proxy",
       "sandboxed-tool-authorization"
     ],
-    "updated_at": "2026-12-12",
+    "updated_at": "2026-12-16",
     "last_reviewed": "2026-12-10",
     "review_verdict": "scoped",
     "excerpt": "\n## Problem\nAI agents often need to process workflows involving personally identifiable information (PII) such as emails, phone numbers, addresses, or financial data. However, sending raw PII through the model's context creates privacy risks and compliance concerns. Organizations need agents to orchestrate data workflows without exposing sensitive information to the LLM."
@@ -5767,7 +5767,7 @@
       "context-minimization-pattern",
       "discrete-phase-separation"
     ],
-    "updated_at": "2026-12-12",
+    "updated_at": "2026-12-16",
     "last_reviewed": "2026-12-10",
     "review_verdict": "scoped",
     "excerpt": "\n## Problem\nWhen planning and execution are interleaved in one loop, untrusted tool outputs can influence which action is selected next. That makes the control flow itself attackable: a malicious intermediate result can redirect the agent into unsafe tools or unauthorized operations."
@@ -6005,7 +6005,7 @@
       "llm-observability",
       "deterministic-grader-in-the-loop"
     ],
-    "updated_at": "2026-12-12",
+    "updated_at": "2026-12-16",
     "last_reviewed": "2026-12-11",
     "excerpt": "\n## Problem\nCoding agents operate with rich visibility into static source code, unit tests, and build logs, yet remain blind once a web application is deployed. Real-world regressions—such as duplicate analytics mounts inflating pageviews, `robots.txt` rules inadvertently blocking live AI search fetchers, renamed routes leaking organic search clicks into `404`s, or snippet changes triggering CTR drops—surface only in separate dashboards (analytics, Search Console, CDN edge logs, payment gateways).\n\nWhen engineers manually copy screenshots or ad-hoc excerpts from dashboards into an agent prompt, two failure modes arise:\n\n1. **Context fragmentation**: The agent sees isolated metrics without the corresponding route files, middleware, or `robots.txt` policies that caused them.\n2. **Unsafe tool exposure**: Naively granting an agent broad write credentials or passing raw visitor-controlled strings (URL paths, referrers, search queries, user agents) straight into context creates both accidental mutation risk and indirect prompt-injection surfaces."
   },
@@ -6937,10 +6937,10 @@
       "intelligent-bash-tool-execution",
       "context-budget-as-a-governed-resource"
     ],
-    "updated_at": "2026-12-12",
+    "updated_at": "2026-12-16",
     "last_reviewed": "2026-12-11",
     "review_verdict": "changed",
-    "excerpt": "\n## Problem\nWhen an AI agent interacts with a local development environment, it often needs to execute shell commands (e.g., run linters, check git status, list files) and then use the output of these commands as context for its subsequent reasoning or actions. Manually copying and pasting command output into the prompt is tedious and error-prone."
+    "excerpt": "\n## Problem\nWhen an AI agent interacts with a local development environment, it often needs to execute shell commands (for example, run linters, check git status, list files) and then use the output of these commands as context for its subsequent reasoning or actions. Manually copying and pasting command output into the prompt is tedious and error-prone."
   },
   {
     "title": "Signal-Driven Agent Activation",
@@ -7184,7 +7184,7 @@
       "factory-over-assistant",
       "progressive-complexity-escalation"
     ],
-    "updated_at": "2026-12-12",
+    "updated_at": "2026-12-16",
     "last_reviewed": "2026-12-11",
     "review_verdict": "confirmed",
     "excerpt": "\n## Problem\nAI agents for tasks like coding can offer various levels of assistance, from simple completions to complex, multi-step operations. A one-size-fits-all approach to agent autonomy doesn't cater to the diverse needs of users or the varying complexity of tasks. Users need to fluidly shift between direct control and delegating tasks to the agent."
@@ -7306,7 +7306,7 @@
       "reasoning-token-firewall",
       "subagent-compilation-checker"
     ],
-    "updated_at": "2026-12-12",
+    "updated_at": "2026-12-16",
     "last_reviewed": "2026-12-11",
     "review_verdict": "confirmed",
     "excerpt": "\n## Problem\nFree-form agent outputs are difficult to validate, parse, and integrate with downstream systems. When agents return unstructured text, you face:\n\n- Unpredictable output formats requiring complex parsing\n- Difficult validation and error handling\n- Brittle integration with automated workflows\n- Inconsistent categorization and classification\n- Manual post-processing to extract structured data\n\nThis makes it nearly impossible to build reliable multi-step workflows where one agent's output feeds into another system or agent."
@@ -7514,10 +7514,10 @@
       "recursive-best-of-n-delegation",
       "planner-worker-separation-for-long-running-agents"
     ],
-    "updated_at": "2026-12-12",
+    "updated_at": "2026-12-16",
     "last_reviewed": "2026-12-11",
     "review_verdict": "changed",
-    "excerpt": "\n## Problem\nLarge-scale code migrations are time-consuming when done sequentially:\n\n- **Framework upgrades** (e.g., testing library A → testing library B)\n- **Lint rule rollouts** across hundreds of files\n- **API migrations** when dependencies change\n- **Code modernization** (e.g., class components → hooks)\n- **Refactoring patterns** across the codebase\n\nHumans doing these manually is tedious; single agents doing them sequentially is slow."
+    "excerpt": "\n## Problem\nLarge-scale code migrations are time-consuming when done sequentially:\n\n- **Framework upgrades** (for example, testing library A → testing library B)\n- **Lint rule rollouts** across hundreds of files\n- **API migrations** when dependencies change\n- **Code modernization** (for example, class components → hooks)\n- **Refactoring patterns** across the codebase\n\nHumans doing these manually is tedious; single agents doing them sequentially is slow."
   },
   {
     "title": "Team-Shared Agent Configuration as Code",

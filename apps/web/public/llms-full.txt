@@ -230,7 +230,7 @@ interface ActionCacheEntry {
   stepIndex: number;   // Order in workflow
   instruction: string; // Natural language description
   elementId: string;   // Encoded frameIndex-backendNodeId
-  method: string;      // click, fill, type, etc.
+  method: string;      // click, fill, type, and so on.
   arguments: string[]; // Method parameters
   frameIndex: number;  // Frame context for iframes
   xpath: string;       // Normalized XPath for element
@@ -1041,13 +1041,13 @@ Distinct from the four sibling patterns mined from the same video: [Tool Use Inc
 
 ## Problem
 
-Interactive terminal or chat interfaces are suitable for many agent tasks, but not for all. Integrating agent capabilities into automated workflows (e.g., CI/CD pipelines, scheduled jobs, batch processing) or building more complex applications on top of core agent functionalities requires a programmatic interface.
+Interactive terminal or chat interfaces are suitable for many agent tasks, but not for all. Integrating agent capabilities into automated workflows (for example, CI/CD pipelines, scheduled jobs, batch processing) or building more complex applications on top of core agent functionalities requires a programmatic interface.
 
 ## Solution
 
 Provide a Software Development Kit (SDK) that exposes the agent's core functionalities for programmatic access. This SDK allows developers to:
 
--   Invoke agent actions (e.g., process a prompt, use a tool, access memory) from code (e.g., Python, TypeScript).
+-   Invoke agent actions (for example, process a prompt, use a tool, access memory) from code (for example, Python, TypeScript).
 -   Configure agent behavior and tool access in a non-interactive manner.
 -   Integrate agent logic into larger software systems.
 -   Automate repetitive tasks that involve the agent.
@@ -1176,7 +1176,7 @@ flowchart TD
 
 -   New feature or module development
 -   Greenfield projects and prototyping
--   Standardized frameworks (React, Express, etc.)
+-   Standardized frameworks (React, Express, and so on)
 -   Repetitive boilerplate generation
 
 **Less effective for:**
@@ -1595,7 +1595,7 @@ Understanding a large or unfamiliar codebase can be a significant challenge for 
 
 Leverage an AI agent with retrieval, search, and question-answering capabilities to assist developers in understanding a codebase. The agent can:
 
-- **Index the codebase** using semantic embeddings, AST parsing (e.g., Tree-sitter), and code graphs that capture symbol relationships
+- **Index the codebase** using semantic embeddings, AST parsing (for example, Tree-sitter), and code graphs that capture symbol relationships
 - **Respond to natural language queries** about code behavior, location of features, and component interactions
 - **Support multiple query types**: location ("Where is X implemented?"), behavioral ("What happens when Y?"), impact ("What modules are affected?"), and relationship queries
 - **Generate documentation** and summaries automatically from code analysis
@@ -1622,7 +1622,7 @@ sequenceDiagram
 **Currency (December 2026):** In Claude Code on current Claude models, a question about a codebase needs no index that you build. Claude delegates broad searches to its built-in Explore agent, and the recipe for a new codebase is a plain prompt in a fresh session. Cursor, whose site now shows the name Grok Build, also gives fewer details up front and lets the agent pull context with tools such as grep and semantic search. The pattern is valid when your organization already runs a code search or retrieval index over a large repository, or when your harness supplies that index as a search tool. Sources: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-11); [Common workflows](https://code.claude.com/docs/en/common-workflows) (modified 2026-12-08); [Create custom subagents](https://code.claude.com/docs/en/sub-agents) (modified 2026-12-11); [Set up Claude Code in a monorepo or large codebase](https://code.claude.com/docs/en/large-codebases) (modified 2026-12-08); [Codebase Indexing](https://roocodeinc.github.io/Roo-Code/features/codebase-indexing) (modified 2026-05-15); [Dynamic context discovery](https://cursor.com/blog/dynamic-context-discovery) (2026-01-06).
 
 - Use for onboarding to new codebases, exploring legacy systems, and answering repository-wide questions
-- Provide configuration files (e.g., CLAUDE.md) with project-specific instructions to guide agent behavior
+- Provide configuration files (for example, CLAUDE.md) with project-specific instructions to guide agent behavior
 - Consider MCP (Model Context Protocol) integration for standardized tool and data source connectivity
 - Combine single-agent approaches (simpler, lower cost) with multi-agent systems for specialized roles (navigation, QA, documentation)
 
@@ -2526,7 +2526,7 @@ sequenceDiagram
 ## Trade-offs
 
 * **Pros:** Better developer focus, lower waiting time, and tighter CI-driven iteration loops.
-* **Cons:** Requires robust task lifecycle management, failure triage logic, and notification discipline.
+* **Cons:** Requires reliable task lifecycle management, failure triage logic, and notification discipline.
 
 ## References
 
@@ -3557,7 +3557,7 @@ Practical examples:
 - Help text and menus
 
 # Agent-optimized CLI
-- Single command interface (e.g., `pnpm test`)
+- Single command interface (for example, `pnpm test`)
 - Machine-readable output
 - Cached results
 - Minimal verbose output
@@ -3831,8 +3831,8 @@ Flip the equation: make each feature **compound** by codifying all learnings int
 Then embed these insights into:
 
 - **Claude MD / system prompts**: Global coding standards
-- **Slash commands**: Repeatable workflows (e.g., `/test-with-validation`)
-- **Subagents**: Specialized validators (e.g., security review agent)
+- **Slash commands**: Repeatable workflows (for example, `/test-with-validation`)
+- **Subagents**: Specialized validators (for example, security review agent)
 - **Hooks**: Automated checks that prevent regressions
 
 **Result**: Each feature makes the next easier because the codebase becomes increasingly "self-teaching." Distinct from [Iterative Prompt & Skill Refinement](iterative-prompt-skill-refinement.md), which is the organizational loop of monitoring and editing prompts/skills between runs, and from [Skill Library Evolution](skill-library-evolution.md), which accumulates executable skills: this pattern is the broader engineering habit of codifying every feature's learnings back into agent instructions.
@@ -3890,7 +3890,7 @@ This allows non-experts to be productive immediately:
 - **Upfront time investment**: Requires discipline to document after each feature
 - **Maintenance overhead**: Prompts and commands need updates as patterns change
 - **Over-specification risk**: Too many rules can make agents inflexible
-- **Requires tooling**: Needs extensible agent system (slash commands, hooks, etc.)
+- **Requires tooling**: Needs extensible agent system (slash commands, hooks, and so on)
 - **Prompt bloat**: System prompts can grow large over time
 
 **Where each lesson goes (December 2026):** The originator and the vendors name different destinations. The guide of Every says: "Update the system. Add new patterns into CLAUDE.md, the file the agent reads at the start of every session". Will Larson expects that "many of the practices in compound engineering will get absorbed into the Claude Code and Cursor harnesses". The steps above follow the vendors: `CLAUDE.md` holds a rule with its reason, and a skill, a hook, a test, or auto memory holds the rest.
@@ -3927,15 +3927,15 @@ This allows non-experts to be productive immediately:
 
 ## Problem
 
-When an AI agent decides to use multiple tools in a single reasoning step, executing them strictly sequentially can lead to significant delays, especially if many tools are read-only and could be run concurrently. Conversely, executing all tools in parallel without consideration can cause race conditions, data corruption, or unpredictable behavior if some tools modify state (e.g., write to files, change system settings).
+When an AI agent decides to use multiple tools in a single reasoning step, executing them strictly sequentially can lead to significant delays, especially if many tools are read-only and could be run concurrently. Conversely, executing all tools in parallel without consideration can cause race conditions, data corruption, or unpredictable behavior if some tools modify state (for example, write to files, change system settings).
 
 ## Solution
 
 Implement a conditional execution strategy for batches of tools based on their operational nature:
 
 1.  **Tool Classification**: Each tool available to the agent must declare whether it is:
-    *   **Read-Only**: The tool only inspects data or system state without making changes (e.g., `FileRead`, `GrepTool`, `GlobTool`).
-    *   **State-Modifying (Write)**: The tool makes changes to files, system state, or has other side effects (e.g., `FileEditTool`, `FileWriteTool`, `BashTool` for certain commands).
+    *   **Read-Only**: The tool only inspects data or system state without making changes (for example, `FileRead`, `GrepTool`, `GlobTool`).
+    *   **State-Modifying (Write)**: The tool makes changes to files, system state, or has other side effects (for example, `FileEditTool`, `FileWriteTool`, `BashTool` for certain commands).
 
 2.  **Execution Orchestration**: When the agent requests a batch of tools to be executed:
     *   The orchestrator inspects the classification of all tools in the current batch.
@@ -4256,7 +4256,7 @@ Automatic session compaction at a token trigger, with capped reserve tokens and 
 
 **Core concepts:**
 
-- **Overflow detection**: Catches API errors indicating context length exceeded (`context_length_exceeded`, `prompt is too long`, etc.).
+- **Overflow detection**: Catches API errors indicating context length exceeded (`context_length_exceeded`, `prompt is too long`, and so on).
 - **Auto-retry with compaction**: On overflow, the session is compacted and the request is retried automatically.
 - **Reserve headroom cap**: Post-compaction reserve tokens are capped at 25% of the context budget, so prompts retain at least three quarters of the model window.
 - **Lane-aware compaction**: Uses hierarchical lane queuing (session → global) to prevent deadlocks during compaction.
@@ -4569,7 +4569,7 @@ sequenceDiagram
 
 ### Prerequisites
 
-- CLI agent tool (Claude Code, etc.) with autonomous execution capabilities
+- CLI agent tool (Claude Code, and so on) with autonomous execution capabilities
 - Git repository with TODO.md or similar task file
 - JSON parsing tools (jq) for stream processing
 
@@ -5297,11 +5297,11 @@ Loading **all source files** or dumping entire repositories into the agent's con
 Maintain a **minimal, high-signal code context** (keeping the context "sterile") for the main coding agent by:
 
 **1. Context Sterilization**
-- Exclude unrelated modules (e.g., test utilities when working on a UI component).
+- Exclude unrelated modules (for example, test utilities when working on a UI component).
 - Automatically identify relevant files via a lightweight **search agent** that returns top-K matches for a function or class name.
 
 **2. Helper Subagent for Code Discovery**
-- Spawn a **SearchSubagent** (a small LLM, vector-search index, or standard tools like `grep`/`ripgrep`) that takes a file path or query (e.g., "find definitions of `UserModel`") and returns a ranked list of file snippets.
+- Spawn a **SearchSubagent** (a small LLM, vector-search index, or standard tools like `grep`/`ripgrep`) that takes a file path or query (for example, "find definitions of `UserModel`") and returns a ranked list of file snippets.
 - Only top-3 snippets (each ≤ 150 tokens) are injected into the main agent's context.
 - Use **progressive disclosure**: fetch file summaries first, then load full content only when needed.
 
@@ -5329,7 +5329,7 @@ sequenceDiagram
 - **Subagent Definition:** Define `SearchSubagent` as a function that searches the live tree with standard tools (`grep`, `find`, file traversal) and uses a small LLM to filter and rank matches. A search of the live tree always returns the current code, and it needs no index.
 - **Loading strategy per file:** Load small files in full; load selected sections of medium, high-relevance files; load only summaries, function signatures, or class structure for large or peripheral files. (Ported from the retired Curated File Context Window entry; the size bands are practitioner guidance, not measured thresholds.)
 - **Relevance gate before injection:** Prefer files that share symbols with the primary task files or sit within one or two dependency hops. Same provenance: heuristic guidance, not validated thresholds.
-- **Context Management Library:** Create a wrapper (e.g., `CuratedContextManager`) that automatically invokes `SearchSubagent` when the main agent asks for relevant code.
+- **Context Management Library:** Create a wrapper (for example, `CuratedContextManager`) that automatically invokes `SearchSubagent` when the main agent asks for relevant code.
 - **Offer, do not require:** keep the search helper a tool that the main agent calls when it needs it. Anthropic measured the other design: a rule that sends each fact-finding task to a specialist raised cost per ticket about 55% (1.63¢ → 2.52¢) against the same harness that offered the specialist and did not require it. In that run, "the specialist ran its own lookups, and Claude often looked up the same order anyway". The figures come from Anthropic's support-desk benchmark, which the article describes as "toy".
 
 ## Trade-offs
@@ -7231,7 +7231,7 @@ trello.sh cards abc123 | jq '.[0].name'
 
 1. **Start with human ergonomics**: If it makes sense to humans, it usually makes sense to agents
 2. **Make everything scriptable**: What humans can click, agents should be able to call
-3. **Shared state visibility**: Both see the same terminal output, file changes, etc.
+3. **Shared state visibility**: Both see the same terminal output, file changes, and so on.
 4. **Consistent permissions**: Same security rules apply to both
 5. **Unified logging**: Single structured log stream (JSONL) that both can parse
 
@@ -7429,7 +7429,7 @@ on_workflow_failure():
 
 ## Problem
 
-While layered configuration files provide good baseline context, agents often need specific pieces of information (e.g., contents of a particular file, output of a script, predefined complex prompt) on-demand during an interactive session. Constantly editing static context files or pasting large chunks of text into prompts is inefficient.
+While layered configuration files provide good baseline context, agents often need specific pieces of information (for example, contents of a particular file, output of a script, predefined complex prompt) on-demand during an interactive session. Constantly editing static context files or pasting large chunks of text into prompts is inefficient.
 
 ## Solution
 
@@ -7516,7 +7516,7 @@ Implement an **egress firewall** for agent tools:
 
 - Allow only specific domains, methods, or payload sizes.
 - Strip or hash content in any permitted outbound call.
-- Forbid dynamic link generation (e.g., `attacker.example/exfil?q=REDACTED`).
+- Forbid dynamic link generation (for example, `attacker.example/exfil?q=REDACTED`).
 - Where external communication is essential, run it in a separate "dumb" worker that cannot see private data.
 
 ```bash
@@ -8733,7 +8733,7 @@ function classifyFailoverReason(err: unknown): FailoverReason | null {
 ```typescript
 function isUserAbort(err: unknown): boolean {
   // Only treat explicit AbortError names as user aborts
-  // Message-based checks (e.g., "aborted") can mask timeouts
+  // Message-based checks (for example, "aborted") can mask timeouts
   if (!err || typeof err !== "object") return false;
   const name = "name" in err ? String(err.name) : "";
   return name === "AbortError" && !isTimeoutError(err);
@@ -9449,7 +9449,7 @@ for scenario in [baseline, stress, starvation, deadline, token_bucket]:
     result = simulate(fleet_policy, scenario, seed=fixed)
     report = evaluate(result)   # per-agent dispatch/complete/degrade/reject,
                                 # per-resource consumed/remaining/utilization
-    if report.verdict == FAIL:   # e.g. Status: STARVED, background tier got 0 dispatches
+    if report.verdict == FAIL:   # for example, Status: STARVED, where the background tier got 0 dispatches
         tune(fleet_policy, budget)   # before production, not after
 ```
 
@@ -9849,7 +9849,7 @@ Use the agent framework's hook system (PreToolUse / PostToolUse events) to injec
 
 **Four guard rails that cover the most common failure modes:**
 
-1. **Dangerous command blocker** (PreToolUse: Bash) — Pattern-matches commands for `rm -rf`, `git reset --hard`, `DROP TABLE`, etc. Blocks or warns before execution.
+1. **Dangerous command blocker** (PreToolUse: Bash) — Pattern-matches commands for `rm -rf`, `git reset --hard`, `DROP TABLE`, and so on. Blocks or warns before execution.
 
 2. **Syntax checker** (PostToolUse: Edit/Write) — After every file edit, runs the appropriate linter (`python -m py_compile`, `bash -n`, `jq empty`). Catches errors immediately instead of 50 tool calls later.
 
@@ -9881,7 +9881,7 @@ exit 0  # 0 = allow
 
 **Currency (December 2026):** Hooks still earn their cost for a fixed rule, and the documentation of Claude Code recommends a command, HTTP, or Model Context Protocol (MCP) tool hook for real enforcement. The pattern is valid under two conditions. The handler is deterministic, because "A prompt or agent hook asks another model to decide, so it isn't deterministic either". And the hook stands next to the sandbox and the deny rules, because command hooks run outside the sandbox "with your full user permissions". A `PostToolUse` hook still cannot block after the tool ran, and the context monitor has little value, because "Running out of context is rarely the problem anymore." Sources: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-10); [Hooks reference](https://code.claude.com/docs/en/hooks) (modified 2026-12-10); [Configure the sandboxed Bash tool](https://code.claude.com/docs/en/sandboxing) (modified 2026-12-10); [Configure permissions](https://code.claude.com/docs/en/permissions) (modified 2026-12-10).
 
-- Register hooks in the agent's settings file (e.g., `settings.json` for Claude Code).
+- Register hooks in the agent's settings file (for example, `settings.json` for Claude Code).
 - Each hook is a standalone shell script — no dependencies on the agent's internal state.
 - PreToolUse hooks receive the tool name and input as JSON on stdin. Return exit code 2 to block.
 - PostToolUse hooks receive the tool name, input, and output. Return exit code 0 (hooks can only warn, not block after execution).
@@ -10713,8 +10713,8 @@ Implement a two-agent architecture with lifecycle-specialized responsibilities. 
 **1. Initializer Agent** (runs once at project start):
 
 - Creates the immutable feature list with all requirements (the artifact and its enforcement rules are covered in [Feature List as Immutable Contract](feature-list-as-immutable-contract.md))
-- Establishes progress tracking artifacts (e.g., `progress.txt`)
-- Sets up environment bootstrap scripts (e.g., `init.sh`)
+- Establishes progress tracking artifacts (for example, `progress.txt`)
+- Sets up environment bootstrap scripts (for example, `init.sh`)
 - Configures testing infrastructure
 - Makes first git commit with foundational structure
 
@@ -11934,7 +11934,7 @@ AI agents require relevant context to perform effectively. Providing this contex
 
 ## Solution
 
-Implement a system of layered configuration files (e.g., named `CLAUDE.md` or a similar convention) that the agent automatically discovers and loads based on their location in the file system hierarchy. This allows for:
+Implement a system of layered configuration files (for example, named `CLAUDE.md` or a similar convention) that the agent automatically discovers and loads based on their location in the file system hierarchy. This allows for:
 
 -   **Enterprise/Organizational Context:** A file at a managed location that the documentation gives for each system (`/Library/Application Support/ClaudeCode/CLAUDE.md` on macOS, `/etc/claude-code/CLAUDE.md` on Linux and WSL, `C:\Program Files\ClaudeCode\CLAUDE.md` on Windows) for policies or information shared across all projects in an organization.
 -   **User-Specific Global Context:** A file in the user's home directory (`~/.claude/CLAUDE.md`) for personal preferences, common tools, or notes shared across all their projects.
@@ -12170,7 +12170,7 @@ Agents introduce **non-determinism**—the same input can produce different outp
 
 ## Solution
 
-Integrate **LLM observability platforms** (Datadog LLM Observability, LangSmith, etc.) that provide **span-level tracing** of agent workflows. Instead of spelunking through raw logs, get a visual UI showing each step of the agent's execution.
+Integrate **LLM observability platforms** (Datadog LLM Observability, LangSmith, and so on) that provide **span-level tracing** of agent workflows. Instead of spelunking through raw logs, get a visual UI showing each step of the agent's execution.
 
 **Key capabilities:**
 
@@ -12205,7 +12205,7 @@ graph LR
 
 **Integration steps:**
 
-1. **Choose observability platform**: Datadog LLM Observability, LangSmith, Arize, etc.
+1. **Choose observability platform**: Datadog LLM Observability, LangSmith, Arize, and so on.
 2. **Install SDK**: Add to your agent code (often 1-2 lines)
 3. **Configure tracing**: Tag workflows, users, environments
 4. **Access controls**: Give broader team access (not just engineers)
@@ -15006,7 +15006,7 @@ Most effective when implemented in the MCP client layer, so it's transparent to 
 
 - Doesn't prevent the model from learning patterns about PII structure
 - Won't catch domain-specific sensitive data without custom rules
-- Contextual PII (e.g., "my address is...") may leak before tokenization
+- Contextual PII (for example, "my address is...") may leak before tokenization
 - Not a substitute for proper access controls and encryption
 - Tokenization is pseudonymization, not anonymization—under GDPR Article 4(5), tokenized data remains personal data
 - Multiple tokenized fields can be combined to reveal identities (composition effects)
@@ -15061,7 +15061,7 @@ Great for email-and-calendar bots, SQL assistants, code-review helpers—any tas
 
 Claude Code offers the workflow form of this pattern through "plan mode": Claude researches and writes a plan, a person approves the plan, and Claude then runs the normal agent loop. Plan mode does not fix the sequence of tool calls, so it does not give the protection of a fixed list of tool calls against prompt injection in tool outputs:
 
-1. **User shifts to plan mode**: Explicitly request planning (e.g., shift+tab in Claude Code CLI)
+1. **User shifts to plan mode**: Explicitly request planning (for example, shift+tab in Claude Code CLI)
 2. **Agent generates detailed plan**: Writes a step-by-step plan. Edits through the file tools of Claude are usually blocked until you approve the edit or the plan, but a shell command that runs during planning can change files
 3. **Human reviews and approves**: Can modify plan before execution
 4. **Execution phase**: Agent follows the approved plan
@@ -15087,7 +15087,7 @@ The archived `langchain.experimental.plan_and_execute` package has been supersed
 ## Trade-offs
 
 * **Pros:** Strong control-flow integrity; moderate flexibility.
-* **Cons:** Content of outputs can still be poisoned (e.g., bad email body).
+* **Cons:** Content of outputs can still be poisoned (for example, bad email body).
 
 ## References
 
@@ -15715,7 +15715,7 @@ When engineers manually copy screenshots or ad-hoc excerpts from dashboards into
 Split the feedback loop into two strictly bounded layers—**offline static repository inspection** and **read-only, injection-framed production telemetry**—connected through a human-confirmed patch cycle:
 
 1. **Offline Static Pre-Check (Zero Network / Zero Secrets)**: Run deterministic, read-only static scanners against the local repository to surface structural defects (`robots.txt` search-vs-training crawler blocks, duplicate tracking tags, PII keys passed into event payloads, missing canonicals/redirects).
-2. **Scoped Read-Only Production Telemetry**: Expose live metrics (traffic deltas with same-day-of-week baselines, edge `4xx`/`5xx` paths, search opportunity radars, crawler logs, attributed revenue) through a read-only default scope (e.g., `stats:read` over MCP or a static Markdown telemetry packet). Keep state-mutating or cost-incurring actions behind explicit opt-in scopes and pre-flight cost checks.
+2. **Scoped Read-Only Production Telemetry**: Expose live metrics (traffic deltas with same-day-of-week baselines, edge `4xx`/`5xx` paths, search opportunity radars, crawler logs, attributed revenue) through a read-only default scope (for example, `stats:read` over MCP or a static Markdown telemetry packet). Keep state-mutating or cost-incurring actions behind explicit opt-in scopes and pre-flight cost checks.
 3. **Untrusted-Data Framing**: Quote, length-cap, and explicitly frame all visitor-controlled strings (paths, queries, referrers, bot names) as untrusted data so telemetry values can never escalate authorization or issue instructions.
 4. **Cross-Correlation & Human-Gated Remediation**: Correlate live anomalies with local source findings (for example, an edge `404` path still receiving search clicks mapped against `git log --diff-filter=R` and `next.config` redirects), rank fixes by impact vs. effort, apply only user-approved diffs, and re-run the offline scanner plus build checks.
 
@@ -15742,7 +15742,7 @@ Distinct from [Rich Feedback Loops > Perfect Prompts](rich-feedback-loops.md) (i
 ## How to use it
 
 1. **Start with deterministic local checks**: Add zero-dependency read-only scripts that audit analytics mounts, PII keys, `robots.txt` policies, and `llms.txt` hygiene locally before touching production credentials.
-2. **Connect read-only telemetry with day-of-week baselines**: Compare against the same day of the previous week (e.g., `compare: "dow"`) rather than raw yesterday-vs-today checks to avoid false alarms from weekday seasonality.
+2. **Connect read-only telemetry with day-of-week baselines**: Compare against the same day of the previous week (for example, `compare: "dow"`) rather than raw yesterday-vs-today checks to avoid false alarms from weekday seasonality.
 3. **Require confirmation at the patch boundary**: Present metric evidence (date range + baseline), affected repository paths, and minimal diffs before editing routes, redirects, or instrumentation.
 4. **Verify after changes**: Re-run static scanners and project builds locally, then track the specific target URLs or status codes over the next 7–14 days.
 
@@ -16650,7 +16650,7 @@ Treat the response as **typed events and select, do not strip**. The provider al
 ```pseudo
 result = ""
 for event in stream:
-    if event.type == ANSWER:      # e.g. "text" / content / text-block
+    if event.type == ANSWER:      # for example, "text" / content / text-block
         result += event.data
     # reasoning events ("thought" / reasoning_content) are never read here
 emit(result)
@@ -18442,15 +18442,15 @@ on_tool_read(path, mode):
 
 ## Problem
 
-When an AI agent interacts with a local development environment, it often needs to execute shell commands (e.g., run linters, check git status, list files) and then use the output of these commands as context for its subsequent reasoning or actions. Manually copying and pasting command output into the prompt is tedious and error-prone.
+When an AI agent interacts with a local development environment, it often needs to execute shell commands (for example, run linters, check git status, list files) and then use the output of these commands as context for its subsequent reasoning or actions. Manually copying and pasting command output into the prompt is tedious and error-prone.
 
 ## Solution
 
-Provide a dedicated mechanism within the agent's interface (e.g., a special prefix like `!` or a specific command mode) that allows the user to directly issue a shell command to be executed in the local environment. Crucially, both the command itself and its full output (stdout and stderr) are automatically captured and injected into the agent's current conversational or working context.
+Provide a dedicated mechanism within the agent's interface (for example, a special prefix like `!` or a specific command mode) that allows the user to directly issue a shell command to be executed in the local environment. Crucially, both the command itself and its full output (stdout and stderr) are automatically captured and injected into the agent's current conversational or working context.
 
 The `!` prefix syntax originates from IPython (2001). Claude Code documents it as shell mode. The Gemini CLI (command-line interface) documents the same prefix, and the page of the Cursor CLI shows `! shell`. The examples below list the mechanism of Claude Code and those of other platforms.
 
-This ensures that the agent is immediately aware of the command that was run and its results, allowing it to seamlessly incorporate this information into its ongoing tasks without requiring manual data transfer by the user.
+This ensures that the agent is immediately aware of the command that was run and its results, allowing it to incorporate this information into its ongoing tasks without requiring manual data transfer by the user.
 
 ## Example (shell integration flow)
 
@@ -18489,7 +18489,7 @@ sequenceDiagram
 
 ## Trade-offs
 
-* **Pros:** Eliminates manual copy-paste workflow; enables seamless context injection; a documented first-party implementation (Claude Code shell mode) with a long IPython lineage; related tool-use foundations (ToolFormer, ReAct).
+* **Pros:** Eliminates manual copy-paste workflow; enables direct context injection; a documented first-party implementation (Claude Code shell mode) with a long IPython lineage; related tool-use foundations (ToolFormer, ReAct).
 * **Cons:** Introduces integration coupling and environment-specific upkeep; requires security considerations (validation, sandboxing); output size can impact token costs.
 
 ## References
@@ -19146,11 +19146,11 @@ AI agents for tasks like coding can offer various levels of assistance, from sim
 Design the human-agent interaction to support a spectrum of control, allowing users to choose the level of agent autonomy appropriate for the current task or their familiarity with the codebase. This involves providing multiple modes or features for interaction:
 
 -   **Low Autonomy (High Human Control):** Simple, inline assistance like tab-completion for code, where the human is primarily driving and the AI augments their input.
--   **Medium Autonomy:** Agent assistance for more contained tasks, like editing a selected region of code or an entire file based on a specific instruction (e.g., "Command K" functionality). The human defines the scope and the high-level goal.
--   **High Autonomy:** Agent takes on larger, multi-file tasks or complex refactorings, potentially involving multiple steps, with less direct human guidance on each step (e.g., an "Agent" feature).
+-   **Medium Autonomy:** Agent assistance for more contained tasks, like editing a selected region of code or an entire file based on a specific instruction (for example, "Command K" functionality). The human defines the scope and the high-level goal.
+-   **High Autonomy:** Agent takes on larger, multi-file tasks or complex refactorings, potentially involving multiple steps, with less direct human guidance on each step (for example, an "Agent" feature).
 -   **Very High Autonomy (Asynchronous):** Background agents that can take on entire complex tasks like implementing a feature or fixing a set of bugs and creating a pull request, operating largely independently.
 
-Users can seamlessly switch between these modes depending on their needs, allowing for a "blended initiative" where both human and AI contribute effectively.
+Users can switch between these modes depending on their needs, allowing for a "blended initiative" where both human and AI contribute effectively.
 
 **Distinct from** [Seamless Background-to-Foreground Handoff](seamless-background-to-foreground-handoff.md), which covers the takeover mechanics for one unfinished background task: this pattern is the menu of autonomy levels itself and how users move between them.
 
@@ -19631,7 +19631,7 @@ else:
 
 - **Reliability:** Structured outputs are parseable in most cases and remove most parsing errors
 - **Type safety:** Compile-time checking in typed languages
-- **Integration:** Seamless connection to databases, APIs, workflows
+- **Integration:** Direct connection to databases, APIs, workflows
 - **Validation:** The grammar enforces the types and the required fields; the SDK moves numerical and string constraints to the descriptions of the fields, so validate them in code
 - **Security (limited):** Output schemas constrain format, not content; they do not stop prompt injection carried inside field values
 - **Maintainability:** Explicit contracts between system components
@@ -20182,10 +20182,10 @@ launch(surface, model):
 
 Large-scale code migrations are time-consuming when done sequentially:
 
-- **Framework upgrades** (e.g., testing library A → testing library B)
+- **Framework upgrades** (for example, testing library A → testing library B)
 - **Lint rule rollouts** across hundreds of files
 - **API migrations** when dependencies change
-- **Code modernization** (e.g., class components → hooks)
+- **Code modernization** (for example, class components → hooks)
 - **Refactoring patterns** across the codebase
 
 Humans doing these manually is tedious; single agents doing them sequentially is slow.
@@ -20230,7 +20230,7 @@ In Claude Code, start with the command `/batch` for one big mechanical change ac
 ```pseudo
 # Main agent orchestration
 main_agent.prompt = """
-1. Find all files matching pattern (e.g., *.test.js using old framework)
+1. Find all files matching pattern (for example, *.test.js using old framework)
 2. Create todo list with file paths
 3. Divide into batches of 10 files each
 4. For each batch, spawn subagent with instructions:
@@ -20259,7 +20259,7 @@ for batch in batches:
 **Common migration types:**
 
 - **Lint rule enforcement**: Apply new ESLint/Biome rules across files
-- **Framework migration**: Jest → Vitest, Mocha → Jest, etc.
+- **Framework migration**: Jest → Vitest, Mocha → Jest, and so on.
 - **API updates**: Update to new library versions
 - **Code modernization**: var → const/let, callbacks → async/await
 - **Import path changes**: Relative → absolute paths
@@ -21519,7 +21519,7 @@ Place a single gateway between the agent and all external tool providers. The ga
 
 The pattern works through four layers:
 
-1. **Discovery layer**: A unified registry where agents query available tools and their capabilities via a single endpoint or protocol (e.g., MCP `tools/list`).
+1. **Discovery layer**: A unified registry where agents query available tools and their capabilities via a single endpoint or protocol (for example, MCP `tools/list`).
 2. **Authentication layer**: The gateway holds provider credentials on behalf of the agent. The agent authenticates once to the gateway; the gateway handles per-provider auth.
 3. **Routing layer**: Incoming tool calls are routed to the correct provider, with schema translation if needed. Long-running tools are dispatched to async workers.
 4. **Metering layer**: Every call is logged, metered, and billed through a single system, enabling budget caps and usage visibility.

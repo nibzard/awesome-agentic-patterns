@@ -10,7 +10,7 @@ summary: "Runs small shell scripts on PreToolUse and PostToolUse hooks to block 
 signals: ["Code agents run unattended with shell and file write access", "A destructive command or a syntax error must stop the agent before the next step", "The agent framework supports pre- and post-tool-use hooks", "The rule is fixed, so a script can check it without a judgment of a model"]
 anti_signals: ["The framework has no hook events", "You need complete protection, because pattern matching misses creative commands: add the sandbox and deny rules", "You want only a context monitor: on current Claude models, running out of context is rare"]
 related: ["policy-gated-tool-proxy", "deterministic-threat-rule-scanning", "intelligent-bash-tool-execution", "sandboxed-tool-authorization", "egress-lockdown-no-exfiltration-channel"]
-updated_at: "2026-12-12"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-10"
 review_verdict: "scoped"
 ---
@@ -27,7 +27,7 @@ Use the agent framework's hook system (PreToolUse / PostToolUse events) to injec
 
 **Four guard rails that cover the most common failure modes:**
 
-1. **Dangerous command blocker** (PreToolUse: Bash) — Pattern-matches commands for `rm -rf`, `git reset --hard`, `DROP TABLE`, etc. Blocks or warns before execution.
+1. **Dangerous command blocker** (PreToolUse: Bash) — Pattern-matches commands for `rm -rf`, `git reset --hard`, `DROP TABLE`, and so on. Blocks or warns before execution.
 
 2. **Syntax checker** (PostToolUse: Edit/Write) — After every file edit, runs the appropriate linter (`python -m py_compile`, `bash -n`, `jq empty`). Catches errors immediately instead of 50 tool calls later.
 
@@ -59,7 +59,7 @@ exit 0  # 0 = allow
 
 **Currency (December 2026):** Hooks still earn their cost for a fixed rule, and the documentation of Claude Code recommends a command, HTTP, or Model Context Protocol (MCP) tool hook for real enforcement. The pattern is valid under two conditions. The handler is deterministic, because "A prompt or agent hook asks another model to decide, so it isn't deterministic either". And the hook stands next to the sandbox and the deny rules, because command hooks run outside the sandbox "with your full user permissions". A `PostToolUse` hook still cannot block after the tool ran, and the context monitor has little value, because "Running out of context is rarely the problem anymore." Sources: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-10); [Hooks reference](https://code.claude.com/docs/en/hooks) (modified 2026-12-10); [Configure the sandboxed Bash tool](https://code.claude.com/docs/en/sandboxing) (modified 2026-12-10); [Configure permissions](https://code.claude.com/docs/en/permissions) (modified 2026-12-10).
 
-- Register hooks in the agent's settings file (e.g., `settings.json` for Claude Code).
+- Register hooks in the agent's settings file (for example, `settings.json` for Claude Code).
 - Each hook is a standalone shell script — no dependencies on the agent's internal state.
 - PreToolUse hooks receive the tool name and input as JSON on stdin. Return exit code 2 to block.
 - PostToolUse hooks receive the tool name, input, and output. Return exit code 0 (hooks can only warn, not block after execution).

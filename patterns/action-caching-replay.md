@@ -37,7 +37,7 @@ interface ActionCacheEntry {
   stepIndex: number;   // Order in workflow
   instruction: string; // Natural language description
   elementId: string;   // Encoded frameIndex-backendNodeId
-  method: string;      // click, fill, type, etc.
+  method: string;      // click, fill, type, and so on.
   arguments: string[]; // Method parameters
   frameIndex: number;  // Frame context for iframes
   xpath: string;       // Normalized XPath for element

@@ -23,7 +23,7 @@ summary: "Sends agent runs to an LLM observability platform for span-level trace
 signals: ["Multi-step agent workflows are hard to debug from raw logs", "Non-engineers need to inspect workflow runs", "Team needs cost, latency, and success metrics across runs"]
 anti_signals: ["Simple, deterministic tools with no agent behavior", "Single-step operations where standard logs suffice", "Budget does not cover observability spend"]
 related: ["agent-first-tooling-and-logging", "out-of-process-provider-boundary-replay", "intent-level-cost-attribution", "chain-of-thought-monitoring-interruption", "verbose-reasoning-transparency"]
-updated_at: '2026-12-12'
+updated_at: '2026-12-16'
 last_reviewed: '2026-12-11'
 review_verdict: 'confirmed'
 ---
@@ -34,7 +34,7 @@ Agents introduce **non-determinism**—the same input can produce different outp
 
 ## Solution
 
-Integrate **LLM observability platforms** (Datadog LLM Observability, LangSmith, etc.) that provide **span-level tracing** of agent workflows. Instead of spelunking through raw logs, get a visual UI showing each step of the agent's execution.
+Integrate **LLM observability platforms** (Datadog LLM Observability, LangSmith, and so on) that provide **span-level tracing** of agent workflows. Instead of spelunking through raw logs, get a visual UI showing each step of the agent's execution.
 
 **Key capabilities:**
 
@@ -69,7 +69,7 @@ graph LR
 
 **Integration steps:**
 
-1. **Choose observability platform**: Datadog LLM Observability, LangSmith, Arize, etc.
+1. **Choose observability platform**: Datadog LLM Observability, LangSmith, Arize, and so on.
 2. **Install SDK**: Add to your agent code (often 1-2 lines)
 3. **Configure tracing**: Tag workflows, users, environments
 4. **Access controls**: Give broader team access (not just engineers)

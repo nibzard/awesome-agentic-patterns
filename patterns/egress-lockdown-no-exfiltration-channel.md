@@ -10,7 +10,7 @@ summary: "Starts from the sandbox of the harness and allowlists each outbound de
 signals: ["Agent has access to private data and reads untrusted input", "Agent runs in a container or VM where you control outbound network rules", "Needed external APIs can go through an internal proxy"]
 anti_signals: ["The agent must reach many arbitrary external sites to do its job", "The agent has no access to sensitive data", "You cannot build proxy stubs for essential integrations"]
 related: ["lethal-trifecta-threat-model", "dual-llm-pattern", "sandboxed-tool-authorization", "credential-free-outbox", "zero-knowledge-verified-agent-egress"]
-updated_at: "2026-12-12"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-10"
 review_verdict: "changed"
 ---
@@ -25,7 +25,7 @@ Implement an **egress firewall** for agent tools:
 
 - Allow only specific domains, methods, or payload sizes.
 - Strip or hash content in any permitted outbound call.
-- Forbid dynamic link generation (e.g., `attacker.example/exfil?q=REDACTED`).
+- Forbid dynamic link generation (for example, `attacker.example/exfil?q=REDACTED`).
 - Where external communication is essential, run it in a separate "dumb" worker that cannot see private data.
 
 ```bash

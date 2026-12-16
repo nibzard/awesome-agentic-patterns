@@ -9,7 +9,7 @@ tags: [agent-first, human-dx, regression, optimization, tooling, codebase-design
 summary: "Optimizes tooling, CLIs, tests, and docs for agents first, with one-command verify loops and machine-readable output, even if human DX regresses"
 signals: ["Agents call the workflow a lot of times", "The repository gives the agent no command that verifies a change", "The workflow is automatable and well-defined"]
 anti_signals: ["The workflow needs human creativity or judgment", "Humans are the primary users and agents rarely touch it", "The team is not committed to agent-first development"]
-updated_at: "2026-12-14"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-12"
 review_verdict: "contested"
 ---
@@ -88,7 +88,7 @@ Practical examples:
 - Help text and menus
 
 # Agent-optimized CLI
-- Single command interface (e.g., `pnpm test`)
+- Single command interface (for example, `pnpm test`)
 - Machine-readable output
 - Cached results
 - Minimal verbose output

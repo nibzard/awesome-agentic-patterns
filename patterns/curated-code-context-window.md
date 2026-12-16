@@ -10,7 +10,7 @@ summary: "A search subagent finds the few relevant files for a task and injects 
 signals: ["Coding agent works in a large repository", "Search output and large files add noise to the main context"]
 anti_signals: ["Small codebase that fits in context", "A frequently changing code index cannot be kept fresh"]
 related: ["sub-agent-spawning", "agentic-search-over-vector-embeddings", "precomputed-code-graph-lookup", "context-window-auto-compaction", "agent-powered-codebase-qa-onboarding"]
-updated_at: "2026-12-12"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-10"
 review_verdict: "changed"
 ---
@@ -27,11 +27,11 @@ Loading **all source files** or dumping entire repositories into the agent's con
 Maintain a **minimal, high-signal code context** (keeping the context "sterile") for the main coding agent by:
 
 **1. Context Sterilization**
-- Exclude unrelated modules (e.g., test utilities when working on a UI component).
+- Exclude unrelated modules (for example, test utilities when working on a UI component).
 - Automatically identify relevant files via a lightweight **search agent** that returns top-K matches for a function or class name.
 
 **2. Helper Subagent for Code Discovery**
-- Spawn a **SearchSubagent** (a small LLM, vector-search index, or standard tools like `grep`/`ripgrep`) that takes a file path or query (e.g., "find definitions of `UserModel`") and returns a ranked list of file snippets.
+- Spawn a **SearchSubagent** (a small LLM, vector-search index, or standard tools like `grep`/`ripgrep`) that takes a file path or query (for example, "find definitions of `UserModel`") and returns a ranked list of file snippets.
 - Only top-3 snippets (each ≤ 150 tokens) are injected into the main agent's context.
 - Use **progressive disclosure**: fetch file summaries first, then load full content only when needed.
 
@@ -59,7 +59,7 @@ sequenceDiagram
 - **Subagent Definition:** Define `SearchSubagent` as a function that searches the live tree with standard tools (`grep`, `find`, file traversal) and uses a small LLM to filter and rank matches. A search of the live tree always returns the current code, and it needs no index.
 - **Loading strategy per file:** Load small files in full; load selected sections of medium, high-relevance files; load only summaries, function signatures, or class structure for large or peripheral files. (Ported from the retired Curated File Context Window entry; the size bands are practitioner guidance, not measured thresholds.)
 - **Relevance gate before injection:** Prefer files that share symbols with the primary task files or sit within one or two dependency hops. Same provenance: heuristic guidance, not validated thresholds.
-- **Context Management Library:** Create a wrapper (e.g., `CuratedContextManager`) that automatically invokes `SearchSubagent` when the main agent asks for relevant code.
+- **Context Management Library:** Create a wrapper (for example, `CuratedContextManager`) that automatically invokes `SearchSubagent` when the main agent asks for relevant code.
 - **Offer, do not require:** keep the search helper a tool that the main agent calls when it needs it. Anthropic measured the other design: a rule that sends each fact-finding task to a specialist raised cost per ticket about 55% (1.63¢ → 2.52¢) against the same harness that offered the specialist and did not require it. In that run, "the specialist ran its own lookups, and Claude often looked up the same order anyway". The figures come from Anthropic's support-desk benchmark, which the article describes as "toy".
 
 ## Trade-offs

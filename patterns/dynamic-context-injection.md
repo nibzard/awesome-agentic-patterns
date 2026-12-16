@@ -10,14 +10,14 @@ summary: "Lets users inject files, folders, or saved prompts into the agent's co
 signals: ["Interactive sessions need specific files or script output on demand", "Users often paste large text blocks or edit static context files", "Teams reuse the same complex instructions across sessions"]
 anti_signals: ["Non-interactive agents with no user in the session", "The needed context is static and fits in baseline configuration files", "You cannot enforce path allowlists and secret scanning on injected files"]
 related: ["layered-configuration-context", "shell-command-contextualization", "curated-code-context-window", "progressive-tool-discovery", "self-identity-accumulation"]
-updated_at: "2026-12-12"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-11"
 review_verdict: "changed"
 ---
 
 ## Problem
 
-While layered configuration files provide good baseline context, agents often need specific pieces of information (e.g., contents of a particular file, output of a script, predefined complex prompt) on-demand during an interactive session. Constantly editing static context files or pasting large chunks of text into prompts is inefficient.
+While layered configuration files provide good baseline context, agents often need specific pieces of information (for example, contents of a particular file, output of a script, predefined complex prompt) on-demand during an interactive session. Constantly editing static context files or pasting large chunks of text into prompts is inefficient.
 
 ## Solution
 

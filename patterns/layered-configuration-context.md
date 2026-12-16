@@ -10,7 +10,7 @@ summary: "Loads context files from enterprise, user, project, and local levels a
 signals: ["Agent needs instructions in every session that it cannot read in the repository or work out by itself", "Organization, user, and project need different baseline context", "The same facts or rules apply in each session of a project"]
 anti_signals: ["One-off tasks that need no persistent context", "The instructions describe the architecture or the file layout, which a current Claude model reads in the repository itself", "A small model has a context window that is too small to hold several layers"]
 related: ["dynamic-context-injection", "context-budget-as-a-governed-resource", "prompt-caching-via-exact-prefix-preservation", "surface-scoped-system-prompt", "versioned-constitution-governance"]
-updated_at: "2026-12-12"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-11"
 review_verdict: "scoped"
 ---
@@ -21,7 +21,7 @@ AI agents require relevant context to perform effectively. Providing this contex
 
 ## Solution
 
-Implement a system of layered configuration files (e.g., named `CLAUDE.md` or a similar convention) that the agent automatically discovers and loads based on their location in the file system hierarchy. This allows for:
+Implement a system of layered configuration files (for example, named `CLAUDE.md` or a similar convention) that the agent automatically discovers and loads based on their location in the file system hierarchy. This allows for:
 
 -   **Enterprise/Organizational Context:** A file at a managed location that the documentation gives for each system (`/Library/Application Support/ClaudeCode/CLAUDE.md` on macOS, `/etc/claude-code/CLAUDE.md` on Linux and WSL, `C:\Program Files\ClaudeCode\CLAUDE.md` on Windows) for policies or information shared across all projects in an organization.
 -   **User-Specific Global Context:** A file in the user's home directory (`~/.claude/CLAUDE.md`) for personal preferences, common tools, or notes shared across all their projects.

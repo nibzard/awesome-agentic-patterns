@@ -17,7 +17,7 @@ summary: "Runs the agent in the background on its own branch and uses CI results
 signals: ["Long-running refactors or dependency upgrades", "Developers wait and poll for CI results", "CI gives objective pass or fail signals"]
 anti_signals: ["No reliable CI suite exists", "Task needs frequent human decisions during the work"]
 related: ["custom-sandboxed-background-agent", "stop-hook-auto-continue-pattern", "seamless-background-to-foreground-handoff", "agent-sdk-for-programmatic-control", "factory-over-assistant"]
-updated_at: '2026-12-11'
+updated_at: '2026-12-16'
 last_reviewed: '2026-12-11'
 review_verdict: 'changed'
 ---
@@ -68,7 +68,7 @@ sequenceDiagram
 ## Trade-offs
 
 * **Pros:** Better developer focus, lower waiting time, and tighter CI-driven iteration loops.
-* **Cons:** Requires robust task lifecycle management, failure triage logic, and notification discipline.
+* **Cons:** Requires reliable task lifecycle management, failure triage logic, and notification discipline.
 
 ## References
 

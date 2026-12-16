@@ -26,7 +26,7 @@ summary: >-
 signals: ["Migration touches many files that can change independently", "Good test coverage can verify each chunk", "Clear, unambiguous migration rules exist"]
 anti_signals: ["Fewer than about 10 files to migrate", "Files are tightly coupled and need coordinated changes", "Budget cannot cover many parallel agents"]
 related: ["sub-agent-spawning", "llm-map-reduce-pattern", "deterministic-zero-llm-orchestration", "recursive-best-of-n-delegation", "planner-worker-separation-for-long-running-agents"]
-updated_at: '2026-12-12'
+updated_at: '2026-12-16'
 last_reviewed: '2026-12-11'
 review_verdict: 'changed'
 ---
@@ -35,10 +35,10 @@ review_verdict: 'changed'
 
 Large-scale code migrations are time-consuming when done sequentially:
 
-- **Framework upgrades** (e.g., testing library A → testing library B)
+- **Framework upgrades** (for example, testing library A → testing library B)
 - **Lint rule rollouts** across hundreds of files
 - **API migrations** when dependencies change
-- **Code modernization** (e.g., class components → hooks)
+- **Code modernization** (for example, class components → hooks)
 - **Refactoring patterns** across the codebase
 
 Humans doing these manually is tedious; single agents doing them sequentially is slow.
@@ -83,7 +83,7 @@ In Claude Code, start with the command `/batch` for one big mechanical change ac
 ```pseudo
 # Main agent orchestration
 main_agent.prompt = """
-1. Find all files matching pattern (e.g., *.test.js using old framework)
+1. Find all files matching pattern (for example, *.test.js using old framework)
 2. Create todo list with file paths
 3. Divide into batches of 10 files each
 4. For each batch, spawn subagent with instructions:
@@ -112,7 +112,7 @@ for batch in batches:
 **Common migration types:**
 
 - **Lint rule enforcement**: Apply new ESLint/Biome rules across files
-- **Framework migration**: Jest → Vitest, Mocha → Jest, etc.
+- **Framework migration**: Jest → Vitest, Mocha → Jest, and so on.
 - **API updates**: Update to new library versions
 - **Code modernization**: var → const/let, callbacks → async/await
 - **Import path changes**: Relative → absolute paths
