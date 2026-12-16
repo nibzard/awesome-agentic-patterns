@@ -122,6 +122,7 @@ class AgentCircuitBreaker:
    - Return cached/stale results if available
    - Route to an alternative tool (for example, switch search providers)
    - Inform the agent that the tool is unavailable so it can adjust its plan
+   - In Claude Code, a `PreToolUse` hook can block a tool call and show Claude the reason
 4. **Log circuit state changes** for observability
 
 **Integration with agent loops:**

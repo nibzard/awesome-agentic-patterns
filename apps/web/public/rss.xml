@@ -22,6 +22,20 @@
             <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
         </item>
         <item>
+            <title><![CDATA[Action Caching & Replay Pattern]]></title>
+            <description><![CDATA[Records each agent action with XPath and frame metadata so later runs replay it without LLM calls, with LLM fallback when replay fails]]></description>
+            <link>https://agentic-patterns.com/patterns/action-caching-replay</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/action-caching-replay</guid>
+            <category><![CDATA[Reliability & Eval]]></category>
+            <category><![CDATA[caching]]></category>
+            <category><![CDATA[replay]]></category>
+            <category><![CDATA[regression-testing]]></category>
+            <category><![CDATA[cost-reduction]]></category>
+            <category><![CDATA[deterministic]]></category>
+            <category><![CDATA[xpath]]></category>
+            <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
+        <item>
             <title><![CDATA[Action-Selector Pattern]]></title>
             <description><![CDATA[LLM maps user intent to a pre-approved action ID with schema-validated parameters, and tool outputs never return to the selector]]></description>
             <link>https://agentic-patterns.com/patterns/action-selector-pattern</link>
@@ -273,19 +287,6 @@
             <category><![CDATA[sandboxed-build]]></category>
             <category><![CDATA[review-queue]]></category>
             <category><![CDATA[autonomy-boundary]]></category>
-            <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[CLI-Native Agent Orchestration]]></title>
-            <description><![CDATA[Drives agents through their non-interactive CLI mode (claude -p with JSON output and exit codes) so Makefiles, Git hooks, cron jobs, and CI can script and replay agent runs]]></description>
-            <link>https://agentic-patterns.com/patterns/cli-native-agent-orchestration</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/cli-native-agent-orchestration</guid>
-            <category><![CDATA[Tool Use & Environment]]></category>
-            <category><![CDATA[cli]]></category>
-            <category><![CDATA[automation]]></category>
-            <category><![CDATA[local-dev]]></category>
-            <category><![CDATA[headless]]></category>
-            <category><![CDATA[ci]]></category>
             <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
         </item>
     </channel>

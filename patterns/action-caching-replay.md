@@ -9,7 +9,7 @@ tags: [caching, replay, regression-testing, cost-reduction, deterministic, xpath
 summary: "Records each agent action with XPath and frame metadata so later runs replay it without LLM calls, with LLM fallback when replay fails"
 signals: ["Same browser workflow runs many times", "LLM cost or latency per run is too high", "Agent workflows need deterministic regression tests in CI"]
 anti_signals: ["Workflow is not deterministic and changes each run", "Target UI goes through frequent major redesigns"]
-updated_at: "2026-12-14"
+updated_at: "2026-12-16"
 last_reviewed: "2026-12-14"
 review_verdict: "changed"
 ---
@@ -98,9 +98,9 @@ graph TB
     subgraph "First Run (LLM-Powered)"
         A[User Request] --> B[Agent with LLM]
         B --> C[Action 1: Click Login]
-        C --> D[Build Cache Entry #1]
+        C --> D[Cache Entry #1 recorded]
         D --> E[Action 2: Fill Email]
-        E --> F[Build Cache Entry #2]
+        E --> F[Cache Entry #2 recorded]
         F --> G[Complete]
     end
     subgraph "Subsequent Runs (Cache-Powered)"
@@ -181,6 +181,7 @@ it('should login successfully', async () => {
 - **Initial LLM cost**: First run still requires full LLM execution
 - **Storage complexity**: Caches accumulate and need cleanup
 - **Not universal**: Only works for deterministic workflows
+- **Repeated side effects**: A replay runs the recorded actions again, so an action that changed the page the first time changes it again. Do not blindly replay an action whose effect is uncertain; replay only actions that are safe to repeat
 
 **Mitigation strategies:**
 

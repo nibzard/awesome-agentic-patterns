@@ -19,7 +19,7 @@ id: distributed-execution-with-cloud-workers
 summary: "Runs many agent sessions in parallel on cloud workers, each in its own git worktree, with dependency-aware scheduling, merge coordination, and approval gates"
 signals: ["Team-wide migrations, refactors, or framework upgrades touch many files", "Work can be split into parallel units with clear dependencies", "Cloud compute and orchestration infrastructure are available"]
 anti_signals: ["Small tasks that one agent session can finish", "Changes are tightly coupled and would cause constant merge conflicts", "Infrastructure complexity or parallel model cost is not acceptable"]
-updated_at: '2026-12-14'
+updated_at: '2026-12-16'
 last_reviewed: '2026-12-12'
 review_verdict: 'changed'
 ---
@@ -141,8 +141,8 @@ graph TB
 
 **Prerequisites:**
 
-- Git worktree infrastructure
-- Cloud compute resources
+- Git worktrees: Claude Code creates one for each session with the flag `--worktree`
+- Cloud sessions of Claude Code (`claude --cloud`), or other cloud compute resources
 - Task coordination system
 - Merge conflict resolution strategy
 - Team communication channels

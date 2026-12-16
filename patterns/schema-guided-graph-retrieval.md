@@ -103,7 +103,7 @@ The distinctive move is not "use a graph" by itself. It is **reusing one schema 
 - **Evidence Grade:** `high` (peer-reviewed)
 - **Peer review:** the Youtu-GraphRAG paper was accepted at ICLR 2026 (announced in the repository news, January 2026).
 - **Reported results:** the paper's abstract reports moving the Pareto frontier "with up to 90.71% saving of token costs and 16.62% higher accuracy" over state-of-the-art baselines across six benchmarks; the repository tagline quotes 33.6% lower token cost at the frontier.
-- **Most Valuable Findings:** the repository contains concrete implementations of schema-guided decomposition, schema-type-aware retrieval, parallel sub-question execution, and schema evolution during extraction, with news entries through February 2026.
+- **Most Valuable Findings:** the repository contains concrete implementations of schema-guided decomposition, filtering in the knowledge tree, parallel sub-question execution, and schema evolution during extraction, with news entries through February 2026.
 - **Supporting benchmark:** the project publishes AnonyRAG, a fair anonymous dataset built to test retrieval performance against knowledge leakage from LLM or embedding pretraining.
 - **Benchmark provenance:** two of the six benchmarks of the paper come from the team of the paper: the GraphRAG-Bench page lists Junnan Dong, Qian-wen Zhang, Di Yin, Xing Sun, and Xiao Huang among its authors, and the paper proposes the AnonyRAG datasets to prevent knowledge leaking.
 - **Unverified / Unclear:** generality across domains and the exact contribution of each subsystem outside the project's evaluation setup.

@@ -291,9 +291,9 @@ graph TB
     subgraph "First Run (LLM-Powered)"
         A[User Request] --> B[Agent with LLM]
         B --> C[Action 1: Click Login]
-        C --> D[Build Cache Entry #1]
+        C --> D[Cache Entry #1 recorded]
         D --> E[Action 2: Fill Email]
-        E --> F[Build Cache Entry #2]
+        E --> F[Cache Entry #2 recorded]
         F --> G[Complete]
     end
     subgraph "Subsequent Runs (Cache-Powered)"
@@ -374,6 +374,7 @@ it('should login successfully', async () => {
 - **Initial LLM cost**: First run still requires full LLM execution
 - **Storage complexity**: Caches accumulate and need cleanup
 - **Not universal**: Only works for deterministic workflows
+- **Repeated side effects**: A replay runs the recorded actions again, so an action that changed the page the first time changes it again. Do not blindly replay an action whose effect is uncertain; replay only actions that are safe to repeat
 
 **Mitigation strategies:**
 
@@ -667,6 +668,7 @@ class AgentCircuitBreaker:
    - Return cached/stale results if available
    - Route to an alternative tool (for example, switch search providers)
    - Inform the agent that the tool is unavailable so it can adjust its plan
+   - In Claude Code, a `PreToolUse` hook can block a tool call and show Claude the reason
 4. **Log circuit state changes** for observability
 
 **Integration with agent loops:**
@@ -6749,8 +6751,8 @@ graph TB
 
 **Prerequisites:**
 
-- Git worktree infrastructure
-- Cloud compute resources
+- Git worktrees: Claude Code creates one for each session with the flag `--worktree`
+- Cloud sessions of Claude Code (`claude --cloud`), or other cloud compute resources
 - Task coordination system
 - Merge conflict resolution strategy
 - Team communication channels
@@ -9038,7 +9040,7 @@ The list is the acceptance contract for the project, so its content stays as wri
 
 * [Anthropic Engineering: Effective Harnesses for Long-Running Agents](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)
 * [GitHub - github/spec-kit](https://github.com/github/spec-kit) - a toolkit that gives coding agents structured processes and documented outcomes. Its specification is carried through planning, implementation, and convergence
-* [Kiro](https://kiro.dev/) - AWS agentic development platform built around specs turned into requirements, designs, and sequenced tasks
+* [Kiro: Ship quality software](https://kiro.dev/) - a platform of AWS that is built around specs: they capture what you meant before code is written and verify results after
 * [Claude Code hooks reference](https://code.claude.com/docs/en/hooks) - a PreToolUse hook runs before the tool call, and exit code 2 blocks the call
 * Lance Martin (Anthropic), [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (December 8, 2026) — on newer models, emphasis words such as IMPORTANT, MUST, and CRITICAL are a secondary, uncalibrated effort signal
 * Related: [Specification-Driven Agent Development](specification-driven-agent-development.md) — the broader spec-first workflow and continuous spec-to-test CI loop this contract feeds. Distinct from that pattern: it fixes acceptance as an immutable, machine-readable checklist rather than a living spec document.
@@ -17567,7 +17569,7 @@ The distinctive move is not "use a graph" by itself. It is **reusing one schema 
 - **Evidence Grade:** `high` (peer-reviewed)
 - **Peer review:** the Youtu-GraphRAG paper was accepted at ICLR 2026 (announced in the repository news, January 2026).
 - **Reported results:** the paper's abstract reports moving the Pareto frontier "with up to 90.71% saving of token costs and 16.62% higher accuracy" over state-of-the-art baselines across six benchmarks; the repository tagline quotes 33.6% lower token cost at the frontier.
-- **Most Valuable Findings:** the repository contains concrete implementations of schema-guided decomposition, schema-type-aware retrieval, parallel sub-question execution, and schema evolution during extraction, with news entries through February 2026.
+- **Most Valuable Findings:** the repository contains concrete implementations of schema-guided decomposition, filtering in the knowledge tree, parallel sub-question execution, and schema evolution during extraction, with news entries through February 2026.
 - **Supporting benchmark:** the project publishes AnonyRAG, a fair anonymous dataset built to test retrieval performance against knowledge leakage from LLM or embedding pretraining.
 - **Benchmark provenance:** two of the six benchmarks of the paper come from the team of the paper: the GraphRAG-Bench page lists Junnan Dong, Qian-wen Zhang, Di Yin, Xing Sun, and Xiao Huang among its authors, and the paper proposes the AnonyRAG datasets to prevent knowledge leaking.
 - **Unverified / Unclear:** generality across domains and the exact contribution of each subsystem outside the project's evaluation setup.
@@ -20818,7 +20820,7 @@ function validateToolChain(tools: string[]): boolean {
 * Willison's warning that "one MCP mixed all three patterns in a single tool."
 
 - Primary source: [The lethal trifecta for AI agents: private data, untrusted content, and external communication](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/) (Simon Willison, June 16, 2025)
-- [MCP security best practices](https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices) — official Model Context Protocol guidance on least-privilege tool design and attack vectors
+- [MCP security best practices](https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices) — official Model Context Protocol guidance on attacks and on least privilege
 - [OpenClaw](https://github.com/openclaw/openclaw) — open-source agent; its README names "trusted gateway, untrusted execution, policy enforced by code" and says that tools run on the host unless you configure sandboxing; `github.com/clawdbot/clawdbot` opens the same page
 - Beurer-Kellner et al., [Design Patterns for Securing LLM Agents against Prompt Injections](https://arxiv.org/abs/2506.08837) (arXiv:2506.08837, June 2025) — academic catalog of agent security patterns, including capability-based isolation
 - NVIDIA NeMo Guardrails (policy-based enforcement): https://github.com/NVIDIA-NeMo/Guardrails
@@ -22578,7 +22580,7 @@ Use session task-tracking tools (in Claude Code: `TaskCreate`, `TaskGet`, `TaskU
 
 - In that (unverifiable) analysis, task-list use accompanied smoother sessions; this is an observation, not a controlled result
 - It serves as working memory for both agent and user
-- Essential for complex multi-step tasks
+- Helpful for complex multi-step tasks on a model that needs a written plan
 - Less critical for simple, straightforward work
 
 **Current tooling note:** since Claude Code v2.1.268 (Agent SDK v0.3.268), newer models track multi-step work without a written todo list, so todo tools are opt-in (`CLAUDE_CODE_ENABLE_TODO_TOOLS=1`), mainly to render progress for the user; the legacy `TodoWrite` tool remains only as a fallback (`CLAUDE_CODE_ENABLE_TASKS=0`). The underlying practice — externalizing task state for long-horizon work — is still recommended in Anthropic's context engineering guidance.

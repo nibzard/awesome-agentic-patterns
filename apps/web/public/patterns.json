@@ -109,7 +109,7 @@
       "Workflow is not deterministic and changes each run",
       "Target UI goes through frequent major redesigns"
     ],
-    "updated_at": "2026-12-14",
+    "updated_at": "2026-12-16",
     "last_reviewed": "2026-12-14",
     "review_verdict": "changed",
     "excerpt": "\n## Problem\nLLM-based agent execution is expensive (both in costs and latency) and non-deterministic. Running the same workflow multiple times yields different results and incurs repeated LLM costs.\n\n- **Cost explosion**: Every workflow run burns LLM tokens even for identical tasks\n- **Non-determinism**: Same input produces different outputs across runs\n- **No regression testing**: Impossible to verify fixes don't break existing workflows\n- **Slow iteration**: Can't quickly test changes without paying LLM costs\n- **No CI/CD integration**: Automated testing of agent workflows is impractical"
@@ -2624,7 +2624,7 @@
       "Changes are tightly coupled and would cause constant merge conflicts",
       "Infrastructure complexity or parallel model cost is not acceptable"
     ],
-    "updated_at": "2026-12-14",
+    "updated_at": "2026-12-16",
     "last_reviewed": "2026-12-12",
     "review_verdict": "changed",
     "excerpt": "\n## Problem\nSingle-session AI agent execution cannot scale to meet enterprise team demands. Complex projects require multiple simultaneous code changes across different parts of the codebase, but coordinating multiple agents introduces challenges around communication, conflict resolution, merge coordination, and infrastructure management."
@@ -3711,7 +3711,7 @@
       "Problems need several solution approaches merged into one",
       "Early decisions may need revision based on later insights",
       "Reasoning steps have interdependencies that do not fit a chain or tree",
-      "A small, open-source, or older model does the reasoning, and a program can score and merge the partial solutions"
+      "A small, open-source, or older model does the reasoning, and a program can score and merge the partial solutions, as the paper shows on sorting, keyword counting, set operations, and document merging"
     ],
     "anti_signals": [
       "Straightforward problems with a single viable solution path, or branches that never need to recombine",
@@ -8343,7 +8343,7 @@
       "Simple single-step tasks",
       "Tasks that finish in seconds or quick questions"
     ],
-    "updated_at": "2026-12-14",
+    "updated_at": "2026-12-16",
     "last_reviewed": "2026-12-12",
     "review_verdict": "scoped",
     "excerpt": "\n## Problem\nDuring complex multi-step tasks, AI agents lose track of:\n- What tasks are pending, in progress, or completed\n- Which tasks are blocked by dependencies\n- Verification steps that need to run\n- Next actions after context switches\n\nThis leads to redundant work, forgotten tasks, and confused users."
