@@ -15,14 +15,16 @@ tags:
 slug: proactive-agent-state-externalization
 id: proactive-agent-state-externalization
 summary: "Gives agents note templates, completeness checks, and an external memory fallback so self-written notes keep objectives, decisions, and knowledge gaps"
-signals: ["Agent works on multi-hour or multi-session tasks", "Agent already writes its own summary or changelog files", "Main agent must pass state to subagents"]
-anti_signals: ["Short single-session tasks", "Documentation tokens cost more than the continuity they give"]
-updated_at: '2026-10-13'
+signals: ["An older model works on multi-hour or multi-session tasks, and its own notes miss its goal or its gaps", "A later session, a subagent, or a memory system reads the notes that the agent writes", "The main agent must pass state to subagents, or the harness has no built-in memory"]
+anti_signals: ["A frontier model whose own notes already keep its goal and its validated rules", "Short single-session tasks", "Documentation tokens cost more than the continuity they give"]
+updated_at: '2026-12-14'
+last_reviewed: '2026-12-12'
+review_verdict: 'scoped'
 ---
 
 ## Problem
 
-Modern models like Claude Sonnet 4.5 proactively attempt to externalize their state by writing summaries and notes (e.g., `CHANGELOG.md`, `SUMMARY.md`) to the file system without explicit prompting. However:
+A model of 2025, Claude Sonnet 4.5, proactively attempts to externalize its state by writing summaries and notes (for example, `CHANGELOG.md`, `SUMMARY.md`) to the file system without explicit prompting. However:
 
 - Self-generated notes are often incomplete or miss crucial context
 - Models may spend more tokens on documentation than actual problem-solving
@@ -37,7 +39,7 @@ When the harness auto-compacts context (see [Context Window Auto-Compaction](con
 Implement structured approaches to leverage and enhance the model's natural tendency toward state externalization:
 
 **1. Guided Self-Documentation Framework**
-- Provide templates and schemas for agent-generated notes
+- For an older model, provide templates and schemas for agent-generated notes
 - Define minimum information requirements for state preservation
 - Establish validation checkpoints for self-generated summaries
 
@@ -99,6 +101,8 @@ class ProactiveStateManager:
 
 ## How to use it
 
+**Currency (December 2026):** The source of the pattern observed Claude Sonnet 4.5, and Claude Opus 4.5 largely removed the context anxiety on its own. In tests of Anthropic, the notes of Claude Opus 5.5 kept its current goal and next steps, and a fixed rule on what to write lowered the gain of Opus 5 and Opus 4.7. Steering helped older models most: on Claude Sonnet 4.6, a prompt to read the memory files and to test theories nearly doubled the score. On one benchmark, Claude wrote hand-off notes that nothing picked up (an illustrative result), and a wrong note can be trusted in a later session. The pattern earns its cost on an older model, or in a harness with no built-in memory, when a later session, a subagent, or a memory system reads the notes. Sources: [The components of agent memory](https://www.anthropic.com/research/components-of-agent-memory) (2026-11-06); [Harness design for long-running apps](https://www.anthropic.com/engineering/harness-design-long-running-apps) (2026-03-24); [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (2026-12-08); [Rebuilding Devin for Claude Sonnet 4.5: Lessons and Challenges](https://cognition.com/blog/devin-sonnet-4-5-lessons-and-challenges) (2025-09-29).
+
 Best applied in scenarios where agents work on extended tasks:
 
 - **Long-Running Development Sessions**: Multi-hour coding projects requiring state continuity
@@ -114,7 +118,7 @@ Monitor self-documentation quality and supplement with external memory systems w
 
 ## References
 
-* [Cognition AI: Devin & Claude Sonnet 4.5 - Lessons and Challenges](https://cognition.com/blog/devin-sonnet-4-5-lessons-and-challenges) (September 2025)
+* [Rebuilding Devin for Claude Sonnet 4.5: Lessons and Challenges](https://cognition.com/blog/devin-sonnet-4-5-lessons-and-challenges) (September 2025)
 * Related: [Filesystem-Based Agent State](filesystem-based-agent-state.md) — the deliberate, workflow-level counterpart that checkpoints state on purpose rather than reacting to context pressure
 * Related: [Context Window Auto-Compaction](context-window-auto-compaction.md) — the harness mechanism that changes when this behavior triggers
 * Related: [Episodic Memory Retrieval & Injection](episodic-memory-retrieval-injection.md)

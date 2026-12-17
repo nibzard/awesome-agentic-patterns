@@ -1,15 +1,17 @@
 ---
 title: Workspace-Native Multi-Agent Orchestration
-status: emerging
+status: proposed
 authors: ["John Xie (@johnxie)"]
 based_on: ["Taskade AI Agents (example implementation; John Xie is Taskade's co-founder and CEO)"]
 category: "Orchestration & Control"
-source: "https://doi.org/10.1145/6499.6503"
+source: "https://ojs.aaai.org/aimagazine/index.php/aimagazine/article/view/537"
 tags: [multi-agent, orchestration, workflow-automation, workspace, mcp, knowledge-base, persistent-memory, integrations, collaboration]
 summary: "Runs agents inside the team's workspace platform so they share its memory, knowledge sources, event triggers, and integrations with humans"
 signals: ["Agent tooling is separate from where the team works", "Non-engineers need to create and version agents", "Multi-agent workflows need shared context and event triggers"]
 anti_signals: ["Team cannot accept coupling to one workspace platform", "Workflows need custom agent code the platform cannot run"]
-updated_at: "2026-10-13"
+updated_at: "2026-12-15"
+last_reviewed: "2026-12-15"
+review_verdict: "changed"
 ---
 
 ## Problem
@@ -49,11 +51,13 @@ graph TD
 
 ## How to use it
 
+**Currency (December 2026):** The integration surface of this pattern is now a default of the two workspace platforms that the review read, and the vendor of the example implementation hosts its own MCP (Model Context Protocol) server. Google Workspace made its hosted MCP servers generally available on 2026-11-24, and from 2027-02-01 agents must reach Workspace data through them or through the Workspace CLI. Microsoft writes that MCP is the default way agents reach tools and data, and that this reach is the attack surface; Google puts policy checks and human confirmation in the request path. No page that the review read measures this pattern on a named model, and the example page of the vendor gives no result on a named model. The pattern earns its cost when the team accepts the coupling to one platform, starts with one agent and one use-case, and keeps the controls of the platform on every agent call. Sources: [Simplifying agent access while keeping organizations in control: MCP servers, CLI, standardized usage tiers, and admin policies](https://workspaceupdates.googleblog.com/2026/11/mcp-servers-cli-standardized-usage-tiers-now-available.html) (2026-11-24); [Built for trust and control: Powering the next wave of AI agents across Google Workspace and Google Cloud](https://cloud.google.com/blog/products/identity-security/deploying-agents-safely-in-your-enterprise) (2026-11-25); [The state of MCP security in 2026](https://techcommunity.microsoft.com/blog/microsoft-security-blog/the-state-of-mcp-security-in-2026/4531327) (2026-06-26).
+
 - Start with one use-case, then scale to more complex agent handoffs.
 - Define a clear contract per agent (scope, outputs, allowed tools).
 - Use shared memory sources and update them programmatically when workflows complete.
 - Keep trigger graph small at first; expand to chained agents only where dependencies are clear.
-- Prefer protocol-based integrations so alternate agent runtimes can consume the same workspace actions.
+- Use the protocol servers that the workspace platform hosts, so alternate agent runtimes consume the same workspace actions without custom integration code. Turn on the admin policies, the confirmations for sensitive actions, and the audit logs of the platform for that traffic.
 
 ## Trade-offs
 
@@ -74,6 +78,6 @@ graph TD
 - Example implementation (vendor pages): [Taskade AI Agents](https://taskade.com/agents), [Taskade MCP Server](https://github.com/taskade/mcp)
 - [Model Context Protocol](https://modelcontextprotocol.io) — open standard for the standardized integration surface above
 - [Anthropic: Introducing the Model Context Protocol](https://www.anthropic.com/news/model-context-protocol)
-- Nii, H. P. (1986). [Blackboard Systems: A Survey](https://doi.org/10.1145/6499.6503). AI Magazine.
-- Gelernter, D. (1985). [Generative Communication in Linda](https://doi.org/10.1145/2166.2168). ACM TOPLAS.
+- Nii, H. P. (1986). [Blackboard Systems: The Blackboard Model of Problem Solving and the Evolution of Blackboard Architectures](https://ojs.aaai.org/aimagazine/index.php/aimagazine/article/view/537). AI Magazine, 7(2) (DOI: 10.1609/aimag.v7i2.537).
+- Gelernter, D. (1985). [Generative Communication in Linda](https://doi.org/10.1145/2363.2433). ACM TOPLAS.
 - Related patterns: [Board-Mediated Async Inter-Agent Coordination](board-mediated-inter-agent-coordination.md) coordinates agents with each other through a shared board, while this pattern embeds agents in the human team workspace so people and agents share the same memory, triggers, and integrations.

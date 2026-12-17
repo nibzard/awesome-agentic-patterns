@@ -2,7 +2,7 @@
 title: "Evidence-Layered Evaluation for Interactive Agents"
 status: emerging
 authors: ["Yuxuan Zhang (@reacher-z)"]
-based_on: ["BrowserGym contributors", "WebArena contributors"]
+based_on: ["WebArena contributors"]
 category: "Reliability & Eval"
 source: "https://github.com/TIGER-AI-Lab/ClawBench"
 tags: [evaluation, browser-agents, computer-use, reproducibility, observability]
@@ -11,8 +11,9 @@ signals: ["Browser or desktop agents fail for causes a single pass/fail score hi
 anti_signals: ["Tasks with deterministic outputs that one assertion fully verifies", "Storage and instrumentation overhead is not acceptable", "Network and message logs would capture sensitive data you cannot retain"]
 evidence_grade: medium
 evidence_snapshot: "Separating outcome checks from execution traces makes interactive-agent failures easier to diagnose; the general trade-off is additional storage and instrumentation."
-last_updated: "2026-07-28"
-updated_at: "2026-08-21"
+updated_at: "2026-12-16"
+last_reviewed: "2026-12-15"
+review_verdict: "confirmed"
 ---
 
 ## Problem
@@ -57,6 +58,6 @@ The layers should be timestamped and correlated by run ID. Collectors may be dis
 
 ## References
 
-- [ClawBench](https://github.com/TIGER-AI-Lab/ClawBench) — an example implementation of layered evidence capture for live-web agent evaluation (contributor-maintained; cited as an implementation, not as a normative standard).
+- [ClawBench](https://github.com/TIGER-AI-Lab/ClawBench) — an example implementation of layered evidence capture for live-web agent evaluation (contributor-maintained; published in Findings of EMNLP 2026; cited as an implementation, not as a normative standard).
 - [BrowserGym](https://github.com/ServiceNow/BrowserGym) — web-agent environments and evaluation tooling.
 - [WebArena](https://github.com/web-arena-x/webarena) — realistic web environments for autonomous-agent evaluation.

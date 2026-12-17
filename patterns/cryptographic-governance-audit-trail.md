@@ -7,9 +7,11 @@ category: "Security & Safety"
 source: "https://github.com/jagmarques/asqav-sdk"
 tags: [governance, audit-trail, compliance, cryptographic-signing, policy-enforcement, eu-ai-act, owasp]
 summary: "Middleware checks each tool call against a policy file, then signs a receipt of the action with ML-DSA and appends it to a tamper-evident chain"
-signals: ["Regulated environment such as finance, healthcare, or EU AI Act", "You must prove what an agent did and whether it stayed within policy", "Agent framework supports tool-calling middleware"]
-anti_signals: ["Per-call signing latency is not acceptable", "You cannot manage signing keys or store receipts that grow with activity"]
-updated_at: "2026-10-13"
+signals: ["Regulated environment such as finance, healthcare, or EU AI Act, where a party outside your team must verify what an agent did", "You must prove what an agent did and whether it stayed within policy", "A signer or receipt issuer can run outside the reach of the agent, on another OS user or host", "The integration of the framework can block a call before it runs, when the policy check must come before execution"]
+anti_signals: ["Per-call signing latency is not acceptable", "You cannot manage signing keys or store receipts that grow with activity", "The agent can reach the signing key, or the signer runs under the account of the agent, because the chain then proves nothing against the agent"]
+updated_at: "2026-12-16"
+last_reviewed: "2026-12-15"
+review_verdict: "scoped"
 ---
 
 ## Problem
@@ -30,20 +32,22 @@ The governance layer operates as middleware that wraps the agent tool-calling in
 
 - **Evidence Grade:** medium
 - **Most Valuable Findings:**
-  - SCITT architecture (IETF RFC 9334) validates the append-only signed receipt pattern for supply chain integrity
-  - OWASP's Agentic AI Threats and Mitigations guide (February 2025) covers logging and traceability as part of agent security hygiene, though neither it nor the OWASP Top 10 for Agentic Applications (ASI01-ASI10) lists lack of an audit trail as a named top vulnerability
+  - SCITT architecture (IETF RFC 9943, June 2026) defines signed statements in an append-only transparency ledger for supply chain integrity; RFC 9334 is the remote attestation (RATS) architecture, and Internet-Drafts of 2026 profile SCITT for AI-agent action receipts
+  - OWASP's Agentic AI Threats and Mitigations guide (Version 1.1, December 2025) names "Repudiation & Untraceability" as threat T8 and asks for cryptographically signed and immutable logs, though the OWASP Top 10 for Agentic Applications (ASI01-ASI10) does not list the lack of an audit trail as a named vulnerability
 - **Unverified / Unclear:** Long-term storage and verification overhead at scale needs more production data
 
 ## How to use it
 
-- Apply to any agent framework that supports tool-calling middleware (LangChain, CrewAI, MCP, etc.)
+**Currency (December 2026):** The pattern names no model, and its mechanism does not depend on one. The reference SDK signs cloud receipts on its server and local receipts with Ed25519 or ES256, and says that only 8 of its 29 integrations can stop an action: the others sign after the fact. Tracekit signs each call, decision, and result through a signer that the agent cannot reach, and says that a verified run proves that the record is intact, not that a result is true. An Internet-Draft of August 2026 profiles SCITT for AI-agent action receipts and makes the same narrow claim. The pattern earns its cost when a party outside your team must verify what an agent did, the signer runs outside the agent's reach, and the integration can block a call before it runs. Sources: [jagmarques/asqav-sdk](https://github.com/jagmarques/asqav-sdk) (date not shown); [Cygnux-Labs/Tracekit](https://github.com/Cygnux-Labs/Tracekit) (date not shown); [A SCITT Profile for AI-Agent Action Receipts](https://datatracker.ietf.org/doc/html/draft-noa-scitt-ai-agent-receipt-01) (date not shown).
+
+- Apply the middleware only to an integration whose hook can block a call before it runs. The reference SDK rates each integration by coverage: a hook of the harness such as Claude Code can block, a callback of CrewAI blocks with `fail_closed` on, and a callback of LangChain or LlamaIndex only observes, so the SDK signs after the fact
 - Define policies in YAML specifying which tools are allowed, rate limits, and data access rules
 - Store signed receipts locally or export to a compliance system
 - Use for EU AI Act Article 12 (record-keeping) and SOC2 audit evidence
 
 ## Trade-offs
 
-- **Pros:** Tamper-evident audit trail, policy enforcement before execution, quantum-safe signatures, framework-agnostic
+- **Pros:** Tamper-evident audit trail, policy enforcement before execution, quantum-safe signatures, works with 29 integrations
 - **Cons:** Adds latency to each tool call (signing overhead), requires key management, receipt storage grows linearly with agent activity
 
 ## References

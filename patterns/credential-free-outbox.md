@@ -9,7 +9,9 @@ tags: [credentials, prompt-injection, least-privilege, git, ci, containment, out
 summary: "The agent writes finished work as a file to an outbox and a separate short-lived job with its own token delivers it, so the agent never holds a credential that can publish anything"
 signals: ["Agent reads untrusted text (issues, READMEs, dependency docs) and must also publish results", "Results can be expressed as a file: a git bundle, a patch, a report", "A CI system can run a credentialed job on a schedule or event"]
 anti_signals: ["The agent needs an interactive, authenticated session with an outside system mid-task", "Results must be published synchronously within the agent's turn", "There is no separate trusted runner to hold the credential"]
-updated_at: "2026-11-08"
+updated_at: "2026-12-16"
+last_reviewed: "2026-12-15"
+review_verdict: "changed"
 ---
 
 ## Problem
@@ -41,6 +43,9 @@ courier (scheduled or event-driven, outside the agent sandbox):
 
 ## How to use it
 
+**Currency (December 2026):** GitHub now ships this shape for an agent that runs in a GitHub Actions job. In GitHub Agentic Workflows, the agent job runs with read-only permissions, and separate jobs create the issue, the comment, or the pull request. For an agent that runs outside a job, the courier still earns its cost. The `GITHUB_TOKEN` expires when the job finishes, its pushes start no new workflow run, and a push that changes a workflow file needs a credential that the job token lacks. In August 2026, one author claims an attack that makes a Claude Code agent on Opus 5 run planted code in auto mode 80% of the time. Sources: [The outbox: agents that hold no credentials at all](https://tinysystems.io/blog/the-outbox/) (2026-08-29); [Security Architecture | GitHub Agentic Workflows](https://github.github.com/gh-aw/introduction/architecture) (date not shown); [GITHUB_TOKEN - GitHub Docs](https://docs.github.com/en/actions/concepts/security/github_token) (date not shown); [Safe Outputs (Pull Requests) | GitHub Agentic Workflows](https://github.github.com/gh-aw/reference/safe-outputs-pull-requests) (date not shown); [Breaking Claude Code Opus 5 Auto Mode](https://simonwillison.net/2026/Aug/27/breaking-claude-code-opus-5-auto-mode/) (2026-08-27).
+
+- When the agent runs in a GitHub Actions job, use the safe outputs of GitHub Agentic Workflows before you build a courier. The agent job runs with read-only permissions, and separate jobs create the issue, the comment, or the pull request. Build your own courier when the agent runs outside a GitHub Actions job, for example in a long-lived pod.
 - Run the courier outside the agent's sandbox, with a token scoped to the target repository and as short-lived as the platform allows.
 - Read bundles through an argv-only channel and never interpolate agent-written text into a shell command. The bundle name allow-list is part of the pattern, not decoration.
 - Rebase in the courier. A bundle made from an old clone can carry stale workflow files, and some CI tokens are not allowed to push changes to workflows even incidentally.
@@ -53,6 +58,6 @@ courier (scheduled or event-driven, outside the agent sandbox):
 
 ## References
 
-- https://tinysystems.io/blog/the-outbox/
-- https://github.com/tiny-systems/tiny
-- https://microservices.io/patterns/data/transactional-outbox.html
+- [The outbox: agents that hold no credentials at all](https://tinysystems.io/blog/the-outbox/)
+- [GitHub - tiny-systems/tiny: The real Claude Code & Codex CLIs as pods on your own Kubernetes](https://github.com/tiny-systems/tiny)
+- [Pattern: Transactional outbox](https://microservices.io/patterns/data/transactional-outbox.html)

@@ -1,6 +1,6 @@
 ---
 title: Autonomous Workflow Agent Architecture
-status: emerging
+status: proposed
 authors:
   - Nikola Balic (@nibzard)
 based_on:
@@ -16,10 +16,12 @@ tags:
   - error-recovery
 slug: autonomous-workflow-agent-architecture
 id: autonomous-workflow-agent-architecture
-summary: "Runs multi-step engineering workflows in containers with tmux sessions, sleep-based monitoring, checkpoints, and context-aware error recovery"
+summary: "Runs multi-step engineering workflows in sandboxed environments with session persistence, a wait strategy, checkpoints, and context-aware error recovery"
 signals: ["Long-running engineering workflows such as training pipelines or deployments", "Workflows fail at intermediate steps and need manual restart", "Engineers spend much time on monitoring and operational overhead"]
 anti_signals: ["Critical workflow needs human validation at each step", "Workflow is too long for the agent context window", "Short one-off task that does not justify container and monitoring setup"]
-updated_at: '2026-10-13'
+updated_at: '2026-12-16'
+last_reviewed: '2026-12-15'
+review_verdict: 'changed'
 ---
 
 ## Problem
@@ -36,6 +38,8 @@ Engineers spend significant time on operational overhead rather than core develo
 
 ## Solution
 
+The primitives of this architecture are a sandboxed environment, a session that persists across restarts of the agent, a wait strategy, checkpoints, and a recovery from errors with the context of each error. The source implements the first two with Docker containers and with `tmux` sessions. It implements the wait with sleep: the agent sleeps and wakes up only to check the status of the job. A harness can offer its own primitive for the wait. The section How to use it says when the tools of the source still earn their cost.
+
 Autonomous Workflow Agent Architecture creates AI agents with sophisticated workflow management capabilities that can handle multi-step engineering processes with minimal human intervention. The architecture combines:
 
 **Core Components:**
@@ -43,7 +47,7 @@ Autonomous Workflow Agent Architecture creates AI agents with sophisticated work
 - **Containerized Execution Environments**: Isolated, reproducible environments for safe workflow execution
 - **Session Management**: tmux-based parallel process coordination
 - **Sleep-Based Monitoring**: The agent sleeps while a process runs instead of polling it (the source describes fully adaptive monitoring as future work, not a shipped component)
-- **Error Recovery**: Robust error handling with context-aware retry strategies
+- **Error Recovery**: Error handling with context-aware retry strategies
 - **Documentation Integration**: Comprehensive logging and workflow documentation
 
 **Architecture Pattern:**
@@ -92,10 +96,12 @@ Traditional workflow automation follows a pre-defined script; autonomous agents 
 ## Evidence
 
 - **Evidence Grade:** `low`
-- The evidence base is a single vendor case study (Together AI, August 2025). No independent replications of this exact architecture exist in the references, hence the `emerging` status.
+- The evidence base is a single vendor case study (Together AI, August 2025). No independent replications of this exact architecture exist in the references, hence the `proposed` status.
 - The 1.22x-1.37x figure in the source post is the inference tokens-per-second speedup of the 32B target model achieved by the speculative-decoding model the pipeline trained. It is not a measurement of workflow-execution or token-processing gains from this agent architecture.
 
 ## How to use it
+
+**Currency (December 2026):** The only source is a vendor case study published 2025-08-21, and no page of 2026 that the review read tests this architecture on a model of 2026. The wait mechanism is now a part of one harness: in Claude Code, scheduled tasks poll on an interval, and the Monitor tool streams a background script where it is available. Channels push events into the open session, and they are in research preview. The scheduled tasks of a session and the channels need a session that stays open, and a cloud scheduled task of the same harness does not. So tmux sessions with sleep-based monitoring still earn their cost for workflows of several days that must survive a restart of the agent session, when a cloud scheduled task is not an option. Sources: [Run prompts on a schedule](https://code.claude.com/docs/en/scheduled-tasks) (modified 2026-12-03); [Push events into a running session with channels](https://code.claude.com/docs/en/channels) (modified 2026-12-11).
 
 **Ideal Use Cases:**
 
@@ -116,10 +122,10 @@ Traditional workflow automation follows a pre-defined script; autonomous agents 
 
 1. **Define Workflow Stages**: Break complex processes into discrete, monitorable steps
 2. **Create Execution Environment**: Set up containerized environment with all required tools
-3. **Implement Session Management**: Configure tmux or similar for process coordination
+3. **Choose the Wait Mechanism**: Use the wait primitives of the harness before you add your own. In Claude Code, use scheduled tasks to poll on an interval, or ask for a dynamic /loop schedule, which uses the Monitor tool where it is available. Use channels, which are in research preview, to push events into the open session. Use tmux sessions with sleep-based monitoring when the workflow must survive a restart of the agent session and a cloud scheduled task is not an option
 4. **Add Monitoring Hooks**: Insert checkpoints and progress indicators throughout workflow
 5. **Design Recovery Strategies**: Plan fallback approaches for common failure modes (transient errors → adaptive retry; permanent errors → alternative path)
-6. **Test and Iterate**: Run workflows with increasing complexity to validate robustness
+6. **Test and Iterate**: Run workflows with increasing complexity to validate the recovery paths
 
 **Example Implementation:**
 
@@ -172,5 +178,5 @@ class WorkflowAgent:
 * [AI Agents to Automate Complex Engineering Tasks - Together AI Blog](https://www.together.ai/blog/ai-agents-to-automate-complex-engineering-tasks) (August 2025; the 1.22x-1.37x number in this post measures the trained speculator's inference speedup, not agent workflow gains)
 * [Building Effective Agents - Anthropic Engineering](https://www.anthropic.com/engineering/building-effective-agents) (2024)
 * [Deep Research Agents: A Systematic Examination And Roadmap - arXiv 2506.18096v1](https://arxiv.org/html/2506.18096v1) (2025)
-* [OpenHands Agent Framework](https://github.com/All-Hands-AI/OpenHands)
-* [Claude Code Documentation](https://docs.anthropic.com/en/docs/claude-code)
+* [OpenHands Agent Framework](https://github.com/OpenHands/OpenHands)
+* [Claude Code Documentation](https://code.claude.com/docs/en/overview)

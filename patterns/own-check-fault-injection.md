@@ -20,7 +20,6 @@ summary: >-
   Plant a controlled fault inside a running agent pipeline and score whether the
   pipeline's own checks emit a detection act, keeping detected, reacted and
   recovered as separate verdicts.
-maturity: early
 complexity: medium
 effort: days
 impact: high
@@ -33,7 +32,7 @@ anti_signals:
   - You only need capability benchmarking, not reliability under injected failure
 prerequisites:
   - A deterministic pass criterion for the task, so a no-fault baseline can be established
-  - Trace or event capture at the seam where each check runs
+  - Trace or event capture at the point where each check runs
 tools:
   - eval-harness
   - tracing
@@ -41,7 +40,9 @@ domains:
   - ops
   - coding
   - research
-updated_at: "2026-08-21"
+updated_at: "2026-12-16"
+last_reviewed: "2026-12-15"
+review_verdict: "confirmed"
 ---
 
 ## Problem
@@ -114,7 +115,7 @@ Useful operator families, all of which occur naturally in production:
    events, in your framework, mean "a check fired"? Write them down. If a documented
    surface turns out not to exist, strike it publicly rather than quietly.
 3. **Baseline first.** Run the task clean, several seeds, and keep only cells that pass.
-4. **Inject one fault per run** at a defined seam, and verify it landed.
+4. **Inject one fault per run** at a defined point, and verify it landed.
 5. **Score the three axes separately** and publish the recovery-without-detection rate. It
    is usually the number that changes minds.
 6. **If detection is low, test whether it is a protocol gap before assuming a capability
@@ -154,8 +155,9 @@ rewritten away; format requirements do not.
 
 ## Evidence
 
-Applied across three production frameworks (LangGraph, CrewAI, AutoGen/Magentic-One) over
-900 injected faults, median own-check detection was **16.7%**, and recovery without
+In July 2026, with one pipeline model (gpt-5.6-terra) at pinned framework versions, applied
+across three production frameworks (LangGraph, CrewAI, AutoGen/Magentic-One) on injected
+faults, median own-check detection was **16.7%**, and recovery without
 detection was the single most common outcome in **every** configuration at 51–61% of valid
 faults. Best-documented guardrail configurations did not materially outperform defaults.
 Adding the anomaly-first reporting requirement to the same 825 paired cells raised the

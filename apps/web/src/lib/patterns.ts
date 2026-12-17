@@ -91,6 +91,8 @@ async function loadAllPatterns(): Promise<PatternEntry[]> {
       tools: Array.isArray(data.tools) ? (data.tools as string[]) : undefined,
       domains: Array.isArray(data.domains) ? (data.domains as string[]) : undefined,
       updated_at: data.updated_at as string | undefined,
+      last_reviewed: data.last_reviewed as string | undefined,
+      review_verdict: data.review_verdict as string | undefined,
       body,
     });
   }
@@ -135,7 +137,7 @@ export async function getPatternsByTag(tag: string): Promise<PatternEntry[]> {
  */
 export async function getRelatedPatterns(patternIds: string[]): Promise<PatternEntry[]> {
   const patterns = await getAllPatterns();
-  return patterns.filter((p) => patternIds.includes(p.id));
+  return patterns.filter((p) => patternIds.includes(p.id) || patternIds.includes(p.slug));
 }
 
 /**
@@ -143,7 +145,7 @@ export async function getRelatedPatterns(patternIds: string[]): Promise<PatternE
  */
 export async function getAntiPatterns(patternIds: string[]): Promise<PatternEntry[]> {
   const patterns = await getAllPatterns();
-  return patterns.filter((p) => patternIds.includes(p.id));
+  return patterns.filter((p) => patternIds.includes(p.id) || patternIds.includes(p.slug));
 }
 
 /**
@@ -351,6 +353,8 @@ export interface PatternEntry {
   tools?: string[];
   domains?: string[];
   updated_at?: string;
+  last_reviewed?: string;
+  review_verdict?: string;
   body: string;
 }
 

@@ -19,7 +19,9 @@ id: distributed-execution-with-cloud-workers
 summary: "Runs many agent sessions in parallel on cloud workers, each in its own git worktree, with dependency-aware scheduling, merge coordination, and approval gates"
 signals: ["Team-wide migrations, refactors, or framework upgrades touch many files", "Work can be split into parallel units with clear dependencies", "Cloud compute and orchestration infrastructure are available"]
 anti_signals: ["Small tasks that one agent session can finish", "Changes are tightly coupled and would cause constant merge conflicts", "Infrastructure complexity or parallel model cost is not acceptable"]
-updated_at: '2026-10-13'
+updated_at: '2026-12-16'
+last_reviewed: '2026-12-12'
+review_verdict: 'changed'
 ---
 
 ## Problem
@@ -104,6 +106,8 @@ graph TB
 
 ## How to use it
 
+**Currency (December 2026):** The worktree for each session and the cloud worker are now features of the agent platforms, so a team does not build them. Claude Code has the flag `--worktree`, cloud sessions that start with `claude --cloud`, and dynamic workflows that run many subagents from a script. The Agents API of OpenAI delegates subtasks to subagents that work in parallel, and a sandbox of OpenAI is one option for the environment of the agent. One run of 1,000 agents on an early version of Claude Fable 5.2 gave each agent a sandbox on its own virtual machine, because one shared machine hit its limits at about 100 agents. The scheduling of dependent tasks and the order of the merges stay with your team, so add a coordinator only for work that splits into independent units. Sources: [Run parallel sessions with worktrees](https://code.claude.com/docs/en/worktrees) (modified 2026-12-11); [Claude Code in the cloud](https://code.claude.com/docs/en/claude-code-on-the-web) (modified 2026-12-11); [Orchestrate subagents at scale with dynamic workflows](https://code.claude.com/docs/en/workflows) (modified 2026-12-11); [Introducing the Agents API](https://openai.com/index/introducing-the-agents-api) (2026-09-10); [Safely scaling multi-agent teams with Claude Fable 5.2](https://claude.dev/blog/safely-scaling-multi-agent-teams-with-fable-5-2) (2026-11-09).
+
 **When to apply:**
 
 - Team-wide code migrations or refactoring
@@ -112,7 +116,7 @@ graph TB
 - Framework upgrades affecting many files
 - Organizations with high AI agent adoption
 
-**Example workflow (HumanLayer's CodeLayer):**
+**Example workflow (the design of this pattern):**
 
 1. **Task decomposition:**
    - Break project into parallelizable units
@@ -120,8 +124,9 @@ graph TB
    - Define dependencies and ordering constraints
 
 2. **Worker deployment:**
-   - Provision cloud workers (AWS, GCP, etc.)
-   - Initialize git worktrees for each worker
+   - Start each session in its own git worktree with the flag `--worktree`: `claude -w feature-auth` starts a session in a new worktree
+   - Start a session on a cloud worker with `claude --cloud` and a task description; each command starts one session that runs on its own
+   - Give each agent its own sandbox or worker when the team is large: at Anthropic, a shared machine hit its limits at about 100 agents
    - Configure agent sessions with task contexts
 
 3. **Parallel execution:**
@@ -136,8 +141,8 @@ graph TB
 
 **Prerequisites:**
 
-- Git worktree infrastructure
-- Cloud compute resources
+- Git worktrees: Claude Code creates one for each session with the flag `--worktree`
+- Cloud sessions of Claude Code (`claude --cloud`), or other cloud compute resources
 - Task coordination system
 - Merge conflict resolution strategy
 - Team communication channels
@@ -167,7 +172,7 @@ Extends [Sub-Agent Spawning](sub-agent-spawning.md) and [Swarm Migration Pattern
 
 ## References
 
-- [Building Companies with Claude Code](https://claude.com/blog/building-companies-with-claude-code) - HumanLayer's CodeLayer enables "teams run multiple Claude agent sessions in parallel"
+- [How three YC startups built their companies with Claude Code](https://claude.com/blog/building-companies-with-claude-code) - HumanLayer's CodeLayer enables "teams run multiple Claude agent sessions in parallel"
 - [HumanLayer](https://www.humanlayer.dev) - human-in-the-loop agent coordination (the former docs.humanlayer.dev subdomain serves an expired TLS certificate; use the apex domain)
 - [Claude Code CLI reference](https://code.claude.com/docs/en/cli-reference) - native parallel sessions via the `--worktree` flag, which starts Claude in an isolated git worktree per session
 - [Introducing the Agents API](https://openai.com/index/introducing-the-agents-api) - OpenAI, Sep 2026: managed cloud agents with long-running sessions for parallel work

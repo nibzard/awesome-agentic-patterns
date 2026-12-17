@@ -7,18 +7,20 @@ category: Orchestration & Control
 source: "https://engineering.ramp.com/post/why-we-built-our-background-agent"
 tags: [background-agent, sandboxed, model-agnostic, real-time, websocket, custom-infra, iterative]
 summary: "Builds an in-house background coding agent that runs in sandboxed dev environments, streams progress over WebSocket, and iterates on compiler and test feedback"
-signals: ["Off-the-shelf agents cannot integrate with internal tools, private repos, or workflows", "You need model-agnostic infrastructure to switch providers", "Developers need real-time visibility into agent progress"]
-anti_signals: ["Off-the-shelf agents already cover your generic tasks", "No devops capacity to build and maintain sandbox and WebSocket infrastructure"]
-updated_at: "2026-10-13"
+signals: ["A vendor agent on a runner that you operate, or its SDK in your service, still cannot reach your internal tools or workflows", "You need to switch between model vendors, which the agent SDK of one vendor does not offer", "You need a real-time progress view and feedback loops of your own, not those of the vendor"]
+anti_signals: ["A vendor agent on your own infrastructure, or its SDK in your service, already covers your tasks", "No devops capacity to build and maintain sandbox and streaming infrastructure", "You need only a sandbox for shell commands, which the vendor harness already includes"]
+updated_at: "2026-12-16"
+last_reviewed: "2026-12-15"
+review_verdict: "scoped"
 ---
 
 ## Problem
 
-Off-the-shelf coding agents (e.g., Devin, Claude Code, Cursor) are either:
+Off-the-shelf coding agents (for example, Devin, Claude Code, Cursor) are either:
 
 - **Too generic** - Not deeply integrated with company-specific dev environments, tools, and workflows
 - **Vendor-locked** - Tightly coupled to one model provider, limiting flexibility and creating dependency
-- **Limited context** - Cannot access internal infrastructure, private repos, or company-specific tooling
+- **Limited context** - Cannot access internal infrastructure, private repos, or company-specific tooling, unless you run the agent on your own infrastructure or embed its loop in your service
 
 Companies need coding agents that:
 
@@ -37,7 +39,7 @@ Build a **custom background agent** that runs in a sandboxed environment identic
 - Isolated from production but mirroring development setup
 
 **2. Real-Time Communication Layer**
-- WebSocket connection streams stdout/stderr to client
+- WebSocket connection streams the output of the agent to the client in real time
 - User sees agent progress in real-time (not polling)
 - Two-way communication for prompts and status updates
 
@@ -81,15 +83,15 @@ flowchart TD
     Svc -->|"Spin up sandbox"| Sandbox
     Sandbox <-->|"Read/Write Files"| VCS
 
-    loop Iterative Refinement
-        Sandbox -->|"Compiler/Linter/Test Feedback"| Sandbox
-    end
+    Sandbox -->|"Iterate on compiler/linter/test feedback"| Sandbox
 
     Sandbox -->|"Final PR/Result"| Svc
     Svc -->|"Notification"| UI
 ```
 
 ## How to use it
+
+**Currency (December 2026):** Most of the parts that this pattern tells you to build are now options of the vendor harness, and no page that the review read measures a custom build against them on a named model. Claude Code runs cloud sessions on infrastructure that you operate through self-hosted environments, which are in public beta and off by default. Its Agent SDK embeds the same agent loop in a Python or TypeScript service, and Managed Agents run the loop in an Anthropic-managed cloud sandbox or a self-hosted sandbox. The Bash sandbox of Claude Code is off until you turn it on and is not a security boundary, so a sandbox of your own still earns its cost when you need that boundary. The Agent SDK of Anthropic names no other model provider on its overview page, so a path to switch between vendors still needs your own abstraction. Sources: [Self-hosted environments](https://code.claude.com/docs/en/self-hosted-environments) (modified 2026-11-12); [Agent SDK overview](https://platform.claude.com/docs/en/api/agent-sdk/overview) (modified 2026-12-02); [Bash sandboxing overview](https://code.claude.com/docs/en/sandboxing) (modified 2026-12-14).
 
 **Architecture Components:**
 - **Sandbox provider**: Modal, sprites.dev, or custom container orchestration
@@ -112,10 +114,10 @@ flowchart TD
 
 **Why Custom vs. Off-the-Shelf:**
 - Off-the-shelf agents (Devin, Cursor) work great for generic tasks
-- But they can't deeply integrate with your company's specific infrastructure
+- But by default they cannot deeply integrate with your company's specific infrastructure, unless you run them on your own infrastructure or embed their loop in your service
 - Building custom lets you optimize for your workflows, tools, and security requirements
 
-**When off-the-shelf suffices (2026 update):** the integration gap has narrowed. Claude Code now supports self-hosted environments and cloud sessions on company infrastructure (`--environment ccpool_...`), and agent SDKs let you embed the agent loop in your own service. Before building, check whether a vendor agent plus your own runner gives you the sandbox control and internal access you need; build custom when you also need real-time streaming UX, model-agnostic switching, and bespoke feedback loops.
+**When off-the-shelf suffices:** before you build, check whether a vendor agent on a runner that you operate gives you the sandbox control and the internal access that you need. Build custom when you also need a real-time progress view of your own, switching between model vendors, and feedback loops of your own.
 
 **Sourced adoption evidence:** Ramp reports that roughly 30% of all pull requests merged to their frontend and backend repos are written by their in-house agent Inspect.
 

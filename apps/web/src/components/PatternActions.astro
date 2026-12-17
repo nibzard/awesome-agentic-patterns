@@ -1,5 +1,5 @@
 ---
-// ABOUTME: Action row on a pattern page: copy for an agent, copy Markdown or JSON, view .md, edit, cite, pack.
+// ABOUTME: Action row on a pattern page: one primary copy-for-agent button, then quiet links to copy, view, edit, cite.
 // ABOUTME: Markdown and agent-prompt text come from lib/pattern-markdown so they match the .md endpoint.
 import CopyButton from './CopyButton.astro';
 import { SITE_URL, patternToAgentPrompt, patternToMarkdown } from '../lib/pattern-markdown';
@@ -82,7 +82,7 @@ const jsonContent = JSON.stringify(pattern, null, 2);
   </button>
 
   <button
-    class="action-button"
+    class="action-link"
     data-copy="markdown"
     data-content={markdownContent}
     aria-label="Copy as Markdown"
@@ -90,18 +90,13 @@ const jsonContent = JSON.stringify(pattern, null, 2);
     Copy Markdown
   </button>
 
-  <button
-    class="action-button"
-    data-copy="json"
-    data-content={jsonContent}
-    aria-label="Copy as JSON"
-  >
+  <button class="action-link" data-copy="json" data-content={jsonContent} aria-label="Copy as JSON">
     Copy JSON
   </button>
 
   {
     markdownPath && (
-      <a class="action-button" href={markdownPath}>
+      <a class="action-link" href={markdownPath}>
         View .md
       </a>
     )
@@ -109,45 +104,14 @@ const jsonContent = JSON.stringify(pattern, null, 2);
 
   {
     editUrl && (
-      <a class="action-button" href={editUrl} target="_blank" rel="noreferrer">
+      <a class="action-link" href={editUrl} target="_blank" rel="noreferrer">
         Edit on GitHub
       </a>
     )
   }
 
-  <details
-    class="pack-details"
-    data-pack-action
-    data-pattern-slug={pattern.slug}
-    data-pattern-title={pattern.title}
-  >
-    <summary class="action-button" aria-label="Add this pattern to a pack">Add to Pack</summary>
-    <div class="pack-panel">
-      <div class="pack-row">
-        <label class="pack-label" for={`pack-select-${pattern.slug}`}>Choose pack</label>
-        <select class="pack-select" id={`pack-select-${pattern.slug}`} aria-label="Select a pack">
-          <option value="">No packs yet</option>
-        </select>
-        <button class="pack-add" type="button" data-pack-add>Add</button>
-      </div>
-      <div class="pack-divider">or</div>
-      <div class="pack-row">
-        <label class="pack-label" for={`pack-new-${pattern.slug}`}>New pack</label>
-        <input
-          class="pack-input"
-          id={`pack-new-${pattern.slug}`}
-          type="text"
-          placeholder="Name your pack"
-        />
-        <button class="pack-create" type="button" data-pack-create>Create</button>
-      </div>
-      <p class="pack-hint">Saved locally in this browser for now.</p>
-      <span class="pack-feedback" aria-live="polite"></span>
-    </div>
-  </details>
-
   <details class="citation-details">
-    <summary class="action-button" aria-label="Cite this pattern">Cite This Pattern</summary>
+    <summary class="action-link" aria-label="Cite this pattern">Cite</summary>
     <div class="citation-panel">
       <div class="citation-row">
         <div class="citation-header">
@@ -166,14 +130,71 @@ const jsonContent = JSON.stringify(pattern, null, 2);
     </div>
   </details>
 
+  <details class="agent-preview">
+    <summary class="action-link" aria-label="Show the text that Copy for agent copies"
+      >What gets copied</summary
+    >
+    <pre class="agent-preview-text">{agentPromptContent}</pre>
+  </details>
+
   <span class="copy-feedback" aria-live="polite"></span>
 </div>
 
+<div class="copy-nudge" data-copy-nudge data-category={pattern.category || ''} hidden>
+  <div class="copy-nudge-header">
+    <p class="copy-nudge-text">
+      Copied for your agent. Want new <strong>{pattern.category || 'agent'}</strong> patterns like this
+      (1–2×/mo) + our Starter Pack?
+    </p>
+    <button
+      type="button"
+      class="copy-nudge-dismiss"
+      data-copy-nudge-dismiss
+      aria-label="Dismiss signup prompt"
+    >
+      ×
+    </button>
+  </div>
+  <form class="copy-nudge-form" data-copy-nudge-form>
+    <input
+      type="email"
+      name="email"
+      placeholder="you@company.com"
+      required
+      class="copy-nudge-input"
+      aria-label="Email address"
+    />
+    <button type="submit" class="copy-nudge-submit">Subscribe</button>
+    <span class="copy-nudge-status" data-copy-nudge-status role="status" aria-live="polite"></span>
+  </form>
+</div>
+
 <script>
+  import {
+    NUDGE_DISMISSED_KEY,
+    SUBSCRIBED_EVENT,
+    isDismissedWithinDays,
+    isSubscribed,
+    markDismissed,
+    submitSubscription,
+    trackNewsletterEvent,
+  } from '../lib/newsletter-client';
+
   const buttons = document.querySelectorAll('[data-copy]');
   const feedback = document.querySelector('.copy-feedback');
-  const packContainer = document.querySelector('[data-pack-action]');
-  const storageKey = 'aap:user-packs';
+  const copyNudge = document.querySelector<HTMLElement>('[data-copy-nudge]');
+  const copyNudgeForm = document.querySelector<HTMLFormElement>('[data-copy-nudge-form]');
+  const copyNudgeDismiss = document.querySelector<HTMLButtonElement>('[data-copy-nudge-dismiss]');
+  const copyNudgeStatus = document.querySelector<HTMLElement>('[data-copy-nudge-status]');
+
+  function maybeShowCopyNudge() {
+    if (!copyNudge || !copyNudge.hidden) return;
+    if (isSubscribed() || isDismissedWithinDays(NUDGE_DISMISSED_KEY, 30)) return;
+    copyNudge.hidden = false;
+    trackNewsletterEvent('copy_nudge_shown', {
+      category: copyNudge.dataset.category || '',
+    });
+  }
 
   buttons.forEach((button) => {
     button.addEventListener('click', async () => {
@@ -184,150 +205,89 @@ const jsonContent = JSON.stringify(pattern, null, 2);
 
       try {
         await navigator.clipboard.writeText(content);
-        feedback!.textContent = `Copied ${format}.`;
-        setTimeout(() => {
-          feedback!.textContent = '';
-        }, 2000);
-      } catch (err) {
-        feedback!.textContent = 'Failed to copy';
-        setTimeout(() => {
-          feedback!.textContent = '';
-        }, 2000);
+        if (feedback) {
+          feedback.textContent = `Copied ${format}.`;
+          setTimeout(() => {
+            feedback.textContent = '';
+          }, 2000);
+        }
+        maybeShowCopyNudge();
+      } catch {
+        if (feedback) {
+          feedback.textContent = 'Failed to copy';
+          setTimeout(() => {
+            feedback.textContent = '';
+          }, 2000);
+        }
       }
     });
   });
 
-  const loadPacks = () => {
+  copyNudgeDismiss?.addEventListener('click', () => {
+    markDismissed(NUDGE_DISMISSED_KEY);
+    if (copyNudge) copyNudge.hidden = true;
+  });
+
+  copyNudgeForm?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const input = copyNudgeForm.querySelector<HTMLInputElement>('input[type="email"]');
+    const submitBtn = copyNudgeForm.querySelector<HTMLButtonElement>('button[type="submit"]');
+    const email = input?.value.trim();
+    if (!email || !submitBtn || !copyNudgeStatus) return;
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending...';
+    copyNudgeStatus.textContent = '';
+    copyNudgeStatus.className = 'copy-nudge-status';
+
     try {
-      const stored = localStorage.getItem(storageKey);
-      const parsed = stored ? JSON.parse(stored) : [];
-      if (!Array.isArray(parsed)) return [];
-      return parsed.map((pack) => ({
-        ...pack,
-        patterns: Array.isArray(pack.patterns) ? pack.patterns : [],
-      }));
-    } catch (error) {
-      return [];
-    }
-  };
+      const result = await submitSubscription({
+        email,
+        source: 'post-copy',
+        category: copyNudge?.dataset.category || undefined,
+        deliverable: 'starter-pack',
+      });
 
-  const savePacks = (packs) => {
-    try {
-      localStorage.setItem(storageKey, JSON.stringify(packs));
-    } catch (error) {
-      showPackFeedback('Unable to save packs in this browser.', true);
-    }
-  };
-
-  const showPackFeedback = (message, isError = false) => {
-    if (!packContainer) return;
-    const feedbackEl = packContainer.querySelector('.pack-feedback');
-    if (!feedbackEl) return;
-    feedbackEl.textContent = message;
-    feedbackEl.classList.toggle('pack-feedback--error', isError);
-    setTimeout(() => {
-      feedbackEl.textContent = '';
-      feedbackEl.classList.remove('pack-feedback--error');
-    }, 2400);
-  };
-
-  const renderPackSelect = (selectEl, addButton, packs) => {
-    if (!selectEl) return;
-    selectEl.innerHTML = '';
-    if (packs.length === 0) {
-      const option = document.createElement('option');
-      option.value = '';
-      option.textContent = 'No packs yet';
-      selectEl.appendChild(option);
-      selectEl.disabled = true;
-      if (addButton) addButton.disabled = true;
-      return;
-    }
-    selectEl.disabled = false;
-    if (addButton) addButton.disabled = false;
-    packs.forEach((pack) => {
-      const option = document.createElement('option');
-      option.value = pack.id;
-      option.textContent = `${pack.name} (${pack.patterns.length})`;
-      selectEl.appendChild(option);
-    });
-  };
-
-  const createPackId = () =>
-    `pack-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
-
-  const addPatternToPack = (packs, packId, slug) => {
-    const pack = packs.find((item) => item.id === packId);
-    if (!pack) return { packs, status: 'missing' };
-    if (!pack.patterns.includes(slug)) {
-      pack.patterns.push(slug);
-      pack.updatedAt = new Date().toISOString();
-      return { packs, status: 'added', pack };
-    }
-    return { packs, status: 'exists', pack };
-  };
-
-  if (packContainer) {
-    const slug = packContainer.getAttribute('data-pattern-slug') || '';
-    const selectEl = packContainer.querySelector('.pack-select');
-    const addButton = packContainer.querySelector('[data-pack-add]');
-    const createButton = packContainer.querySelector('[data-pack-create]');
-    const createInput = packContainer.querySelector('.pack-input');
-
-    const packs = loadPacks();
-    renderPackSelect(selectEl, addButton, packs);
-
-    addButton?.addEventListener('click', () => {
-      const selectedId = selectEl?.value;
-      if (!selectedId) {
-        showPackFeedback('Create a pack first.', true);
-        return;
+      if (result.ok) {
+        copyNudgeStatus.textContent = '';
+        copyNudgeStatus.classList.add('copy-nudge-status--success');
+        const msg = document.createTextNode(`${result.message || 'Subscribed!'} `);
+        copyNudgeStatus.appendChild(msg);
+        if (result.downloadUrl) {
+          const link = document.createElement('a');
+          link.href = result.downloadUrl;
+          link.textContent = 'Open Starter Pack (.md) →';
+          copyNudgeStatus.appendChild(link);
+        }
+        if (input) input.value = '';
+        submitBtn.textContent = 'Subscribed ✓';
+      } else {
+        copyNudgeStatus.textContent = result.error || 'Could not subscribe.';
+        copyNudgeStatus.classList.add('copy-nudge-status--error');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Subscribe';
       }
-      const nextPacks = loadPacks();
-      const result = addPatternToPack(nextPacks, selectedId, slug);
-      if (result.status === 'missing') {
-        showPackFeedback('Pack not found.', true);
-        return;
-      }
-      if (result.status === 'exists') {
-        showPackFeedback('Already in that pack.');
-        return;
-      }
-      savePacks(result.packs);
-      renderPackSelect(selectEl, addButton, result.packs);
-      showPackFeedback(`Added to ${result.pack.name}.`);
-    });
+    } catch {
+      copyNudgeStatus.textContent = 'Network error. Please try again.';
+      copyNudgeStatus.classList.add('copy-nudge-status--error');
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Subscribe';
+    }
+  });
 
-    createButton?.addEventListener('click', () => {
-      const name = createInput?.value.trim();
-      if (!name) {
-        showPackFeedback('Add a pack name.', true);
-        return;
-      }
-      const nextPacks = loadPacks();
-      const newPack = {
-        id: createPackId(),
-        name,
-        patterns: slug ? [slug] : [],
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
-      };
-      nextPacks.unshift(newPack);
-      savePacks(nextPacks);
-      renderPackSelect(selectEl, addButton, nextPacks);
-      if (selectEl) selectEl.value = newPack.id;
-      if (createInput) createInput.value = '';
-      showPackFeedback(`Created "${name}".`);
-    });
-  }
+  window.addEventListener(SUBSCRIBED_EVENT, () => {
+    if (copyNudge && !copyNudgeForm?.contains(document.activeElement)) {
+      copyNudge.hidden = true;
+    }
+  });
 </script>
 
 <style>
   .pattern-actions {
     display: flex;
-    gap: var(--spacing-sm);
+    gap: 0.4rem 0.9rem;
     flex-wrap: wrap;
-    align-items: flex-start;
+    align-items: center;
     margin-top: 1rem;
   }
 
@@ -375,103 +335,53 @@ const jsonContent = JSON.stringify(pattern, null, 2);
     flex-shrink: 0;
   }
 
-  .pack-details,
-  .citation-details {
-    flex: 0 0 auto;
-  }
-
-  .pack-details[open],
-  .citation-details[open] {
-    flex-basis: 100%;
-  }
-
-  .pack-details summary {
-    list-style: none;
-  }
-
-  .pack-details summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .pack-panel {
-    margin-top: var(--spacing-sm);
-    padding: 1rem;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-    background-color: var(--surface-card);
-    display: grid;
-    gap: var(--spacing-sm);
-    box-shadow: var(--shadow-sm);
-  }
-
-  .pack-row {
-    display: grid;
-    grid-template-columns: minmax(120px, 1fr) 1.5fr auto;
-    gap: var(--spacing-sm);
-    align-items: center;
-  }
-
-  .pack-label {
+  .action-link {
+    padding: 0.2rem 0.1rem;
+    border: 0;
+    background: none;
+    color: var(--color-text-muted);
     font-size: 0.8125rem;
-    color: var(--text-muted-strong);
-    font-weight: 500;
-  }
-
-  .pack-select,
-  .pack-input {
-    width: 100%;
-    padding: 0.7rem 0.85rem;
-    border: 1px solid var(--color-border);
-    border-radius: 999px;
-    background-color: var(--color-bg-elevated);
-    color: var(--color-text);
-    font-size: 0.875rem;
-  }
-
-  .pack-add,
-  .pack-create {
-    padding: 0.7rem 0.95rem;
-    border-radius: 999px;
-    border: 1px solid var(--color-border);
-    background-color: var(--color-primary);
-    color: var(--color-on-primary);
-    font-size: 0.8125rem;
-    font-weight: 600;
+    white-space: nowrap;
     cursor: pointer;
   }
 
-  .pack-add:hover,
-  .pack-create:hover {
-    background-color: var(--color-primary-hover);
+  .action-link:hover {
+    color: var(--color-text);
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
 
-  .pack-add:disabled,
-  .pack-create:disabled {
-    cursor: not-allowed;
-    opacity: 0.6;
+  .action-link:focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
   }
 
-  .pack-divider {
+  .citation-details[open],
+  .agent-preview[open] {
+    flex-basis: 100%;
+  }
+
+  .agent-preview summary {
+    list-style: none;
+  }
+
+  .agent-preview summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .agent-preview-text {
+    margin: var(--spacing-sm) 0 0;
+    max-height: 20rem;
+    overflow: auto;
+    padding: 0.9rem 1rem;
+    border-radius: var(--radius-md);
+    background: var(--code-block-bg);
+    color: var(--code-block-fg);
+    font-family: var(--font-mono);
     font-size: 0.75rem;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--text-muted-strong);
-    text-align: center;
-  }
-
-  .pack-hint {
-    font-size: 0.75rem;
-    color: var(--text-muted-strong);
-    margin: 0;
-  }
-
-  .pack-feedback {
-    font-size: 0.8125rem;
-    color: var(--color-success);
-  }
-
-  .pack-feedback--error {
-    color: var(--color-error);
+    line-height: 1.55;
+    white-space: pre-wrap;
+    word-break: break-word;
   }
 
   .citation-details summary {
@@ -536,24 +446,115 @@ const jsonContent = JSON.stringify(pattern, null, 2);
     align-self: center;
   }
 
-  @media (max-width: 640px) {
-    .pattern-actions {
-      flex-direction: column;
-    }
+  .copy-nudge {
+    margin-top: 0.75rem;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid color-mix(in srgb, var(--color-primary) 30%, var(--color-border));
+    border-radius: var(--radius-md);
+    background: var(--surface-card);
+  }
 
-    .action-button {
-      width: 100%;
-      justify-content: center;
-    }
+  .copy-nudge-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
 
-    .pack-row {
-      grid-template-columns: 1fr;
-      align-items: stretch;
-    }
+  .copy-nudge-text {
+    margin: 0;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    color: var(--text-muted-strong);
+  }
 
-    .pack-add,
-    .pack-create {
-      width: 100%;
+  .copy-nudge-dismiss {
+    border: 0;
+    background: transparent;
+    color: var(--color-text-muted);
+    font-size: 1.1rem;
+    line-height: 1;
+    padding: 0.1rem 0.25rem;
+    cursor: pointer;
+  }
+
+  .copy-nudge-dismiss:hover {
+    color: var(--color-text);
+  }
+
+  .copy-nudge-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.5rem;
+  }
+
+  .copy-nudge-input {
+    flex: 1 1 12rem;
+    min-width: 0;
+    max-width: 17rem;
+    height: 2rem;
+    padding: 0 0.6rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-bg-elevated);
+    font-size: 0.8125rem;
+  }
+
+  .copy-nudge-input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+  }
+
+  .copy-nudge-submit {
+    height: 2rem;
+    padding: 0 0.8rem;
+    border: 1px solid var(--color-primary);
+    border-radius: var(--radius-md);
+    background: var(--color-primary);
+    color: var(--color-on-primary);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .copy-nudge-submit:hover:not(:disabled) {
+    background: var(--color-primary-hover);
+    border-color: var(--color-primary-hover);
+  }
+
+  .copy-nudge-submit:disabled {
+    opacity: 0.7;
+    cursor: default;
+  }
+
+  .copy-nudge-status {
+    flex-basis: 100%;
+    font-size: 0.78rem;
+  }
+
+  .copy-nudge-status:empty {
+    display: none;
+  }
+
+  .copy-nudge-status--success {
+    color: var(--color-success);
+  }
+
+  .copy-nudge-status--success a {
+    color: var(--color-primary);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .copy-nudge-status--error {
+    color: var(--color-error);
+  }
+
+  @media (pointer: coarse) {
+    .copy-nudge-input {
+      font-size: 16px;
     }
   }
 </style>

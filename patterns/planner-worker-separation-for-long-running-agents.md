@@ -9,7 +9,9 @@ tags: [multi-agent, coordination, long-running, hierarchical, parallelism]
 summary: "Splits agents into planners that create tasks, workers that complete them in isolation, and a judge that decides each cycle whether to continue"
 signals: ["Many agents work in parallel on one large codebase for days or weeks", "Flat peer agents conflict, duplicate work, or wait on locks", "No agent owns hard problems or overall project direction"]
 anti_signals: ["Small task that one agent can finish in a single session", "No budget to run many concurrent agents", "No orchestration infrastructure for roles and task distribution"]
-updated_at: "2026-10-13"
+updated_at: "2026-12-16"
+last_reviewed: "2026-12-12"
+review_verdict: "contested"
 ---
 
 ## Problem
@@ -29,7 +31,7 @@ Separate agent roles into a hierarchical planner-worker structure:
 - **Workers**: Pick up tasks and focus entirely on completing them. They don't coordinate with other workers or worry about the big picture. They grind on their assigned task until done, then push changes.
 - **Judge**: At the end of each cycle, determines whether to continue or if the goal is achieved.
 
-This creates an iterative cycle where each iteration starts fresh, combating drift and tunnel vision.
+This creates an iterative cycle. Cursor started each iteration fresh to combat drift and tunnel vision (January 2026).
 
 ## Evidence
 
@@ -68,6 +70,8 @@ graph TD
 
 ## How to use it
 
+**Currency (December 2026):** Sources of 2026 support two sides of this pattern on current frontier models. A system of three roles scored higher than one agent on large tasks with Fable 5, Kimi K3, and GPT-5.6 Sol (August 2026). For one task, it used 14 times the credits and 13 times the wall time. Anthropic also built a C compiler with 16 agents of Claude Opus 4.6 and no orchestration agent, and a guide of December 2026 says to avoid fixed sub-agent roles. The pattern earns its cost when the task is large, the work separates into tasks, and one agent alone does not finish it on your model. Sources: [What it Takes for Coding Agents to Complete Large Software Tasks](https://factory.com/news/what-it-takes-for-coding-agents-to-complete-large-software-tasks) (2026-08-27); [Building a C compiler with a team of parallel Claudes](https://www.anthropic.com/research/building-c-compiler) (2026-02-05); [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (2026-12-08).
+
 **Use cases for planner-worker separation:**
 
 1. **Massive codebases**: Projects that would take human teams months (1M+ lines of code, 1000+ files)
@@ -78,7 +82,7 @@ graph TD
 **Implementation considerations:**
 
 - **Model choice per role**: Different models excel at different roles. Use planning-focused models for planners even if coding-focused models exist for workers.
-- **Fresh starts**: Each cycle should start fresh to combat drift and tunnel vision from long-running contexts.
+- **Fresh starts**: Each cycle should start fresh to combat drift and tunnel vision from long-running contexts. Cursor still needed periodic fresh starts in January 2026. One harness of Anthropic dropped its context resets with Claude Opus 4.5, because that model largely removed the habit to wrap up early (March 2026). Test the need on your model.
 - **Parallel planning**: Planners can spawn sub-planners, making the planning process itself parallel and recursive.
 - **Worker isolation**: Workers should be task-focused and not worry about coordination with other workers.
 
@@ -92,7 +96,7 @@ graph TD
 - **Clear ownership**: Planners own the big picture; workers own task completion
 - **Parallel planning**: Planning itself scales through sub-planner spawning
 - **Reduced coordination overhead**: Workers don't need to coordinate with each other
-- **Combats tunnel vision**: Iterative cycles with fresh starts prevent drift
+- **Combats tunnel vision**: Iterative cycles with fresh starts prevented drift for Cursor (January 2026)
 
 **Cons:**
 
@@ -101,10 +105,11 @@ graph TD
 - **Cost**: Running hundreds of concurrent agents for weeks is expensive
 - **Not perfectly efficient**: Significant token waste, but far more effective than expected
 - **Still evolving**: Planners should wake up when tasks complete; agents sometimes run too long
+- **Counter-evidence of 2026**: Anthropic built a C compiler with 16 agents of Claude Opus 4.6 and no orchestration agent (February 2026). Each agent claimed a task by writing a text file. A guide on claude.dev of December 2026 says to avoid fixed sub-agent roles: a single agent with skills often did better than a team of specialists. A study in Nature Machine Intelligence on nine models up to Claude Sonnet 4.5, GPT-5, and Gemini-2.5 Pro finds a capability threshold. Above that threshold, more agents are unlikely to improve the result.
 
 ## Key Insights
 
-1. **Model choice matters**: GPT-5.2 models are better at extended autonomous work than Opus 4.5, which tends to stop early and take shortcuts. Different models excel at different roles - GPT-5.2 is a better planner than GPT-5.1-codex, even though the latter is coding-specific.
+1. **Model choice matters** (Cursor, January 2026): GPT-5.2 models were better at extended autonomous work than Opus 4.5, which tended to stop early and take shortcuts. Different models excel at different roles - GPT-5.2 was a better planner than GPT-5.1-codex, even though the latter is coding-specific. Compare the current models before you assign the roles.
 
 2. **Remove complexity**: Many improvements came from removing complexity rather than adding it. An initial "integrator" role for quality control created more bottlenecks than it solved - workers were already capable of handling conflicts.
 
@@ -128,7 +133,7 @@ graph TD
 * [Scaling long-running autonomous coding](https://cursor.com/blog/scaling-agents) - Cursor blog post on running hundreds of concurrent agents for weeks at a time
 * [fastrender (the browser experiment repo)](https://github.com/wilsonzlin/fastrender) - described as research into collaborative parallel AI coding agents; line counts are disputed
 * [Hacker News discussion](https://news.ycombinator.com/item?id=46769965) - independent reports questioning the repo's build state and line counts
-* [Feudal Networks (FuN)](https://arxiv.org/abs/1706.06121) - ICML 2017 paper introducing manager-worker separation in hierarchical RL (Vezhnevets et al.)
+* [FeUdal Networks for Hierarchical Reinforcement Learning (FuN)](https://arxiv.org/abs/1703.01161) - ICML 2017 paper introducing manager-worker separation in hierarchical RL (Vezhnevets et al.)
 * [The Options Framework](https://doi.org/10.1016/S0004-3702(99)00052-1) - Seminal work on temporal abstraction creating planning-execution hierarchy (Sutton et al., 1999)
-* [HIRO: Hierarchical RL with Off-Policy Correction](https://arxiv.org/abs/2005.08996) - ICML 2020 paper on high-level planners and low-level workers (Lee et al.)
+* [Data-Efficient Hierarchical Reinforcement Learning (HIRO)](https://arxiv.org/abs/1805.08296) - NeurIPS 2018 paper on high-level planners and low-level workers with off-policy correction (Nachum et al.)
 * Related patterns: [Initializer-Maintainer Dual Agent Architecture](initializer-maintainer-dual-agent.md) splits one long-running agent into an initializer and a maintainer rather than a planner-worker-judge hierarchy; [Factory over Assistant](factory-over-assistant.md) runs parallel autonomous agents against automated feedback loops instead of explicit planner and judge roles.

@@ -18,7 +18,9 @@ id: chain-of-thought-monitoring-interruption
 summary: "Streams agent reasoning and tool calls in real time so a human can interrupt and redirect early when the approach is wrong"
 signals: ["Complex refactoring where wrong file choices are costly", "High-stakes operations such as database migrations or API changes", "Requirements are ambiguous and the agent may misread them"]
 anti_signals: ["Agent runs fully unattended with no human watching", "Routine tasks where monitoring adds more load than it saves"]
-updated_at: '2026-10-13'
+updated_at: '2026-12-16'
+last_reviewed: '2026-12-15'
+review_verdict: 'changed'
 ---
 
 ## Problem
@@ -73,6 +75,8 @@ sequenceDiagram
 
 ## How to use it
 
+**Currency (December 2026):** The mechanism is now a default of the harnesses, and the chain-of-thought that you see is not the raw reasoning. Claude Code, which runs Claude Opus 5.5 by default, says to watch the first minute and to press Esc when Claude drifts, because Esc keeps the work done so far. The Codex app server has `turn/steer` and `turn/interrupt` for the same two moves. On Claude Opus 5.5 the thinking blocks that hold the text between tool calls have an empty thinking field at the default display setting; the vendor says to read summarized thinking blocks. The pattern earns its cost when a wrong first step is expensive and a person can watch the first tool calls; build your own stream and triggers only when you need programmatic triggers. Sources: [Best practices for Claude Code](https://code.claude.com/docs/en/best-practices) (modified 2026-12-11); [Interactive mode](https://code.claude.com/docs/en/interactive-mode) (modified 2026-12-11); [Codex App Server](https://learn.chatgpt.com/docs/app-server) (date not shown); [What's new in Claude Opus 5.5](https://platform.claude.com/docs/en/models/opus-5-5/whats-new-opus-5-5) (date not shown); [Prompting Claude Opus 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5) (date not shown).
+
 **When to apply:**
 
 - Complex refactoring where wrong file choices are costly
@@ -85,7 +89,7 @@ sequenceDiagram
 
 **Framework-level:**
 
-- **LangGraph:** `interrupt()` function with checkpointing via `MemorySaver`; supports static breakpoints (`interrupt_before`/`interrupt_after`) and dynamic event-driven interruption
+- **LangGraph:** `interrupt()` function with checkpointing via `MemorySaver`; supports static breakpoints (`interrupt_before`/`interrupt_after`) and dynamic event-driven interruption; the documentation of December 2026 recommends `interrupt()` over the static breakpoints
 - **LlamaIndex:** Event logging with `AgentRunStepStartEvent`/`AgentRunStepEndEvent` for step boundaries
 - **AgentScope:** Safe interruption with context preservation and graceful cancellation
 
@@ -105,7 +109,7 @@ sequenceDiagram
 
 **Shipped natively by harnesses:**
 
-Agent harnesses now build in mid-run steering, which absorbs part of the advice above: Claude Code streams reasoning with escape-to-interrupt and message-based redirection, and OpenAI Codex supports steering a running session. Custom framework work is mainly needed when you want programmatic triggers.
+Agent harnesses build in mid-run steering, which absorbs most of the advice above, so build your own stream and triggers only when you need programmatic triggers. In Claude Code, Esc stops the current response or tool call mid-turn so that you can redirect, and Claude keeps the work done so far; the best-practices page says to watch the first minute and to press Esc when Claude drifts. The Codex app server has `turn/steer` to append input to a running turn and `turn/interrupt` to cancel it. What you see is not the raw chain-of-thought: on Claude Opus 5.5, the thinking blocks that hold the text between tool calls have an empty thinking field at the default display setting, and the vendor says to read the reasoning from summarized thinking blocks. So watch the first tool calls and the intermediate results more than the reasoning text.
 
 **Best practices:**
 
@@ -132,14 +136,14 @@ Agent harnesses now build in mid-run steering, which absorbs part of the advice 
 - May create dependency on human oversight for routine tasks
 - Adds cognitive load to monitor agent reasoning
 - Risk of over-correcting and preventing valid creative approaches
-- **Low faithfulness:** Current models' CoT frequently doesn't reflect true reasoning (Claude 3.7: ~25%, DeepSeek R1: ~39%, per Chen et al., [Reasoning Models Don't Always Say What They Think](https://arxiv.org/abs/2505.05410))
+- **Low faithfulness:** Current models' chain of thought (CoT) frequently doesn't reflect true reasoning (Claude 3.7: ~25%, DeepSeek R1: ~39%, per Chen et al., [Reasoning Models Don't Always Say What They Think](https://arxiv.org/abs/2505.05410))
 
 ## References
 
 - [Building Companies with Claude Code](https://claude.com/blog/building-companies-with-claude-code) - Tanner Jones (Vulcan) advises: "Have your finger on the trigger to escape and interrupt any bad behavior."
 - [Effectively Controlling Reasoning Models through Thinking Intervention](https://arxiv.org/pdf/2503.24370) (Princeton et al., March 2025) - "Thinking intervention" for strategically inserting/modifying thinking tokens during generation
 - [Dynamic Early Exit in Reasoning Models](https://arxiv.org/abs/2504.15895) (arXiv:2504.15895, April 2025) - Confidence-based early stopping; ~75% of samples contain early exit opportunities
-- [OpenAI on chain-of-thought monitoring](https://openai.com/chain-of-thought-monitoring) (2025) - the major CoT-monitoring reference, including the caveat that monitoring pressure can push models to obfuscate their reasoning
+- [Detecting misbehavior in frontier reasoning models](https://openai.com/index/chain-of-thought-monitoring) (2025) - the major chain-of-thought-monitoring reference, including the caveat that penalizing "bad thoughts" makes the models hide their intent
 - [Reasoning Models Don't Always Say What They Think](https://arxiv.org/abs/2505.05410) (Chen et al., 2025) - measured CoT faithfulness rates behind the percentages above
 - [OpenTelemetry GenAI Semantic Conventions](https://opentelemetry.io/) - Standard attributes for AI agent tracing
 - Related patterns: [Spectrum of Control / Blended Initiative](spectrum-of-control-blended-initiative.md), [Verbose Reasoning Transparency](verbose-reasoning-transparency.md)

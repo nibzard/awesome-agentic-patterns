@@ -1,6 +1,6 @@
 ---
 title: Non-Generative Judgment Routing with Typed Escalation
-status: emerging
+status: proposed
 authors: ["shitianfang (@shitianfang)"]
 based_on: ["jev-use (@shitianfang)"]
 category: "Orchestration & Control"
@@ -14,7 +14,9 @@ impact: medium
 signals: ["A loop repeats the same kind of yes/no, pick-one, or score decision every iteration", "Control-flow decisions are being parsed back out of free-form model text", "Per-step latency dominates the loop, not per-step reasoning depth"]
 anti_signals: ["Almost every step in the loop emits prose, code, or a patch", "Decisions are one-off and never repeat", "No way to measure judgment accuracy on your own traffic"]
 related: ["budget-aware-model-routing-with-hard-cost-caps"]
-updated_at: "2026-09-26"
+updated_at: "2026-12-16"
+last_reviewed: "2026-12-15"
+review_verdict: "changed"
 ---
 
 ## Problem
@@ -34,7 +36,7 @@ Partition the loop's steps by one test: **does this step's output have to be tex
 1. **Split the step inventory.** Text-producing steps stay on the LLM. Decision-only steps go to a judgment path.
 2. **Type the question.** Express each decision-only step as a question over an explicit state with a closed answer space: boolean (yes/no), pick-one over an enumerated set, or score over a bounded range. The caller declares the space, so the answer is in-set by construction rather than by instruction-following.
 3. **Batch per state.** Every question about the *same* state goes in one call. The state is encoded once and the answers come back together, which is what turns a per-question cost into a per-observation cost.
-4. **Answer without generating.** Route the batch to a non-generative judgment model — one that scores or classifies a state in a single forward pass instead of decoding tokens. There is no sampling loop to wait on and no string to parse.
+4. **Answer without generating.** Route the batch to a non-generative judgment model — one that scores or classifies a state in one query, without autoregressive decoding. There is no sampling loop to wait on and no string to parse.
 5. **Escalate by type, never by default.** The judge may decline instead of answering, with a reason code. A useful set:
 
    | Reason | Meaning |
@@ -86,6 +88,8 @@ Agreement with another model measures consistency, not ground-truth correctness.
 
 ## How to use it
 
+**Currency (December 2026):** The judgment model is now a platform API: OpenAI made its Decisions API generally available on GPT-6 Luna on 2026-10-22, with no charge for output tokens. An independent pilot of 2026-10-08 found no quality winner between that interface and Structured Outputs on GPT-6 Luna, and found that interface about 11.3 times faster at the median. The agreement study of the pattern stays first-party: one reference model, `claude-opus-5`, one provider, one day, and one decision type below the majority class. The pattern earns its cost in loops that repeat one kind of typed decision, when you measure agreement per decision type and keep the LLM path as the fallback. Sources: [Build more responsive apps with the Decisions API | OpenAI](https://openai.com/index/decisions-api) (2026-10-22); [Jev Is Taking the AI World by Storm. We Put It to the Test for Our AI-Native Marketing Agent. | Attentive Tech Blog Articles](https://tech.attentive.com/articles/jev-is-taking-the-ai-world-by-storm) (2026-10-08); [jev-use/bench/RESULTS.md at main · shitianfang/jev-use · GitHub](https://github.com/shitianfang/jev-use/blob/main/bench/RESULTS.md) (date not shown).
+
 - **Inventory before you build.** Take a real trace from your own loop and label each step by whether its output must be text. If the decision-only steps are a thin minority, stop here — there is nothing to route.
 - **Start with the highest-frequency decision.** The economics come from repetition, so the first candidate is whatever the loop asks on every iteration: a completion check, a candidate selection, a keep/drop filter.
 - **Declare the answer space in the call, not in the prompt.** The point is that "outside the set" is unrepresentable, rather than discouraged.
@@ -98,6 +102,8 @@ Agreement with another model measures consistency, not ground-truth correctness.
 
 ### Known implementations
 
+- [Decisions API of OpenAI](https://developers.openai.com/api/docs/guides/decisions) -- a generally available endpoint on GPT-6 Luna for typed questions that return a probability, a choice, or a score. The application routes, filters, or reviews an answer by a threshold that you set.
+- [Decision models of the Strands Agents SDK](https://strandsagents.com/docs/user-guide/sdk/decision-models) -- a decision model with one `ask` method. The result holds a typed `Uncertain` answer, so the code handles an unsure judge as its own case.
 - [jev-use](https://github.com/shitianfang/jev-use) -- a coding-agent plugin and MCP server that routes non-text agent steps to a judgment model with a typed escalation contract. Disclosed: authored by the contributor of this pattern, listed as an example rather than a recommendation.
 
 ## Trade-offs

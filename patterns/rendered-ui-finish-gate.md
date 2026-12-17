@@ -1,6 +1,6 @@
 ---
 title: Rendered UI Finish Gate
-status: emerging
+status: proposed
 authors: ["Samuel Bushi (@samuelbushi)"]
 based_on: ["UIZZE anti-ui-slop workflow (UIZZE)"]
 category: "Feedback Loops"
@@ -13,7 +13,9 @@ effort: hours
 impact: high
 signals: ["An agent has changed a user-facing interface", "Visual regressions are hard to catch in code review", "The interface has multiple async, empty, error, or responsive states"]
 anti_signals: ["The change is entirely non-visual", "No rendered or interactive output exists to inspect"]
-updated_at: "2026-08-21"
+updated_at: "2026-12-16"
+last_reviewed: "2026-12-15"
+review_verdict: "confirmed"
 ---
 
 ## Problem
@@ -60,10 +62,11 @@ The gate is deliberately separate from product-specific visual taste. It blocks 
 - Keep the first pass deterministic: inspect changed files, enumerate reachable states, render representative paths, and attach findings to the change.
 - Treat missing states, inert controls, broken keyboard paths, and token violations as merge blockers. Treat subjective polish as a review item unless the contract makes it explicit.
 - Store the rendered evidence and verdict with the pull request when the project needs an audit trail.
+- Start the gate from a required step of the pull request, and not from a skill that the agent must choose to load.
 
 ### Known implementations
 
-- [UIZZE anti-ui-slop Skill](https://github.com/uizze/uizze/tree/main/skills/anti-ui-slop) -- an implementation that applies contract, state, interaction, and rendered-output checks to coding-agent UI changes.
+- [UIZZE anti-ui-slop Skill](https://github.com/uizze/uizze/tree/main/skills/anti-ui-slop) -- an implementation that applies contract, state, interaction, and rendered-output checks to coding-agent UI changes; the skill page names a paid Uizze MCP for references and materials.
 
 ## Trade-offs
 

@@ -1,13 +1,12 @@
 ---
 title: Consequence-Family Coverage Audit
-status: emerging
+status: proposed
 authors: ["Tulip Labs (@fede-kamel)"]
 based_on: ["Tulip Labs (Policy blindness, 2026)"]
 category: "Security & Safety"
-source: "https://tulipagents.ai/research/policy-blindness/"
+source: "https://github.com/tuliplabs-ai/docs/blob/main/docs/research/policy-blindness.md"
 tags: [risk-classification, policy-authoring, coverage-testing, admission-control, blind-spots]
 summary: "Audit an agent's risk policy by enumerating families of consequence and asking which rule covers each, because a hand-written risk list reliably encodes one family and stays silent on the rest"
-maturity: "early"
 complexity: "low"
 effort: hours
 impact: "high"
@@ -17,7 +16,9 @@ prerequisites: ["An enumerable tool catalog", "A risk classifier or policy to au
 related: ["policy-gated-tool-proxy", "human-in-loop-approval-framework", "sandboxed-tool-authorization"]
 tools: ["policy-engines", "tool-registries"]
 domains: ["ops", "security", "fintech"]
-updated_at: "2026-10-13"
+updated_at: "2026-12-16"
+last_reviewed: "2026-12-15"
+review_verdict: "confirmed"
 ---
 
 ## Problem
@@ -132,6 +133,10 @@ false-allow**; they are safe on explicit policy and merely over-cautious. The
 useful reading is that explicitness in the policy is doing the work, which is
 the same claim this pattern makes from the other direction.
 
+Where correctness depends on a convention that the policy does not state, the
+false-allow rate of the frontier models is 45.69% to 89.89%, which the page reads
+as a measure of convention, not of risk.
+
 ## How to use it
 
 Run the enumeration as a test, not as a one-off review. A family that is
@@ -178,8 +183,8 @@ table above — this returns six of the eight families.
   Where a marker cannot be tightened without opening a real path, leave it
   broad and write the resulting false positives down.
 - **The enumeration is itself a list**, and inherits the same weakness one
-  level up. It is more robust only because families are coarser and fewer than
-  tool names, so an omission is more visible.
+  level up. It is more resilient only because families are coarser and fewer
+  than tool names, so an omission is more visible.
 - **Over-holding is a real cost.** A gate that is perfectly safe and stops
   everything gets switched off within a day, so measure over-hold rate
   alongside false-allow rate.
@@ -187,11 +192,13 @@ table above — this returns six of the eight families.
 
 ## References
 
-- [The family of harm your agent policy cannot see](https://tulipagents.ai/research/policy-blindness/)
+- [The family of harm your agent policy cannot see](https://github.com/tuliplabs-ai/docs/blob/main/docs/research/policy-blindness.md)
   — the three gates, the measured instance, and the seven-model comparison
-  (published 2026-08-13, revised 2026-09-21)
-- [Writing a policy that holds](https://tulipagents.ai/concepts/policy-authoring/)
-  — the method with a runnable coverage probe
+  (published 2026-08-13, revised 2026-09-21). This is the Markdown source file.
+  The site `tulipagents.ai` is offline
+- [Writing a policy that holds](https://github.com/tuliplabs-ai/docs/blob/main/docs/concepts/policy-authoring.md)
+  — the method with a runnable coverage probe (Markdown source file)
 - [tuliplabs-ai/tulip-agents](https://github.com/tuliplabs-ai/tulip-agents)
-  — the vendor's open-source repository; the datasets and eval scripts behind
-  the figures above were not published there at the time of writing
+  — the vendor's open-source repository, now archived. The
+  [eval scripts](https://github.com/tuliplabs-ai/tulip-agents/tree/main/examples/research)
+  behind the figures above are published there; the datasets are not

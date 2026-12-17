@@ -1,15 +1,17 @@
 ---
 title: Filesystem-Mediated Host Delegation
-status: emerging
+status: proposed
 authors: ["Abhinay Krupa (@abhinaykrupa)"]
 based_on: ["Maildir-style spool directories", "Claude Code / Cowork sandbox split"]
 category: "Tool Use & Environment"
 source: "https://github.com/abhinaykrupa/cowork-to-code-bridge"
 tags: [sandbox-escape, host-execution, async-rpc, idempotency, spool-directory, durability]
 summary: "Lets a sandboxed agent write request files to a shared spool directory that a host daemon runs against a whitelist, with idempotent results the agent polls for"
-signals: ["A sandboxed or cloud agent must build, test, or run things on a specific host machine", "Host tasks outlive the sandbox's request timeout or lifetime", "Opening an inbound port on the developer machine is not acceptable"]
-anti_signals: ["Tight interactive loops where polling latency is too slow", "The sandbox cannot share a mounted directory with the host", "You cannot secure the directory with request authentication and strict permissions"]
-updated_at: "2026-10-13"
+signals: ["A sandboxed or cloud agent must build, test, or run things on a specific host machine", "Host tasks outlive the sandbox's request timeout or lifetime", "Opening an inbound port on the developer machine is not acceptable", "Claude Code Remote Control cannot drive the sandbox, or the host needs its own operation whitelist and a durable record of each request"]
+anti_signals: ["Tight interactive loops where polling latency is too slow", "The sandbox cannot share a mounted directory with the host", "You cannot secure the directory with request authentication and strict permissions, or a live local session in Claude Code Remote Control already covers the need"]
+updated_at: "2026-12-15"
+last_reviewed: "2026-12-15"
+review_verdict: "scoped"
 ---
 
 ## Problem
@@ -109,8 +111,9 @@ Polling must be a pure read with no side effects, so a nervous caller can check
 as often as it likes.
 
 First-party alternatives now cover part of this need. Claude Code Remote
-Control delegates cloud sessions to a local machine, and Routines or desktop
-scheduled tasks run work without the developer present. Reach for those when
+Control runs the session on your machine and shows it in a web or mobile
+window, and Routines or desktop scheduled tasks run work without the
+developer present. Reach for those when
 the agent platform is the same vendor on both sides. The spool design still
 wins when the host side is your own daemon with a custom operation whitelist,
 when you need a durable audit trail of every request, or when the cloud side is
@@ -133,6 +136,8 @@ not a Claude product at all.
   filesystem-watch trigger is implementation-specific and unmeasured here.
 
 ## How to use it
+
+**Currency (December 2026):** Claude Code now has first-party ways to run work on your machine: Remote Control drives a local session from another device, and Desktop scheduled tasks run while the app is open. Cloud scheduled tasks, formerly routines, run in the cloud, with no access to your local files. Remote Control makes outbound requests only and opens no inbound port, but the computer has to stay on and the `claude` process has to keep running. The spool design still earns its cost when the agent runs in a sandbox that Remote Control cannot drive, or when tasks must outlive the sandbox. It also earns its cost when the host needs its own operation whitelist and a durable record of each request. Sources: [Continue local sessions from any device with Remote Control](https://code.claude.com/docs/en/remote-control) (modified 2026-12-14); [Schedule recurring tasks in Claude Code Desktop](https://code.claude.com/docs/en/desktop-scheduled-tasks) (modified 2026-12-09); [Automate work with scheduled tasks](https://code.claude.com/docs/en/routines) (modified 2026-12-14).
 
 Reach for this when **the agent and the work live in different trust or
 lifetime domains** and the work must happen on specific hardware:
@@ -185,8 +190,8 @@ gives durability; it gives no safety on its own.
 - [cowork-to-code-bridge](https://github.com/abhinaykrupa/cowork-to-code-bridge)
   — a working implementation, maintained by this pattern's author.
 - [Claude Code Remote Control](https://code.claude.com/docs/en/remote-control) —
-  first-party cloud-to-local delegation for Claude sessions.
-- [Claude Code Routines](https://code.claude.com/docs/en/routines) and
+  first-party sessions that run directly on your machine; the web and mobile interfaces are a window into that local session.
+- [Claude Code: scheduled tasks, formerly routines](https://code.claude.com/docs/en/routines) and
   [desktop scheduled tasks](https://code.claude.com/docs/en/desktop-scheduled-tasks)
   — vendor-managed alternatives for running work away from the developer's
   interactive session.

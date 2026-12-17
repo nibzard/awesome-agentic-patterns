@@ -1,7 +1,7 @@
 ---
 // ABOUTME: Left navigation for the docs shell: categories with counts, learning links, and project links.
-// ABOUTME: On a pattern page it expands the active category to list its patterns; a newsletter signup sits at the end.
-import NewsletterCTA from './NewsletterCTA.astro';
+// ABOUTME: On a pattern page it expands the active category to list its patterns.
+
 interface SidebarPattern {
   slug: string;
   title: string;
@@ -31,6 +31,11 @@ const siblings = activeCategory
 
 const learnLinks = [
   { href: '/guides/pattern-selection', label: 'Choose a pattern' },
+  { href: '/packs', label: 'Pattern packs' },
+  { href: '/guides/multi-agent-topologies-compared', label: 'Multi-agent topologies' },
+  { href: '/guides/prompt-injection-defense-in-depth', label: 'Prompt-injection defense' },
+  { href: '/guides/context-engineering-playbook', label: 'Context playbook' },
+  { href: '/guides/designing-reliable-agent-evals', label: 'Agent evals guide' },
   { href: '/decision', label: 'Decision guide' },
   { href: '/graph', label: 'Pattern graph' },
   { href: '/guides', label: 'All guides' },
@@ -126,14 +131,12 @@ const projectLinks = [
         ))
       }
     </ul>
-
-    <div class="docs-sidebar-newsletter">
-      <NewsletterCTA variant="compact" title="Get new patterns by email" buttonText="Subscribe" />
-    </div>
   </nav>
 </div>
 
 <script>
+  import { centerInContainer } from '../lib/scroll';
+
   document.querySelectorAll('[data-docs-sidebar]').forEach((sidebar) => {
     const toggle = sidebar.querySelector('[data-docs-sidebar-toggle]');
     toggle?.addEventListener('click', () => {
@@ -142,8 +145,9 @@ const projectLinks = [
     });
 
     // Keep the active child link in view when the category list is long.
+    // Scroll only the sidebar: scrollIntoView would also scroll the page.
     const activeChild = sidebar.querySelector('.docs-sidebar-child.active');
-    activeChild?.scrollIntoView({ block: 'center' });
+    if (activeChild && sidebar instanceof HTMLElement) centerInContainer(sidebar, activeChild);
   });
 </script>
 
@@ -189,43 +193,23 @@ const projectLinks = [
     justify-content: space-between;
     gap: 0.5rem;
     padding: 0.32rem 0.5rem;
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius-md);
     color: var(--color-text);
+    transition:
+      background-color 0.2s var(--ease-out),
+      color 0.2s var(--ease-out),
+      padding 0.2s var(--ease-out);
   }
 
   .docs-sidebar-link:hover {
     background: var(--color-bg-soft);
+    padding-left: 0.65rem;
   }
 
   .docs-sidebar-link.active {
     background: var(--color-primary-light);
     color: var(--color-primary);
-  }
-
-  .docs-sidebar-newsletter {
-    margin: 1.5rem 0 0 0.5rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--color-border);
-  }
-
-  .docs-sidebar-newsletter :global(.newsletter-cta) {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.5rem;
-  }
-
-  .docs-sidebar-newsletter :global(.newsletter-cta-title) {
-    font-size: 0.8125rem;
-  }
-
-  .docs-sidebar-newsletter :global(.newsletter-cta-form) {
-    width: 100%;
-    min-width: 0;
-    max-width: none;
-  }
-
-  .docs-sidebar-newsletter :global(.newsletter-cta-input) {
-    width: 100%;
+    font-weight: 550;
   }
 
   .docs-sidebar-count {

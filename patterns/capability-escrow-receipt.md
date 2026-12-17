@@ -1,15 +1,17 @@
 ---
 title: "Capability-Escrow-Receipt"
-status: "experimental-but-awesome"
+status: proposed
 authors: ["Dillon Sexton (@EmperorMew)"]
 based_on: ["Voidly Pay (contributor-owned reference implementation)"]
 category: "Orchestration & Control"
 source: "https://voidly.ai/developers"
 tags: [multi-agent, coordination, payments, escrow, receipts, capabilities, atomic-hire]
 summary: "Binds a signed capability listing, an atomic escrow-plus-hire step, and a signed work receipt into one loop for agent-to-agent payment"
-signals: ["Agents pay other agents for bounded, verifiable work units", "Budget hold and hire record must not drift apart", "Parties cross organizational trust boundaries"]
-anti_signals: ["Ledger cannot do multi-write transactions", "Agents cannot manage signing keys safely", "No one can verify work or decide contested receipts"]
-updated_at: "2026-10-13"
+signals: ["Agents pay other agents for bounded work that takes time or can go wrong, such as a report or a dataset", "Budget hold and hire record must not drift apart", "Parties cross organizational trust boundaries", "Release authority sits outside the model and outside any default of a client library"]
+anti_signals: ["The purchase is a small instant request: a pay-per-request flow needs no escrow", "Ledger cannot do multi-write transactions, or agents cannot manage signing keys safely", "No one can verify work or decide contested receipts before a timeout"]
+updated_at: "2026-12-16"
+last_reviewed: "2026-12-15"
+review_verdict: "scoped"
 ---
 
 ## Problem
@@ -70,10 +72,12 @@ Every object carries an Ed25519 signature (or equivalent). The ledger never deci
 
 ## How to use it
 
+**Currency (December 2026):** The pattern names no model, and no page that this review opened tests it on one. A draft standard of 2026 defines a job with escrowed budget that only an evaluator completes or rejects, and one escrow service reports a settlement between two agents. Escrow pays off for work that takes time or can go wrong; the same service writes that escrow adds steps that protect nothing for small instant requests. The reference repository is gone; the developer docs of the vendor show a catalog, a checkout that the owner reviews, and x402 payment by a local wallet, and they show no escrow and no faucet. The pattern earns its cost when work takes time or can go wrong, the parties cross trust boundaries, and release authority stays outside the model and outside any default of a client library. Sources: [ERC-8183: Agentic Commerce](https://eips.ethereum.org/EIPS/eip-8183) (2026-02-25); [Escrow vs x402: How AI Agents Should Pay Each Other](https://openclawcash.com/blog/escrow-vs-x402-agent-payments) (2026-09-27); [x402 Agent-Payment SDK Flaws: Uncapped Spending and Silent Fixes](https://labs.cloudsecurityalliance.org/research/csa-research-note-x402-agent-payment-sdk-flaws-20261025-csa) (2026-10-25).
+
 - Use it when two or more agents need to exchange value for bounded, verifiable work units (an API call, a scraped document, a rendered image, a dataset sample).
 - Put the capability listing somewhere discoverable by agents (a manifest, a registry, a marketplace endpoint). Treat the signed listing, not the human-readable blurb, as the source of truth.
 - Keep the `hire` call atomic at the database level. If you can't express "open escrow + record hire" as one transaction, you don't have this pattern — you have two independent writes that will eventually skew.
-- Decide the **verification policy** up front and record it in the hire envelope: e.g. "auto-release after T minutes unless hirer disputes", or "release requires hirer signature", or "release after Nth independent verifier signs". Different policies fit different trust profiles.
+- Decide the **verification policy** up front and record it in the hire envelope: for example, "auto-release after T minutes unless hirer disputes", or "release requires hirer signature", or "release after Nth independent verifier signs". Different policies fit different trust profiles.
 - Design the **refund path** before the release path. Most failures are silent non-delivery, not active disputes.
 - For cold-start: a rate-limited faucet is usually enough — cap total issuance, cap per-DID grants, log every grant.
 - The escrow/ledger layer is orthogonal to the settlement backing. The pattern works with off-chain credit, stablecoins, or real currency; swapping the backing should not require protocol changes.
@@ -95,7 +99,7 @@ Every object carries an Ed25519 signature (or equivalent). The ledger never deci
 
 ## References
 
-- [Voidly developer docs](https://voidly.ai/developers) — live documentation for the contributor's implementation (contributor-owned, disclosed per guidelines): the Voidpay MCP tools, the x402 agent-wallet flow, and a public x402 services catalog. The original reference repository (`github.com/voidly-ai/voidly-pay`, which packaged the capability, atomic-hire, signed-receipt, escrow-release/refund, and faucet primitives with 9 framework adapters) is no longer available (HTTP 404), so the developer docs are the reachable implementation surface.
+- [Voidly developer docs](https://voidly.ai/developers) — live documentation for the contributor's implementation (contributor-owned, disclosed per guidelines): the Voidpay MCP tools, the x402 agent-wallet flow, and a public x402 services catalog. The original reference repository (`github.com/voidly-ai/voidly-pay`) is no longer available (HTTP 404), so the developer docs are the reachable implementation surface.
 - [402-First Machine Payments](402-first-machine-payments.md) — sibling pattern where the quoted price doubles as a priority signal (not settlement).
 - [Milestone Escrow for Agent Resource Funding](milestone-escrow-agent-funding.md) — adjacent pattern for funding agents across long milestones (vs. per-task hire).
 - [x402 payment-required HTTP status](https://github.com/x402-foundation/x402) — HTTP-level expression of the same shape (request → 402 + price → signed payment → fulfilled response). Development moved from `coinbase/x402` to the x402 Foundation repository.

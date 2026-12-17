@@ -6,10 +6,12 @@ based_on: ["Quinn Slack and Thorsten Ball (Amp, 'Raising an Agent' S1E7)"]
 category: Orchestration & Control
 source: "https://youtu.be/hAEmt-FMyHA?si=6iKcGnTavdQlQKUZ"
 tags: [multi-model, cost-optimization, strategic-reasoning, architecture]
-summary: "Uses a fast, low-cost worker model for most tool use and code generation, and lets it consult an expensive oracle model when it is stuck"
-signals: ["Frontier models are too expensive for all routine work", "Coding tasks include complex debugging or architecture decisions", "Worker can detect when its approach is failing"]
+summary: "Uses a fast, low-cost worker model for most tool use and code generation, and lets it consult an expensive oracle model at key moments, such as when it is stuck or before it declares a task done"
+signals: ["Frontier models are too expensive for all routine work", "Coding tasks include complex debugging or architecture decisions", "Worker can detect when its approach is failing", "The worker model is strong enough to know when to escalate"]
 anti_signals: ["Tasks are routine and the worker model handles them alone", "Latency from model switching is not acceptable"]
-updated_at: "2026-10-13"
+updated_at: "2026-12-14"
+last_reviewed: "2026-12-12"
+review_verdict: "changed"
 ---
 
 ## Problem
@@ -39,18 +41,20 @@ graph TD
 
 ## Evidence
 
-- **Evidence Grade:** `emerging`
+- **Evidence Grade:** `medium`
 - **Most Valuable Findings:** Used in production by Amp, whose oracle subagent combines multiple LLMs (S1E7 of the "Raising an Agent" podcast); academic foundation from model cascading research (FrugalGPT: up to 98% cost reduction with quality parity)
 - **Unverified:** Amp has not published a cost-reduction figure for the oracle/worker split; optimal Oracle invocation thresholds remain application-specific
 
 ## How to use it
 
+**Currency (December 2026):** Claude Code now has the mechanism as a tool of the platform. Its experimental advisor tool lets the main model consult a stronger model at key moments, such as before it commits to an approach or before it declares a task complete. In Claude Code, the model decides when it calls the advisor, and no setting can cap or force the calls. Anthropic and OpenRouter run the advisor as a server tool, and the advisor of Anthropic accepts a cap on the calls of one request. The pattern earns its cost when the worker knows when to escalate: Cognition wrote in April 2026 that the split worked across frontier models and not with SWE-1.5 as the worker. Sources: [Escalate hard decisions with the advisor tool](https://code.claude.com/docs/en/advisor) (modified 2026-12-11); [Multi-Agents: What's Actually Working](https://cognition.com/blog/multi-agents-working) (2026-04-22); [Advisor server tool](https://openrouter.ai/tool/advisor) (date not shown); [Advisor Tool](https://docs.litellm.ai/docs/completion/anthropic_advisor_tool) (date not shown).
+
 Reach for this split when most requests are routine but some need frontier reasoning:
 
 1. Route all work to the worker model first.
-2. Give the worker an explicit escape hatch, such as a consult tool that forwards the stuck state to the oracle.
-3. Let the oracle review the approach and return course corrections, without joining the main context.
-4. Log oracle hit rates and tune the escalation trigger.
+2. Use the advisor tool of Claude Code when you can. Its advisor is the oracle of this pattern. Run `/advisor opus` or start Claude Code with `claude --advisor opus`. The tool is experimental. In a harness of your own, give the worker a consult tool.
+3. Let the oracle review the approach and return course corrections, without joining the main context. The main model decides when it consults the advisor. Write in your instructions when you want a consultation.
+4. Choose an advisor that ranks at or above the main model. Each call sends the full conversation to the advisor, so add that cost to your budget. In a harness of your own, log the hit rate and tune the trigger.
 
 Typical settings: development environments, complex coding tasks, architectural decisions, and debugging sessions where initial approaches fail. In the literature this idea appears as model cascading, weak-strong model routing, or hierarchical model systems.
 

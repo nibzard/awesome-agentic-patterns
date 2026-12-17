@@ -23,13 +23,13 @@ This skill implements a 3-phase discovery workflow:
 ### Phase 1: Discovery
 ```bash
 # Search for recent papers (last 30 days, max 50 results)
-python scripts/arxiv_scanner.py --days=30 --max-results=50 --export-md results.md
+python3 scripts/arxiv_scanner.py --days=30 --max-results=50 --export-md results.md
 
 # Search for specific topics
-python scripts/arxiv_scanner.py --query="multi-agent systems" --max-results=100
+python3 scripts/arxiv_scanner.py --query="multi-agent systems" --max-results=100
 
 # Search with minimum quality threshold
-python scripts/arxiv_scanner.py --min-score=7.0 --export-md high-quality.md
+python3 scripts/arxiv_scanner.py --min-score=7.0 --export-md high-quality.md
 ```
 
 ### Phase 2: Review
@@ -40,9 +40,9 @@ python scripts/arxiv_scanner.py --min-score=7.0 --export-md high-quality.md
 
 ### Phase 3: Next Steps
 - Use the `create-pattern` skill to extract patterns from selected papers
-- Or manually create patterns using `patterns/TEMPLATE.md`
+- Or manually create patterns using `TEMPLATE.md` at the repository root
 - Run the similarity checker before committing to avoid duplicates
-- Run the validator to ensure pattern quality
+- Run `bun run validate:patterns:content`, the check that CI runs
 
 ## Script Reference
 
@@ -52,7 +52,7 @@ Main script for querying arXiv API and scoring papers.
 
 **Usage:**
 ```bash
-python scripts/arxiv_scanner.py [OPTIONS]
+python3 scripts/arxiv_scanner.py [OPTIONS]
 ```
 
 **Options:**
@@ -68,13 +68,13 @@ python scripts/arxiv_scanner.py [OPTIONS]
 **Examples:**
 ```bash
 # Recent high-quality papers
-python scripts/arxiv_scanner.py --days=7 --min-score=7.0
+python3 scripts/arxiv_scanner.py --days=7 --min-score=7.0
 
 # Search specific topic
-python scripts/arxiv_scanner.py --query="multi-agent orchestration" --max-results=50
+python3 scripts/arxiv_scanner.py --query="multi-agent orchestration" --max-results=50
 
 # Full scan with export
-python scripts/arxiv_scanner.py --days=30 --export-md arxiv_report.md --verbose
+python3 scripts/arxiv_scanner.py --days=30 --export-md arxiv_report.md --verbose
 ```
 
 ### pattern_similarity_checker.py
@@ -84,13 +84,13 @@ Detect potentially duplicate or very similar patterns.
 **Usage:**
 ```bash
 # Check a single pattern against existing patterns
-python scripts/pattern_similarity_checker.py patterns/new-pattern.md
+python3 scripts/pattern_similarity_checker.py patterns/new-pattern.md
 
 # Check all patterns against each other
-python scripts/pattern_similarity_checker.py --all
+python3 scripts/pattern_similarity_checker.py --all
 
 # Custom threshold and export
-python scripts/pattern_similarity_checker.py --all --threshold=0.7 --export report.md
+python3 scripts/pattern_similarity_checker.py --all --threshold=0.7 --export report.md
 ```
 
 **Options:**
@@ -103,16 +103,18 @@ python scripts/pattern_similarity_checker.py --all --threshold=0.7 --export repo
 
 Validate pattern files for completeness and quality.
 
+This script is a lighter check than CI. `bun run validate:patterns:content` is the check that CI runs, and it must exit with 0 errors before a pattern is committed.
+
 **Usage:**
 ```bash
 # Validate a single pattern
-python scripts/pattern_validator.py patterns/new-pattern.md
+python3 scripts/pattern_validator.py patterns/new-pattern.md
 
 # Validate all patterns
-python scripts/pattern_validator.py --all --verbose
+python3 scripts/pattern_validator.py --all --verbose
 
 # Export validation report
-python scripts/pattern_validator.py --all --export validation_report.md
+python3 scripts/pattern_validator.py --all --export validation_report.md
 ```
 
 **Options:**
@@ -127,10 +129,10 @@ python scripts/pattern_validator.py --all --export validation_report.md
 After identifying candidate papers from arXiv:
 
 1. **Extract the Pattern**: Use the `create-pattern` skill with the paper URL or PDF
-2. **Validate**: Run `pattern_validator.py` on the new pattern file
+2. **Validate**: Run `bun run validate:patterns:content` on the new pattern file
 3. **Check for Duplicates**: Run `pattern_similarity_checker.py` on the new pattern
 4. **Review**: Ensure the pattern meets the quality threshold (score >= 5.0)
-5. **Commit**: Add the pattern to the repository
+5. **Commit**: Add the pattern to the repository together with the output of `bun run build:data`
 
 ## Quality Scoring
 

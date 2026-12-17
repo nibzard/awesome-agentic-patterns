@@ -1,6 +1,6 @@
 ---
 title: "Non-Custodial Spending Controls"
-status: "emerging"
+status: emerging
 authors: ["SAMA-I (@s-a-m-a-i)"]
 based_on: ["EIP-4337 smart accounts", "ERC-7715 wallet execution permissions", "x402 agent payments"]
 category: "Security & Safety"
@@ -9,7 +9,9 @@ tags: [wallet-controls, spend-limits, policy-enforcement, non-custodial, AI-agen
 summary: "Puts a policy layer between the agent and the transaction signer that checks each intent against allowlists, budgets, and rate limits, and fails closed"
 signals: ["Agent can start wallet or payment transactions", "Spending rules must not depend on prompt logic", "Every spend decision needs an audit log"]
 anti_signals: ["Agent never moves funds", "Extra latency per transaction is not acceptable"]
-updated_at: "2026-10-13"
+updated_at: "2026-12-16"
+last_reviewed: "2026-12-12"
+review_verdict: "confirmed"
 ---
 
 ## Problem
@@ -35,6 +37,7 @@ Core mechanics:
 - Enforce cadence constraints (frequency/throttle) and daily/hourly spend caps.
 - Require allowlists/blocklists for critical counterparties.
 - Emit structured audit logs for every denied/allowed decision.
+- This pattern gates the x402 path. A comparison of agent payment protocols describes a limit inside each other protocol of 2026: signed mandates in AP2, a sessions model in MPP, and single-use tokens in ACP. This pattern does not gate those limits.
 
 ## Trade-offs
 
@@ -48,6 +51,7 @@ Core mechanics:
   - Requires high availability of the policy service for normal operation.
   - Misconfigured policies can block legitimate work.
   - More operational complexity than embedded prompt checks.
+  - A policy in a service depends on that service. For high-value or adversarial settings, enforce the rules in the smart contract wallet.
 
 ## References
 

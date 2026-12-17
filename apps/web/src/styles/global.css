@@ -56,16 +56,26 @@
   --font-mono: 'Geist Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
   --radius-sm: 0.3rem;
-  --radius-md: 0.5rem;
-  --radius-lg: 0.625rem;
-  --radius-xl: 0.75rem;
+  --radius-md: 0.6rem;
+  --radius-lg: 0.8rem;
+  --radius-xl: 1rem;
 
-  --shadow-sm: 0 1px 2px rgba(23, 24, 27, 0.06);
-  --shadow-md: 0 4px 16px rgba(23, 24, 27, 0.08);
-  --shadow-lg: 0 16px 48px rgba(23, 24, 27, 0.16);
+  --shadow-sm: 0 1px 2px rgba(23, 24, 27, 0.05), 0 1px 1px rgba(23, 24, 27, 0.03);
+  --shadow-md: 0 1px 2px rgba(23, 24, 27, 0.04), 0 6px 20px -4px rgba(23, 24, 27, 0.1);
+  --shadow-lg: 0 2px 4px rgba(23, 24, 27, 0.05), 0 24px 56px -8px rgba(23, 24, 27, 0.22);
+  --shadow-inset: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+
+  /* Polish tokens. They derive from the primary color, so each theme inherits them. */
+  --glow: color-mix(in srgb, var(--color-primary) 13%, transparent);
+  --glow-soft: color-mix(in srgb, var(--color-primary) 7%, transparent);
+  --ring: color-mix(in srgb, var(--color-primary) 28%, transparent);
+  --grid-dot: color-mix(in srgb, var(--color-text) 11%, transparent);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
   --page-max: 1320px;
   --header-height: 3.5rem;
+  /* Line height for running text: dense enough for reference docs. */
+  --leading-prose: 1.6;
 }
 
 :root[data-theme='dark'] {
@@ -109,8 +119,12 @@
   --code-block-fg: #dfe2e6;
 
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
-  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.55);
+  --shadow-md: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -4px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.3), 0 24px 56px -8px rgba(0, 0, 0, 0.7);
+  --shadow-inset: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --glow: color-mix(in srgb, var(--color-primary) 16%, transparent);
+  --glow-soft: color-mix(in srgb, var(--color-primary) 8%, transparent);
+  --grid-dot: color-mix(in srgb, var(--color-text) 9%, transparent);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -155,8 +169,12 @@
     --code-block-fg: #dfe2e6;
 
     --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
-    --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.55);
+    --shadow-md: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 24px -4px rgba(0, 0, 0, 0.5);
+    --shadow-lg: 0 2px 4px rgba(0, 0, 0, 0.3), 0 24px 56px -8px rgba(0, 0, 0, 0.7);
+    --shadow-inset: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    --glow: color-mix(in srgb, var(--color-primary) 16%, transparent);
+    --glow-soft: color-mix(in srgb, var(--color-primary) 8%, transparent);
+    --grid-dot: color-mix(in srgb, var(--color-text) 9%, transparent);
   }
 }
 
@@ -237,9 +255,9 @@ h4,
 h5,
 h6 {
   font-family: var(--font-display);
-  line-height: 1.2;
-  letter-spacing: -0.015em;
-  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.022em;
+  font-weight: 650;
   text-wrap: balance;
 }
 
@@ -283,6 +301,11 @@ select {
 }
 
 .button {
+  transition:
+    background-color 0.2s var(--ease-out),
+    border-color 0.2s var(--ease-out),
+    box-shadow 0.2s var(--ease-out),
+    transform 0.2s var(--ease-out);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -300,8 +323,18 @@ select {
   color: var(--color-bg);
 }
 
+.button--primary {
+  box-shadow: var(--shadow-sm), var(--shadow-inset);
+}
+
 .button--primary:hover {
   background: var(--text-muted-strong);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.button:active {
+  transform: translateY(0);
 }
 
 .button--secondary {
@@ -310,8 +343,14 @@ select {
   border-color: var(--color-border);
 }
 
+.button--secondary {
+  box-shadow: var(--shadow-sm);
+}
+
 .button--secondary:hover {
   border-color: var(--color-divider);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
 }
 
 .section-label {
@@ -336,6 +375,7 @@ select {
   display: inline-flex;
   align-items: center;
   padding: 0.2rem 0.45rem;
+  border: 1px solid transparent;
   border-radius: var(--radius-sm);
   font-family: var(--font-mono);
   font-size: 0.68rem;
@@ -346,35 +386,272 @@ select {
   color: var(--color-text-muted);
 }
 
-.status-pill--best-practice,
-.status-pill--validated-in-production,
-.status-pill--established {
-  background: var(--color-success-bg);
-  color: var(--color-success);
+.status-pill::before {
+  content: '';
+  width: 0.38rem;
+  height: 0.38rem;
+  margin-right: 0.35rem;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.85;
 }
 
-.status-pill--emerging,
-.status-pill--rapidly-improving {
-  background: var(--color-warning-bg);
-  color: var(--color-warning);
+.status-pill--proposed::before {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px currentColor;
 }
 
-.status-pill--experimental-but-awesome {
+.status-pill--foundational {
   background: var(--color-info-bg);
   color: var(--color-info);
 }
 
+.status-pill--production {
+  background: var(--color-success-bg);
+  color: var(--color-success);
+}
+
+.status-pill--emerging {
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
+}
+
+.status-pill--proposed {
+  background: var(--surface-pill);
+  color: var(--color-text-muted);
+  border: 1px dashed var(--color-border);
+}
+
+/* Mermaid diagrams, drawn by Pele. Pele fits the layout to the width; very wide ones scroll. */
 .mermaid {
-  display: flex;
-  justify-content: center;
+  --pele-bg: transparent;
+  --pele-fg: var(--color-text);
+  --pele-muted: var(--color-text-muted);
+  --pele-line: var(--color-text-muted);
+  --pele-surface: var(--color-bg-soft);
+  --pele-surface-alt: var(--color-bg-panel);
+  --pele-border: var(--color-divider);
+  --pele-accent: var(--color-primary);
+  --pele-font: var(--font-sans);
+  --pele-radius: var(--radius-sm);
+
   margin: var(--spacing-lg) 0;
+  overflow-x: auto;
   background-color: var(--color-bg-elevated);
   padding: var(--spacing-md);
   border-radius: var(--radius-md);
   border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
 }
 
 .mermaid svg {
-  max-width: 100%;
+  display: block;
+  margin: 0 auto;
   height: auto;
+}
+
+/* Rendered Markdown body for pattern and guide pages. */
+.prose {
+  margin-top: 0.9rem;
+  line-height: var(--leading-prose);
+}
+
+.prose p {
+  margin: 0 0 0.9rem;
+}
+
+.prose h3 {
+  margin: 1.5rem 0 0.5rem;
+  font-size: 1.05rem;
+}
+
+.prose h4 {
+  margin: 1.25rem 0 0.4rem;
+  font-size: 0.95rem;
+}
+
+.prose ul,
+.prose ol {
+  margin: 0 0 0.9rem;
+  padding-left: 1.3rem;
+}
+
+.prose li {
+  margin: 0.25rem 0;
+}
+
+.prose a {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--color-primary) 35%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+}
+
+.prose strong {
+  font-weight: 600;
+}
+
+.prose a:hover {
+  text-decoration-color: currentColor;
+}
+
+.prose li::marker {
+  color: var(--color-text-muted);
+}
+
+.prose code {
+  padding: 0.12rem 0.35rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--code-bg);
+  font-size: 0.85em;
+}
+
+.prose pre {
+  margin: 0 0 1rem;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius-lg);
+  border: 1px solid color-mix(in srgb, var(--color-text) 14%, transparent);
+  background: var(--code-block-bg);
+  color: var(--code-block-fg);
+  box-shadow: var(--shadow-md);
+  overflow-x: auto;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+.prose pre code {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font-size: inherit;
+}
+
+.prose blockquote {
+  margin: 0 0 1rem;
+  padding: 0.6rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--color-primary) 22%, var(--color-border));
+  border-radius: var(--radius-md);
+  background: var(--glow-soft);
+  color: var(--text-muted-strong);
+}
+
+.prose table {
+  display: block;
+  width: 100%;
+  margin: 0 0 1rem;
+  overflow-x: auto;
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: 0.875rem;
+}
+
+.prose th,
+.prose td {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--color-border);
+  border-right: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.prose tr:last-child td {
+  border-bottom: 0;
+}
+
+.prose th:last-child,
+.prose td:last-child {
+  border-right: 0;
+}
+
+.prose th {
+  background: var(--color-bg-soft);
+  font-weight: 600;
+}
+
+.prose img {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Polish layer: ambient background, motion, scrollbars. */
+
+/* A soft brand glow at the top of the page and a faint dot grid that fades out. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60rem 28rem at 78% -6rem, var(--glow), transparent 70%),
+    radial-gradient(44rem 24rem at 4% -4rem, var(--glow-soft), transparent 70%);
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(var(--grid-dot) 1px, transparent 1px);
+  background-size: 22px 22px;
+  -webkit-mask-image: linear-gradient(to bottom, #000, transparent 38rem);
+  mask-image: linear-gradient(to bottom, #000, transparent 38rem);
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Opacity-only fade on the main region. A transform here would trap sticky and fixed children. */
+@keyframes main-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+main {
+  animation: main-in 0.35s var(--ease-out) both;
+}
+
+.docs-shell-main > :first-child {
+  animation: page-in 0.5s var(--ease-out) both;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-divider) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main,
+  .docs-shell-main > :first-child {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
 }

@@ -7,7 +7,6 @@ category: "Orchestration & Control"
 source: "https://github.com/kubernetes/design-proposals-archive/blob/main/architecture/principles.md"
 tags: [orchestration, reconciliation, level-triggered, issue-tracker, dispatch, crash-recovery, idempotency, human-in-the-loop]
 summary: "Derive agent dispatch by re-reading workflow states in the team's issue tracker every tick, keeping only a short-lived claim locally, so missed events, restarts, and human edits all self-heal."
-maturity: maturing
 complexity: medium
 impact: high
 signals:
@@ -23,12 +22,14 @@ prerequisites:
   - "Ability to add or designate workflow states for the state contract"
   - "Idempotent side effects keyed by work-item ID"
 related:
-  - board-mediated-async-inter-agent-coordination
+  - board-mediated-inter-agent-coordination
   - signal-driven-agent-activation
   - multi-platform-webhook-triggers
   - filesystem-based-agent-state
 domains: ["coding", "ops"]
-updated_at: "2026-08-11"
+updated_at: "2026-12-16"
+last_reviewed: "2026-12-15"
+review_verdict: "confirmed"
 ---
 
 ## Problem
@@ -108,8 +109,8 @@ on turn_end(item):
 - **Evidence Grade:** `medium`
 - **Most Valuable Findings:**
   - The write-back half is already normative guidance for a major tracker vendor. Linear instructs agent developers: "If your agent is delegated by a human to work on an issue that is not in a `started`, `completed`, or `canceled` status type, move the issue to the first status in `started` when your agent begins work."
-  - The tracker item as the unit of agent dispatch is shipping at scale: GitHub's coding agent works from an assigned issue and "can open exactly one pull request to address each task it is assigned" — a per-item idempotency bound, which is the same constraint this pattern enforces with a claim.
-  - The level-triggered principle itself is load-bearing and long-validated in control planes outside agent systems, stated explicitly in the Kubernetes architecture design proposals and implemented by every Kubernetes controller.
+  - The tracker item as the unit of agent dispatch is shipping at scale: GitHub's coding agent works from an assigned issue and "can open one pull request per task" — a per-item idempotency bound, which is the same constraint this pattern enforces with a claim.
+  - The level-triggered principle itself is long-validated in control planes outside agent systems, stated explicitly in the Kubernetes architecture design proposals and implemented by every Kubernetes controller.
 - **Unverified / Unclear:**
   - No published longitudinal comparison of edge-triggered versus level-triggered agent dispatch (lost-task rate, duplicate rate, mean recovery time). The reliability argument here is structural, not measured.
   - Vendor implementations above adopt the write-back half without publicly documenting whether dispatch itself is reconciled or event-driven, so they corroborate the shape rather than the whole loop.

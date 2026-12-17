@@ -6,14 +6,23 @@
 /**
  * Pattern status values
  */
-export type PatternStatus =
-  | 'proposed'
-  | 'emerging'
-  | 'established'
-  | 'validated-in-production'
-  | 'best-practice'
-  | 'experimental-but-awesome'
-  | 'rapidly-improving';
+export type PatternStatus = 'proposed' | 'emerging' | 'production' | 'foundational';
+
+/**
+ * Evidence grade values
+ */
+export type EvidenceGrade = 'high' | 'medium' | 'low' | 'mixed' | 'unknown';
+
+/**
+ * Review verdict values: the result of the last review of a pattern against a current model
+ */
+export type ReviewVerdict =
+  | 'confirmed'
+  | 'scoped'
+  | 'changed'
+  | 'contested'
+  | 'superseded'
+  | 'unverified';
 
 /**
  * Pattern category values
@@ -57,6 +66,7 @@ export interface PatternEntry {
   slug: string;
   title: string;
   status: PatternStatus;
+  evidence_grade?: EvidenceGrade;
   authors: string[];
   based_on?: string[];
   category: PatternCategory;
@@ -75,6 +85,8 @@ export interface PatternEntry {
   tools?: string[];
   domains?: string[];
   updated_at?: string;
+  last_reviewed?: string;
+  review_verdict?: ReviewVerdict;
   body: string;
 }
 
@@ -176,9 +188,6 @@ export type BadgeSize = 'sm' | 'md' | 'lg';
 export const STATUS_BADGES: Record<PatternStatus, BadgeVariant> = {
   proposed: 'neutral',
   emerging: 'info',
-  established: 'success',
-  'validated-in-production': 'success',
-  'best-practice': 'success',
-  'experimental-but-awesome': 'warning',
-  'rapidly-improving': 'info',
+  production: 'success',
+  foundational: 'success',
 } as const;

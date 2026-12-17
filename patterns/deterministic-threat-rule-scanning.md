@@ -9,10 +9,12 @@ tags: [security, threat-detection, regex, deterministic, prompt-injection, tool-
 summary: >-
   Apply deterministic regex rules as a first-pass security layer to detect known
   threat patterns in AI agent tool calls and skill definitions.
-signals: ["Agent consumes tool descriptions, responses, or skill files from external MCP servers", "You need a detection layer that prompt injection cannot bypass", "You want to reserve LLM security review for ambiguous cases"]
-anti_signals: ["You need detection of novel attacks without rule updates", "No one can maintain the rule library as threats change"]
+signals: ["Agent consumes tool descriptions, responses, or skill files from external MCP servers", "You scan tool definitions before deployment against the static indicators of entry MCP03 of the OWASP MCP Top 10", "You want a first pass on known signatures that reserves LLM security review for ambiguous cases"]
+anti_signals: ["You need detection of novel attacks without rule updates", "You need the rules alone to catch behavioral injection or obfuscated payloads: add a model-based layer behind the rules", "No one can maintain the rule library as threats change"]
 evidence_grade: medium
-updated_at: "2026-10-13"
+updated_at: "2026-12-16"
+last_reviewed: "2026-12-15"
+review_verdict: "scoped"
 ---
 
 ## Problem
@@ -26,7 +28,7 @@ LLM-based detection alone is unreliable for these threats: adversaries can craft
 Maintain a library of deterministic regex-based rules, each targeting a specific threat pattern observed in real-world agent attacks. These rules run against tool descriptions, tool call arguments, tool responses, and skill definition files before the agent processes them.
 
 Each rule specifies:
-- A threat category (e.g., prompt injection, data exfiltration, privilege escalation)
+- A threat category (for example, prompt injection, data exfiltration, privilege escalation)
 - One or more regex patterns matching known attack signatures
 - Severity level and recommended action (block, warn, log)
 - Test cases for both true positives and false positives
@@ -76,13 +78,15 @@ The key insight is layered defense: deterministic rules catch known patterns che
 - **Evidence Grade:** `medium`
 - **Most Valuable Findings:**
   - An open-source rule library of this shape exists and is maintained (29 YAML rules across 9 attack categories at the time of writing), so the approach is concretely implementable and testable.
-  - Layering deterministic scanning before LLM-based review reduces cost and latency: regex runs in microseconds per rule, reserving expensive LLM calls for ambiguous cases only.
+  - Layering deterministic scanning before LLM-based review reduces cost and latency, reserving expensive LLM calls for ambiguous cases only.
 - **Unverified / Unclear:**
   - No public benchmark evaluation of recall or precision for this rule set exists; an earlier revision of this file cited PINT benchmark numbers that do not trace to any published source, and they have been removed.
   - Recall on novel attack patterns not yet captured by rules is unknown.
-  - Effectiveness against adversarial evasion techniques (e.g., encoding variations, Unicode obfuscation) has not been systematically benchmarked.
+  - Effectiveness against adversarial evasion techniques (for example, encoding variations, Unicode obfuscation) has not been systematically benchmarked.
 
 ## How to use it
+
+**Currency (December 2026):** Deterministic rules still earn their cost as a first pass on known signatures, and not as the only detector. Entry MCP03 of the OWASP (Open Worldwide Application Security Project) MCP Top 10 defines five static indicators, updated on 2026-07-29, and the guide of Microsoft says to scan tool definitions with them before deployment. Snyk writes that its engine combines deterministic rules with several models, and that regex-only scanners miss behavioral prompt injection. Elastic writes that obfuscation hides payloads from simple regex searches. The rule library that this pattern cites shows no adopter and no benchmark on 2026-12-15, so add a model-based layer behind the rules and maintain the rules. Sources: [MCP03: Tool Poisoning - OWASP MCP Top 10 Security Guidance for Azure](https://microsoft.github.io/mcp-azure-security-guide/mcp/mcp03-tool-poisoning) (modified 2026-11-29); [Snyk Finds Prompt Injection in 36%, 1467 Malicious Payloads in a ToxicSkills Study of Agent Skills Supply Chain Compromise](https://snyk.io/blog/toxicskills-malicious-ai-agent-skills-clawhub) (2026-02-05); [AI agent security: Detect prompt injection in GenAI logs](https://www.elastic.co/security-labs/blog/prompt-injection-detection-ai-agents) (2026-11-23).
 
 1. **Choose interception points** based on your agent framework:
    - Tool descriptions (scan when tools are registered)
@@ -117,7 +121,7 @@ The key insight is layered defense: deterministic rules catch known patterns che
   - Recall is inherently limited by the rule library's coverage
   - May produce false positives on legitimate content that resembles attack patterns
   - Requires ongoing maintenance as the threat landscape evolves
-  - Pattern matching cannot understand semantic intent (e.g., distinguishing a legitimate base64 string from an exfiltration payload)
+  - Pattern matching cannot understand semantic intent (for example, distinguishing a legitimate base64 string from an exfiltration payload)
 
 ## References
 

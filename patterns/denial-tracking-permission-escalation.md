@@ -17,7 +17,6 @@ tags:
 summary: >-
   Track repeated tool denials and auto-escalate to blanket permission prompts or
   fallback strategies, preventing wasted iterations in non-interactive contexts.
-maturity: early
 complexity: low
 effort: hours
 impact: high
@@ -39,7 +38,9 @@ domains:
   - coding
   - ops
   - automation
-updated_at: "2026-10-13"
+updated_at: "2026-12-16"
+last_reviewed: "2026-12-15"
+review_verdict: "changed"
 ---
 
 ## Problem
@@ -70,7 +71,7 @@ class DenialTracker:
         counts.delete(tool_name)   // reset on success
 ```
 
-When escalation triggers and the user grants blanket permission, add the tool to the harness's persistent-allow list for the remainder of the session and reset the counter. The `alwaysAllowRules` name above follows Cline and Roo Code configuration terminology; other harnesses have equivalents (Claude Code permission rules in settings files).
+When escalation triggers and the user grants blanket permission, add the tool to the harness's persistent-allow list for the remainder of the session and reset the counter. The `alwaysAllowRules` name above is the name of this pattern for the allow list of the harness; other harnesses have equivalents (Claude Code permission rules in settings files).
 
 ```mermaid
 graph TD
@@ -88,10 +89,12 @@ graph TD
 
 ## How to use it
 
+**Currency (December 2026):** The mechanism is now built into the auto mode of two harnesses. Claude Code counts the blocks of its classifier: after 3 blocks in a row or 20 in total, auto mode pauses and Claude Code resumes prompting, and the thresholds are not configurable. Qoder CLI turns the next action into an authorization prompt when consecutive block verdicts reach its limit. The two pages describe a count of blocks in a session and no counter per tool, and a non-interactive run of Claude Code with no permission host continues past a threshold. The pattern earns its cost outside these auto modes, and when you want a counter per tool or a fallback in a non-interactive run. Sources: [Choose a permission mode - Claude Code Docs](https://code.claude.com/docs/en/permission-modes) (modified 2026-12-14); [Permissions - Qoder Documentation](https://docs.qoder.com/cli/permissions) (date not shown).
+
 - **Per-conversation tracking:** Denial counters reset at session start. No state persists across conversations.
 - **Subagent isolation:** Subagents maintain their own local denial tracking since their state writes may be no-ops in the parent.
 - **Configurable thresholds:** Different tools may warrant different thresholds. Shell access might escalate after 2 denials; file reads after 5.
-- **Combine with permission tiers:** Pair with a multi-layer permission system so that escalation grants the minimum viable scope (e.g., allow Bash but only for read-only commands).
+- **Combine with permission tiers:** Pair with a multi-layer permission system so that escalation grants the minimum viable scope (for example, allow Bash but only for read-only commands).
 
 **When to apply:**
 
@@ -99,9 +102,9 @@ graph TD
 - CI/CD agents that need certain tools to complete their task
 - Long-running interactive sessions where approval fatigue is likely
 
-**Harness context (as of October 2026):**
+**Harness context (as of December 2026):**
 
-Mainstream harnesses ship the ingredients but not the loop. Claude Code offers permission modes (including `dontAsk`, which denies anything that would need approval when running unattended) and persistent permission rules, but no repeated-denial auto-escalation; its documentation describes permission configuration only. Cline and Roo Code expose auto-approval tiers and `alwaysAllowRules`. No framework surveyed ships denial-count escalation natively, so expect to implement the counter yourself in a tool-permission hook or middleware.
+Two harnesses ship a denial-count escalation in their auto mode, and a classifier gives the verdicts there instead of you. In Claude Code, auto mode pauses after 3 blocks in a row or 20 blocks in total, and Claude Code resumes prompting; the thresholds are not configurable. Qoder CLI trips a circuit breaker when consecutive block verdicts reach its limit: the next action becomes an authorization prompt. These counters count blocks in a session, not denials per tool. In a non-interactive run of Claude Code with no permission host, Claude keeps working past a threshold. When `permissions.denyInsteadOfPrompting` is on, the turn ends after 20 consecutive blocked or refused calls. Claude Code also offers `dontAsk`, which denies anything that would prompt, and persistent permission rules in settings files. Cline and Roo Code offer auto-approval settings. Outside these auto modes, implement the counter yourself in a tool-permission hook or middleware.
 
 ## Trade-offs
 
@@ -111,7 +114,7 @@ Mainstream harnesses ship the ingredients but not the loop. Claude Code offers p
 ## References
 
 - [AI Agent Patterns Playbook — Pattern 70: Denial Tracking](https://github.com/muriloscigliano/ai-playbook) — the playbook that proposes this technique (Pattern 70 of 78); a personal repository with no other known adoption, so treat it as one author's proposal rather than a field-tested practice
-- [Claude Code permissions documentation](https://code.claude.com/docs/en/permission-modes) — permission modes and persistent rules, including `dontAsk` for unattended runs; no denial-count escalation
+- [Claude Code permissions documentation](https://code.claude.com/docs/en/permission-modes) — permission modes and persistent rules, including `dontAsk` for unattended runs; auto mode resumes prompting after 3 blocks in a row or 20 blocks in total
 - Related: [Human-in-the-Loop Approval Framework](/patterns/human-in-loop-approval-framework) — complementary pattern for initial approval gates
 - Related: [Hook-Based Safety Guard Rails](/patterns/hook-based-safety-guard-rails) — external interceptors that can enforce denial policies
 - Related: [Sandboxed Tool Authorization](/patterns/sandboxed-tool-authorization) — scoped permissions that limit what escalation can grant

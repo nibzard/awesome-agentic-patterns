@@ -4,6 +4,7 @@
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import ReaderSlideIn from '../components/ReaderSlideIn.astro';
 
 interface Props {
   title?: string;
@@ -17,8 +18,8 @@ interface Props {
 
 const {
   title = 'Awesome Agentic Patterns',
-  description = 'A curated catalogue of AI agent design patterns.',
-  image = '/og-image.svg',
+  description = 'A curated catalog of AI agent design patterns.',
+  image = '/og/default.png',
   type = 'website',
   canonicalPath,
   markdownPath,
@@ -64,6 +65,8 @@ const themeScript = `
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:image" content={new URL(image, Astro.site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />
@@ -95,5 +98,6 @@ const themeScript = `
       <slot />
     </main>
     <Footer newsletter={footerNewsletter} />
+    <ReaderSlideIn />
   </body>
 </html>

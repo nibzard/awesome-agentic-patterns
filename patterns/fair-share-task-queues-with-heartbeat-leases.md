@@ -1,6 +1,6 @@
 ---
 title: "Fair-Share Task Queues with Heartbeat Leases"
-status: "proposed"
+status: proposed
 authors: ["Retsumdk (@Retsumdk)"]
 based_on: []
 category: "Orchestration & Control"
@@ -14,7 +14,9 @@ signals:
 anti_signals:
   - "A single agent processes tasks sequentially and the queue is short-lived"
   - "Tasks require affinity to a specific worker's local state that cannot be externalized"
-updated_at: "2026-10-14"
+updated_at: "2026-12-16"
+last_reviewed: "2026-12-15"
+review_verdict: "confirmed"
 ---
 
 ## Problem
@@ -31,14 +33,14 @@ Traditional job systems (Celery, Sidekiq, SQS) solve these for processes, but ag
 
 Combine three mechanisms in one dispatch layer sitting between the task queue and the agent fleet:
 
-- **Weighted deficit round-robin scheduling.** Each worker has a capacity weight. Every cycle, each active worker accumulates deficit credits proportional to its weight; the dispatcher assigns the next task to the worker whose deficit is largest and whose in-flight load is lowest. This generalizes least-loaded (weight 1) and round-robin (equal weights) in one rule.
+- **Weighted deficit round-robin scheduling.** Each worker has a weight for its fair share. Every cycle, each active worker accumulates deficit credits proportional to its weight; the dispatcher gives the next task to an eligible worker whose deficit covers the cost of the task. The reference implementation keeps least-loaded and pack as two other strategies that you select by name.
 - **Capability matching at dispatch time.** Tasks carry a required-capability set; workers advertise theirs. The scheduler only considers workers whose capabilities are a superset of the task's requirements, then applies deficit ordering within that subset.
 - **Heartbeat leases with dead-lettering.** Each claim carries a lease with a heartbeat requirement. A worker must renew its lease while working; if heartbeats stop, the dispatcher reclaims the task and reassigns it (or marks it dead-lettered after N reclaim attempts).
 
 ```pseudo
 dispatch(task):
     eligible = workers where capabilities ⊇ task.required
-    candidate = argmax(w.deficit - w.in_flight_load for w in eligible)
+    candidate = first w in eligible where w.deficit >= task.cost
     candidate.lease = {task, expires: now() + LEASE_TTL}
     assign(task, candidate)
 
@@ -80,7 +82,7 @@ The reconciler loop is what turns a plain scheduler into a fault-tolerant one: r
 - **Pros:**
   - Fair distribution by cost, not just by count.
   - Automatic recovery from crashed or hung workers without operator action.
-  - One scheduling rule covers least-loaded, round-robin, and weighted variants.
+  - Deficit round robin gives each worker a share of work that is proportional to its weight; the reference implementation also offers least-loaded and pack as separate strategies.
 - **Cons:**
   - Requires tasks to be re-executable after reclaim; truly non-idempotent tasks need an external journal.
   - The reconciler adds a moving part that itself needs monitoring.

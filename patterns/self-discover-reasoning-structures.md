@@ -8,8 +8,10 @@ source: "https://arxiv.org/abs/2402.03620"
 tags: [reasoning, self-improvement, meta-learning, problem-solving, task-specific, optimization]
 summary: "Has the LLM select, adapt, and compose reasoning modules into a task-specific reasoning structure, then solve the task by following that structure"
 signals: ["Complex reasoning tasks need different strategies per problem", "Performance gains justify extra LLM calls", "Interpretability of the reasoning approach is valuable"]
-anti_signals: ["Simple problems that single-pass Chain-of-Thought handles well", "Budget cannot cover about 2-3x the cost of Chain-of-Thought"]
-updated_at: "2026-10-13"
+anti_signals: ["Simple problems that single-pass Chain-of-Thought handles well", "Budget cannot cover three extra inference steps for each task"]
+updated_at: "2026-12-16"
+last_reviewed: "2026-12-14"
+review_verdict: "unverified"
 ---
 
 ## Problem
@@ -121,6 +123,15 @@ flowchart TD
     style H fill:#fff3e0,stroke:#e65100,stroke-width:2px
 ```
 
+## How to use it
+
+**Currency (December 2026):** The listing of arXiv for the words "Self-Discover" (28 results) and the web searches of the review show no test of Self-Discover on a model of 2026. The gain of up to 32% is on GPT-4 and PaLM 2, in 2024. A preprint of 2025 finds that a plan in JSON does worse than a plan in plain text on LLaMA-3.1-405B-Instruct and Mistral-Large. For current Claude models, Anthropic says to prefer general instructions over prescriptive steps and to raise effort before you add instructions; OpenAI says that GPT-5 often requires less scaffolding than older models. So the pattern can earn its cost when a model does not think by default, or when you need an explicit, inspectable plan. Sources: [Unhobbling agent harnesses](https://claude.dev/blog/unhobbling-agent-harnesses/) (2026-12-08); [Prompting best practices](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices) (date not shown); [Prompting Claude Opus 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5) (date not shown); [Building with the GPT-5 Model Series: A Practical Guide](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-with-ai) (2026-01-15); [Effects of structure on reasoning in instance-level Self-Discover](https://arxiv.org/abs/2507.03347) (2025-07-04); [Self-Discover: Large Language Models Self-Compose Reasoning Structures](https://arxiv.org/abs/2402.03620) (2024-02-06).
+
+- Use this for complex reasoning tasks where different problems require different reasoning strategies (mathematical problem solving, strategic planning, multi-step code generation)
+- Best suited for applications where performance gains justify the additional computational overhead
+- Consider when interpretability of reasoning approach is valuable
+- Start with a diverse module library covering decomposition, verification, improvement, knowledge retrieval, and strategic reasoning
+
 ## Benefits
 
 - **Task-Specific Optimization**: Reasoning approach dynamically matches problem requirements without manual prompt engineering
@@ -131,25 +142,19 @@ flowchart TD
 ## Trade-offs
 
 **Pros:**
+
 - Significant performance improvements on diverse reasoning tasks
 - More efficient than trying all reasoning strategies
 - Creates reusable reasoning templates
 - Adapts to novel problem types
 
 **Cons:**
-- Computational overhead: approximately 2-3x the cost of single-pass Chain-of-Thought due to multiple LLM calls
+
+- Computational overhead: the paper adds three inference steps for each task and reuses the structure for each instance; the code example on this page runs the three steps for each problem
 - Requires a diverse module library (the paper uses 39 reasoning modules adopted from Fernando et al. 2023, Promptbreeder)
 - May over-engineer simple problems
 - Structure quality depends on task analysis accuracy
 
-Currency note (2026): frontier reasoning models with test-time compute now supply adaptive multi-step reasoning out of the box, so this pattern is mainly worth the overhead on open or smaller models, or when you need an explicit, inspectable reasoning structure.
-
-## How to use it
-
-- Use this for complex reasoning tasks where different problems require different reasoning strategies (mathematical problem solving, strategic planning, multi-step code generation)
-- Best suited for applications where performance gains justify the additional computational overhead
-- Consider when interpretability of reasoning approach is valuable
-- Start with a diverse module library covering decomposition, verification, improvement, knowledge retrieval, and strategic reasoning
 
 ## References
 
