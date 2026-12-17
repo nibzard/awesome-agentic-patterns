@@ -3414,6 +3414,45 @@
     "excerpt": "\n## Problem\nThe \"assistant\" model—working one-on-one with an agent in a sidebar, watching it work, ping-ponging back and forth—limits productivity and scalability. As models become more autonomous and capable, the human becomes the bottleneck as the feedback loop. You can only run one agent at a time when you're watching it in a sidebar."
   },
   {
+    "title": "Fail-on-Base Filter for Generated Checks",
+    "status": "proposed",
+    "authors": [
+      "apex-engine-dev (@apex-engine-dev)"
+    ],
+    "based_on": [
+      "Test-first red/green practice",
+      "SWE-bench FAIL_TO_PASS tests",
+      "Apex verify (author-maintained example)"
+    ],
+    "category": "Reliability & Eval",
+    "source": "https://github.com/apex-engine-dev/apex-verify/blob/1543587da936e0f9dab23431863464f18025264a/docs/RESULTS.md",
+    "tags": [
+      "verification",
+      "generated-tests",
+      "completion-gate",
+      "coding-agents"
+    ],
+    "slug": "fail-on-base-check-filter",
+    "id": "fail-on-base-filter-for-generated-checks",
+    "summary": "Accepts a model-written check as evidence for a change only after running it on the pre-change code and seeing it fail",
+    "signals": [
+      "A model writes tests or checks that decide whether an agent's change is done",
+      "The base commit is available and its tests can run",
+      "Wrong changes pass the existing test suite"
+    ],
+    "anti_signals": [
+      "New features on empty code, where every check fails on the base for the wrong reason",
+      "Tasks whose text does not state the expected behaviour"
+    ],
+    "related": [
+      "specification-driven-agent-development",
+      "own-check-fault-injection"
+    ],
+    "updated_at": "2026-12-17",
+    "last_reviewed": "2026-12-17",
+    "excerpt": "\n## Problem\nWhen a model writes the checks that judge an agent's change, a passing check may prove nothing: it can assert what the code already did, or be unable to fail at all. A gate built on such checks reports success honestly against a weak test."
+  },
+  {
     "title": "Failover-Aware Model Fallback",
     "status": "production",
     "authors": [
