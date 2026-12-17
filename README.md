@@ -194,6 +194,7 @@ The tables below are auto‑generated from the `patterns/` folder.
 - [Debiased LLM-as-a-Judge Evaluation](patterns/debiased-llm-as-a-judge-evaluation.md)
 - [Evidence-Layered Evaluation for Interactive Agents](patterns/evidence-layered-evaluation-for-interactive-agents.md)
 - [Extended Coherence Work Sessions](patterns/extended-coherence-work-sessions.md)
+- [Fail-on-Base Filter for Generated Checks](patterns/fail-on-base-check-filter.md)
 - [Failover-Aware Model Fallback](patterns/failover-aware-model-fallback.md)
 - [Fleet Cost Simulation Before Dispatch](patterns/fleet-cost-simulation-before-dispatch.md)
 - [Frozen Evidence Registry](patterns/frozen-evidence-registry.md)
