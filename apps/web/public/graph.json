@@ -1377,6 +1377,20 @@
       "summary": "Spawns several autonomous agents in parallel with automated feedback loops such as tests and builds, and checks on them later instead of watching one agent"
     },
     {
+      "id": "fail-on-base-filter-for-generated-checks",
+      "title": "Fail-on-Base Filter for Generated Checks",
+      "category": "Reliability & Eval",
+      "status": "proposed",
+      "slug": "fail-on-base-check-filter",
+      "tags": [
+        "verification",
+        "generated-tests",
+        "completion-gate",
+        "coding-agents"
+      ],
+      "summary": "Accepts a model-written check as evidence for a change only after running it on the pre-change code and seeing it fail"
+    },
+    {
       "id": "failover-aware-model-fallback",
       "title": "Failover-Aware Model Fallback",
       "category": "Reliability & Eval",
@@ -4153,6 +4167,16 @@
     {
       "source": "factory-over-assistant",
       "target": "llm-observability",
+      "type": "related"
+    },
+    {
+      "source": "fail-on-base-filter-for-generated-checks",
+      "target": "specification-driven-agent-development",
+      "type": "related"
+    },
+    {
+      "source": "fail-on-base-filter-for-generated-checks",
+      "target": "own-check-fault-injection",
       "type": "related"
     },
     {

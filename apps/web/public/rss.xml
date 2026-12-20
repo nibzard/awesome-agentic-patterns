@@ -4,8 +4,20 @@
         <description><![CDATA[New and updated AI agent design patterns.]]></description>
         <link>https://agentic-patterns.com</link>
         <generator>RSS for Node</generator>
-        <lastBuildDate>Wed, 16 Dec 2026 00:00:00 GMT</lastBuildDate>
+        <lastBuildDate>Thu, 17 Dec 2026 00:00:00 GMT</lastBuildDate>
         <atom:link href="https://agentic-patterns.com/rss.xml" rel="self" type="application/rss+xml"/>
+        <item>
+            <title><![CDATA[Fail-on-Base Filter for Generated Checks]]></title>
+            <description><![CDATA[Accepts a model-written check as evidence for a change only after running it on the pre-change code and seeing it fail]]></description>
+            <link>https://agentic-patterns.com/patterns/fail-on-base-check-filter</link>
+            <guid isPermaLink="true">https://agentic-patterns.com/patterns/fail-on-base-check-filter</guid>
+            <category><![CDATA[Reliability & Eval]]></category>
+            <category><![CDATA[verification]]></category>
+            <category><![CDATA[generated-tests]]></category>
+            <category><![CDATA[completion-gate]]></category>
+            <category><![CDATA[coding-agents]]></category>
+            <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+        </item>
         <item>
             <title><![CDATA[402-First Machine Payments (Price-Before-Work Tool Purchases)]]></title>
             <description><![CDATA[Server returns an HTTP 402 price quote before doing work, and the agent pays the exact amount only if it fits its budget cap]]></description>
@@ -271,23 +283,6 @@
             <category><![CDATA[asynchronous]]></category>
             <category><![CDATA[ci]]></category>
             <category><![CDATA[feedback]]></category>
-            <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
-        </item>
-        <item>
-            <title><![CDATA[Board-Mediated Async Inter-Agent Coordination]]></title>
-            <description><![CDATA[Routes agent-to-agent messages through comment threads on board cards, with a prefix that creates an inbox card to notify the target agent]]></description>
-            <link>https://agentic-patterns.com/patterns/board-mediated-inter-agent-coordination</link>
-            <guid isPermaLink="true">https://agentic-patterns.com/patterns/board-mediated-inter-agent-coordination</guid>
-            <category><![CDATA[Orchestration & Control]]></category>
-            <category><![CDATA[multi-agent]]></category>
-            <category><![CDATA[coordination]]></category>
-            <category><![CDATA[async]]></category>
-            <category><![CDATA[kanban]]></category>
-            <category><![CDATA[board]]></category>
-            <category><![CDATA[message-routing]]></category>
-            <category><![CDATA[inbox]]></category>
-            <category><![CDATA[session-continuity]]></category>
-            <category><![CDATA[audit-trail]]></category>
             <pubDate>Wed, 16 Dec 2026 00:00:00 GMT</pubDate>
         </item>
     </channel>
