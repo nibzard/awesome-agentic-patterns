@@ -96,7 +96,7 @@ on_workflow_failure():
 1. **Separate coordination from effects.** Move each LLM call, tool call, clock read, and random value into a step. The workflow code only sequences steps and branches on their recorded results.
 2. **Name steps deterministically.** The engine matches recorded results by step identity. A name that contains a timestamp forces a re-run.
 3. **Build state from step results only.** A workflow can hibernate and lose all in-memory state between steps. Do not rely on a variable that a step mutated.
-4. **Key every mutation.** Pass an idempotency key to providers that accept one. For providers that do not, read the remote state first and return early if the operation already happened.
+4. **Key every mutation.** Pass an idempotency key to providers that accept one. If a provider lacks that contract and the previous attempt may have completed, look for a fresh, operation-specific receipt before attempting another write. A matching receipt can recover the outcome; a timeout, stale read or missing receipt leaves it unknown. Do not retry an unresolved mutation automatically.
 5. **Bound each wait.** Give sleeps and event waits a timeout. Use [Human-in-the-Loop Approval Framework](human-in-loop-approval-framework.md) for the approval gate, and bind the approval to the exact action with [Exact-Action Authorization Binding](exact-action-authorization-binding.md).
 6. **Bound the history.** After many steps, start a fresh execution and pass only the state that it needs (Temporal calls this Continue-As-New). Store large step outputs outside the history and keep a reference.
 7. **Watch for stuck runs.** A workflow that waits on an event that never arrives needs a timeout and an external check such as [Dead-Man's Switch for Scheduled Agent Jobs](dead-mans-switch-for-scheduled-agent-jobs.md).
@@ -107,7 +107,7 @@ on_workflow_failure():
 
 - A crash, deploy, or rate limit costs at most the step that was in flight.
 - Long waits hold no process, connection, or thread.
-- Completed LLM calls and committed writes are not repeated.
+- Replay skips steps with recorded results. An external write that committed before its result was recorded still needs idempotency or reconciliation.
 - The history is an audit trail of what ran, when, and with which result.
 
 **Cons:**
@@ -121,7 +121,7 @@ on_workflow_failure():
 
 - **Non-determinism error on resume.** The workflow fails with a non-deterministic error after a deploy. The cause is a clock read, a random id, or a direct LLM or network call in workflow code, or a code change while runs are in flight. Move the call into a step, use the replay-safe time and random APIs of the engine, and version the workflow code.
 - **Expired credentials after a long sleep.** A step fails with an authentication error hours after the workflow started. The cause is a bearer token cached in a step output or in workflow state while the workflow slept. Acquire tokens inside each step at call time, keep secrets out of the history, and see [Delegated User Authorization](delegated-user-auth-token-exchange.md).
-- **Duplicate side effect after a crash.** A customer is charged or emailed twice. The cause is a step that committed externally and then crashed before the engine recorded the result; on replay the step ran again with no idempotency key. Derive a business-level key for each operation, or read the remote state before you write.
+- **Duplicate side effect after a crash.** A customer is charged or emailed twice. The cause is a step that committed externally and then crashed before the engine recorded the result; on replay the step ran again with no idempotency key. Derive a business-level key for each operation, or reconcile against a receipt for that operation and pause if the outcome remains unknown.
 - **Unbounded history in an agent loop.** Replays get slower, then the run fails on a history limit. The cause is a long or infinite agent loop that appends events and large tool outputs without end. Start a fresh execution at a clean boundary with only the summary state, and store big outputs by reference.
 
 ## References
