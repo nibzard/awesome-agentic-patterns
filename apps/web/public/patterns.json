@@ -5896,6 +5896,41 @@
     "excerpt": "\n## Problem\nA coding agent asked \"who calls `chargeInvoice`?\" or \"what breaks if I change this signature?\" typically answers by searching: grep a name, read the hits, grep the callers of the callers, read again. Every hop is a tool round-trip whose result the model must interpret, and the chain has three failure modes:\n\n- **It is not reproducible.** The same question asked twice takes different paths and can produce different answers, because the model chooses the next search.\n- **It stops early.** Search returns the first plausible matches; the agent decides it has enough and edits code whose second-order callers it never saw.\n- **Impact questions are not search questions.** \"What breaks if I change this\" is a reverse traversal over a call/import graph. Text search can approximate it for unique names and fails silently for common ones.\n\nThe usual alternatives trade one problem for another. Embedding indexes ([agentic-search-over-vector-embeddings](agentic-search-over-vector-embeddings.md) documents why teams abandon them) add infrastructure and go stale against uncommitted work. Search subagents ([curated-code-context-window](curated-code-context-window.md)) spend an LLM call per question and inherit the model's non-determinism."
   },
   {
+    "title": "Preflight Price Contract",
+    "status": "proposed",
+    "authors": [
+      "al-global-tech (@al-global-tech)"
+    ],
+    "based_on": [
+      "Provider-side cost estimation APIs and agent spend guardrails"
+    ],
+    "category": "Reliability & Eval",
+    "source": "https://martllm.com/docs/quickstart",
+    "tags": [
+      "cost-control",
+      "preflight",
+      "quoting",
+      "billing",
+      "guardrails"
+    ],
+    "slug": "preflight-price-contract",
+    "id": "preflight-price-contract",
+    "summary": "Ask the provider to price the exact request before sending it, and treat the returned ceiling as a binding precondition rather than an estimate",
+    "signals": [
+      "Per-request price depends on arguments the agent chooses at run time: model, duration, resolution, token limit, or input size",
+      "A wrong argument is discovered only when the bill arrives, long after the call succeeded",
+      "The agent can silently pick a model that is affordable per call but adds up over a workflow"
+    ],
+    "anti_signals": [
+      "The provider charges a flat price, or per call rather than per argument, so there is nothing to price",
+      "The estimate call costs as much as the real call and doubles provider load for no decision",
+      "Prices are negotiated per account, so the catalog number and the billed number drift"
+    ],
+    "updated_at": "2026-12-25",
+    "last_reviewed": "2026-12-25",
+    "excerpt": "\n## Problem\nAgents choose request arguments at run time: a model id, a media duration, a resolution, a token ceiling. Each choice moves the unit price, and an agent has no way to see the price of the call it has just assembled. Two failure shapes follow. The agent sends a request it cannot afford, which is visible only on a bill days later. Or the agent routes to whatever model is cheapest in a hardcoded table, and that table drifts from the provider's real price list until routing means nothing.\n\nClient-side price tables are the usual answer, and they fail in a specific way: the provider owns the numbers, so every price change is a silent breakage in every agent that copied them."
+  },
+  {
     "title": "Proactive Agent State Externalization",
     "status": "emerging",
     "authors": [

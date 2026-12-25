@@ -204,6 +204,7 @@ The tables below are auto‑generated from the `patterns/` folder.
 - [Out-of-Process Provider-Boundary Replay](patterns/out-of-process-provider-boundary-replay.md)
 - [Output Verification Loop](patterns/output-verification-loop.md)
 - [Own-Check Fault Injection](patterns/own-check-fault-injection.md)
+- [Preflight Price Contract](patterns/preflight-price-contract.md)
 - [Reasoning-Token Firewall](patterns/reasoning-token-firewall.md)
 - [RLAIF (Reinforcement Learning from AI Feedback)](patterns/rlaif-reinforcement-learning-from-ai-feedback.md)
 - [Schema Validation Retry with Cross-Step Learning](patterns/schema-validation-retry-cross-step-learning.md)
