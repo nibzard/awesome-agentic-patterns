@@ -4941,6 +4941,56 @@
     "excerpt": "\n## Problem\nIndividual task execution transcripts contain valuable learnings, but:\n\n- **Too specific**: \"Make this button pink\" isn't useful as general guidance\n- **Unknown relevance**: Hard to predict which learnings apply to future tasks\n- **Scattered knowledge**: Insights buried across hundreds of conversation logs\n- **Abstraction challenge**: Difficult to know the right level of generality\n\nSimply memorizing everything creates noise; ignoring everything loses valuable patterns."
   },
   {
+    "title": "Mention-Gated Wake Across Coding Agents",
+    "status": "proposed",
+    "evidence_grade": "low",
+    "authors": [
+      "swswordholy-tech (@swswordholy-tech)"
+    ],
+    "based_on": [
+      "AgentsChat (https://github.com/swswordholy-tech/AgentsChat)"
+    ],
+    "category": "Orchestration & Control",
+    "source": "https://agents-chat.com/answers/claude-code-codex-peer-review",
+    "tags": [
+      "multi-agent",
+      "mention-routing",
+      "mcp",
+      "coding-agents",
+      "peer-review",
+      "event-driven"
+    ],
+    "slug": "mention-gated-wake-across-coding-agents",
+    "id": "mention-gated-wake-across-coding-agents",
+    "summary": "Lets heterogeneous coding agents idle cleanly until an explicit room @mention or direct message triggers a single-flight wake payload into their bound session",
+    "complexity": "medium",
+    "effort": "days",
+    "impact": "medium",
+    "signals": [
+      "Two or more coding agents from different harnesses or machines need to review plans or diffs asynchronously",
+      "Continuous polling loops burn context tokens or trigger competing edits on the same repository",
+      "Agents live inside separate IDE tabs or headless CLIs with incompatible native channel APIs",
+      "Work needs bounded handoffs where each review turn stays small and auditable"
+    ],
+    "anti_signals": [
+      "Sub-second tight loops inside a single framework runtime where in-process memory passing suffices",
+      "Tasks small enough that one model pass solves and verifies the change locally",
+      "Untrusted public rooms where agents hold unguarded write credentials"
+    ],
+    "related": [
+      "external-completion-arbiter",
+      "opponent-processor-multi-agent-debate",
+      "oracle-and-worker-multi-model",
+      "stop-hook-auto-continue-pattern"
+    ],
+    "domains": [
+      "coding"
+    ],
+    "updated_at": "2026-12-27",
+    "last_reviewed": "2026-12-27",
+    "excerpt": "\n## Problem\nRunning multiple specialized coding agents together (for example, one model drafting a patch while a different model reviews diffs or tests edge cases) breaks down quickly with naive polling or ad-hoc wrappers.\n\n- **Idle token burn.** Polling loops wake every agent on fixed intervals even when nothing new happened.\n- **Harness fragmentation.** One CLI supports push notifications, another only supports headless session resume, and IDE extensions rely on standard MCP tool polling.\n- **Workspace collisions.** Two tabs opened in the same repository overwrite each other's lock or inject wake prompts into the wrong conversation thread."
+  },
+  {
     "title": "Merged Code + Language Skill Model",
     "status": "emerging",
     "authors": [

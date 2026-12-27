@@ -1989,6 +1989,25 @@
       "summary": "Has the agent write a structured diary per task, then runs synthesis agents over many diaries to turn recurring patterns into rules, commands, and tests"
     },
     {
+      "id": "mention-gated-wake-across-coding-agents",
+      "title": "Mention-Gated Wake Across Coding Agents",
+      "category": "Orchestration & Control",
+      "status": "proposed",
+      "slug": "mention-gated-wake-across-coding-agents",
+      "tags": [
+        "multi-agent",
+        "mention-routing",
+        "mcp",
+        "coding-agents",
+        "peer-review",
+        "event-driven"
+      ],
+      "summary": "Lets heterogeneous coding agents idle cleanly until an explicit room @mention or direct message triggers a single-flight wake payload into their bound session",
+      "domains": [
+        "coding"
+      ]
+    },
+    {
       "id": "merged-code-language-skill-model",
       "title": "Merged Code + Language Skill Model",
       "category": "Learning & Adaptation",
@@ -4513,6 +4532,26 @@
     {
       "source": "memory-consolidation-decay-contradiction-resolution",
       "target": "memory-reinforcement-learning-memrl",
+      "type": "related"
+    },
+    {
+      "source": "mention-gated-wake-across-coding-agents",
+      "target": "external-completion-arbiter",
+      "type": "related"
+    },
+    {
+      "source": "mention-gated-wake-across-coding-agents",
+      "target": "opponent-processor-multi-agent-debate-pattern",
+      "type": "related"
+    },
+    {
+      "source": "mention-gated-wake-across-coding-agents",
+      "target": "oracle-and-worker-multi-model-approach",
+      "type": "related"
+    },
+    {
+      "source": "mention-gated-wake-across-coding-agents",
+      "target": "stop-hook-auto-continue-pattern",
       "type": "related"
     },
     {
