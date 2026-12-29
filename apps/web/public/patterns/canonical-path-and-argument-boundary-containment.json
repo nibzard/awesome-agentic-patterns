@@ -1,0 +1,53 @@
+{
+  "title": "Canonical Path and Argument Boundary Containment",
+  "status": "emerging",
+  "evidence_grade": "high",
+  "authors": [
+    "Oscar Chambers (@Oskii)"
+  ],
+  "based_on": [
+    "Google ADK (google/adk-python)",
+    "Unicity AOS (unicity-aos/aos-ce)",
+    "Baseten Truss (basetenlabs/truss)",
+    "Hackerbane Security Research"
+  ],
+  "category": "Security & Safety",
+  "source": "https://github.com/google/adk-python/pull/7034",
+  "tags": [
+    "security",
+    "filesystem",
+    "subprocess",
+    "mcp",
+    "path-traversal",
+    "symlink",
+    "argv"
+  ],
+  "slug": "canonical-path-and-argument-boundary-containment",
+  "id": "canonical-path-and-argument-boundary-containment",
+  "summary": "Enforces canonical realpath/O_NOFOLLOW file containment and argv-array option termination inside tool executors so authorized agent calls cannot escape workspace boundaries",
+  "complexity": "low",
+  "effort": "days",
+  "impact": "high",
+  "signals": [
+    "Agent tools read, write, or delete files inside a workspace or project directory",
+    "Tools invoke local CLIs such as git, ripgrep, or curl with model-supplied parameters",
+    "Authorization checks approve tool names but do not constrain low-level OS argument parsing"
+  ],
+  "anti_signals": [
+    "Tools run inside ephemeral single-use microVMs with no sensitive host mounts or secrets",
+    "All tool inputs are drawn exclusively from fixed server-side enums with zero free-form strings"
+  ],
+  "related": [
+    "sandboxed-tool-authorization",
+    "policy-gated-tool-proxy",
+    "hook-based-safety-guard-rails"
+  ],
+  "domains": [
+    "coding",
+    "ops",
+    "research"
+  ],
+  "updated_at": "2026-12-29",
+  "last_reviewed": "2026-12-29",
+  "body": "\n## Problem\n\nApproval prompts and policy proxies typically decide whether an agent is allowed to call a tool (such as `read_file`, `git_fetch`, or `save_artifact`), not how the tool runtime translates model-supplied strings into OS syscalls. Even when a tool call is explicitly authorized, three boundary bugs recur in production agent frameworks and MCP servers:\n\n1. **String-prefix path checks:** Validating `path.startswith(workspace_dir)` fails on `..` traversal segments, sibling prefix collisions (`/repo` matching `/repo-secrets`), or symlinks swapped between check and open (TOCTOU).\n2. **Option injection in subprocesses:** Passing model-supplied filenames, branch names, or refs to CLI binaries without an explicit `--` end-of-options separator lets values such as `--upload-pack=...` or `-o` act as command flags.\n3. **Shell and template interpolation:** Rendering model or config strings into `sh -c` or build templates lets quotes, newlines, or metacharacters break out of the intended argument.\n\n## Solution\n\nEnforce two deterministic OS-boundary invariants directly inside every file and subprocess tool handler, independent of upstream prompt rules or policy gates:\n\n1. **Canonical, symlink-safe file containment:** Resolve the workspace root and target path via canonical realpath, confirm containment via path-segment ancestry (not raw string prefix), and open leaf handles with `O_NOFOLLOW` or `openat` directory file descriptors to close TOCTOU symlink races.\n2. **Shell-free argv execution with `--` termination:** Invoke subprocesses directly with an explicit argument array (`shell=False`), reject control characters where inappropriate, and place `--` before every positional argument derived from model or external input.\n\n```python\nimport os\nimport subprocess\nfrom pathlib import Path\n\ndef safe_read_bytes(workspace: Path, rel_path: str) -> bytes:\n    root = workspace.resolve(strict=True)\n    target = (root / rel_path).resolve(strict=True)\n    if not target.is_relative_to(root):\n        raise ValueError(\"Path escapes workspace root\")\n    flags = os.O_RDONLY | getattr(os, \"O_NOFOLLOW\", 0)\n    fd = os.open(target, flags)\n    try:\n        with os.fdopen(fd, \"rb\") as fh:\n            return fh.read()\n    except Exception:\n        os.close(fd)\n        raise\n\ndef safe_git_diff(workspace: Path, file_arg: str) -> str:\n    # \"--\" ensures values starting with \"-\" are treated strictly as paths\n    proc = subprocess.run(\n        [\"git\", \"-C\", str(workspace.resolve(strict=True)), \"diff\", \"--\", file_arg],\n        check=True,\n        capture_output=True,\n        text=True,\n    )\n    return proc.stdout\n```\n\n```mermaid\nflowchart LR\n    A[Model Tool Call] --> B[Policy / Permission Gate]\n    B --> C{Filesystem or Subprocess?}\n    C -->|Filesystem| D[\"resolve() + is_relative_to(root)\"]\n    D --> E[\"open(..., O_NOFOLLOW)\"]\n    C -->|Subprocess| F[\"argv list (shell=False) + '--' separator\"]\n    E --> G[Bounded Execution]\n    F --> G\n```\n\n## Evidence\n\n- **Evidence Grade:** `high`\n- **Most Valuable Findings:** Real-world agent frameworks and build pipelines repeatedly failed on these exact boundaries when authorization relied on string checks or shell templates, including path traversal in Google ADK web test endpoints (`google/adk-python#7034`), TOCTOU symlink swaps and multi-line shell bypasses in Unicity AOS (`unicity-aos/aos-ce#255`, `#256`), and Dockerfile `curl` argument breakout in Baseten Truss (`basetenlabs/truss#2616`).\n- **Unverified / Unclear:** `O_NOFOLLOW` prevents following a symlink at the final path component, while intermediate directory races on shared multi-tenant hosts still require `openat2(..., RESOLVE_BENEATH)` on Linux or container mount namespaces.\n\n## How to use it\n\n1. **Centralize tool primitives:** Wrap filesystem access and subprocess execution in one shared runtime helper module and forbid raw `open()`, `os.system()`, and `subprocess(..., shell=True)` inside individual tool handlers via lint rules.\n2. **Validate at the boundary, not in prompts:** Treat every tool argument from the model, fetched web content, or repository metadata as untrusted input even inside local developer agents.\n3. **Add negative regression tests:** For every filesystem and CLI tool, include CI unit tests passing `../outside`, a symlink pointing outside the root, a leading-dash argument (`--help`, `-c`), and quote/newline payloads.\n4. **Combine with isolation:** Pair boundary containment with container or microVM sandboxing when agents execute arbitrary user-generated code.\n\n## Trade-offs\n\n- **Pros:**\n  - Deterministic OS-enforced containment that does not depend on model compliance.\n  - Negligible latency overhead compared to spinning up new sandboxes per tool call.\n  - Prevents an entire class of authorized-tool escapes across MCP servers and coding agents.\n- **Cons:**\n  - Legitimate symlinks pointing outside the workspace (such as shared monorepo caches) are rejected unless explicitly allowlisted.\n  - Requires per-CLI knowledge of flag parsing rules because some older binaries do not support `--` consistently.\n\n### Failure modes\n\n- **Check-then-open symlink race (TOCTOU):** *Symptom:* A file passes `resolve()` + `is_relative_to()` but writes outside the workspace. *Cause:* Another process swaps a regular path for a symlink between validation and `open()`. *Guard:* Open parent directories safely and use `O_NOFOLLOW` or Linux `openat2` with `RESOLVE_BENEATH` rather than relying on path strings alone.\n- **String-prefix collision:** *Symptom:* A path like `/srv/work-admin/key` passes a containment check for `/srv/work`. *Cause:* Comparing raw strings via `startswith(str(root))` without a path separator boundary. *Guard:* Use structured path APIs (`Path.is_relative_to` in Python, `Path::starts_with` on canonical paths in Rust).\n- **Subprocess flag smuggling without shell:** *Symptom:* A command run with `shell=False` still executes arbitrary behavior (for example `git fetch --upload-pack=...`). *Cause:* Omitting `--` before untrusted positional arguments. *Guard:* Insert `--` before positional operands and validate identifiers against strict allowlists when the target CLI lacks `--`.\n\n## References\n\n- [Google ADK PR #7034: Path traversal fix in web server test endpoints](https://github.com/google/adk-python/pull/7034) (merged upstream fix)\n- [Unicity AOS PR #255: Symlink TOCTOU hardening on channel updates](https://github.com/unicity-aos/aos-ce/pull/255) and [PR #256: Multi-line shell check fix](https://github.com/unicity-aos/aos-ce/pull/256)\n- [Baseten Truss PR #2616: Shell-safe quoting for external_data Dockerfile commands](https://github.com/basetenlabs/truss/pull/2616)\n- [Linux openat2(2) and RESOLVE_BENEATH manual](https://man7.org/linux/man-pages/man2/openat2.2.html)\n- [OWASP Top 10 for Agentic Applications](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/)\n- [MCP Server Security Checklist (Hackerbane)](https://hackerbane.com/research/mcp-server-security-checklist) - contributor-affiliated technical checklist documenting Python patterns for canonical symlink containment, `--` argument termination, Host/Origin checks, and DNS-pinned SSRF\n"
+}

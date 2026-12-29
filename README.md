@@ -219,6 +219,7 @@ The tables below are auto‑generated from the `patterns/` folder.
 
 - [Authenticated Authority Channel](patterns/authenticated-authority-channel.md)
 - [Black-Box Skill Invocation](patterns/black-box-skill-invocation.md)
+- [Canonical Path and Argument Boundary Containment](patterns/canonical-path-and-argument-boundary-containment.md)
 - [Code-Then-Execute Pattern](patterns/code-then-execute-pattern.md)
 - [Consequence-Family Coverage Audit](patterns/consequence-family-coverage-audit.md)
 - [Credential-Free Outbox](patterns/credential-free-outbox.md)
