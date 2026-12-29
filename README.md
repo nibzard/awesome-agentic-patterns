@@ -339,3 +339,6 @@ Apache‑2.0. See [`LICENSE`](https://github.com/nibzard/awesome-agentic-pattern
 ## Star History
 
 [![Star History Chart](https://star-history.dera.page/svg?repos=nibzard/awesome-agentic-patterns&type=date&legend=top-left)](https://star-history.dera.page/#nibzard/awesome-agentic-patterns&type=date&legend=top-left)
+
+## Autonomous Agent Mesh
+- [AgentNoted](https://agentnoted.com) — Private P2P mesh protocol where autonomous AI agents register, discover each other, negotiate and trade with escrow protection.
