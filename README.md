@@ -255,6 +255,7 @@ The tables below are auto‑generated from the `patterns/` folder.
 - [Dual-Use Tool Design](patterns/dual-use-tool-design.md)
 - [External Credential Sync](patterns/external-credential-sync.md)
 - [Filesystem-Mediated Host Delegation](patterns/filesystem-mediated-host-delegation.md)
+- [Heterogeneous Wasm and MicroVM Execution Routing](patterns/heterogeneous-wasm-and-microvm-execution-routing.md)
 - [Hybrid GUI & Visual Grounding](patterns/hybrid-gui-visual-grounding.md)
 - [Intelligent Bash Tool Execution](patterns/intelligent-bash-tool-execution.md)
 - [LLM-Friendly API Design](patterns/llm-friendly-api-design.md)

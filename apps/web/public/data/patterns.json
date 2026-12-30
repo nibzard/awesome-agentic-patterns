@@ -3770,6 +3770,44 @@
     "excerpt": "\n## Problem\nAn unattended run has nobody to ask. Batch jobs, evaluations, and background agents start, work, and end without a person.\n\nWhen a part of the task or of the environment is broken, the agent has no way to say so. Anthropic names three examples: a missing file, a credential that does not work, and a tool that fails without an error. The agent can then retry the same call and spend the run on it. It can work around the problem and return a result that looks complete. Or it can stop with a failure that does not name the cause.\n\nThe harness sees an exit code and a transcript. A check that counts failures cannot catch a tool that fails without an error, because there is no error to count. [Denial Tracking & Permission Escalation](denial-tracking-permission-escalation.md) and [Agent Circuit Breaker](agent-circuit-breaker.md) detect a blocker from the outside, through denials and failure rates. The report tool adds a signal from the inside."
   },
   {
+    "title": "Heterogeneous Wasm and MicroVM Execution Routing",
+    "status": "emerging",
+    "authors": [
+      "Akul Penugonda (@apenugon)"
+    ],
+    "based_on": [
+      "Akamai WebAssembly Agent Sandbox Architecture",
+      "ChronoVM Multi-Tier Execution Model"
+    ],
+    "category": "Tool Use & Environment",
+    "source": "https://github.com/apenugon/chronovm",
+    "tags": [
+      "sandboxing",
+      "webassembly",
+      "microvm",
+      "routing",
+      "isolation",
+      "cost-optimization",
+      "governance"
+    ],
+    "slug": "heterogeneous-wasm-and-microvm-execution-routing",
+    "id": "heterogeneous-wasm-and-microvm-execution-routing",
+    "summary": "Route short, deterministic agent tool calls to capability-restricted WebAssembly isolates while escalating stateful builds and native workloads to isolated KVM microVMs under one governance boundary.",
+    "signals": [
+      "Agent workflows mix high-frequency stateless transforms or validations with occasional heavy shell or compiler tasks",
+      "Running a dedicated full microVM for every single tool invocation creates unnecessary cold-start latency and idle cost",
+      "Enterprise workflows require uniform authorization, idempotency, and audit receipts across both lightweight and full-OS runtimes"
+    ],
+    "anti_signals": [
+      "Every tool call requires a full Linux kernel, Docker daemon, or native toolchain, leaving nothing for the Wasm tier",
+      "The agent only executes read-only structured API calls with no dynamic code generation",
+      "Maintaining two execution backends adds more operational complexity than the workload volume justifies"
+    ],
+    "updated_at": "2026-12-30",
+    "last_reviewed": "2026-12-30",
+    "excerpt": "\n## Problem\nMost agent sandbox platforms force every tool invocation onto a single runtime tier—either a full Linux microVM/container or a restricted language sandbox. That one-size-fits-all assumption breaks down in production agent swarms:\n\n- **Over-provisioning lightweight tasks**: Simple schema validation, data transformation, rule-based ERP checks, or arithmetic calculations do not need a booted Linux kernel, block device, or network stack. Maintaining warm microVMs for these calls wastes memory and compute.\n- **Under-provisioning complex tasks**: Conversely, pure WebAssembly or V8 isolates cannot run `git`, `cargo`, `pytest`, headless browsers, or arbitrary native C/Rust/Python wheels required by software engineering agents.\n- **Fragmented governance**: Teams that bolt together separate function-as-a-service runners and cloud VM providers end up duplicating business authorization policies, idempotency keys, and audit trails across incompatible boundaries."
+  },
+  {
     "title": "Hook-Based Safety Guard Rails for Autonomous Code Agents",
     "status": "foundational",
     "authors": [
