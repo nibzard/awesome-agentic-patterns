@@ -490,7 +490,7 @@
         "symlink",
         "argv"
       ],
-      "summary": "Enforces canonical realpath/O_NOFOLLOW file containment and argv-array option termination inside tool executors so authorized agent calls cannot escape workspace boundaries",
+      "summary": "Opens files relative to trusted directory handles and passes model-supplied paths as literal operands to command-line tools.",
       "domains": [
         "coding",
         "ops",

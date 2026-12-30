@@ -1180,7 +1180,7 @@
       "Hackerbane Security Research"
     ],
     "category": "Security & Safety",
-    "source": "https://github.com/google/adk-python/pull/7034",
+    "source": "https://github.com/google/adk-python/commit/4c2bafb7ed197046e44a2fa3a57f636c4f79054b",
     "tags": [
       "security",
       "filesystem",
@@ -1192,7 +1192,7 @@
     ],
     "slug": "canonical-path-and-argument-boundary-containment",
     "id": "canonical-path-and-argument-boundary-containment",
-    "summary": "Enforces canonical realpath/O_NOFOLLOW file containment and argv-array option termination inside tool executors so authorized agent calls cannot escape workspace boundaries",
+    "summary": "Opens files relative to trusted directory handles and passes model-supplied paths as literal operands to command-line tools.",
     "complexity": "low",
     "effort": "days",
     "impact": "high",
@@ -1215,7 +1215,7 @@
       "ops",
       "research"
     ],
-    "updated_at": "2026-12-29",
+    "updated_at": "2026-12-30",
     "last_reviewed": "2026-12-29",
     "excerpt": "\n## Problem\nApproval prompts and policy proxies typically decide whether an agent is allowed to call a tool (such as `read_file`, `git_fetch`, or `save_artifact`), not how the tool runtime translates model-supplied strings into OS syscalls. Even when a tool call is explicitly authorized, three boundary bugs recur in production agent frameworks and MCP servers:\n\n1. **String-prefix path checks:** Validating `path.startswith(workspace_dir)` fails on `..` traversal segments, sibling prefix collisions (`/repo` matching `/repo-secrets`), or symlinks swapped between check and open (TOCTOU).\n2. **Option injection in subprocesses:** Passing model-supplied filenames, branch names, or refs to CLI binaries without an explicit `--` end-of-options separator lets values such as `--upload-pack=...` or `-o` act as command flags.\n3. **Shell and template interpolation:** Rendering model or config strings into `sh -c` or build templates lets quotes, newlines, or metacharacters break out of the intended argument."
   },
