@@ -1167,6 +1167,59 @@
     "excerpt": "\n## Problem\nAgent behavior changes frequently through prompt updates, tool policies, routing rules, and evaluator thresholds. Even small policy edits can produce broad regressions in cost, latency, safety, or task quality. Full rollouts without staged exposure make rollback slow and user impact large."
   },
   {
+    "title": "Canonical Path and Argument Boundary Containment",
+    "status": "emerging",
+    "evidence_grade": "high",
+    "authors": [
+      "Oscar Chambers (@Oskii)"
+    ],
+    "based_on": [
+      "Google ADK (google/adk-python)",
+      "Unicity AOS (unicity-aos/aos-ce)",
+      "Baseten Truss (basetenlabs/truss)",
+      "Hackerbane Security Research"
+    ],
+    "category": "Security & Safety",
+    "source": "https://github.com/google/adk-python/commit/4c2bafb7ed197046e44a2fa3a57f636c4f79054b",
+    "tags": [
+      "security",
+      "filesystem",
+      "subprocess",
+      "mcp",
+      "path-traversal",
+      "symlink",
+      "argv"
+    ],
+    "slug": "canonical-path-and-argument-boundary-containment",
+    "id": "canonical-path-and-argument-boundary-containment",
+    "summary": "Opens files relative to trusted directory handles and passes model-supplied paths as literal operands to command-line tools.",
+    "complexity": "low",
+    "effort": "days",
+    "impact": "high",
+    "signals": [
+      "Agent tools read, write, or delete files inside a workspace or project directory",
+      "Tools invoke local CLIs such as git, ripgrep, or curl with model-supplied parameters",
+      "Authorization checks approve tool names but do not constrain low-level OS argument parsing"
+    ],
+    "anti_signals": [
+      "Tools run inside ephemeral single-use microVMs with no sensitive host mounts or secrets",
+      "All tool inputs are drawn exclusively from fixed server-side enums with zero free-form strings"
+    ],
+    "related": [
+      "sandboxed-tool-authorization",
+      "policy-gated-tool-proxy",
+      "hook-based-safety-guard-rails"
+    ],
+    "domains": [
+      "coding",
+      "ops",
+      "research"
+    ],
+    "updated_at": "2026-12-30",
+    "last_reviewed": "2026-12-29",
+    "excerpt": "\n## Problem\nApproval prompts and policy proxies typically decide whether an agent is allowed to call a tool (such as `read_file`, `git_fetch`, or `save_artifact`), not how the tool runtime translates model-supplied strings into OS syscalls. Even when a tool call is explicitly authorized, three boundary bugs recur in production agent frameworks and MCP servers:\n\n1. **String-prefix path checks:** Validating `path.startswith(workspace_dir)` fails on `..` traversal segments, sibling prefix collisions (`/repo` matching `/repo-secrets`), or symlinks swapped between check and open (TOCTOU).\n2. **Option injection in subprocesses:** Passing model-supplied filenames, branch names, or refs to CLI binaries without an explicit `--` end-of-options separator lets values such as `--upload-pack=...` or `-o` act as command flags.\n3. **Shell and template interpolation:** Rendering model or config strings into `sh -c` or build templates lets quotes, newlines, or metacharacters break out of the intended argument."
+  },
+  {
     "title": "Capability-Escrow-Receipt",
     "status": "proposed",
     "authors": [

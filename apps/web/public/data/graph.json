@@ -476,6 +476,28 @@
       "summary": "Ships agent policy changes to a small traffic slice first, monitors guardrail metrics, and rolls back to the last stable version automatically"
     },
     {
+      "id": "canonical-path-and-argument-boundary-containment",
+      "title": "Canonical Path and Argument Boundary Containment",
+      "category": "Security & Safety",
+      "status": "emerging",
+      "slug": "canonical-path-and-argument-boundary-containment",
+      "tags": [
+        "security",
+        "filesystem",
+        "subprocess",
+        "mcp",
+        "path-traversal",
+        "symlink",
+        "argv"
+      ],
+      "summary": "Opens files relative to trusted directory handles and passes model-supplied paths as literal operands to command-line tools.",
+      "domains": [
+        "coding",
+        "ops",
+        "research"
+      ]
+    },
+    {
       "id": "capability-escrow-receipt",
       "title": "Capability-Escrow-Receipt",
       "category": "Orchestration & Control",
@@ -3633,6 +3655,21 @@
     {
       "source": "board-mediated-async-inter-agent-coordination",
       "target": "memory-synthesis-from-execution-logs",
+      "type": "related"
+    },
+    {
+      "source": "canonical-path-and-argument-boundary-containment",
+      "target": "sandboxed-tool-authorization",
+      "type": "related"
+    },
+    {
+      "source": "canonical-path-and-argument-boundary-containment",
+      "target": "policy-gated-tool-proxy",
+      "type": "related"
+    },
+    {
+      "source": "canonical-path-and-argument-boundary-containment",
+      "target": "hook-based-safety-guard-rails-for-autonomous-code-agents",
       "type": "related"
     },
     {
