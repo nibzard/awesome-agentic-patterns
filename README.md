@@ -67,6 +67,7 @@ The tables below are auto‑generated from the `patterns/` folder.
 - [Anchored Structured Context Compaction](patterns/anchored-structured-context-compaction.md)
 - [Context Budget as a Governed Resource](patterns/context-budget-as-a-governed-resource.md)
 - [Context Window Auto-Compaction](patterns/context-window-auto-compaction.md)
+- [Context-Cliff Compaction & Cache-Breakeven Guard](patterns/context-cliff-compaction-guard.md)
 - [Context-Minimization Pattern](patterns/context-minimization-pattern.md)
 - [Cross-Agent Lesson Sharing via Git](patterns/cross-agent-lesson-sharing.md)
 - [Curated Code Context Window](patterns/curated-code-context-window.md)

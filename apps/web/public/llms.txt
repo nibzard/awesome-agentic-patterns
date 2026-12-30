@@ -211,6 +211,11 @@ Context Window Auto-Compaction: Compacts a session when the tokens cross a thres
 URL: https://agentic-patterns.com/patterns/context-window-auto-compaction
 Markdown: https://agentic-patterns.com/patterns/context-window-auto-compaction.md
 
+### context-cliff-compaction-guard
+Context-Cliff Compaction & Cache-Breakeven Guard: Monitors cumulative prompt tokens and cache hit ratios before each agent turn, triggering proactive compaction prior to non-linear long-context pricing cliffs and disabling caching when hit rates drop below breakeven
+URL: https://agentic-patterns.com/patterns/context-cliff-compaction-guard
+Markdown: https://agentic-patterns.com/patterns/context-cliff-compaction-guard.md
+
 ### context-minimization-pattern
 Context-Minimization Pattern: Removes untrusted user text and tool output from context after it becomes a safe structured artifact, so later steps see only trusted data
 URL: https://agentic-patterns.com/patterns/context-minimization-pattern

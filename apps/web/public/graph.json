@@ -695,6 +695,22 @@
       "summary": "Compacts a session when the tokens cross a threshold, with capped reserve headroom and validation of the transcript, and retries once after an overflow"
     },
     {
+      "id": "context-cliff-compaction-cache-breakeven-guard",
+      "title": "Context-Cliff Compaction & Cache-Breakeven Guard",
+      "category": "Context & Memory",
+      "status": "emerging",
+      "slug": "context-cliff-compaction-guard",
+      "tags": [
+        "context-management",
+        "cost-control",
+        "prompt-caching",
+        "compaction",
+        "token-economics",
+        "coding-agents"
+      ],
+      "summary": "Monitors cumulative prompt tokens and cache hit ratios before each agent turn, triggering proactive compaction prior to non-linear long-context pricing cliffs and disabling caching when hit rates drop below breakeven"
+    },
+    {
       "id": "context-minimization-pattern",
       "title": "Context-Minimization Pattern",
       "category": "Context & Memory",
