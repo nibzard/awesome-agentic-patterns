@@ -192,6 +192,7 @@ The tables below are auto‑generated from the `patterns/` folder.
 - [CriticGPT-Style Code Review](patterns/criticgpt-style-evaluation.md)
 - [Dead-Man's Switch for Scheduled Agent Jobs](patterns/dead-mans-switch-for-scheduled-agent-jobs.md)
 - [Debiased LLM-as-a-Judge Evaluation](patterns/debiased-llm-as-a-judge-evaluation.md)
+- [Deterministic Standards Table Override](patterns/deterministic-standards-table-override.md)
 - [Evidence-Layered Evaluation for Interactive Agents](patterns/evidence-layered-evaluation-for-interactive-agents.md)
 - [Extended Coherence Work Sessions](patterns/extended-coherence-work-sessions.md)
 - [Failover-Aware Model Fallback](patterns/failover-aware-model-fallback.md)
